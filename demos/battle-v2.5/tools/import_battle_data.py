@@ -206,13 +206,26 @@ def text_level(p):   # docs/source-rules.md §5：只有對手方＝待查證；
     if p.get('sourceSide') == 'opposing' or not cs: return 'needs-check'
     if any(c['grade'] == 'A' for c in cs): return 'verified'
     return 'verified' if len({FAM.get(c['sourceKey'], c['sourceKey']) for c in cs}) >= 2 else 'needs-check'
-for p in R3:
-    if p.get('unitKey') not in roster_ids or p.get('date') not in kdates or p.get('relation') not in TEXT_REL or (p['unitKey'], p['date']) in have or p['unitKey'] in NC: continue
+# 非正式資料（憲法 Decision 5，2026-11-23）：只有 C 級出處的位置可以上圖，但標「非正式」、樣式不同、不入庫、不算上線標準。
+# 正式（A／B）先排、讀圖位置已在 have 裡；同一部隊同一天已有正式位置時，非正式那筆不上圖（衝突以正式資料為準），只記在報告。
+QC_OK = ('verbatim', 'verbatim-pdf-hyphen')
+def cit_ok(c): return (c.get('quoteCheck') or {}).get('status', 'verbatim') in QC_OK
+def is_informal(p):
+    cs = [c for c in (p.get('citations') or []) if cit_ok(c)]
+    return bool(cs) and not any(c.get('grade') in ('A', 'B') for c in cs) and any(c.get('grade') == 'C' for c in cs)
+inf_shown, inf_overruled = 0, []
+for p in sorted(R3, key=is_informal):   # 正式在前
+    if p.get('unitKey') not in roster_ids or p.get('date') not in kdates or p.get('relation') not in TEXT_REL or p['unitKey'] in NC: continue
+    inf = is_informal(p)
+    if (p['unitKey'], p['date']) in have:
+        if inf: inf_overruled.append(f"{p['unitKey']} {p['date']} {p.get('placeAsInSource') or ''}")
+        continue
     ll = lonlat(p.get('place'), 'r3')
     if not ll: continue
-    have.add((p['unitKey'], p['date'])); n_text += 1
+    have.add((p['unitKey'], p['date'])); n_text += 1; inf_shown += inf
     positions.append({'unit_id': p['unitKey'], 'date': p['date'], 'lng': ll[0], 'lat': ll[1], 'state': TEXT_ST.get(p['relation'], 'move'), 'status': 'text', 'precision_m': 5000,
-                      'place_zh': p.get('placeAsInSource'), 'source': 'text:' + (p['citations'][0]['sourceKey'] if p.get('citations') else ''), 'relation': p['relation'], 'level': text_level(p),
+                      'place_zh': p.get('placeAsInSource'), 'source': 'text:' + (p['citations'][0]['sourceKey'] if p.get('citations') else ''), 'relation': p['relation'],
+                      'level': 'informal' if inf else text_level(p), **({'informal': True} if inf else {}),
                       **({'opposing': True} if p.get('sourceSide') == 'opposing' else {})})   # 只有對手方出處＝待查證（docs/source-rules.md）
 # 空軍基地：出處寫明某單位以某地為基地（relation = based_in）時，那段期間的每個關鍵日都放一個位置。
 # 出處通常只到郡或地區的範圍，精度照實放大；這是基地所在的區域，不是機場座標（design.md R8）。
@@ -225,7 +238,8 @@ for p in R3:
         if not (p['date'] <= kd <= (p.get('dateTo') or p['date'])) or (p['unitKey'], kd) in have: continue
         have.add((p['unitKey'], kd)); n_base += 1
         positions.append({'unit_id': p['unitKey'], 'date': kd, 'lng': ll[0], 'lat': ll[1], 'state': 'move', 'status': 'text', 'precision_m': 35000, 'place_zh': p.get('placeAsInSource'),
-                          'source': 'text:' + p['citations'][0]['sourceKey'], 'relation': 'based_in', 'level': text_level(p), 'region': True})
+                          'source': 'text:' + p['citations'][0]['sourceKey'], 'relation': 'based_in', 'level': 'informal' if is_informal(p) else text_level(p), 'region': True,
+                          **({'informal': True} if is_informal(p) else {})})
 for p in coarse_later:
     if (p['unit_id'], p['date']) not in have: have.add((p['unit_id'], p['date'])); positions.append(p)
 for uid, u in marks.items():
@@ -363,6 +377,7 @@ rep = f"""# 匯入報告：{bid}
 | 名冊單位（R1） | {len(R1)} | {len(roster_ids)} | 未匯入 {len(gaps_units)} 個標為查無：{'、'.join(gaps_units) or '—'}；只有一個來源的 {single} 個 |
 | 指揮官（R7） | {len(R7)} | {len(asg)} | |
 | 文字位置（R3） | {len(R3)} | {sum(len(u.get('text_positions', [])) for u in units)} | 其中 {n_text} 筆畫上地圖（該單位當天沒有圖上位置、且關係表示部隊所在）；其餘只顯示在單位卡片 |
+| 非正式位置（只有 C 級出處） | {inf_shown + len(inf_overruled)} | {inf_shown} | 標「非正式」、不入庫、不算上線標準；同日已有正式位置而不上圖 {len(inf_overruled)} 筆{('：' + '、'.join(inf_overruled[:20])) if inf_overruled else ''} |
 | 態勢圖 | {len(MAPS)} | {len(mark_map)} | 未通過配準門檻不用：{'、'.join(skipped_maps) or '—'}；同日多張只取一張的標註 |
 | 圖上標註 | {sum(len(m['features']) for m in MAPS)} | {len(positions)} | **已對到名冊 {linked} 個**；其餘 {npos_mark} 個位置歸成 {nmark} 個「圖上標註」 |
 | 前線（R4 主期，讀圖） | {len(R4['fronts'])} | {sum(1 for l in lines if l['basis'] == 'map')} | 推估，虛線 |

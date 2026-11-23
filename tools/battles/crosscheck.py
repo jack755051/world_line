@@ -100,6 +100,7 @@ def main():
         UNIT_SIDE.update({u["unitKey"]: u.get("side") for u in json.loads((D / "r1-units.json").read_text()).get("units", [])})
     fact_grades = tuple(cfg.get("battleFactGrades", ["A", "B"]))
     items, per = {}, collections.defaultdict(collections.Counter)
+    COLLECTIONS_KIND = {fn: kind for fn, _a, _k, kind in COLLECTIONS}
     below = []
     docs = {}
     for fn, arr, keyf, kind in COLLECTIONS:
@@ -113,16 +114,35 @@ def main():
             items[k] = {"kind": kind, **j}
             per[kind][j["level"]] += 1; per[kind]["single"] += j["singleSource"]
             per[kind]["opp"] += j["opposingOnly"]; per[kind]["nofact"] += bool(j["bestGrade"] and not j["battleFact"])
+            per[kind]["informal"] += j["bestGrade"] == "C"
             if apply:
                 r["confidence"] = {"level": j["level"], "why": j["why"], "singleSource": j["singleSource"], "opposingOnly": j["opposingOnly"], "sourceFamilies": j["independentSources"],
                                    "effectiveGrade": j["effectiveGrade"], "battleFact": j["battleFact"], "tool": "tools/battles/crosscheck.py"}
                 if j["bestGrade"] and not j["battleFact"]:
                     r["confidence"]["battleFactNote"] = f"最佳出處為 {j['bestGrade']} 級，戰役只收 {'/'.join(fact_grades)}：保留作候選，不當戰役事實"
+                if j["bestGrade"] == "C":
+                    # 非正式資料（憲法 Decision 5，2026-11-23）：可以在戰役頁顯示、標「非正式」；不入庫、不算上線標準
+                    r["confidence"]["informal"] = True
+                    r["confidence"]["informalNote"] = "只有 C 級出處：戰役頁標「非正式」顯示，不寫入資料庫、不算上線標準；與 A／B 衝突時以 A／B 為準"
+        if apply and fn == "r3-unit-positions.json":
+            # 同一部隊同一天已有 A／B 位置時，非正式那筆標「已被正式資料裁示」（留檔不刪，§8）；讀圖位置的衝突由匯入程式在上圖時處理
+            formal = collections.defaultdict(list)
+            for r in d.get(arr, []):
+                if not (r.get("confidence") or {}).get("informal") and (r.get("confidence") or {}).get("battleFact"):
+                    formal[(r.get("unitKey"), r.get("date"))].append(r.get("placeAsInSource") or (r.get("place") or {}).get("name"))
+            for r in d.get(arr, []):
+                cf = r.get("confidence") or {}
+                if not cf.get("informal"): continue
+                f = formal.get((r.get("unitKey"), r.get("date")))
+                if f:
+                    cf["overruledBy"] = {"places": f, "note": "同日已有 A／B 出處的位置：畫面只顯示正式資料（已被正式資料裁示）"}
+                per[COLLECTIONS_KIND.get(fn, fn)]["overruled"] += bool(f)
         if apply:
             p.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     summ = {lv: sum(c[lv] for c in per.values()) for lv in ("verified", "needs-check", "estimate")}
     summ["singleSource"] = sum(c["single"] for c in per.values()); summ["opposingOnly"] = sum(c["opp"] for c in per.values())
     summ["notBattleFact"] = len(below)
+    summ["informal"] = sum(c["informal"] for c in per.values()); summ["informalOverruled"] = sum(c["overruled"] for c in per.values())
     if apply:
         G = D / "gaps.json"; g = json.loads(G.read_text()); today = __import__("datetime").date.today().isoformat()
         g["gaps"] = [x for x in g["gaps"] if x.get("kind") not in ("single_source_below_fact_grade", "below_fact_grade")]

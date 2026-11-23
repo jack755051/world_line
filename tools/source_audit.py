@@ -172,6 +172,11 @@ def battles():
                 hit(kind, "紀錄總數"); cf = r.get("confidence") or {}
                 hit(kind, {"verified": "已查證", "needs-check": "待查證", "estimate": "推估或查無"}.get(cf.get("level"), "落差：沒有可信程度"))
                 if cf.get("opposingOnly"): hit(kind, "其中只有對手方說法")
+                if cf.get("informal"):
+                    # 非正式資料（憲法 Decision 5，2026-11-23）：只收 C 級；X 級與禁用網域一律不收
+                    hit(kind, "其中非正式（只有 C 級，只顯示不入庫）")
+                    if any(banned(c.get("url")) or c.get("grade") not in ("A", "B", "C") for c in r.get("citations") or []):
+                        hit(kind, "違規：非正式資料引用禁用網域或 X 級來源", D / (fn + ".json"))
                 for c in r.get("citations") or []:
                     if (c.get("quoteCheck") or {}).get("status", "verbatim") not in ("verbatim", "verbatim-pdf-hyphen"): hit(kind, "引文沒通過逐字核對（不計入）")
                     if len(c.get("quote") or "") > POLICY["quoteMaxChars"]: hit(kind, "引文超過長度上限（不寫入）")

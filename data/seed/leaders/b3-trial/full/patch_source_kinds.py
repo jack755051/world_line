@@ -93,6 +93,7 @@ POLICY += [
     ('inif.ucr.ac.cr', 'peer_reviewed', 'B', '哥斯大黎加大學 INIF 具名學術文章', "B3 v3 第 1 組（batch124–159）寫庫前未歸類網域，§16 T1 同一原則（Tai 2026-11-23「依據建議執行」）"),
     ('openaccess.marmara.edu.tr', 'peer_reviewed', 'B', '馬爾馬拉大學機構典藏具名學位論文', "B3 v3 第 1 組（batch124–159）寫庫前未歸類網域，§16 T1 同一原則（Tai 2026-11-23「依據建議執行」）"),
     ('pressto.amu.edu.pl', 'peer_reviewed', 'B', '波茲南大學 Pressto 期刊平台具名論文', "B3 v3 第 1 組（batch124–159）寫庫前未歸類網域，§16 T1 同一原則（Tai 2026-11-23「依據建議執行」）"),
+    ('hispania.revistas.csic.es', 'peer_reviewed', 'B', 'Hispania（西班牙國家研究委員會 CSIC 歷史期刊）具名論文', "B3 v3 第 2 組（batch160–195）寫庫前未歸類網域，§16 T1 同一原則"),
     ("www.generalstaff.org", "official_history", "B", "英國官方戰史（Kirby, The War Against Japan Vol. IV, HMSO）掃描本，放在第三方網站；原著 A，第三方副本記 B", _D),
     ('app.parlamento.pt', 'official_website', 'A', '葡萄牙共和國議會', "B3 v3 第四段寫庫前未歸類網域，§16 T1 同一原則（Tai 2026-11-23「可以」）"),
     ('averof.hellenicnavy.gr', 'official_website', 'A', '希臘海軍 Averof 號博物館', "B3 v3 第四段寫庫前未歸類網域，§16 T1 同一原則（Tai 2026-11-23「可以」）"),

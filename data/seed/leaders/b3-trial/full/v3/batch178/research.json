@@ -1,0 +1,706 @@
+{
+ "batch": "b3-full-v3-batch178",
+ "researchedOn": "2026-11-23",
+ "policyVersion": "bio-2026-11-v0",
+ "alignedTo": "b0b0e0f",
+ "alignNote": "直接寫 b0b0e0f 對齊格式；名單5442已有的元首／首腦任期不重建；regimeId 因不連庫一律 null＋organization。",
+ "schemaNote": "結構依 ARCHITECTURE §16.2（paragraphs）、§16.3（positions）、§16.4.1（citation 欄位）、§16.4.2（gaps）；sources 以 sourceKey 對應 source_id；來源規則依 docs/source-rules.md。",
+ "rawDir": "/Users/jack755051/wl-source-cache/b3full-v3/batch178/raw",
+ "rawMap": "rawmap.json",
+ "sources": {
+  "lobid-pasa-04c1": {
+   "title": "GND 權威檔 Kâmil Paşa",
+   "authors": [],
+   "publisher": "Deutsche Nationalbibliothek",
+   "published_text": "GND 權威檔（lobid）",
+   "url": "https://lobid.org/gnd/130285692.json",
+   "archive_url": null,
+   "catalog_id": null,
+   "license_code": null,
+   "grade": "A",
+   "gradeBasis": "德國國家圖書館 GND 人名權威檔（經 lobid 轉錄）"
+  },
+  "treccani-bela-1fd7": {
+   "title": "Imrédy, Béla - Enciclopedia - Treccani",
+   "authors": [],
+   "publisher": "Treccani 百科條目",
+   "published_text": "Treccani 百科條目",
+   "url": "https://www.treccani.it/enciclopedia/bela-imredy",
+   "archive_url": null,
+   "catalog_id": null,
+   "license_code": null,
+   "grade": "B",
+   "gradeBasis": "Treccani 機構百科條目（Istituto della Enciclopedia Italiana），機構編纂的學術百科，記 B"
+  }
+ },
+ "people": [
+  {
+   "key": "rafael-fernandez-de-villanueva-cortez",
+   "bioId": "01a1b553-64a8-788c-a6b4-d52f25df3e45",
+   "name": "Rafael Fernández de Villanueva Cortez",
+   "nameZh": "拉斐爾·比利亞努埃瓦·科爾特斯",
+   "recordIds": [
+    "8b95daec-9ef1-4e3a-bdaf-92279feffdaf"
+   ],
+   "thickness": "薄",
+   "paragraphs": [],
+   "positions": [],
+   "roleCandidates": [],
+   "gaps": [
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：0段／0字；已查官方媒體（El Peruano PCM 歷史，無人名）、WebSearch 兩次（僅得 Wikipedia 與國會 PDF 摘要）、國會 PDF rafael_fernandez.pdf 抓取 404；無可用 A/B 來源",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    },
+    {
+     "target": "position:head_of_government",
+     "gapKind": "not_found",
+     "note": "不重建：首腦任期 1909-06-08～1910-03-14 已在名單 5442（recordId 8b95daec-9ef1-4e3a-bdaf-92279feffdaf）",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    }
+   ],
+   "searchLog": [
+    {
+     "step": 1,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Rafael Fernández de Villanueva Cortez",
+     "url": null,
+     "result": "no_result",
+     "note": "取得 0 個白名單網址；索引只用來找網址，不當出處"
+    },
+    {
+     "step": 2,
+     "sourceType": "authority",
+     "query": "Rafael Fernández de Villanueva Cortez（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Rafael%20Fern%C3%A1ndez%20de%20Villanueva%20Cortez&count=5",
+     "result": "no_result",
+     "note": "沒有命中"
+    },
+    {
+     "step": 3,
+     "sourceType": "authority",
+     "query": "Rafael Fernández de Villanueva Cortez（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Rafael%20Fern%C3%A1ndez%20de%20Villanueva%20Cortez&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中"
+    },
+    {
+     "step": 4,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（www.congreso.gob.pe）",
+     "url": "https://www.congreso.gob.pe/Docs/participacion/museo/congreso/files/files/rafael_fernandez.pdf",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 5,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（elperuano.pe）",
+     "url": "https://elperuano.pe/noticia/301185-historia-de-la-pcm-196-presidentes-del-consejo-de-ministros-fueron-designados-en-205-anos",
+     "result": "not_relevant",
+     "note": "fetched；6754 字；沒有人名命中段落"
+    },
+    {
+     "step": 6,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（www.congreso.gob.pe）",
+     "url": "https://www.congreso.gob.pe/Docs/DGP/CCEP/files/investigaciones/files/libros-7-1.pdf",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 7,
+     "sourceType": "search",
+     "query": "Rafael Villanueva presidente del Consejo de Ministros Perú 1909 Leguía",
+     "url": null,
+     "result": "not_relevant",
+     "note": "結果僅 Wikipedia 與國會 PDF 摘要，無可引用 A/B 內文"
+    },
+    {
+     "step": 8,
+     "sourceType": "search",
+     "query": "Rafael Villanueva Cortez general peruano 1909 biografía",
+     "url": null,
+     "result": "not_relevant",
+     "note": "同上；提及國會文件稱其曾任 1882 年前臨時政府總秘書，未能取得原文"
+    },
+    {
+     "step": 9,
+     "sourceType": "government",
+     "query": "congreso.gob.pe rafael_fernandez.pdf",
+     "url": "https://www.congreso.gob.pe/Docs/participacion/museo/congreso/files/files/rafael_fernandez.pdf",
+     "result": "no_result",
+     "note": "http_404"
+    }
+   ]
+  },
+  {
+   "key": "mehmed-kamil-pasa",
+   "bioId": "01a1c35f-1863-7e68-8d5e-0f092a5e7fe6",
+   "name": "Mehmed Kâmil Paşa",
+   "nameZh": "梅赫梅德·卡米勒帕夏",
+   "recordIds": [
+    "01a1aa4a-66a1-77b7-b24f-2b3b9f064cb3",
+    "01a1aa4a-66a3-7df2-b67c-38046efc2dcb"
+   ],
+   "thickness": "薄",
+   "paragraphs": [
+    {
+     "ord": 1,
+     "period": {
+      "start": "1832-01-01",
+      "end": "1914-01-01"
+     },
+     "periodStartPrecision": "year",
+     "periodEndPrecision": "year",
+     "heading": {
+      "zh-Hant": "生卒與別稱",
+      "en": "Life dates and name variants"
+     },
+     "body": {
+      "zh-Hant": "梅赫梅德·卡米勒帕夏生於1832年。他卒於1913年。權威檔記有「Kıbrıslı Mehmed Kâmil Paşa」等異名，其中「Kıbrıslı」意指塞浦路斯人。",
+      "en": "Mehmed Kâmil Paşa was born in 1832. He died in 1913. The authority record lists variant names such as Kıbrıslı Mehmed Kâmil Paşa, where Kıbrıslı denotes a Cypriot."
+     },
+     "citations": [
+      {
+       "sourceKey": "lobid-pasa-04c1",
+       "locator": "正文（正規化後字元位置 132）",
+       "quote": "\"dateOfBirth\": [ \"1832\" ]",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "lobid-pasa-04c1",
+       "locator": "正文（正規化後字元位置 105）",
+       "quote": "\"dateOfDeath\": [ \"1913\" ]",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "lobid-pasa-04c1",
+       "locator": "正文（正規化後字元位置 309）",
+       "quote": "{ \"personalName\": [ \"Kıbrıslı Mehmed Kâmil Paşa\" ] }",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    }
+   ],
+   "positions": [],
+   "roleCandidates": [],
+   "gaps": [
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：僅 1 段／約 70 字；查過 GND 權威檔、Deutsche Biographie、Treccani、dergipark（未評）、WebSearch 兩次；TDV、Britannica 403 不可抓。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    },
+    {
+     "target": "identity",
+     "gapKind": "not_found",
+     "note": "不重建：兩任 head_of_government（1908-08-05～1909-02-13、1912-10-29～1913-01-23）5442 已有；無 A／B 來源可佐證任期正文。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    }
+   ],
+   "searchLog": [
+    {
+     "step": 1,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Mehmed Kâmil Paşa",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 8 個白名單網址；索引只用來找網址，不當出處"
+    },
+    {
+     "step": 2,
+     "sourceType": "authority",
+     "query": "Mehmed Kâmil Paşa（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Mehmed%20K%C3%A2mil%20Pa%C5%9Fa&count=5",
+     "result": "found_A",
+     "note": "1 筆候選"
+    },
+    {
+     "step": 3,
+     "sourceType": "authority",
+     "query": "Mehmed Kâmil Paşa（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Mehmed%20K%C3%A2mil%20Pa%C5%9Fa&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "2 筆候選"
+    },
+    {
+     "step": 4,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n84173486",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 5,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/57715415",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 6,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/130285692",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 7,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000064537043",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 8,
+     "sourceType": "named_encyclopedia",
+     "query": "直接開啟候選頁（Britannica（須具名作者））",
+     "url": "https://www.britannica.com/biography/Mehmed-Kamil-Pasa",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 9,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（BnF 權威檔）",
+     "url": "https://catalogue.bnf.fr/ark:/12148/cb15681910k",
+     "result": "no_result",
+     "note": "http_503；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 10,
+     "sourceType": "named_encyclopedia",
+     "query": "直接開啟候選頁（TDV İslâm Ansiklopedisi）",
+     "url": "https://islamansiklopedisi.org.tr/kibrisli-kamil-pasa",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 11,
+     "sourceType": "named_encyclopedia",
+     "query": "直接開啟候選頁（Treccani 百科條目）",
+     "url": "https://www.treccani.it/enciclopedia/mehemed-kiamil-pascia",
+     "result": "not_relevant",
+     "note": "fetched；770 字；沒有人名命中段落"
+    },
+    {
+     "step": 12,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/names/n84173486.html",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/130285692.json",
+     "result": "found_A",
+     "note": "fetched；5982 字；有人名命中段落"
+    },
+    {
+     "step": 14,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd130285692.html",
+     "result": "not_relevant",
+     "note": "fetched；1851 字；沒有人名命中段落"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1145754716.json",
+     "result": "found_A",
+     "note": "fetched；2389 字；有人名命中段落"
+    },
+    {
+     "step": 16,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1145754716.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 17,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（dergipark.org.tr）",
+     "url": "https://dergipark.org.tr/tr/download/article-file/782319",
+     "result": "unrated",
+     "note": "fetched；79386 字；有人名命中段落"
+    },
+    {
+     "step": 18,
+     "sourceType": "search",
+     "query": "Kâmil Paşa Kıbrıslı sadrazam 1832 1913 TDV",
+     "url": null,
+     "result": "blocked_403",
+     "note": "TDV 與 Britannica 先前 403，未抓"
+    },
+    {
+     "step": 19,
+     "sourceType": "search",
+     "query": "Mehmed Kâmil Pasha Ottoman Grand Vizier biography",
+     "url": null,
+     "result": "no_result",
+     "note": "僅得 Wikipedia 與被擋頁"
+    }
+   ]
+  },
+  {
+   "key": "imredy-bela",
+   "bioId": "01a1b553-64b0-7a0d-90a2-0afa6d4a0900",
+   "name": "Imrédy Béla",
+   "nameZh": "伊姆雷迪·貝拉",
+   "recordIds": [
+    "01a1aa4a-4a5c-77c5-970c-47c5fbff80fb"
+   ],
+   "thickness": "薄",
+   "paragraphs": [
+    {
+     "ord": 1,
+     "period": {
+      "start": "1891-01-01",
+      "end": "1936-01-01"
+     },
+     "periodStartPrecision": "year",
+     "periodEndPrecision": "year",
+     "heading": {
+      "zh-Hant": "財政部長與國家銀行總裁",
+      "en": "Finance minister and national bank president"
+     },
+     "body": {
+      "zh-Hant": "伊姆雷迪·貝拉是匈牙利政治人物，1891年生於布達佩斯，1946年亦卒於該地。他在1932至1934年任財政部長，1935年出任國家銀行總裁。",
+      "en": "Béla Imrédy was a Hungarian politician, born in Budapest in 1891 and dying there in 1946. He served as finance minister in 1932–34 and became president of the National Bank in 1935."
+     },
+     "citations": [
+      {
+       "sourceKey": "treccani-bela-1fd7",
+       "locator": "正文（正規化後字元位置 301）",
+       "quote": "Uomo politico ungherese (Budapest 1891 - ivi 1946)",
+       "quoteLang": "it",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "year",
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "treccani-bela-1fd7",
+       "locator": "正文（正規化後字元位置 353）",
+       "quote": "ministro delle Finanze (1932-34), poi presidente della Banca nazionale (1935)",
+       "quoteLang": "it",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "year",
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    },
+    {
+     "ord": 2,
+     "period": {
+      "start": "1938-05-01",
+      "end": "1938-12-01"
+     },
+     "periodStartPrecision": "month",
+     "periodEndPrecision": "month",
+     "heading": {
+      "zh-Hant": "1938年出任首相",
+      "en": "Prime minister in 1938"
+     },
+     "body": {
+      "zh-Hant": "1938年5月至11月，他以首相身分試圖使匈牙利脫離德國的勢力範圍。這與攝政霍爾蒂及匈牙利統治階層多數人的取向相違。",
+      "en": "As prime minister from May to November 1938 he tried to pull Hungary out of the German sphere of influence. This ran against the orientation of Regent Horthy and most of the Magyar ruling class."
+     },
+     "citations": [
+      {
+       "sourceKey": "treccani-bela-1fd7",
+       "locator": "正文（正規化後字元位置 432）",
+       "quote": "come presidente del consiglio (maggio-nov. 1938) cercò di sottrarre",
+       "quoteLang": "it",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "month",
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "treccani-bela-1fd7",
+       "locator": "正文（正規化後字元位置 542）",
+       "quote": "contro l'orientamento del reggente Horthy e di gran parte",
+       "quoteLang": "it",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    },
+    {
+     "ord": 3,
+     "period": {
+      "start": "1944-10-01",
+      "end": "1947-01-01"
+     },
+     "periodStartPrecision": "month",
+     "periodEndPrecision": "year",
+     "heading": {
+      "zh-Hant": "1944年入閣與戰後處決",
+      "en": "1944 cabinet post and postwar execution"
+     },
+     "body": {
+      "zh-Hant": "1944年10月，他接受出任經濟部長。戰後他被判處死刑並遭處決。",
+      "en": "In October 1944 he agreed to join the government as minister of the economy. After the war he was sentenced to death and executed."
+     },
+     "citations": [
+      {
+       "sourceKey": "treccani-bela-1fd7",
+       "locator": "正文（正規化後字元位置 640）",
+       "quote": "nell'ott. 1944, accettò di entrare come ministro dell'Economia",
+       "quoteLang": "it",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "month",
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "treccani-bela-1fd7",
+       "locator": "正文（正規化後字元位置 742）",
+       "quote": "Dopo la guerra fu condannato a morte e giustiziato.",
+       "quoteLang": "it",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    }
+   ],
+   "positions": [],
+   "roleCandidates": [],
+   "gaps": [
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：3段／約150字；預查僅 Treccani 兩條短條目（B）、GND 權威檔（僅生卒年）；補查 WebSearch 2次，Britannica 預查已 403，其餘多為 Wikipedia 類不可用。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    },
+    {
+     "target": "position:finance-minister",
+     "gapKind": "not_found",
+     "note": "待查證：財政部長1932-34僅年精度，無日期級端點，未建 position；查過 Treccani、GND。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    },
+    {
+     "target": "position:pm-1938",
+     "gapKind": "not_found",
+     "note": "不重建：首相任期（1938-05-14～1939-02-16）5442 已有。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    },
+    {
+     "target": "position:economy-minister-1944",
+     "gapKind": "not_found",
+     "note": "待查證：缺迄日；Treccani 僅載1944年10月入閣，無日級起迄日，未建 position。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    }
+   ],
+   "searchLog": [
+    {
+     "step": 1,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Imrédy Béla",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 10 個白名單網址；索引只用來找網址，不當出處"
+    },
+    {
+     "step": 2,
+     "sourceType": "authority",
+     "query": "Imrédy Béla（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Imr%C3%A9dy%20B%C3%A9la&count=5",
+     "result": "no_result",
+     "note": "沒有命中"
+    },
+    {
+     "step": 3,
+     "sourceType": "authority",
+     "query": "Imrédy Béla（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Imr%C3%A9dy%20B%C3%A9la&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選"
+    },
+    {
+     "step": 4,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/10742455",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 5,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000078644974",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 6,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n86090129",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 7,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/123002443",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 8,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "https://viaf.org/en/processed/NSZL%7C000000018529",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 9,
+     "sourceType": "named_encyclopedia",
+     "query": "直接開啟候選頁（Britannica（須具名作者））",
+     "url": "https://www.britannica.com/biography/Bela-Imredy",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 10,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（BnF 權威檔）",
+     "url": "https://catalogue.bnf.fr/ark:/12148/cb16643870z",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 11,
+     "sourceType": "named_encyclopedia",
+     "query": "直接開啟候選頁（Treccani 百科條目）",
+     "url": "https://www.treccani.it/enciclopedia/bela-imredy_(Dizionario-di-Storia)",
+     "result": "found_B",
+     "note": "fetched；917 字；有人名命中段落"
+    },
+    {
+     "step": 12,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd123002443.html",
+     "result": "not_relevant",
+     "note": "fetched；1687 字；沒有人名命中段落"
+    },
+    {
+     "step": 13,
+     "sourceType": "named_encyclopedia",
+     "query": "直接開啟候選頁（Treccani 百科條目）",
+     "url": "https://www.treccani.it/enciclopedia/bela-imredy",
+     "result": "found_B",
+     "note": "fetched；891 字；有人名命中段落"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/123002443.json",
+     "result": "found_A",
+     "note": "fetched；5181 字；有人名命中段落"
+    },
+    {
+     "step": 15,
+     "sourceType": "search",
+     "query": "Imrédy Béla miniszterelnök 1938 életrajz",
+     "url": null,
+     "result": "no_result",
+     "note": "僅 Wikipedia 類、Britannica（403）、檔案門戶；無可抓 A/B 新來源"
+    },
+    {
+     "step": 16,
+     "sourceType": "search",
+     "query": "Béla Imrédy Hungarian prime minister 1938 biography encyclopedia",
+     "url": null,
+     "result": "no_result",
+     "note": "同上，未抓取"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "batch": "190",
+ "reviewedOn": "2026-11-23",
+ "partial": false,
+ "people": [
+  {
+   "bioId": "01a1c37d-ab18-7490-bea9-f0c84f5cfafd",
+   "verdict": "篇幅不足",
+   "changes": [],
+   "note": "無段落與引文，verifyErrors 為空；已記錄篇幅不足 gap，未改動",
+   "model": "sonnet",
+   "stage": "review"
+  },
+  {
+   "bioId": "01a1c34f-3e27-7869-865f-95bfcb89f8db",
+   "verdict": "pass",
+   "changes": [],
+   "note": "引文全數驗證通過，皆B級，無改動",
+   "model": "sonnet",
+   "stage": "review"
+  },
+  {
+   "bioId": "01a1c34f-3e4b-70ad-ae94-fc9624091e57",
+   "verdict": "pass_with_changes",
+   "changes": [
+    "段1 c2 引文縮短至80字內"
+   ],
+   "note": "段1 c2 引文超過80字，改為原文逐字短片段；起迄日未改",
+   "model": "opus",
+   "stage": "escalate"
+  }
+ ]
+}

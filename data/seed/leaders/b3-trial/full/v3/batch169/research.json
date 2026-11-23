@@ -1,0 +1,509 @@
+{
+ "batch": "b3-full-v3-batch169",
+ "researchedOn": "2026-11-23",
+ "policyVersion": "bio-2026-11-v0",
+ "alignedTo": "b0b0e0f",
+ "alignNote": "直接寫 b0b0e0f 對齊格式；名單5442已有的元首／首腦任期不重建；regimeId 因不連庫一律 null＋organization。",
+ "schemaNote": "結構依 ARCHITECTURE §16.2（paragraphs）、§16.3（positions）、§16.4.1（citation 欄位）、§16.4.2（gaps）；sources 以 sourceKey 對應 source_id；來源規則依 docs/source-rules.md。",
+ "rawDir": "/Users/jack755051/wl-source-cache/b3full-v3/batch169/raw",
+ "rawMap": "rawmap.json",
+ "sources": {
+  "deutsche-bio-weijun-80fd": {
+   "title": "Deutsche Biographie - Gu, Weijun",
+   "authors": [],
+   "publisher": "Deutsche Biographie（NDB／ADB）",
+   "published_text": "Deutsche Biographie（NDB／ADB）",
+   "url": "https://www.deutsche-biographie.de/pnd129880043.html",
+   "archive_url": null,
+   "catalog_id": null,
+   "license_code": null,
+   "grade": "A",
+   "gradeBasis": "Deutsche Biographie 為德國國家級傳記辭典索引，含 GND 生卒資料"
+  },
+  "lobid-weijun-6f93": {
+   "title": "GND 權威檔（lobid）",
+   "authors": [],
+   "publisher": "GND 權威檔（lobid）",
+   "published_text": "GND 權威檔（lobid）",
+   "url": "https://lobid.org/gnd/129880043.json",
+   "archive_url": null,
+   "catalog_id": null,
+   "license_code": null,
+   "grade": "A",
+   "gradeBasis": "GND 人名權威檔（德國國家圖書館），人名權威檔屬 A"
+  },
+  "frus1944": {
+   "title": "816.002/183: Telegram, The Ambassador in El Salvador (Thurston) to the Secretary of State",
+   "authors": [
+    "Office of the Historian"
+   ],
+   "publisher": "Office of the Historian, U.S. Department of State",
+   "published_text": null,
+   "url": "https://history.state.gov/historicaldocuments/frus1944v07/d1080",
+   "archive_url": null,
+   "catalog_id": null,
+   "license_code": null,
+   "grade": "A",
+   "gradeBasis": "美國國務院歷史學家辦公室官方出版的FRUS外交文件，內含薩爾瓦多外交部1944-05-11照會"
+  }
+ },
+ "people": [
+  {
+   "key": "v-k-wellington-koo-gu-weijun",
+   "bioId": "01a1b543-5add-7b24-a997-110f5b0233ca",
+   "name": "V. K. Wellington Koo (Gu Weijun)",
+   "nameZh": "顧維鈞",
+   "recordIds": [
+    "01a1a20c-bc51-783a-a129-4b9b2555182e",
+    "01a1a20c-bc69-7c6d-bd08-a67dbbefdb4b"
+   ],
+   "thickness": "薄",
+   "paragraphs": [
+    {
+     "ord": 1,
+     "period": {
+      "start": "1887-01-29",
+      "end": "1985-11-14"
+     },
+     "periodStartPrecision": "day",
+     "periodEndPrecision": "day",
+     "heading": {
+      "zh-Hant": "生卒與身分",
+      "en": "Life dates and profile"
+     },
+     "body": {
+      "zh-Hant": "顧維鈞生於1887年1月29日，出生地為上海，1985年11月14日卒於紐約。德國國家圖書館的權威檔將他標示為外交官與大使。",
+      "en": "Gu Weijun (V. K. Wellington Koo) was born in Shanghai on 29 January 1887 and died in New York on 14 November 1985. The German National Library authority record labels him a diplomat and an ambassador."
+     },
+     "citations": [
+      {
+       "sourceKey": "deutsche-bio-weijun-80fd",
+       "locator": "正文（正規化後字元位置 298）",
+       "quote": "Lebensdaten 1887-01-29 – 1985-11-14 Geburtsort Schanghai Sterbeort New York, NY",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "lobid-weijun-6f93",
+       "locator": "正文（正規化後字元位置 3580）",
+       "quote": "{ \"id\": \"https://d-nb.info/gnd/4012401-0\", \"label\": \"Diplomat\" }",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "lobid-weijun-6f93",
+       "locator": "正文（正規化後字元位置 3646）",
+       "quote": "{ \"id\": \"https://d-nb.info/gnd/4146409-6\", \"label\": \"Botschafter\" }",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    }
+   ],
+   "positions": [],
+   "roleCandidates": [],
+   "gaps": [
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：僅 1 段／約 60 字；已查 GND、Deutsche Biographie、中研院人物系統（無內文）、WebSearch 2 次，Encyclopedia 1914-1918-online 兩次抓取皆為挑戰頁；代理國務總理任期已在 5442，不重建。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    }
+   ],
+   "searchLog": [
+    {
+     "step": 1,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：V. K. Wellington Koo (Gu Weijun)",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 9 個白名單網址；索引只用來找網址，不當出處"
+    },
+    {
+     "step": 2,
+     "sourceType": "authority",
+     "query": "V. K. Wellington Koo (Gu Weijun)（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=V.%20K.%20Wellington%20Koo%20%28Gu%20Weijun%29&count=5",
+     "result": "no_result",
+     "note": "沒有命中"
+    },
+    {
+     "step": 3,
+     "sourceType": "authority",
+     "query": "V. K. Wellington Koo (Gu Weijun)（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=V.%20K.%20Wellington%20Koo%20%28Gu%20Weijun%29&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選"
+    },
+    {
+     "step": 4,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/61619597",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 5,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n79124574",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 6,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/129880043",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 7,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（NDL 權威檔）",
+     "url": "https://id.ndl.go.jp/auth/ndlna/00428868",
+     "result": "not_relevant",
+     "note": "fetched；1509 字；沒有人名命中段落"
+    },
+    {
+     "step": 8,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000106155634",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 9,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（BnF 權威檔）",
+     "url": "https://catalogue.bnf.fr/ark:/12148/cb12338956m",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 10,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd129880043.html",
+     "result": "found_A",
+     "note": "fetched；2698 字；有人名命中段落"
+    },
+    {
+     "step": 11,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "https://viaf.org/processed/CYT|AC000395489",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 12,
+     "sourceType": "official",
+     "query": "直接開啟候選頁（中央研究院）",
+     "url": "https://mhdb.mh.sinica.edu.tw/mhpeople/result.php?peopleId=uliqoozozzzkjxz",
+     "result": "found_A",
+     "note": "fetched；2090 字；有人名命中段落"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/129880043.json",
+     "result": "found_A",
+     "note": "fetched；8739 字；有人名命中段落"
+    },
+    {
+     "step": 14,
+     "sourceType": "search",
+     "query": "顧維鈞 生平 外交部長 代理國務總理 1924 1926 傳記",
+     "url": null,
+     "result": "not_relevant",
+     "note": "結果多為維基／私人彙編，無可用 A／B"
+    },
+    {
+     "step": 15,
+     "sourceType": "search",
+     "query": "Wellington Koo biography Chinese diplomat acting premier 1924 1926",
+     "url": null,
+     "result": "found_B",
+     "note": "找到 1914-1918-online 條目"
+    },
+    {
+     "step": 16,
+     "sourceType": "encyclopedia",
+     "query": "1914-1918-online Koo V. K. Wellington",
+     "url": "https://encyclopedia.1914-1918-online.net/article/koo_v_k_wellington",
+     "result": "challenge_page",
+     "note": "放棄"
+    },
+    {
+     "step": 17,
+     "sourceType": "encyclopedia",
+     "query": "1914-1918-online Koo pdf",
+     "url": "https://encyclopedia.1914-1918-online.net/article/koo-v-k-wellington/?format=pdf",
+     "result": "challenge_page",
+     "note": "放棄"
+    }
+   ]
+  },
+  {
+   "key": "rafael-estrella-urena",
+   "bioId": "01a1b543-5ad3-797c-a70f-b6d8ec3fc4e2",
+   "name": "Rafael Estrella Ureña",
+   "nameZh": "拉斐爾·埃斯特雷利亞·烏雷尼亞",
+   "recordIds": [
+    "b3e22f63-da64-4af6-8424-f4edcbdf7daa",
+    "d1de1aec-ed94-4f02-8e0e-d4ef01903804"
+   ],
+   "thickness": "薄",
+   "paragraphs": [],
+   "positions": [],
+   "roleCandidates": [],
+   "gaps": [
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：0段／0字；預查無含人名來源，補查2次WebSearch只得Wikipedia鏡像、新聞書評（未評等／不可用），無A／B來源；id.loc.gov、viaf、elcaribe 403。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    },
+    {
+     "target": "position:head_of_state",
+     "gapKind": "not_found",
+     "note": "不重建：dominican-republic 元首／首腦任期 1930-03-02～1930-08-16 已在5442。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    }
+   ],
+   "searchLog": [
+    {
+     "step": 1,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Rafael Estrella Ureña",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 2 個白名單網址；索引只用來找網址，不當出處"
+    },
+    {
+     "step": 2,
+     "sourceType": "authority",
+     "query": "Rafael Estrella Ureña（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Rafael%20Estrella%20Ure%C3%B1a&count=5",
+     "result": "no_result",
+     "note": "沒有命中"
+    },
+    {
+     "step": 3,
+     "sourceType": "authority",
+     "query": "Rafael Estrella Ureña（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Rafael%20Estrella%20Ure%C3%B1a&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中"
+    },
+    {
+     "step": 4,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n2020052229",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 5,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/3140160062409435790005",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 6,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（www.elcaribe.com.do）",
+     "url": "https://www.elcaribe.com.do/opiniones/libros-el-libro-de-manolito-y-francis-4-el-gobierno-de-rafael-estrella-urena/",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 7,
+     "sourceType": "web",
+     "query": "Rafael Estrella Ureña presidente 1930 biografía",
+     "url": null,
+     "result": "not_relevant",
+     "note": "僅Wikipedia鏡像與新聞書評，無A/B"
+    },
+    {
+     "step": 8,
+     "sourceType": "web",
+     "query": "Rafael Estrella Ureña Academia Dominicana de la Historia biografía",
+     "url": null,
+     "result": "no_result",
+     "note": "無A/B傳記來源"
+    }
+   ]
+  },
+  {
+   "key": "andres-ignacio-menendez",
+   "bioId": "01a1b54f-2ccc-76be-9802-367f802b683a",
+   "name": "Andrés Ignacio Menéndez",
+   "nameZh": "安德烈斯·伊格納西奧·梅嫩德斯",
+   "recordIds": [
+    "01a1aa4a-7236-7cd6-927d-bbb2c645a79c",
+    "01a1aa4a-7236-7aeb-baab-dbf82d2b6e7b"
+   ],
+   "thickness": "薄",
+   "paragraphs": [
+    {
+     "ord": 1,
+     "period": {
+      "start": "1944-05-09",
+      "end": "1944-05-10"
+     },
+     "periodStartPrecision": "day",
+     "periodEndPrecision": "day",
+     "heading": {
+      "zh-Hant": "接任臨時總統",
+      "en": "Assuming the provisional presidency"
+     },
+     "body": {
+      "zh-Hant": "1944年5月，馬丁內斯將軍的憲法總統辭呈獲國民立法議會接受。梅嫩德斯將軍於同月9日接掌共和國最高指揮權。",
+      "en": "In May 1944 General Hernández Martínez's resignation as constitutional president was accepted by the National Legislative Assembly. General Menéndez assumed supreme command of the Republic on the 9th of that month."
+     },
+     "citations": [
+      {
+       "sourceKey": "frus1944",
+       "locator": "正文（正規化後字元位置 1698）",
+       "quote": "which was accepted by the National Legislative Assembly",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "frus1944",
+       "locator": "正文（正規化後字元位置 1878）",
+       "quote": "he assumed the supreme command of the Republic on the 9th of this month",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    }
+   ],
+   "positions": [],
+   "roleCandidates": [],
+   "gaps": [
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：僅1段／約60字；查過FRUS官方文件、uca.edu(404)及兩次網搜，其餘皆維基類或無作者來源。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    },
+    {
+     "target": "position:head_of_state",
+     "gapKind": "not_found",
+     "note": "不重建：元首／首腦任期5442已有（1944-05-09～1944-10-21）。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    }
+   ],
+   "searchLog": [
+    {
+     "step": 1,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Andrés Ignacio Menéndez",
+     "url": null,
+     "result": "no_result",
+     "note": "取得 0 個白名單網址；索引只用來找網址，不當出處"
+    },
+    {
+     "step": 2,
+     "sourceType": "authority",
+     "query": "Andrés Ignacio Menéndez（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Andr%C3%A9s%20Ignacio%20Men%C3%A9ndez&count=5",
+     "result": "no_result",
+     "note": "沒有命中"
+    },
+    {
+     "step": 3,
+     "sourceType": "authority",
+     "query": "Andrés Ignacio Menéndez（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Andr%C3%A9s%20Ignacio%20Men%C3%A9ndez&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中"
+    },
+    {
+     "step": 4,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（uca.edu）",
+     "url": "https://uca.edu/politicalscience/dadm-project/western-hemisphere-region/el-salvador-1927-present",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 5,
+     "sourceType": "web",
+     "query": "Andrés Ignacio Menéndez presidente provisorio El Salvador 1944 biografía",
+     "url": null,
+     "result": "not_relevant",
+     "note": "多為維基類、EcuRed無作者"
+    },
+    {
+     "step": 6,
+     "sourceType": "web",
+     "query": "Andrés Ignacio Menéndez general El Salvador 1944 Martínez renuncia",
+     "url": null,
+     "result": "found_A",
+     "note": "找到FRUS文件"
+    },
+    {
+     "step": 7,
+     "sourceType": "official",
+     "query": "FRUS 1944 v7 d1080",
+     "url": "https://history.state.gov/historicaldocuments/frus1944v07/d1080",
+     "result": "found_A",
+     "note": "僅1944-05就任一事"
+    }
+   ]
+  }
+ ]
+}

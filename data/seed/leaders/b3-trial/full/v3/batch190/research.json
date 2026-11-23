@@ -1,0 +1,1353 @@
+{
+ "batch": "b3-full-v3-batch190",
+ "researchedOn": "2026-11-23",
+ "policyVersion": "bio-2026-11-v0",
+ "alignedTo": "b0b0e0f",
+ "alignNote": "直接寫 b0b0e0f 對齊格式；名單5442已有的元首／首腦任期不重建；regimeId 因不連庫一律 null＋organization。",
+ "schemaNote": "結構依 ARCHITECTURE §16.2（paragraphs）、§16.3（positions）、§16.4.1（citation 欄位）、§16.4.2（gaps）；sources 以 sourceKey 對應 source_id；來源規則依 docs/source-rules.md。",
+ "rawDir": "/Users/jack755051/wl-source-cache/b3full-v3/batch190/raw",
+ "rawMap": "rawmap.json",
+ "sources": {
+  "encyclopedia-skoropadsky-b5cc": {
+   "title": "Skoropadsky, Pavlo",
+   "authors": [
+    "Oleksander Ohloblyn",
+    "Arkadii Zhukovsky"
+   ],
+   "publisher": "Internet Encyclopedia of Ukraine (CIUS)",
+   "published_text": "Encyclopedia of Ukraine",
+   "url": "http://www.encyclopediaofukraine.com/display.asp?linkpath=pages\\S%5CK%5CSkoropadskyPavlo",
+   "archive_url": null,
+   "catalog_id": null,
+   "license_code": null,
+   "grade": "B",
+   "gradeBasis": "烏克蘭互聯網百科（Encyclopedia of Ukraine）條目，具名作者 Oleksander Ohloblyn、Arkadii Zhukovsky，學術機構出版"
+  },
+  "vle-petrulis-2faf": {
+   "title": "Vytautas Petrulis",
+   "authors": [
+    "D. Blažytė"
+   ],
+   "publisher": "Visuotinė lietuvių enciklopedija（LNB 科學與百科出版中心）",
+   "published_text": "www.vle.lt",
+   "url": "https://www.vle.lt/straipsnis/vytautas-petrulis/",
+   "archive_url": null,
+   "catalog_id": null,
+   "license_code": null,
+   "grade": "B",
+   "gradeBasis": "Visuotinė lietuvių enciklopedija 人物條目，文末署名 D. Blažytė，機構百科具名作者"
+  },
+  "vle-petrulis-81b6": {
+   "title": "Vytauto Petrulio vadovaujama Vyriausybė 1925",
+   "authors": [],
+   "publisher": "Visuotinė lietuvių enciklopedija",
+   "published_text": "www.vle.lt",
+   "url": "https://www.vle.lt/straipsnis/vytauto-petrulio-vadovaujama-vyriausybe-1925/",
+   "archive_url": null,
+   "catalog_id": null,
+   "license_code": null,
+   "grade": "C",
+   "gradeBasis": "VLE 內閣條目，頁面未見具名作者，未評等，只作 gap 候選"
+  }
+ },
+ "people": [
+  {
+   "key": "julio-luis-east-trevino",
+   "bioId": "01a1c37d-ab18-7490-bea9-f0c84f5cfafd",
+   "name": "Julio Luis East Treviño",
+   "nameZh": "胡利奧·伊斯特·特雷維紐",
+   "recordIds": [
+    "75510123-8224-485e-8f2e-d32ab1260e46"
+   ],
+   "thickness": "薄",
+   "paragraphs": [],
+   "positions": [],
+   "roleCandidates": [],
+   "gaps": [
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：0 段／0 字；預查來源無人名，WebSearch 兩次（Perú 總理傳記、Julio East Treviño 1944-45 內閣）皆無 A/B 來源提及此人。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    },
+    {
+     "target": "role:head_of_government",
+     "gapKind": "not_found",
+     "note": "不重建：peru head_of_government 1944-12-09～1945-07-28 已在 5442（recordId 75510123-8224-485e-8f2e-d32ab1260e46）。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    }
+   ],
+   "searchLog": [
+    {
+     "step": 1,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Julio Luis East Treviño",
+     "url": null,
+     "result": "no_result",
+     "note": "索引沒有可確認的同名人物"
+    },
+    {
+     "step": 2,
+     "sourceType": "authority",
+     "query": "Julio Luis East Treviño（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Julio%20Luis%20East%20Trevi%C3%B1o&count=5",
+     "result": "no_result",
+     "note": "沒有命中"
+    },
+    {
+     "step": 3,
+     "sourceType": "authority",
+     "query": "Julio Luis East Treviño（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Julio%20Luis%20East%20Trevi%C3%B1o&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中"
+    },
+    {
+     "step": 4,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（elperuano.pe）",
+     "url": "https://elperuano.pe/noticia/301185-historia-de-la-pcm-196-presidentes-del-consejo-de-ministros-fueron-designados-en-205-anos",
+     "result": "not_relevant",
+     "note": "fetched；6754 字；沒有人名命中段落"
+    },
+    {
+     "step": 5,
+     "sourceType": "web",
+     "query": "Julio East Treviño presidente del Consejo de Ministros 1944 Perú biografía",
+     "url": null,
+     "result": "no_result",
+     "note": "無來源提及此人"
+    },
+    {
+     "step": 6,
+     "sourceType": "web",
+     "query": "\"Julio East\" Treviño Prado ministro 1944 1945 Consejo de Ministros",
+     "url": null,
+     "result": "no_result",
+     "note": "結果不相關"
+    }
+   ]
+  },
+  {
+   "key": "pavlo-skoropadsky",
+   "bioId": "01a1c34f-3e27-7869-865f-95bfcb89f8db",
+   "name": "Pavlo Skoropadsky",
+   "nameZh": "帕夫洛·斯科羅帕茨基",
+   "recordIds": [
+    "01a1aa4a-9548-7724-93fb-58770862ebc3"
+   ],
+   "thickness": "薄",
+   "paragraphs": [
+    {
+     "ord": 1,
+     "period": {
+      "start": "1873-05-15",
+      "end": "1907-01-01"
+     },
+     "periodStartPrecision": "day",
+     "periodEndPrecision": "year",
+     "heading": {
+      "zh-Hant": "出身與帝俄軍旅",
+      "en": "Origins and Imperial Russian Army Career"
+     },
+     "body": {
+      "zh-Hant": "斯科羅帕茨基於1873年5月15日生於德國威斯巴登。他畢業於聖彼得堡的貴族子弟軍官學校（Page Corps）。日俄戰爭期間，他指揮赤塔哥薩克團的一個連。1905年他被任命為尼古拉二世的侍從武官，1906年晉升上校。",
+      "en": "Pavlo Skoropadsky was born on 15 May 1873 in Wiesbaden, Germany. He graduated from the elite Page Corps cadet school in Saint Petersburg. In the Russo-Japanese War he commanded a company of the Chita Cossack Regiment. In 1905 he was appointed aide-de-camp to Emperor Nicholas II, and in 1906 he became a colonel."
+     },
+     "citations": [
+      {
+       "sourceKey": "encyclopedia-skoropadsky-b5cc",
+       "locator": "正文（正規化後字元位置 537）",
+       "quote": "b 15 May 1873 in Wiesbaden, Germany",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "day",
+       "claimSpan": [
+        1,
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "encyclopedia-skoropadsky-b5cc",
+       "locator": "正文（正規化後字元位置 814）",
+       "quote": "graduated from the elite Page Corps cadet school in Saint Petersburg",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        2,
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "encyclopedia-skoropadsky-b5cc",
+       "locator": "正文（正規化後字元位置 927）",
+       "quote": "commanded a company of the Chita Cossack Regiment in the Russo-Japanese War",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        3,
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "encyclopedia-skoropadsky-b5cc",
+       "locator": "正文（正規化後字元位置 1034）",
+       "quote": "to Emperor Nicholas II in 1905, a colonel in 1906",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "year",
+       "claimSpan": [
+        4,
+        4
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    },
+    {
+     "ord": 2,
+     "period": {
+      "start": "1917-01-01",
+      "end": "1917-11-01"
+     },
+     "periodStartPrecision": "year",
+     "periodEndPrecision": "month",
+     "heading": {
+      "zh-Hant": "一戰與烏克蘭化軍團",
+      "en": "First World War and the Ukrainized Corps"
+     },
+     "body": {
+      "zh-Hant": "第一次世界大戰期間，他以中將軍銜指揮第三十四軍。1917年二月革命後，他主持該軍的烏克蘭化，將其改編為第一烏克蘭軍。1917年10月，他在自由哥薩克第一次大會上被選為名譽奧塔曼。",
+      "en": "During the First World War he commanded the 34th Army Corps with the rank of lieutenant general. After the February Revolution of 1917 he oversaw the Ukrainization of that corps as the 1st Ukrainian Corps. In October 1917 he was elected honorary otaman of the Free Cossacks at their first congress."
+     },
+     "citations": [
+      {
+       "sourceKey": "encyclopedia-skoropadsky-b5cc",
+       "locator": "正文（正規化後字元位置 1384）",
+       "quote": "the 34th Army Corps (at the rank of lieutenant general)",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        1,
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "encyclopedia-skoropadsky-b5cc",
+       "locator": "正文（正規化後字元位置 1491）",
+       "quote": "oversaw the Ukrainization of the 34th Corps as the 1st Ukrainian Corps",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        2,
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "encyclopedia-skoropadsky-b5cc",
+       "locator": "正文（正規化後字元位置 1625）",
+       "quote": "honorary otaman of the Free Cossacks at their first congress in October 1917",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "month",
+       "claimSpan": [
+        3,
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    },
+    {
+     "ord": 3,
+     "period": {
+      "start": "1918-04-24",
+      "end": "1918-12-14"
+     },
+     "periodStartPrecision": "day",
+     "periodEndPrecision": "day",
+     "heading": {
+      "zh-Hant": "蓋特曼政權與退位",
+      "en": "The Hetmanate and Abdication"
+     },
+     "body": {
+      "zh-Hant": "1918年4月24日，德軍參謀長格勒納向斯科羅帕茨基保證德軍會支持政變。4月29日，德國支持的政變成功，他被宣布為烏克蘭國的蓋特曼。中央拉達被解散，所有烏克蘭國民共和國的部長遭撤職。12月14日德軍撤離基輔後，他宣布退位並經瑞士逃往德國。他的政府把權力交給烏克蘭國民共和國督政府。",
+      "en": "On 24 April 1918 Gen Wilhelm Groener, the German chief of staff, assured Skoropadsky that the German army would support a coup. On 29 April the German-backed coup succeeded and he was proclaimed hetman of the Ukrainian State. The Central Rada was dissolved and all UNR ministers were removed. On 14 December, after German troops abandoned Kyiv, he abdicated and fled to Germany via Switzerland. His government surrendered power to the Directory of the Ukrainian National Republic."
+     },
+     "citations": [
+      {
+       "sourceKey": "encyclopedia-skoropadsky-b5cc",
+       "locator": "正文（正規化後字元位置 2517）",
+       "quote": "On 24 April 1918 Skoropadsky was assured by Gen Wilhelm Groener",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "day",
+       "claimSpan": [
+        1,
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "encyclopedia-skoropadsky-b5cc",
+       "locator": "正文（正規化後字元位置 2660）",
+       "quote": "On 29 April 1918 the German-backed coup proved successful.",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "day",
+       "claimSpan": [
+        2,
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "encyclopedia-skoropadsky-b5cc",
+       "locator": "正文（正規化後字元位置 2719）",
+       "quote": "Skoropadsky was proclaimed hetman of the Ukrainian State",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        2,
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "encyclopedia-skoropadsky-b5cc",
+       "locator": "正文（正規化後字元位置 2893）",
+       "quote": "The Central Rada and all land committees were dissolved",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        3,
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "encyclopedia-skoropadsky-b5cc",
+       "locator": "正文（正規化後字元位置 2950）",
+       "quote": "all UNR ministers were removed",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        3,
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "encyclopedia-skoropadsky-b5cc",
+       "locator": "正文（正規化後字元位置 4684）",
+       "quote": "On 14 December 1918, after German troops abandoned Kyiv",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "day",
+       "claimSpan": [
+        4,
+        4
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "encyclopedia-skoropadsky-b5cc",
+       "locator": "正文（正規化後字元位置 4742）",
+       "quote": "Skoropadsky abdicated and fled to Germany via Switzerland",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        4,
+        4
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "encyclopedia-skoropadsky-b5cc",
+       "locator": "正文（正規化後字元位置 4810）",
+       "quote": "government surrendered power to the Directory of the Ukrainian National Republic",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        5,
+        5
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    },
+    {
+     "ord": 4,
+     "period": {
+      "start": "1919-01-01",
+      "end": "1945-04-26"
+     },
+     "periodStartPrecision": "year",
+     "periodEndPrecision": "day",
+     "heading": {
+      "zh-Hant": "流亡與晚年",
+      "en": "Exile and Final Years"
+     },
+     "body": {
+      "zh-Hant": "戰間期的大部分時間，斯科羅帕茨基住在柏林近郊的萬湖。他在那裡領導蓋特曼派運動。1945年4月26日，他在巴伐利亞的梅滕去世。",
+      "en": "For most of the interwar years Skoropadsky lived in Wannsee, near Berlin. From there he headed the hetmanite movement. He died on 26 April 1945 in Metten, Bavaria."
+     },
+     "citations": [
+      {
+       "sourceKey": "encyclopedia-skoropadsky-b5cc",
+       "locator": "正文（正規化後字元位置 4893）",
+       "quote": "For most of the interwar years Skoropadsky lived in Wannsee, near Berlin",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        1,
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "encyclopedia-skoropadsky-b5cc",
+       "locator": "正文（正規化後字元位置 5017）",
+       "quote": "he headed the hetmanite movement",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        2,
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "encyclopedia-skoropadsky-b5cc",
+       "locator": "正文（正規化後字元位置 575）",
+       "quote": "d 26 April 1945 in Metten, Bavaria",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "day",
+       "claimSpan": [
+        3,
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    }
+   ],
+   "positions": [],
+   "roleCandidates": [],
+   "gaps": [
+    {
+     "target": "position:hetman",
+     "gapKind": "not_found",
+     "note": "不重建：蓋特曼（head_of_state，1918-04-29～1918-12-14）5442 已有任期，recordId 01a1aa4a-9548-7724-93fb-58770862ebc3；其餘職務為 1908 前或無明確任期。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    }
+   ],
+   "searchLog": [
+    {
+     "step": 1,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Pavlo Skoropadsky",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 8 個白名單網址；索引只用來找網址，不當出處"
+    },
+    {
+     "step": 2,
+     "sourceType": "authority",
+     "query": "Pavlo Skoropadsky（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Pavlo%20Skoropadsky&count=5",
+     "result": "no_result",
+     "note": "沒有命中"
+    },
+    {
+     "step": 3,
+     "sourceType": "authority",
+     "query": "Pavlo Skoropadsky（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Pavlo%20Skoropadsky&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選"
+    },
+    {
+     "step": 4,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/5109477",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 5,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000080846727",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 6,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n85060285",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 7,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/119450380",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 8,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（BnF 權威檔）",
+     "url": "https://catalogue.bnf.fr/ark:/12148/cb13631072b",
+     "result": "no_result",
+     "note": "http_503；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 9,
+     "sourceType": "named_encyclopedia",
+     "query": "直接開啟候選頁（Britannica（須具名作者））",
+     "url": "https://www.britannica.com/biography/Pavlo-Skoropadsky",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 10,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd119450380.html",
+     "result": "found_A",
+     "note": "fetched；3732 字；有人名命中段落"
+    },
+    {
+     "step": 11,
+     "sourceType": "named_encyclopedia",
+     "query": "直接開啟候選頁（Encyclopedia of Ukraine）",
+     "url": "http://www.encyclopediaofukraine.com/display.asp?linkpath=pages\\S%5CK%5CSkoropadskyPavlo",
+     "result": "found_B",
+     "note": "fetched；7630 字；有人名命中段落"
+    },
+    {
+     "step": 12,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/119450380.json",
+     "result": "found_A",
+     "note": "fetched；9941 字；有人名命中段落"
+    }
+   ]
+  },
+  {
+   "key": "vytautas-petrulis",
+   "bioId": "01a1c34f-3e4b-70ad-ae94-fc9624091e57",
+   "name": "Vytautas Petrulis",
+   "nameZh": "維陶塔斯·佩特魯利斯",
+   "recordIds": [
+    "01a1aa4a-6696-7b1f-bcec-7c4008d7e107"
+   ],
+   "thickness": "中",
+   "paragraphs": [
+    {
+     "ord": 1,
+     "period": {
+      "start": "1890-02-03",
+      "end": "1912-01-01"
+     },
+     "periodStartPrecision": "day",
+     "periodEndPrecision": "year",
+     "heading": {
+      "zh-Hant": "出身與求學",
+      "en": "Origins and education"
+     },
+     "body": {
+      "zh-Hant": "維陶塔斯·佩特魯利斯於1890年2月3日生於帕內韋日斯縣的卡特利什基。他是立陶宛的國家活動家與經濟學家。他曾就讀於米陶（今耶爾加瓦）的中學，後因反沙皇活動被開除。他在莫斯科商業學院完成學業，自1911年起就讀。",
+      "en": "Vytautas Petrulis was born on 3 February 1890 in Kateliškiai, Panevėžys county. He was a Lithuanian statesman and economist. He attended the gymnasium in Mintauja (now Jelgava) but was expelled for anti-tsarist activity. He graduated from the Moscow Commercial Institute, where he had studied since 1911."
+     },
+     "citations": [
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 259）",
+       "quote": "1890 02 03 Kateliškiai (Panevėžio apskr.)",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "day",
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 335）",
+       "quote": "Lietuvos valstybės veikėjas, ekonomistas",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 444）",
+       "quote": "Mintaujos (dabar Jelgava) gimnazijoje, iš jos už anticarinę veiklą pašalintas",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 484）",
+       "quote": "Baigė Maskvos komercijos institutą (studijavo nuo 1911).",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "year",
+       "claimSpan": [
+        4
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    },
+    {
+     "ord": 2,
+     "period": {
+      "start": "1917-06-01",
+      "end": "1920-01-01"
+     },
+     "periodStartPrecision": "month",
+     "periodEndPrecision": "year",
+     "heading": {
+      "zh-Hant": "參與立陶宛建國",
+      "en": "Joining the building of the Lithuanian state"
+     },
+     "body": {
+      "zh-Hant": "1917年6月，他參加了在彼得格勒舉行的俄國立陶宛人代表大會。1918年3月他返回立陶宛，同年12月被增選為立陶宛國家委員會成員，並在其財政委員會工作。自1919年4月起，他擔任國家委員會主席團秘書。1919年他並擔任財政、商業與工業部的臨時主管。",
+      "en": "In June 1917 he took part in the Congress of Lithuanians of Russia in Petrograd. He returned to Lithuania in March 1918, was co-opted into the Council of Lithuania in December 1918 and worked on its Finance Commission. From April 1919 he was secretary of the Council's presidium. In 1919 he was also acting head of the Ministry of Finance, Trade and Industry."
+     },
+     "citations": [
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 777）",
+       "quote": "1917 06 dalyvavo Rusijos lietuvių seime Petrograde",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "month",
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 830）",
+       "quote": "1918 03 grįžo į Lietuvą, 1918 12 kooptuotas į Lietuvos Tarybą",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "month",
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 894）",
+       "quote": "dirbo jos Finansų komisijoje",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 924）",
+       "quote": "nuo 1919 04 buvo Lietuvos Tarybos prezidiumo sekretorius",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "month",
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 982）",
+       "quote": "1919 Finansų, prekybos ir pramonės ministerijos laikinasis valdytojas",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "year",
+       "claimSpan": [
+        4
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    },
+    {
+     "ord": 3,
+     "period": {
+      "start": "1919-12-01",
+      "end": "1926-03-01"
+     },
+     "periodStartPrecision": "month",
+     "periodEndPrecision": "month",
+     "heading": {
+      "zh-Hant": "銀行、財政部長與總理",
+      "en": "Banker, finance minister and prime minister"
+     },
+     "body": {
+      "zh-Hant": "1919年12月至1922年8月，他在貿易工業銀行工作，是董事會成員。他在1922至1924年任財政、商業與工業部長，1924至1925年任財政部長，並參與1922年10月立陶宛里塔的引入。1925年2月至9月他出任總理，同時兼任財政部長。1923至1926年間，他是第二屆議會中立陶宛農民聯盟選出的代表。1925年12月至1926年2月，他擔任議會議長。",
+      "en": "From December 1919 to August 1922 he worked at the Bank of Trade and Industry as a board member. He was minister of finance, trade and industry in 1922–1924 and finance minister in 1924–1925, and he contributed to the introduction of the litas in October 1922. From February to September 1925 he was prime minister and also served as finance minister. In 1923–1926 he was a representative of the Lithuanian Farmers' Union in the Second Seimas. From December 1925 to February 1926 he was Speaker of the Seimas."
+     },
+     "citations": [
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 1053）",
+       "quote": "1919 12–1922 08 dirbo Prekybos ir pramonės banke, buvo jo valdybos narys",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "month",
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 1127）",
+       "quote": "1922–24 finansų, prekybos ir pramonės, 1924–25 finansų ministras",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "year",
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 1193）",
+       "quote": "prisidėjo prie lito įvedimo (1922 10)",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "month",
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 1326）",
+       "quote": "1925 02–09 ministras pirmininkas, ėjo ir finansų ministro pareigas",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "month",
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 1232）",
+       "quote": "1923–26 II Seimo atstovas nuo Lietuvos ūkininkų sąjungos",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "year",
+       "claimSpan": [
+        4
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 1291）",
+       "quote": "1925 12–1926 02 Seimo pirmininkas",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "month",
+       "claimSpan": [
+        5
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    },
+    {
+     "ord": 4,
+     "period": {
+      "start": "1926-01-01",
+      "end": "1941-12-03"
+     },
+     "periodStartPrecision": "year",
+     "periodEndPrecision": "day",
+     "heading": {
+      "zh-Hant": "晚年、受審與死亡",
+      "en": "Later years, trials and death"
+     },
+     "body": {
+      "zh-Hant": "1926年起，他在考納斯附近的尤利亞瑙瓦務農。1925年貿易工業銀行破產後，他被控財務濫用，1932年被判處兩年徒刑。1938年他與他人共同創辦出口貿易公司Prekyba。1940年7月蘇聯佔領立陶宛後他被捕，1941年2月被內務人民委員部特別會議判處八年徒刑，關押於烏赫塔勞改營。1941年9月6日，科米自治蘇維埃社會主義共和國最高法院判處他死刑，他隨後被槍決。他卒於1941年12月3日，地點在烏赫塔附近。",
+      "en": "From 1926 he farmed at Julijanava near Kaunas. After the 1925 bankruptcy of the Bank of Trade and Industry he was accused of financial abuse and in 1932 sentenced to two years in prison. In 1938 he co-founded the export trading company Prekyba. After the Soviet occupation of Lithuania he was arrested in July 1940, and in February 1941 an NKVD special council sentenced him to eight years, which he served in the Ukhta camp. On 6 September 1941 the Supreme Court of the Komi ASSR sentenced him to death and he was shot. He died on 3 December 1941 near Ukhta."
+     },
+     "citations": [
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 1443）",
+       "quote": "Nuo 1926 ūkininkavo Julijanavoje (prie Kauno)",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "year",
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 1490）",
+       "quote": "1925 bankrutavus Prekybos ir pramonės bankui",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "year",
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 1568）",
+       "quote": "apkaltintas finansiniu piktnaudžiavimu, 1932 nuteistas dvejus metus kalėti",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "year",
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 1662）",
+       "quote": "1938 su kitais įsteigė eksporto prekybos bendrovę Prekyba",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "year",
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 1722）",
+       "quote": "SSRS okupavus Lietuvą 1940 07 suimtas",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "month",
+       "claimSpan": [
+        4
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 1761）",
+       "quote": "1941 02 NKVD ypatingojo pasitarimo nuteistas aštuonerius metus kalėti.",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "month",
+       "claimSpan": [
+        4
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 1832）",
+       "quote": "Kalintas Uchtos lageryje.",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        4
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 1858）",
+       "quote": "1941 09 06 Komijos Autonominės Sovietų Socialistinės Respublikos",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "day",
+       "claimSpan": [
+        5
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 1923）",
+       "quote": "aukščiausiojo teismo nuteistas mirties bausme.",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        5
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 1970）",
+       "quote": "Sušaudytas.",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        5
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 301）",
+       "quote": "1941 12 03 prie Uchtos (Komija)",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "day",
+       "claimSpan": [
+        6
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    }
+   ],
+   "positions": [
+    {
+     "key": "finance-trade-industry-minister-1922",
+     "regimeId": null,
+     "organization": {
+      "zh-Hant": "立陶宛共和國政府（財政、商業與工業部）",
+      "en": "Government of Lithuania (Ministry of Finance, Trade and Industry)"
+     },
+     "title": {
+      "orig": "finansų, prekybos ir pramonės ministras",
+      "zh-Hant": "財政、商業與工業部長",
+      "en": "Minister of Finance, Trade and Industry"
+     },
+     "positionKind": "minister",
+     "period": {
+      "start": "1922-01-01",
+      "end": "1925-01-01"
+     },
+     "startPrecision": "year",
+     "endPrecision": "year",
+     "t14Overlap": "cabinet",
+     "t14Rule": "R6",
+     "roleEligible": true,
+     "roleEligibleKind": "cabinet_minister",
+     "roleGap": "dates",
+     "t14Reason": "財政類正職閣員，但來源只給年份，無法證明 ≥90 天",
+     "citations": [
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 1127）",
+       "quote": "1922–24 finansų, prekybos ir pramonės, 1924–25 finansų ministras",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "year",
+       "claimSpan": null,
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ]
+    },
+    {
+     "key": "finance-minister-1924",
+     "regimeId": null,
+     "organization": {
+      "zh-Hant": "立陶宛共和國政府（財政部）",
+      "en": "Government of Lithuania (Ministry of Finance)"
+     },
+     "title": {
+      "orig": "finansų ministras",
+      "zh-Hant": "財政部長",
+      "en": "Minister of Finance"
+     },
+     "positionKind": "minister",
+     "period": {
+      "start": "1924-01-01",
+      "end": "1926-01-01"
+     },
+     "startPrecision": "year",
+     "endPrecision": "year",
+     "t14Overlap": "cabinet",
+     "t14Rule": "R6",
+     "roleEligible": true,
+     "roleEligibleKind": "cabinet_minister",
+     "roleGap": "dates",
+     "t14Reason": "財政部正職閣員，但來源只給年份，且只有 1 份 B 來源",
+     "citations": [
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 1127）",
+       "quote": "1922–24 finansų, prekybos ir pramonės, 1924–25 finansų ministras",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "year",
+       "claimSpan": null,
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ]
+    },
+    {
+     "key": "seimas-speaker-1925",
+     "regimeId": null,
+     "organization": {
+      "zh-Hant": "立陶宛議會",
+      "en": "Seimas of Lithuania"
+     },
+     "title": {
+      "orig": "Seimo pirmininkas",
+      "zh-Hant": "議會議長",
+      "en": "Speaker of the Seimas"
+     },
+     "positionKind": "legislator",
+     "period": {
+      "start": "1925-12-01",
+      "end": "1926-03-01"
+     },
+     "startPrecision": "month",
+     "endPrecision": "month",
+     "t14Rule": "R5",
+     "t14Reason": "議長屬議員／議會職位",
+     "citations": [
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 1291）",
+       "quote": "1925 12–1926 02 Seimo pirmininkas",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "month",
+       "claimSpan": null,
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ]
+    },
+    {
+     "key": "seimas-member-1923",
+     "regimeId": null,
+     "organization": {
+      "zh-Hant": "立陶宛議會（第二屆）",
+      "en": "Seimas of Lithuania (II Seimas)"
+     },
+     "title": {
+      "orig": "II Seimo atstovas nuo Lietuvos ūkininkų sąjungos",
+      "zh-Hant": "第二屆議會議員（農民聯盟）",
+      "en": "Member of the II Seimas for the Lithuanian Farmers' Union"
+     },
+     "positionKind": "legislator",
+     "period": {
+      "start": "1923-01-01",
+      "end": "1927-01-01"
+     },
+     "startPrecision": "year",
+     "endPrecision": "year",
+     "t14Rule": "R5",
+     "partyPostAmbiguous": true,
+     "partyPostAmbiguousReason": "引文寫「nuo 農民聯盟」的議員，未明寫以某黨身分取得席位",
+     "t14Reason": "議員席位，是否黨職不明",
+     "citations": [
+      {
+       "sourceKey": "vle-petrulis-2faf",
+       "locator": "正文（正規化後字元位置 1232）",
+       "quote": "1923–26 II Seimo atstovas nuo Lietuvos ūkininkų sąjungos",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "B",
+       "datePrecision": "year",
+       "claimSpan": null,
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ]
+    }
+   ],
+   "roleCandidates": [],
+   "gaps": [
+    {
+     "target": "position:prime-minister-1925",
+     "gapKind": "not_found",
+     "note": "不重建：republic-of-lithuania 首腦 1925-02-04～1925-09-19 已在 5442。VLE 內閣條目（vle-petrulis-81b6）無具名作者，只能當 C 候選。",
+     "candidateCitations": [
+      {
+       "sourceKey": "vle-petrulis-81b6",
+       "locator": "正文（正規化後字元位置 2306）",
+       "quote": "1925 09 19 ministras pirmininkas V. Petrulis atsistatydino.",
+       "quoteLang": "lt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "C",
+       "datePrecision": "day",
+       "claimSpan": null,
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "checkedOn": "2026-11-23"
+    },
+    {
+     "target": "identity",
+     "gapKind": "conflict",
+     "note": "卒年：VLE 記 1941-12-03，GND（lobid）dateOfDeath 記 1942，兩份已抓來源互相矛盾；正文採 VLE。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    }
+   ],
+   "searchLog": [
+    {
+     "step": 1,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Vytautas Petrulis",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 4 個白名單網址；索引只用來找網址，不當出處"
+    },
+    {
+     "step": 2,
+     "sourceType": "authority",
+     "query": "Vytautas Petrulis（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Vytautas%20Petrulis&count=5",
+     "result": "no_result",
+     "note": "沒有命中"
+    },
+    {
+     "step": 3,
+     "sourceType": "authority",
+     "query": "Vytautas Petrulis（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Vytautas%20Petrulis&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選"
+    },
+    {
+     "step": 4,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/14180945",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 5,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/141512172",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 6,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n2005065735",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 7,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000115980206",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 8,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/141512172.json",
+     "result": "found_A",
+     "note": "fetched；5001 字；有人名命中段落"
+    },
+    {
+     "step": 9,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd141512172.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 10,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（www.vle.lt）",
+     "url": "https://www.vle.lt/straipsnis/vytautas-petrulis/",
+     "result": "unrated",
+     "note": "fetched；5937 字；有人名命中段落"
+    },
+    {
+     "step": 11,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（www.vle.lt）",
+     "url": "https://www.vle.lt/straipsnis/vytauto-petrulio-vadovaujama-vyriausybe-1925/",
+     "result": "unrated",
+     "note": "fetched；8621 字；有人名命中段落"
+    },
+    {
+     "step": 12,
+     "sourceType": "search",
+     "query": "Vytautas Petrulis ministras pirmininkas 1925 biografija",
+     "url": null,
+     "result": "not_relevant",
+     "note": "只回到已有 VLE 頁與維基類頁面，無新增 A／B 來源"
+    },
+    {
+     "step": 13,
+     "sourceType": "search",
+     "query": "Petrulis Vytautas 1890 1941 finansų ministras Lietuvos Respublikos Vyriausybė lrv.lt",
+     "url": null,
+     "result": "not_relevant",
+     "note": "無 lrv.lt 個人頁，無新增 A／B 來源；以 lookup 補讀 VLE 人物條目中段"
+    }
+   ]
+  }
+ ]
+}

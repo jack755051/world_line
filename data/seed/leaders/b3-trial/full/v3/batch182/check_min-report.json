@@ -1,0 +1,64 @@
+{
+ "rule": "zh paragraphs>=3, zh chars>=300, every position/role start+end",
+ "people": [
+  {
+   "key": "wilhelm-cuno",
+   "name": "Wilhelm Cuno",
+   "paragraphs": 3,
+   "zhChars": 358,
+   "terms": 0,
+   "termsFull": 0,
+   "termsFlagged": 0,
+   "termsMissing": 0,
+   "termCoverage": null,
+   "meetsMinimum": true,
+   "documentedShortfall": false,
+   "startGapsInGaps": 0,
+   "openTerms": [],
+   "verdict": "OK"
+  },
+  {
+   "key": "osmin-aguirre-y-salinas",
+   "name": "Osmín Aguirre y Salinas",
+   "paragraphs": 3,
+   "zhChars": 298,
+   "terms": 0,
+   "termsFull": 0,
+   "termsFlagged": 0,
+   "termsMissing": 0,
+   "termCoverage": null,
+   "meetsMinimum": false,
+   "documentedShortfall": true,
+   "startGapsInGaps": 1,
+   "openTerms": [],
+   "verdict": "篇幅不足"
+  },
+  {
+   "key": "louis-barthou",
+   "name": "Louis Barthou",
+   "paragraphs": 4,
+   "zhChars": 484,
+   "terms": 4,
+   "termsFull": 3,
+   "termsFlagged": 1,
+   "termsMissing": 0,
+   "termCoverage": 0.75,
+   "meetsMinimum": false,
+   "documentedShortfall": false,
+   "startGapsInGaps": 0,
+   "openTerms": [
+    {
+     "kind": "position",
+     "key": "garde-des-sceaux-1909",
+     "missing": "end",
+     "flagged": true
+    }
+   ],
+   "verdict": "已標註缺迄日"
+  }
+ ],
+ "failingKeys": [
+  "osmin-aguirre-y-salinas",
+  "louis-barthou"
+ ]
+}

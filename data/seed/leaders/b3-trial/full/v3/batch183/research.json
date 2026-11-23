@@ -1,0 +1,1176 @@
+{
+ "batch": "b3-full-v3-batch183",
+ "researchedOn": "2026-11-23",
+ "policyVersion": "bio-2026-11-v0",
+ "alignedTo": "b0b0e0f",
+ "alignNote": "直接寫 b0b0e0f 對齊格式；名單5442已有的元首／首腦任期不重建；regimeId 因不連庫一律 null＋organization。",
+ "schemaNote": "結構依 ARCHITECTURE §16.2（paragraphs）、§16.3（positions）、§16.4.1（citation 欄位）、§16.4.2（gaps）；sources 以 sourceKey 對應 source_id；來源規則依 docs/source-rules.md。",
+ "rawDir": "/Users/jack755051/wl-source-cache/b3full-v3/batch183/raw",
+ "rawMap": "rawmap.json",
+ "sources": {
+  "deutsche-bio-michalakopoulos-3acb": {
+   "title": "Deutsche Biographie - Michalakopulos, Andreas",
+   "authors": [],
+   "publisher": "Deutsche Biographie（NDB／ADB）",
+   "published_text": "Deutsche Biographie（NDB／ADB）",
+   "url": "https://www.deutsche-biographie.de/pnd139673199.html",
+   "archive_url": null,
+   "catalog_id": null,
+   "license_code": null,
+   "grade": "A",
+   "gradeBasis": "Deutsche Biographie 為德國國家級人名索引頁，採 GND 權威資料"
+  },
+  "minfin-bozhilov-653c": {
+   "title": "Dobri Bozhilov :: Ministry of Finance",
+   "authors": [],
+   "publisher": "Ministry of Finance of the Republic of Bulgaria",
+   "published_text": "www.minfin.bg",
+   "url": "https://www.minfin.bg/en/137",
+   "archive_url": null,
+   "catalog_id": null,
+   "license_code": null,
+   "grade": "A",
+   "gradeBasis": "保加利亞共和國財政部官方網站的歷任部長頁（政府官方頁）"
+  },
+  "ipsb-switalski-e66e": {
+   "title": "Świtalski Kazimierz",
+   "authors": [
+    "Tomasz Serwatka"
+   ],
+   "publisher": "Narodowy Instytut Audiowizualny / Polski Słownik Biograficzny",
+   "published_text": "Polski Słownik Biograficzny（iPSB）",
+   "url": "https://www.ipsb.nina.gov.pl/a/biografia/kazimierz-switalski-1886-1962-premier-minister-marszalek",
+   "archive_url": null,
+   "catalog_id": null,
+   "license_code": null,
+   "grade": "A",
+   "gradeBasis": "波蘭人物傳記辭典（Polski Słownik Biograficzny）線上版，條目由 Tomasz Serwatka 撰寫，屬國家級傳記辭典"
+  }
+ },
+ "people": [
+  {
+   "key": "andreas-michalakopoulos",
+   "bioId": "01a1c30e-dd5c-75d8-97e4-5dc2895f0515",
+   "name": "Andreas Michalakopoulos",
+   "nameZh": "安德烈亞斯·米哈拉科普洛斯",
+   "recordIds": [
+    "01a1aa4a-65c5-7a8b-a967-58ae074c2054"
+   ],
+   "thickness": "薄",
+   "paragraphs": [
+    {
+     "ord": 1,
+     "period": {
+      "start": "1875-01-01",
+      "end": "1939-01-01"
+     },
+     "periodStartPrecision": "year",
+     "periodEndPrecision": "year",
+     "heading": {
+      "zh-Hant": "生卒與出生地",
+      "en": "Life dates and birthplace"
+     },
+     "body": {
+      "zh-Hant": "安德烈亞斯·米哈拉科普洛斯生於1875年，卒於1938年，出生地為帕特雷。",
+      "en": "Andreas Michalakopoulos was born in 1875 and died in 1938; his birthplace was Patras."
+     },
+     "citations": [
+      {
+       "sourceKey": "deutsche-bio-michalakopoulos-3acb",
+       "locator": "正文（正規化後字元位置 319）",
+       "quote": "Lebensdaten 1875 – 1938 Geburtsort Patras",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        1,
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    }
+   ],
+   "positions": [],
+   "roleCandidates": [],
+   "gaps": [
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：1段／約35字；查過國家傳記辭典索引、GND權威檔，補查兩次網搜僅得維基鏡像，cavafy.onassis.org 403，無可用A/B來源。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    },
+    {
+     "target": "position:head_of_government",
+     "gapKind": "not_found",
+     "note": "不重建：1924-10-07～1925-06-26 首腦任期名單已有；A/B來源未取得。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    }
+   ],
+   "searchLog": [
+    {
+     "step": 1,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Andreas Michalakopoulos",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 5 個白名單網址；索引只用來找網址，不當出處"
+    },
+    {
+     "step": 2,
+     "sourceType": "authority",
+     "query": "Andreas Michalakopoulos（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Andreas%20Michalakopoulos&count=5",
+     "result": "no_result",
+     "note": "沒有命中"
+    },
+    {
+     "step": 3,
+     "sourceType": "authority",
+     "query": "Andreas Michalakopoulos（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Andreas%20Michalakopoulos&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選"
+    },
+    {
+     "step": 4,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/34343453",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 5,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/139673199",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 6,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/nr95002295",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 7,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000072624403",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 8,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd139673199.html",
+     "result": "found_A",
+     "note": "fetched；1932 字；有人名命中段落"
+    },
+    {
+     "step": 9,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/139673199.json",
+     "result": "found_A",
+     "note": "fetched；5506 字；有人名命中段落"
+    },
+    {
+     "step": 10,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（cavafy.onassis.org）",
+     "url": "https://cavafy.onassis.org/creator/michalakopoulos-andreas/",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 11,
+     "sourceType": "web",
+     "query": "Andreas Michalakopoulos prime minister Greece 1924 1925 biography",
+     "url": null,
+     "result": "unrated",
+     "note": "僅維基鏡像、無作者網站，未採用"
+    },
+    {
+     "step": 12,
+     "sourceType": "web",
+     "query": "Ανδρέας Μιχαλακόπουλος πρωθυπουργός 1924 βιογραφία Πάτρα",
+     "url": null,
+     "result": "unrated",
+     "note": "僅維基鏡像，未採用"
+    }
+   ]
+  },
+  {
+   "key": "dobri-bozhilov",
+   "bioId": "01a1c30e-dd8a-77a1-8b39-d0d5af6664cd",
+   "name": "Dobri Bozhilov",
+   "nameZh": "多布里·博日洛夫",
+   "recordIds": [
+    "01a1aa4a-59aa-7630-874b-a6b2dc08e0f0"
+   ],
+   "thickness": "薄",
+   "paragraphs": [
+    {
+     "ord": 1,
+     "period": {
+      "start": "1884-01-01",
+      "end": "1903-01-01"
+     },
+     "periodStartPrecision": "year",
+     "periodEndPrecision": "year",
+     "heading": {
+      "zh-Hant": "出生與早年教育",
+      "en": "Birth and early education"
+     },
+     "body": {
+      "zh-Hant": "多布里·博日洛夫生於1884年，出生地為科泰爾。他於1902年畢業於斯維什托夫的商業中學。",
+      "en": "Dobri Bozhilov was born in Kotel in 1884. In 1902 he finished the Secondary School of Commerce in Svishtov."
+     },
+     "citations": [
+      {
+       "sourceKey": "minfin-bozhilov-653c",
+       "locator": "正文（正規化後字元位置 1348）",
+       "quote": "1884 - 1945 Born: Kotel",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": "year",
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "minfin-bozhilov-653c",
+       "locator": "正文（正規化後字元位置 1379）",
+       "quote": "finished the Secondary School of Commerce in Svishtov",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    },
+    {
+     "ord": 2,
+     "period": {
+      "start": "1922-01-01",
+      "end": "1939-01-01"
+     },
+     "periodStartPrecision": "year",
+     "periodEndPrecision": "year",
+     "heading": {
+      "zh-Hant": "銀行界生涯",
+      "en": "Banking career"
+     },
+     "body": {
+      "zh-Hant": "1922至1935年間，他擔任銀行職員。他曾是保加利亞國家銀行董事會成員。1935至1938年，他出任保加利亞國家銀行總裁，並在自由大學任講師。",
+      "en": "From 1922 to 1935 he was a bank official. He was a member of the Board of Directors of the Bulgarian National Bank. From 1935 to 1938 he was Governor of the Bulgarian National Bank and lectured at the Free University."
+     },
+     "citations": [
+      {
+       "sourceKey": "minfin-bozhilov-653c",
+       "locator": "正文（正規化後字元位置 1434）",
+       "quote": "1922 – 1935 – bank official.",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": "year",
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "minfin-bozhilov-653c",
+       "locator": "正文（正規化後字元位置 1463）",
+       "quote": "Member of the Board of Directors of the Bulgarian National Bank.",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "minfin-bozhilov-653c",
+       "locator": "正文（正規化後字元位置 1528）",
+       "quote": "1935 – 1938- Governor of the Bulgarian National Bank.",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": "year",
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "minfin-bozhilov-653c",
+       "locator": "正文（正規化後字元位置 1582）",
+       "quote": "Lecturer at the Free University.",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    },
+    {
+     "ord": 3,
+     "period": {
+      "start": "1938-01-01",
+      "end": "1997-01-01"
+     },
+     "periodStartPrecision": "year",
+     "periodEndPrecision": "year",
+     "heading": {
+      "zh-Hant": "財政大臣、首相與審判",
+      "en": "Finance minister, prime minister and trial"
+     },
+     "body": {
+      "zh-Hant": "1938至1943年，他在基奧謝伊萬諾夫與博格丹·菲洛夫內閣任財政大臣。1943至1944年，他出任保加利亞王國首相兼財政大臣。1945年，他被所謂人民法庭判處死刑並遭處決。1996年，最高法院追認其無罪。",
+      "en": "From 1938 to 1943 he was Minister of Finance in the cabinets of Kiosseivanov and Bogdan Filov. From 1943 to 1944 he was Prime Minister and Minister of Finance of the Kingdom of Bulgaria. In 1945 he was sentenced to death by the so-called People's Court and executed. In 1996 the Supreme Court posthumously exculpated him."
+     },
+     "citations": [
+      {
+       "sourceKey": "minfin-bozhilov-653c",
+       "locator": "正文（正規化後字元位置 1615）",
+       "quote": "1938 – 1943 -Minister of Finance in Kiosseivanov's and Bogdan Filov's cabinets.",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": "year",
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "minfin-bozhilov-653c",
+       "locator": "正文（正規化後字元位置 1695）",
+       "quote": "1943 – 1944- Prime Minister and Minister of Finance of the Kingdom of Bulgaria.",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": "year",
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "minfin-bozhilov-653c",
+       "locator": "正文（正規化後字元位置 1775）",
+       "quote": "1945 – sentenced to death by the so-called People’s Court",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": "year",
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "minfin-bozhilov-653c",
+       "locator": "正文（正規化後字元位置 1893）",
+       "quote": "Executed 1996 - posthumously exculpated by the Supreme Court.",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": "year",
+       "claimSpan": [
+        3,
+        4
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    }
+   ],
+   "positions": [
+    {
+     "key": "bnb-governor",
+     "regimeId": null,
+     "organization": {
+      "zh-Hant": "保加利亞國家銀行",
+      "en": "Bulgarian National Bank"
+     },
+     "title": {
+      "orig": "Governor of the Bulgarian National Bank",
+      "zh-Hant": "保加利亞國家銀行總裁",
+      "en": "Governor of the Bulgarian National Bank"
+     },
+     "positionKind": "other",
+     "period": {
+      "start": "1935-01-01",
+      "end": "1939-01-01"
+     },
+     "startPrecision": "year",
+     "endPrecision": "year",
+     "t14Rule": "R5",
+     "t14Reason": "央行總裁非四部閣員，屬其他職位",
+     "citations": [
+      {
+       "sourceKey": "minfin-bozhilov-653c",
+       "locator": "正文（正規化後字元位置 1528）",
+       "quote": "1935 – 1938- Governor of the Bulgarian National Bank.",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": "year",
+       "claimSpan": null,
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ]
+    }
+   ],
+   "roleCandidates": [
+    {
+     "key": "finance-minister",
+     "role_kind": "cabinet_minister",
+     "t14Rule": "R3",
+     "reason": "財政部正職閣員，財政部官方頁載 1938-11-14 至 1944-06-01，逾 90 天",
+     "organization": {
+      "zh-Hant": "保加利亞王國財政部",
+      "en": "Ministry of Finance of the Kingdom of Bulgaria"
+     },
+     "title": {
+      "orig": "Министър на финансите",
+      "zh-Hant": "財政大臣",
+      "en": "Minister of Finance"
+     },
+     "period": {
+      "start": "1938-11-14",
+      "end": "1944-06-01"
+     },
+     "startPrecision": "day",
+     "endPrecision": "day",
+     "citations": [
+      {
+       "sourceKey": "minfin-bozhilov-653c",
+       "locator": "正文（正規化後字元位置 1297）",
+       "quote": "Minister of finance during 14.11.1938 - 01.06.1944",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": null,
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ]
+    }
+   ],
+   "gaps": [
+    {
+     "target": "position:head-of-government",
+     "gapKind": "not_found",
+     "note": "不重建：首相任期 1943-09-14～1944-06-01 已在 5442；財政部頁僅載 1943–1944 年。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    },
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：3 段／約 280 字；只查到財政部官方頁與 GND 權威檔，其餘來源無人名或未取得。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    }
+   ],
+   "searchLog": [
+    {
+     "step": 1,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Dobri Bozhilov",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 2 個白名單網址；索引只用來找網址，不當出處"
+    },
+    {
+     "step": 2,
+     "sourceType": "authority",
+     "query": "Dobri Bozhilov（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Dobri%20Bozhilov&count=5",
+     "result": "no_result",
+     "note": "沒有命中"
+    },
+    {
+     "step": 3,
+     "sourceType": "authority",
+     "query": "Dobri Bozhilov（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Dobri%20Bozhilov&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選"
+    },
+    {
+     "step": 4,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/306272624",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 5,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/1046696408",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 6,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1224617681.json",
+     "result": "found_A",
+     "note": "fetched；2952 字；有人名命中段落"
+    },
+    {
+     "step": 7,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1224617681.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 8,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（www.minfin.bg）",
+     "url": "https://www.minfin.bg/bg/137",
+     "result": "not_relevant",
+     "note": "fetched；2963 字；沒有人名命中段落"
+    },
+    {
+     "step": 9,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（www.minfin.bg）",
+     "url": "https://www.minfin.bg/en/137",
+     "result": "unrated",
+     "note": "fetched；2786 字；有人名命中段落"
+    },
+    {
+     "step": 10,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（www.bta.bg）",
+     "url": "https://www.bta.bg/bg/galleries/archive/316146",
+     "result": "not_relevant",
+     "note": "fetched；16098 字；沒有人名命中段落"
+    },
+    {
+     "step": 11,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（www.pametbg.com）",
+     "url": "http://www.pametbg.com/index.php/bg/razshireno-tursene-na-jertvi/216-2016-01-15-08-19-33",
+     "result": "not_relevant",
+     "note": "fetched；4934 字；沒有人名命中段落"
+    }
+   ]
+  },
+  {
+   "key": "kazimierz-switalski",
+   "bioId": "01a1c30e-dd98-731a-ae99-b9aa4b68f2ef",
+   "name": "Kazimierz Świtalski",
+   "nameZh": "卡齊米日·希維塔爾斯基",
+   "recordIds": [
+    "01a1aa4a-9544-7ba1-b62e-6005f59668d5"
+   ],
+   "thickness": "薄",
+   "paragraphs": [
+    {
+     "ord": 1,
+     "period": {
+      "start": "1886-03-04",
+      "end": "1886-03-05"
+     },
+     "periodStartPrecision": "day",
+     "periodEndPrecision": "day",
+     "heading": {
+      "zh-Hant": "出身薩諾克",
+      "en": "Born in Sanok"
+     },
+     "body": {
+      "zh-Hant": "卡齊米日·希維塔爾斯基生於1886年3月4日，後來成為波蘭第二共和國的政治人物，曾任總理、眾議院議長與參議院副議長。他出生於薩諾克，父親阿爾賓是一月起義的參與者，1891至1904年任魯德基縣縣長。",
+      "en": "Kazimierz Świtalski was born on 4 March 1886 and became a politician of the Second Polish Republic, serving as prime minister, Marshal of the Sejm and deputy Marshal of the Senate. He was born in Sanok, the son of Albin, a veteran of the January Uprising who served as deputy district head in Sanok and later as district head in Rudki."
+     },
+     "citations": [
+      {
+       "sourceKey": "ipsb-switalski-e66e",
+       "locator": "正文（正規化後字元位置 772）",
+       "quote": "Kazimierz Świtalski 1886-03-04 - 1962-12-28 | marszałek sejmu II RP",
+       "quoteLang": "pl",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "ipsb-switalski-e66e",
+       "locator": "正文（正規化後字元位置 2719）",
+       "quote": "Ur. 4 III w Sanoku, był synem Albina (zm. 1923), powstańca styczniowego",
+       "quoteLang": "pl",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "ipsb-switalski-e66e",
+       "locator": "正文（正規化後字元位置 2842）",
+       "quote": "starosty pow. w Rudkach (1891–1904)",
+       "quoteLang": "pl",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    },
+    {
+     "ord": 2,
+     "period": {
+      "start": "1929-04-14",
+      "end": "1929-12-30"
+     },
+     "periodStartPrecision": "day",
+     "periodEndPrecision": "day",
+     "heading": {
+      "zh-Hant": "1929年出任總理",
+      "en": "Prime minister in 1929"
+     },
+     "body": {
+      "zh-Hant": "1929年4月14日，在畢蘇斯基與議會衝突日益尖銳之際，希維塔爾斯基接替巴特爾出任總理。他起初對議會反對派採取調和立場，4月18日還與眾議院議長達申斯基會談。1929年12月5日議會開會後，反對派中左聯盟次日即通過對政府的不信任案。12月7日他率全體內閣請辭。他繼續履行總理職務，直到巴特爾新內閣於12月30日宣誓就職。",
+      "en": "On 14 April 1929, amid the sharpening conflict between Piłsudski and the Sejm, Świtalski replaced Bartel as prime minister. At first he took a conciliatory line toward the parliamentary opposition, and on 18 April he conferred with Sejm Marshal Ignacy Daszyński. After the Sejm session opened on 5 December 1929, the opposition Centrolew passed a motion of no confidence in the government the next day. On 7 December he and his whole cabinet resigned. He continued to carry out the premier's duties until Bartel's next government was sworn in on 30 December."
+     },
+     "citations": [
+      {
+       "sourceKey": "ipsb-switalski-e66e",
+       "locator": "正文（正規化後字元位置 10835）",
+       "quote": "Ś. zastąpił 14 IV 1929 Bartla na stanowisku premiera",
+       "quoteLang": "pl",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "ipsb-switalski-e66e",
+       "locator": "正文（正規化後字元位置 10782）",
+       "quote": "Wobec narastającego konfliktu Piłsudskiego z Sejmem",
+       "quoteLang": "pl",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "ipsb-switalski-e66e",
+       "locator": "正文（正規化後字元位置 10927）",
+       "quote": "prezentował początkowo stanowisko koncyliacyjne",
+       "quoteLang": "pl",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "ipsb-switalski-e66e",
+       "locator": "正文（正規化後字元位置 10982）",
+       "quote": "18 IV t.r. na konferencji z marszałkiem Sejmu Ignacym Daszyńskim",
+       "quoteLang": "pl",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "ipsb-switalski-e66e",
+       "locator": "正文（正規化後字元位置 12411）",
+       "quote": "Po otwarciu 5 XII 1929 sesji Sejmu opozycyjny Centrolew przegłosował nazajutrz",
+       "quoteLang": "pl",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "ipsb-switalski-e66e",
+       "locator": "正文（正規化後字元位置 12528）",
+       "quote": "Ś. z całym gabinetem podał się 7 XII t.r. do dymisji",
+       "quoteLang": "pl",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": [
+        4
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "ipsb-switalski-e66e",
+       "locator": "正文（正規化後字元位置 12582）",
+       "quote": "Obowiązki premiera pełnił do zaprzysiężenia kolejnego rządu Bartla 30 XII.",
+       "quoteLang": "pl",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": [
+        5
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    },
+    {
+     "ord": 3,
+     "period": {
+      "start": "1935-09-30",
+      "end": "1935-12-03"
+     },
+     "periodStartPrecision": "day",
+     "periodEndPrecision": "day",
+     "heading": {
+      "zh-Hant": "1935年轉任參議院與克拉科夫",
+      "en": "Senate and Kraków in 1935"
+     },
+     "body": {
+      "zh-Hant": "1935年9月30日，他謝絕總統莫希奇茨基請他再度組閣的提議。他經總統任命為參議員，10月5日當選參議院副議長。11月29日他被任命為克拉科夫省長，12月3日開始視事。",
+      "en": "On 30 September 1935 he declined President Mościcki's offer to take up the post of prime minister again. Appointed a senator by the president, he was elected deputy Marshal of the Senate on 5 October. On 29 November he was appointed voivode of Kraków and began official duties on 3 December."
+     },
+     "citations": [
+      {
+       "sourceKey": "ipsb-switalski-e66e",
+       "locator": "正文（正規化後字元位置 14802）",
+       "quote": "Ś. nie przyjął 30 IX propozycji prezydenta Mościckiego objęcia teki premiera",
+       "quoteLang": "pl",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "ipsb-switalski-e66e",
+       "locator": "正文（正規化後字元位置 14880）",
+       "quote": "Mianowany przez niego senatorem, został 5 X wybrany na wicemarszałka Senatu.",
+       "quoteLang": "pl",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "ipsb-switalski-e66e",
+       "locator": "正文（正規化後字元位置 15191）",
+       "quote": "Mianowany 29 XI woj. krakowskim, rozpoczął urzędowanie 3 XII",
+       "quoteLang": "pl",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    },
+    {
+     "ord": 4,
+     "period": {
+      "start": "1962-12-23",
+      "end": "1962-12-28"
+     },
+     "periodStartPrecision": "day",
+     "periodEndPrecision": "day",
+     "heading": {
+      "zh-Hant": "1962年逝世",
+      "en": "Death in 1962"
+     },
+     "body": {
+      "zh-Hant": "1962年12月23日，希維塔爾斯基在華沙遭電車撞擊，因傷勢於12月28日去世。他被安葬於華沙的波翁茲基公墓。",
+      "en": "On 23 December 1962 Świtalski was struck by a tram in Warsaw and died of his injuries on 28 December. He was buried at the Powązki Cemetery in Warsaw."
+     },
+     "citations": [
+      {
+       "sourceKey": "ipsb-switalski-e66e",
+       "locator": "正文（正規化後字元位置 20071）",
+       "quote": "Dn. 23 XII 1962 wpadł w Warszawie pod tramwaj",
+       "quoteLang": "pl",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "ipsb-switalski-e66e",
+       "locator": "正文（正規化後字元位置 20118）",
+       "quote": "w następstwie obrażeń zmarł 28 XII t.r.",
+       "quoteLang": "pl",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "ipsb-switalski-e66e",
+       "locator": "正文（正規化後字元位置 20158）",
+       "quote": "Został pochowany na cmentarzu Powązkowskim",
+       "quoteLang": "pl",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    }
+   ],
+   "positions": [
+    {
+     "key": "senate-deputy-marshal",
+     "regimeId": null,
+     "organization": {
+      "zh-Hant": "波蘭共和國參議院",
+      "en": "Senate of the Republic of Poland"
+     },
+     "title": {
+      "orig": "wicemarszałek Senatu",
+      "zh-Hant": "參議院副議長",
+      "en": "Deputy Marshal of the Senate"
+     },
+     "positionKind": "legislator",
+     "period": {
+      "start": "1935-10-05",
+      "end": null
+     },
+     "startPrecision": "day",
+     "endPrecision": null,
+     "t14Rule": "R5",
+     "t14Reason": "議員／議會副議長，非元首、閣員或軍職",
+     "citations": [
+      {
+       "sourceKey": "ipsb-switalski-e66e",
+       "locator": "正文（正規化後字元位置 14880）",
+       "quote": "Mianowany przez niego senatorem, został 5 X wybrany na wicemarszałka Senatu.",
+       "quoteLang": "pl",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": null,
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ]
+    },
+    {
+     "key": "krakow-voivode",
+     "regimeId": null,
+     "organization": {
+      "zh-Hant": "克拉科夫省",
+      "en": "Kraków Voivodeship"
+     },
+     "title": {
+      "orig": "wojewoda krakowski",
+      "zh-Hant": "克拉科夫省長",
+      "en": "Voivode of Kraków"
+     },
+     "positionKind": "other",
+     "period": {
+      "start": "1935-12-03",
+      "end": null
+     },
+     "startPrecision": "day",
+     "endPrecision": null,
+     "t14Rule": "R5",
+     "t14Reason": "地方長官，非元首、閣員或軍職",
+     "citations": [
+      {
+       "sourceKey": "ipsb-switalski-e66e",
+       "locator": "正文（正規化後字元位置 15191）",
+       "quote": "Mianowany 29 XI woj. krakowskim, rozpoczął urzędowanie 3 XII",
+       "quoteLang": "pl",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": null,
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ]
+    }
+   ],
+   "roleCandidates": [],
+   "gaps": [
+    {
+     "target": "position:senate-deputy-marshal",
+     "gapKind": "not_found",
+     "note": "待查證：缺迄日；iPSB 僅查到起日。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    },
+    {
+     "target": "position:krakow-voivode",
+     "gapKind": "not_found",
+     "note": "待查證：缺迄日；iPSB 摘錄僅查到起日。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    },
+    {
+     "target": "role:head_of_government",
+     "gapKind": "not_found",
+     "note": "不重建：名單 5442 已有 1929-04-14～1929-12-29 首腦任期；iPSB 稱至12月30日新內閣宣誓前仍代行職務。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    },
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：4段／約330字；僅查 iPSB 及預查摘錄，早年經歷、教育部長與眾議院議長日期未取得。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    }
+   ],
+   "searchLog": [
+    {
+     "step": 1,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Kazimierz Świtalski",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 7 個白名單網址；索引只用來找網址，不當出處"
+    },
+    {
+     "step": 2,
+     "sourceType": "authority",
+     "query": "Kazimierz Świtalski（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Kazimierz%20%C5%9Awitalski&count=5",
+     "result": "no_result",
+     "note": "沒有命中"
+    },
+    {
+     "step": 3,
+     "sourceType": "authority",
+     "query": "Kazimierz Świtalski（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Kazimierz%20%C5%9Awitalski&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選"
+    },
+    {
+     "step": 4,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/54952765",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 5,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000071480356",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 6,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/no95022008",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 7,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/119197812",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 8,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（BnF 權威檔）",
+     "url": "https://catalogue.bnf.fr/ark:/12148/cb166939990",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 9,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Polski Słownik Biograficzny（iPSB））",
+     "url": "https://www.ipsb.nina.gov.pl/a/biografia/kazimierz-switalski-premier-minister-marszalek-wiesz",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 10,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Polski Słownik Biograficzny（iPSB））",
+     "url": "https://www.ipsb.nina.gov.pl/a/biografia/kazimierz-switalski-1886-1962-premier-minister-marszalek",
+     "result": "found_A",
+     "note": "fetched；39604 字；有人名命中段落"
+    },
+    {
+     "step": 11,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/119197812.json",
+     "result": "found_A",
+     "note": "fetched；4909 字；有人名命中段落"
+    },
+    {
+     "step": 12,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd119197812.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 13,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（ceeol.com）",
+     "url": "https://ceeol.com/search/article-detail?id=24050",
+     "result": "unrated",
+     "note": "fetched；3384 字；有人名命中段落"
+    },
+    {
+     "step": 14,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（apcz.umk.pl）",
+     "url": "https://apcz.umk.pl/DN/article/download/DN.2015.1.14/15585/43078",
+     "result": "unrated",
+     "note": "fetched；19852 字；有人名命中段落"
+    },
+    {
+     "step": 15,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（rcin.org.pl）",
+     "url": "https://rcin.org.pl//Content/46834/PDF/WA303_63188_A507-DN-2010-R-42-4_Duber.pdf",
+     "result": "unrated",
+     "note": "fetched；53064 字；有人名命中段落"
+    },
+    {
+     "step": 16,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（dzieje.pl）",
+     "url": "https://dzieje.pl/node/12170",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 17,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（katalog.bip.ipn.gov.pl）",
+     "url": "https://katalog.bip.ipn.gov.pl/informacje/666334/pdf",
+     "result": "unrated",
+     "note": "fetched；1829 字；有人名命中段落"
+    },
+    {
+     "step": 18,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（czasopisma.uni.lodz.pl）",
+     "url": "https://czasopisma.uni.lodz.pl/historica/article/download/22689/22880/53095",
+     "result": "unrated",
+     "note": "fetched；89543 字；有人名命中段落"
+    }
+   ]
+  }
+ ]
+}

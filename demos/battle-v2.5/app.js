@@ -66,7 +66,9 @@ function destroy() { if (dead) return; dead = true; playing = false; cancelAnima
   ['#eng-tags', '#pk-tags'].forEach(q => { const b = $(q); if (b) { b.innerHTML = ''; b._key = b._key2 = undefined; b._els = {}; } });
   document.querySelectorAll('.lg-dyn').forEach(e => e.remove()); $('#event').classList.remove('show'); $('#info').hidden = true; $('#bt-menu').hidden = true; $('#uv-note').hidden = true; const tip = $('#tip'); if (tip) { tip.hidden = true; tip._id = null; } }
 let DAY0 = 0, BID = cfg.BID, INDEX = cfg.INDEX, TH = cfg.th;
-const dayOf = iso => (Date.parse(iso + 'T00:00:00Z') - DAY0) / 864e5;
+const dayOf = iso => (Date.parse((iso.length === 7 ? iso + '-01' : iso) + 'T00:00:00Z') - DAY0) / 864e5;   // 只到月的日期（YYYY-MM）取該月 1 日比較
+// 卡片上的起訖日：只到月的寫「1940 年 2 月」，有日的寫「5/24」
+const mdShort = iso => iso.length === 7 ? `${iso.slice(0, 4)} 年 ${+iso.slice(5)} 月` : iso.slice(5).replace('-', '/');
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const lerp = (a, b, t) => a + (b - a) * t;
 const ease = t => 0.5 - 0.5 * Math.cos(Math.PI * t);
@@ -870,12 +872,12 @@ function cmdNow(id) { const L = (ASGL[id] || []).filter(a => a.post !== 'other')
   return c || L.find(a => !a.from && (!a.to || dayOf(a.to) + 1 > day)) || L[0]; }
 // 有生平的指揮官，名字連到主站人物頁（主站 /?person=<id>；戰役頁在同站 /battle/ 下）。另開分頁，不打斷戰役頁的日期與選取。
 const bioName = a => a.bio_id ? `<a class="bio" href="/?person=${encodeURIComponent(a.bio_id)}" target="_blank" rel="noopener" title="開啟人物生平">${esc(a.name_zh)}</a>` : esc(a.name_zh);
-function cmdOthers(id, c) { return (ASGL[id] || []).filter(a => a !== c).map(a => { const t = a.from || a.to ? `${a.from ? a.from.slice(5).replace('-', '/') + ' 起' + (a.from_inferred ? '（推定）' : '') : ''}${a.to ? ' 至 ' + a.to.slice(5).replace('-', '/') : ''}` : '日期出處未載';
+function cmdOthers(id, c) { return (ASGL[id] || []).filter(a => a !== c).map(a => { const t = a.from || a.to ? `${a.from ? mdShort(a.from) + ' 起' + (a.from_inferred ? '（推定）' : '') : ''}${a.to ? ' 至 ' + mdShort(a.to) : ''}` : '日期出處未載';
   return `<p class="cmdo"><b>${bioName(a)}</b><i>${a.post === 'other' ? '其他職務' : c && c.from && a.to && dayOf(a.to) <= dayOf(c.from) ? '前任' : a.from && c && c.from && dayOf(a.from) < dayOf(c.from) ? '前任' : '接任'}｜${t}</i>${a.post_note || a.from_why || a.note ? `<span>${esc(a.post_note || a.from_why || a.note)}</span>` : ''}</p>`; }).join(''); }
 function cmdHTML(id, compact) { const c = cmdNow(id);
   if (compact) return c ? `<small class="cmd-in">${esc(c.name_zh)}</small>` : '';
   if (!c) return `<div class="cmd none"><small>指揮官</small>資料待補</div>`;
-  return `<div class="cmd"><small>${esc(c.title_zh || '指揮官')}</small><b>${bioName(c)}</b><span>${esc(c.name_orig || '')}</span><em>任期：${c.from || c.to ? `${c.from || '？'}${c.from_inferred ? '（推定）' : ''} – ${c.to || '？'}` : '待查'}｜${esc(c.status_zh || '需查證')}</em>${c.from_inferred && c.from_why ? `<em>${esc(c.from_why)}</em>` : ''}${cmdOthers(id, c)}</div>`; }
+  return `<div class="cmd"><small>${esc(c.title_zh || '指揮官')}</small><b>${bioName(c)}</b><span>${esc(c.name_orig || '')}</span><em>任期：${c.from || c.to ? `${c.from ? (c.from.length === 7 ? mdShort(c.from) : c.from) : '？'}${c.from_inferred ? '（推定）' : ''} – ${c.to || '？'}` : '待查'}｜${esc(c.status_zh || '需查證')}</em>${c.from_inferred && c.from_why ? `<em>${esc(c.from_why)}</em>` : ''}${cmdOthers(id, c)}</div>`; }
 function setView(v) { VIEW = v; if (v !== 'all') oobSide = v; document.body.dataset.view = v; renderChips(); infoKey = ''; refreshInfo(true); }
 // 資訊卡：標題＋分頁。static（有可點的東西，內容變了才重畫）＋ live（純文字，播放時持續更新）
 const tabs = (scope, cur, list) => `<div class="tabs" role="tablist">${list.map(([k, t, n]) => `<button role="tab" data-tab="${k}" data-scope="${scope}" aria-selected="${cur === k}" class="${cur === k ? 'on' : ''}">${t}${n ? `<i>${n}</i>` : ''}</button>`).join('')}</div>`;

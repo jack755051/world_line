@@ -151,7 +151,9 @@ for u in R1:
                   'parent_id': u['parentKey'] if u['parentKey'] in roster_ids else None, 'label': label_of(u), 'display': 'both', 'domain': 'sea' if ech == 'naval_command' else 'air' if ech == 'air_command' else 'ground',
                   'roster': True, 'status': u['status'], 'period': u.get('period'), 'period_note': u.get('periodNote'), 'note': u.get('note'), 'refs': refs(u['citations']),
                   'text_positions': [{'date': p['date'], 'place': p['placeAsInSource'], 'relation': p.get('relation'), 'note': p.get('attributionNote'), 'refs': refs(p['citations'])}
-                                     for p in sorted(txt_by[u['unitKey']], key=lambda p: p['date'])]})
+                                     for p in sorted(txt_by[u['unitKey']], key=lambda p: p['date'])
+                                     # 已被正式資料裁示的非正式紀錄：卡片也不列（衝突時畫面只顯示 A／B，憲法 Decision 5）
+                                     if not (p.get('confidence') or {}).get('overruledBy')]})
     lv = level_of(u, 'verified' if u['status'] == 'sourced' else 'needs-check')
     f = {'oob': {'level': lv, 'used': u['nameOrig'], 'claims': claims(u['citations'], u['nameOrig']), 'note': f"{n_src(u['citations'])} 個來源" + ('；' + why_of(u) if why_of(u) else '')}}
     if cmd_by[u['unitKey']]:
@@ -217,7 +219,7 @@ inf_shown, inf_overruled = 0, []
 for p in sorted(R3, key=is_informal):   # 正式在前
     if p.get('unitKey') not in roster_ids or p.get('date') not in kdates or p.get('relation') not in TEXT_REL or p['unitKey'] in NC: continue
     inf = is_informal(p)
-    if (p['unitKey'], p['date']) in have:
+    if (p['unitKey'], p['date']) in have or (inf and p.get('conflictsWith')):
         if inf: inf_overruled.append(f"{p['unitKey']} {p['date']} {p.get('placeAsInSource') or ''}")
         continue
     ll = lonlat(p.get('place'), 'r3')

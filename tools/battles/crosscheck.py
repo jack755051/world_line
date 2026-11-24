@@ -136,6 +136,10 @@ def main():
                 f = formal.get((r.get("unitKey"), r.get("date")))
                 if f:
                     cf["overruledBy"] = {"places": f, "note": "同日已有 A／B 出處的位置：畫面只顯示正式資料（已被正式資料裁示）"}
+                elif r.get("conflictsWith"):
+                    # 人工核對記下的跨日衝突（例如 A 級寫某日仍在別處）：一樣以 A／B 為準
+                    f = [c.get("formal") for c in r["conflictsWith"]]
+                    cf["overruledBy"] = {"places": f, "note": "與 A／B 出處的說法衝突（見 conflictsWith）：畫面只顯示正式資料（已被正式資料裁示）"}
                 per[COLLECTIONS_KIND.get(fn, fn)]["overruled"] += bool(f)
         if apply:
             p.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

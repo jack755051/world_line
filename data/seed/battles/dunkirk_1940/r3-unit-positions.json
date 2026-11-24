@@ -6612,6 +6612,65 @@
     "battleFact": true,
     "tool": "tools/battles/crosscheck.py"
    }
+  },
+  {
+   "unitKey": "uk-bef",
+   "date": "1940-05-26",
+   "datePrecision": "day",
+   "placeAsInSource": "Cassel",
+   "place": {
+    "nameOsm": null,
+    "osm": null
+   },
+   "placeNote": "未查 OSM：此筆被正式資料裁示、不上圖",
+   "basis": "text",
+   "relation": "at",
+   "citations": [
+    {
+     "sourceKey": "140fdreg-cassel-1940",
+     "locator": "Cassel 27th May 1940 頁（?p=782）",
+     "quote": "On 26th May 1940, Lord Gort had moved the B.E.F’s GHQ",
+     "quoteLang": "en",
+     "url": "https://140th-field-regiment-ra-1940.co.uk/?p=782",
+     "accessedOn": "2026-11-24",
+     "grade": "C"
+    }
+   ],
+   "conflictsWith": [
+    {
+     "formal": "Premesques（至 5/27 下午）",
+     "sourceKey": "ellis-war-in-france-flanders",
+     "locator": "Ch. XIII, p. 204 (HyperWar UK-NWE-Flanders-13.html)",
+     "quote": "Lord Gort's Headquarters had left Premesques that afternoon",
+     "quoteLang": "en",
+     "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-13.html",
+     "accessedOn": "2026-11-13",
+     "grade": "A",
+     "note": "本筆（C）說 5/26 GHQ 已從 Premesques 移往 Cassel；Ellis（A）記 5/27 下午才離開 Premesques、當夜在 Houtkerque。依憲法 Decision 5 以 A 為準，本筆留檔不上圖。"
+    }
+   ],
+   "addedBy": "battle-run discover --informal（2026-11-24，Tai 同意併入）",
+   "confidence": {
+    "level": "needs-check",
+    "why": "只有 C 級出處",
+    "singleSource": true,
+    "opposingOnly": false,
+    "sourceFamilies": [
+     "uk-140fdreg-memorial-site"
+    ],
+    "effectiveGrade": "C",
+    "battleFact": false,
+    "tool": "tools/battles/crosscheck.py",
+    "battleFactNote": "最佳出處為 C 級，戰役只收 A/B：保留作候選，不當戰役事實",
+    "informal": true,
+    "informalNote": "只有 C 級出處：戰役頁標「非正式」顯示，不寫入資料庫、不算上線標準；與 A／B 衝突時以 A／B 為準",
+    "overruledBy": {
+     "places": [
+      "Premesques（至 5/27 下午）"
+     ],
+     "note": "與 A／B 出處的說法衝突（見 conflictsWith）：畫面只顯示正式資料（已被正式資料裁示）"
+    }
+   }
   }
  ],
  "unmatchedUnits": [

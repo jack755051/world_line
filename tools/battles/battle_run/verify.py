@@ -67,7 +67,8 @@ def check_quote(repo, battle, stage, c, src, existing, seen, grades_ok, gid=None
     else:
         if not s.get("family") or not s.get("side"):
             why.append("來源缺 family 或 side")
-        if s.get("grade") not in grades_ok:
+        # C 級只在來源標為非正式（sources-candidates-informal.json）時收，併入時標「非正式」（憲法 Decision 5）
+        if s.get("grade") not in grades_ok and not (s.get("grade") == "C" and s.get("informal")):
             why.append(f"來源等級 {s.get('grade')} 不是 A/B")
         if c.get("grade") != s.get("grade"):
             why.append(f"引文等級 {c.get('grade')} ≠ 登記 {s.get('grade')}")
@@ -114,7 +115,7 @@ def run(repo, battle, stage):
     }
     grades_ok = cfg.get("battleFactGrades") or ["A", "B"]
     units = {u["unitKey"] for u in (paths.load_battle(repo, battle, "r1-units.json", {}) or {}).get("units") or []}
-    cand_src = paths.load_json(stage / "sources-candidates.json", {"sources": []})
+    cand_src = paths.stage_candidates(stage)
     src = paths.source_table(repo, battle, cand_src)
     existing = paths.existing_citations(repo, battle)
     seen = set()

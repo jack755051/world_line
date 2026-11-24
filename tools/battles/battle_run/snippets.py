@@ -284,6 +284,17 @@ def corpus_from_cache(repo, battle, stage, paths_mod, *, url_substr=None, source
     """
     out = []
     seen = set()
+    if urls:
+        # 明確指定網址時「只」用這些（不再混入既有來源；舊行為是追加，會重抽已讀過的原文）
+        st = paths_mod.load_json(Path.home() / "wl-source-cache/battles" / battle / "fetch-status.json", {}) or {}
+        srcs = paths_mod.load_battle(repo, battle, "sources.json", {}) or {}
+        for u in urls:
+            u = u.split("#")[0]
+            skey = source_key or (st.get(u) or {}).get("sourceKey") or _guess_source_key(u, srcs)
+            text, _ = paths_mod.readable_text(u, repo, battle, stage)
+            if text:
+                _add(out, seen, skey, u, text)
+        return out
     cfg = paths_mod.load_battle(repo, battle, "battle.config.json", {}) or {}
     srcs = paths_mod.load_battle(repo, battle, "sources.json", {}) or {}
     texts_cfg = cfg.get("texts") or {}

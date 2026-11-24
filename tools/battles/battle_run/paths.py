@@ -294,6 +294,16 @@ def all_citation_urls(repo: Path, battle: str):
     return urls
 
 
+def stage_candidates(stage: Path):
+    """staging 的候選來源：sources-candidates.json（A／B）＋ sources-candidates-informal.json（C，非正式）。
+    標了 unusable 的不收。"""
+    out = {"sources": []}
+    for name in ("sources-candidates.json", "sources-candidates-informal.json"):
+        d = load_json(Path(stage) / name, {}) or {}
+        out["sources"] += [s for s in d.get("sources") or [] if not s.get("unusable")]
+    return out
+
+
 def source_table(repo: Path, battle: str, extra_candidates=None):
     """既有 sources.json ＋ staging 候選，附 family／side。"""
     srcs = load_battle(repo, battle, "sources.json", {}) or {}

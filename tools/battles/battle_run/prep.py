@@ -43,7 +43,7 @@ def prepare(repo, battle, stage, gaps, batch, *, win=240, mx=5, url_substr=None,
     })
     cfg = paths.load_battle(repo, battle, "battle.config.json", {}) or {}
     mp = cfg.get("mainPhase") or {}
-    cand = paths.load_json(stage / "sources-candidates.json", {"sources": []})
+    cand = paths.stage_candidates(stage)
     src = paths.source_table(repo, battle, cand)
     cite = (cfg.get("texts") or {}).get("cite") or {}
     used = {s["sourceKey"] for it in items_ok for s in it["snippets"] if s.get("sourceKey")}

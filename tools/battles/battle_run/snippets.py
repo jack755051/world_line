@@ -177,7 +177,24 @@ def mark_page_breaks(text: str) -> str:
     return t
 
 
-def extract(gaps, corpus, *, win=280, mx=6, existing_keys=None):
+_TOC_LINE = re.compile(
+    r"(\.{3,}|…{2,}|·{3,})\s*[\dxivlc]{1,5}\s*$"          # 點線導引＋頁碼
+    r"|\s[\dxivlc]{1,4}\s*$"                               # 行尾只有頁碼
+    r"|\b\d{1,4}(?:[-–]\d{1,4})?(?:,\s*\d{1,4}(?:[-–]\d{1,4})?){2,}\s*$",  # 索引：多個頁碼
+    re.I,
+)
+
+
+def is_toc(w):
+    """片段像目錄或索引頁（多數行以頁碼結尾）→ True。這類片段送進模型抽不出東西。"""
+    lines = [x.strip() for x in w.split("\n") if len(x.strip()) >= 3]
+    if len(lines) < 5:
+        return False
+    n = sum(1 for x in lines if _TOC_LINE.search(x) and len(x) < 90)
+    return n >= 4 and n >= 0.5 * len(lines)
+
+
+def extract(gaps, corpus, *, win=280, mx=6, existing_keys=None, skip_toc=True):
     """corpus: iterable of {sourceKey, url, text} 或 (sourceKey, url, text)。
     回傳 [{gap, keywords, snippets}]。"""
     existing_keys = set(existing_keys or [])
@@ -203,6 +220,8 @@ def extract(gaps, corpus, *, win=280, mx=6, existing_keys=None):
                 for m in r.finditer(text):
                     s, e = max(0, m.start() - win), min(len(text), m.end() + win)
                     w = text[s:e]
+                    if skip_toc and is_toc(w):
+                        continue
                     score = 1 + sum(1 for x in bre if x.search(w)) + sum(1 for x in mre if x.search(w))
                     if g["type"] in ("R3", "R7"):
                         score += 2 * len(re.findall(

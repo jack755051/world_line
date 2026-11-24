@@ -24,7 +24,7 @@ _HERE = Path(__file__).resolve().parent
 if str(_HERE.parent) not in sys.path:
     sys.path.insert(0, str(_HERE.parent))
 
-from battle_run import context, fetch, paths, plan, prep, run, snippets, tokens, verify  # noqa: E402
+from battle_run import context, discover, fetch, paths, plan, prep, run, snippets, tokens, verify  # noqa: E402
 
 
 def add_common(p):
@@ -150,9 +150,17 @@ def cmd_context(args):
     print(json.dumps({"battle": battle, "bytes": len(json.dumps(ctx, ensure_ascii=False)), "path": str(stage / "discovery-context.json")}, ensure_ascii=False))
 
 
+def cmd_discover(args):
+    repo, battle, stage = resolve(args)
+    u = discover.run(repo, battle, stage, informal=args.informal, model=args.model,
+                     searches=args.searches, budget=args.budget, max_gaps=args.max_gaps, dry=args.dry)
+    print(json.dumps(u, ensure_ascii=False))
+    return u
+
+
 def cmd_fetch(args):
     repo, battle, stage = resolve(args)
-    rows = fetch.run(repo, battle, stage)
+    rows = fetch.run(repo, battle, stage, informal=args.informal)
     from collections import Counter
     print(json.dumps({"battle": battle, "byStatus": dict(Counter(r["status"] for r in rows)), "n": len(rows)}, ensure_ascii=False))
 
@@ -283,7 +291,17 @@ def build_parser():
     sp.add_argument("--side-hint", dest="side_hint", default="")
     sp.set_defaults(func=cmd_context)
 
+    sp = base("discover", "一次 claude -p（只給 WebSearch）找新來源，寫 sources-candidates(-informal).json")
+    sp.add_argument("--informal", action="store_true", help="找 C 級（非正式資料）來源，另存 sources-candidates-informal.json")
+    sp.add_argument("--model", default="sonnet")
+    sp.add_argument("--searches", type=int, default=8, help="第一輪同時送出的搜尋數上限")
+    sp.add_argument("--budget", type=float, default=1.0, help="claude -p 的 --max-budget-usd 硬上限")
+    sp.add_argument("--max-gaps", dest="max_gaps", type=int, default=25, help="每類缺口最多放幾筆進提示詞")
+    sp.add_argument("--dry", action="store_true", help="只寫提示詞、印字數，不呼叫模型")
+    sp.set_defaults(func=cmd_discover)
+
     sp = base("fetch", "抓 sources-candidates.json 的新網址（不繞過、不重抓）")
+    sp.add_argument("--informal", action="store_true", help="改抓 sources-candidates-informal.json")
     sp.set_defaults(func=cmd_fetch)
 
     sp = base("tokens", "統計用量，超過門檻以結束碼 2 退出")

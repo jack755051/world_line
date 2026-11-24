@@ -80,7 +80,11 @@ python3 -I tools/battles/battle_run/cli.py verify \
 | 升較強模型，或列給 Tai | 該筆 verify 失敗，或兩筆來源說法衝突 |
 | 併入戰役資料、`verify_quotes.py`、`crosscheck.py`、缺的地名跑 `osm_lookup.py`、匯入展示頁 | 戰役 session。本技能不改 seed、不跑 `--apply` |
 
-找新來源（可選）：`context` 寫精簡上下文 → 子 agent 用 `prompts/discovery.md` 寫 `sources-candidates.json` → `fetch` 抓原文（已快取不重抓，同站間隔 ≥ 1.1 秒，遇到 Cloudflare／Anubis／403／登入頁記 blocked，不繞過，不用 Wayback）。這一步不能取代「先把已有來源讀完」。
+找新來源（可選）：先 `plan`，再 `discover`（一次 `claude -p`，只給 WebSearch，提示詞 `prompts/discover-inline.md`，`--max-budget-usd` 硬上限，Python 再過濾禁用網域／維基／Wayback／等級）寫 `sources-candidates.json` → `fetch` 抓原文（已快取不重抓，同站間隔 ≥ 1.1 秒，遇到 Cloudflare／Anubis／403／登入頁記 blocked，不繞過，不用 Wayback）。這一步不能取代「先把已有來源讀完」。
+
+- `discover --informal`：找 C 級來源給「非正式資料」用（憲法 Decision 5），寫 `sources-candidates-informal.json`，抓取用 `fetch --informal`。X 級不收。
+- `discover --dry` 只寫提示詞、印字數。
+- 不要再開子 agent 跑 `prompts/discovery.md`：2026-11-24 量過，舊做法一次 17–23 輪、81 萬–137 萬 token，大多是每輪重讀約 3.3 萬的固定內容。
 
 ## 用量與停損
 

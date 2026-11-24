@@ -122,8 +122,9 @@ def fetch_one(repo, battle, stage, url, skey, st):
     return rec
 
 
-def run(repo, battle, stage):
-    sc = paths.load_json(Path(stage) / "sources-candidates.json", {"sources": []})
+def run(repo, battle, stage, informal=False):
+    name = "sources-candidates-informal.json" if informal else "sources-candidates.json"
+    sc = paths.load_json(Path(stage) / name, {"sources": []})
     sp = Path.home() / "wl-source-cache/battles" / battle / "fetch-status.json"
     st = paths.load_json(sp, {}) or {}
     rows = []
@@ -135,5 +136,5 @@ def run(repo, battle, stage):
             print(f"{r['status']:8} {s['sourceKey']:32} {u[:90]} {r.get('why','')} {r.get('warn','')}", flush=True)
             paths.write_json(sp, st)
     paths.write_json(sp, st)
-    paths.write_json(Path(stage) / "sources-candidates.json", sc)
+    paths.write_json(Path(stage) / name, sc)
     return rows

@@ -124,6 +124,12 @@ def main():
                     # 非正式資料（憲法 Decision 5，2026-11-23）：可以在戰役頁顯示、標「非正式」；不入庫、不算上線標準
                     r["confidence"]["informal"] = True
                     r["confidence"]["informalNote"] = "只有 C 級出處：戰役頁標「非正式」顯示，不寫入資料庫、不算上線標準；與 A／B 衝突時以 A／B 為準"
+                elif r.get("informal") and (r.get("identity") or {}).get("basis") == "map-label" and not j["bestGrade"]:
+                    # 非正式（憲法 Decision 5，2026-11-24）：身分依 A／B 地圖上的標號推定，沒有文字出處
+                    r["confidence"].update(why="非正式：身分依地圖標號推定，沒有文字出處", informal=True,
+                                           informalNote="依圖上標號推定身分：戰役頁標「非正式」顯示，不寫入資料庫、不算上線標準；找到寫出番號的 A／B 文字出處後改正式")
+            if r.get("informal") and (r.get("identity") or {}).get("basis") == "map-label" and not j["bestGrade"]:
+                per[kind]["informal"] += 1
         if apply and fn == "r3-unit-positions.json":
             # 同一部隊同一天已有 A／B 位置時，非正式那筆標「已被正式資料裁示」（留檔不刪，§8）；讀圖位置的衝突由匯入程式在上圖時處理
             formal = collections.defaultdict(list)

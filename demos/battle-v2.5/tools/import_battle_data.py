@@ -144,6 +144,7 @@ def why_of(rec):
 for u in R1:
     if u['status'] == 'gap': gaps_units.append(u['unitKey']); continue
     roster_ids.add(u['unitKey'])
+INFORMAL_UNITS = {u['unitKey'] for u in R1 if u.get('informal') and u['unitKey'] in roster_ids}
 for u in R1:
     if u['unitKey'] not in roster_ids: continue
     ech = u['echelon']
@@ -154,6 +155,14 @@ for u in R1:
                                      for p in sorted(txt_by[u['unitKey']], key=lambda p: p['date'])
                                      # 已被正式資料裁示的非正式紀錄：卡片也不列（衝突時畫面只顯示 A／B，憲法 Decision 5）
                                      if not (p.get('confidence') or {}).get('overruledBy')]})
+    if u.get('informal'):
+        # 非正式單位（憲法 Decision 5，2026-11-24）：身分依 A／B 地圖上的標號推定，沒有文字出處
+        # 沒有上級可併，用 detail（拉遠時不顯示，拉近到師的層級才出現），守住 R1 全景 20 個牌子的上限
+        units[-1].update(informal=True, identity_note=(u.get('identity') or {}).get('note'), **({'display': 'detail'} if not units[-1]['parent_id'] else {}))
+        lv = 'informal'
+        f = {'oob': {'level': lv, 'used': u['nameOrig'], 'claims': [], 'note': (u.get('identity') or {}).get('note') or '非正式'}}
+        conf['unit:' + u['unitKey']] = {'fields': f, 'level': lv}
+        continue
     lv = level_of(u, 'verified' if u['status'] == 'sourced' else 'needs-check')
     f = {'oob': {'level': lv, 'used': u['nameOrig'], 'claims': claims(u['citations'], u['nameOrig']), 'note': f"{n_src(u['citations'])} 個來源" + ('；' + why_of(u) if why_of(u) else '')}}
     if cmd_by[u['unitKey']]:
@@ -193,7 +202,8 @@ for d in sorted(mark_maps):
                                   'map_mark': True, 'note': '這是態勢圖上的一個標註，陣營依圖例的符號樣式判讀，還沒有對到名冊裡的單位。', 'mark_notes': []}
                 if f.get('note') or f.get('sideNote'): marks[uid]['mark_notes'].append({'date': d, 'note': f.get('note'), 'side_note': f.get('sideNote')})
             (coarse_later if m.get('coarse') else positions).append({'unit_id': uid, 'date': d, 'lng': f['lonlat'][0], 'lat': f['lonlat'][1], 'state': 'move', 'status': 'map', 'precision_m': m['precision_m'], 'place_zh': None,
-                              'source': 'map:' + m['mapKey'], 'map_label': f['label'], 'map_date': d, **({'coarse': True} if m.get('coarse') else {})})   # coarse＝全戰區圖（±十幾公里）：畫部隊牌，不拿來算領地
+                              'source': 'map:' + m['mapKey'], 'map_label': f['label'], 'map_date': d, **({'coarse': True} if m.get('coarse') else {}),
+                              **({'informal': True, 'level': 'informal'} if uid in INFORMAL_UNITS else {})})   # coarse＝全戰區圖（±十幾公里）：畫部隊牌，不拿來算領地
 # 文字位置（R3）上圖（Tai 2026-11-15）：名冊單位在某個關鍵日沒有圖上位置、但出處文字寫到它「在某地」時，用那個地名的座標畫出來。
 # 只收表示部隊本身所在的關係；開會、指派防區、出發、指揮這類不代表部隊位置的不收。座標是地名中心，精度標 ±5 公里。
 # 海軍、空軍單位不畫部隊牌（design.md 戰役頁規則 R8）：它們是指揮機關，出處寫的是司令部駐地或攻擊目標，不是部隊所在地
@@ -252,7 +262,7 @@ for uid, u in marks.items():
 # ---------- 交戰（R5） ----------
 engs, eng_skip = [], []
 for e in R5:
-    if e['status'] == 'gap': eng_skip.append((e['key'], '來源檔標為查無')); continue
+    if e['status'] == 'gap': eng_skip.append((e['key'], '第二輪待補（兩輪搜尋查無，Tai 2026-11-24）' if e.get('secondRound') else '來源檔標為查無')); continue
     ll = lonlat(e.get('place'), 'r5')
     if not ll: eng_skip.append((e['key'], '沒有可定位的地點')); continue
     us = [{'unit_id': k, 'role': 'attacker'} for k in e['attackers'] if k in roster_ids] + [{'unit_id': k, 'role': 'defender'} for k in e['defenders'] if k in roster_ids]
@@ -318,7 +328,7 @@ for c in R7:
                 'confidence': 'high' if c['citations'] else 'low', 'status_zh': '官方戰史' if c['citations'] else '需查證', 'person_key': c.get('personKey'), 'bio_id': c.get('bioId'), 'note': c.get('note'), 'refs': refs(c['citations'])})
 
 # ---------- 寫檔 ----------
-single = sum(1 for u in R1 if u['status'] != 'gap' and n_src(u['citations']) <= 1)
+single = sum(1 for u in R1 if u['status'] not in ('gap', 'informal') and n_src(u['citations']) <= 1)
 meta = {'campaign': bid, 'title_zh': VIEW.get('title_zh', bid), 'is_example': False, 'banner': '出處幾乎只有一部官方戰史；部隊位置讀自態勢圖，是推估', 'schema_version': 2, 'generated_by': 'tools/import_battle_data.py', 'from': REL,
         'note': f"資料全部來自主線的考證檔（{REL}），展示頁只搬運、不補。名冊 {len(roster_ids)} 個單位中 {single} 個只有一個來源。地圖上的部隊符號是態勢圖上的標註，還沒有對到名冊。不含傷亡數字。",
         'date_start': D0, 'date_end': D1, 'cameras': VIEW['cameras'], 'cameras_mobile': VIEW['cameras_mobile'], 'digitized': digitized}
@@ -376,7 +386,7 @@ rep = f"""# 匯入報告：{bid}
 
 | 項目 | 來源檔 | 匯入 | 說明 |
 |---|---|---|---|
-| 名冊單位（R1） | {len(R1)} | {len(roster_ids)} | 未匯入 {len(gaps_units)} 個標為查無：{'、'.join(gaps_units) or '—'}；只有一個來源的 {single} 個 |
+| 名冊單位（R1） | {len(R1)} | {len(roster_ids)} | 未匯入 {len(gaps_units)} 個標為查無：{'、'.join(gaps_units) or '—'}；只有一個來源的 {single} 個；其中非正式（依圖上標號推定身分）{len(INFORMAL_UNITS)} 個 |
 | 指揮官（R7） | {len(R7)} | {len(asg)} | |
 | 文字位置（R3） | {len(R3)} | {sum(len(u.get('text_positions', [])) for u in units)} | 其中 {n_text} 筆畫上地圖（該單位當天沒有圖上位置、且關係表示部隊所在）；其餘只顯示在單位卡片 |
 | 非正式位置（只有 C 級出處） | {inf_shown + len(inf_overruled)} | {inf_shown} | 標「非正式」、不入庫、不算上線標準；同日已有正式位置而不上圖 {len(inf_overruled)} 筆{('：' + '、'.join(inf_overruled[:20])) if inf_overruled else ''} |

@@ -2957,7 +2957,7 @@ namespace WorldLine.Api.Infrastructure.Migrations
 
                             t.HasCheckConstraint("ck_regime_alignments_retraction_reason", "retracted_at IS NULL OR retraction_reason IS NOT NULL");
 
-                            t.HasCheckConstraint("ck_regime_alignments_side", "(camp <> 'co_belligerent' AND side IS NULL) OR (camp = 'co_belligerent' AND system = 'ww1' AND side IN ('entente', 'central')) OR (camp = 'co_belligerent' AND system = 'ww2' AND side IN ('axis', 'allies'))");
+                            t.HasCheckConstraint("ck_regime_alignments_side", "retracted_at IS NOT NULL OR (camp <> 'co_belligerent' AND side IS NULL) OR (camp = 'co_belligerent' AND system = 'ww1' AND side IN ('entente', 'central')) OR (camp = 'co_belligerent' AND system = 'ww2' AND side IN ('axis', 'allies'))");
 
                             t.HasCheckConstraint("ck_regime_alignments_start_bounded", "NOT lower_inf(valid_period) AND NOT isempty(valid_period)");
 

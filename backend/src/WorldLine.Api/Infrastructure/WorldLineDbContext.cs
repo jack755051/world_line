@@ -251,8 +251,8 @@ public sealed class WorldLineDbContext(DbContextOptions<WorldLineDbContext> opti
                 // 陣營必須屬於該體系（一戰不可為 axis、二戰不可為 entente…）
                 t.HasCheckConstraint("ck_regime_alignments_camp", string.Join(" OR ",
                     CampSystems.All.Select(sys => $"(system = '{sys}' AND {InList("camp", CampSystems.CampsOf[sys])})")));
-                // 共同交戰必填站哪一邊（該體系兩大陣營之一）；其他陣營不填
-                t.HasCheckConstraint("ck_regime_alignments_side", "(camp <> 'co_belligerent' AND side IS NULL) OR " + string.Join(" OR ",
+                // 共同交戰必填站哪一邊（該體系兩大陣營之一）；其他陣營不填。撤回的切片不受限（I5：舊切片只能撤回後重寫）
+                t.HasCheckConstraint("ck_regime_alignments_side", "retracted_at IS NOT NULL OR (camp <> 'co_belligerent' AND side IS NULL) OR " + string.Join(" OR ",
                     CampSystems.All.Select(sys => $"(camp = 'co_belligerent' AND system = '{sys}' AND {InList("side", CampSystems.SidesOf[sys])})")));
                 // 起點＝條約簽署／參戰日，必須有界；迄日未知可無界（同 regime_relations）
                 t.HasCheckConstraint("ck_regime_alignments_start_bounded", "NOT lower_inf(valid_period) AND NOT isempty(valid_period)");

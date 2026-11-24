@@ -1,0 +1,579 @@
+{
+ "batch": "b3-full-v3-batch264",
+ "researchedOn": "2026-11-24",
+ "policyVersion": "bio-2026-11-v0",
+ "alignedTo": "b0b0e0f",
+ "alignNote": "直接寫 b0b0e0f 對齊格式；名單5442已有的元首／首腦任期不重建；regimeId 因不連庫一律 null＋organization。",
+ "schemaNote": "結構依 ARCHITECTURE §16.2（paragraphs）、§16.3（positions）、§16.4.1（citation 欄位）、§16.4.2（gaps）；sources 以 sourceKey 對應 source_id；來源規則依 docs/source-rules.md。",
+ "rawDir": "/Users/jack755051/wl-source-cache/b3full-v3/batch264/raw",
+ "rawMap": "rawmap.json",
+ "sources": {
+  "www3-brousset-5aaa": {
+   "title": "Biblioteca del Congreso de la República César Vallejo：Presidentes del Perú 1900-1950",
+   "authors": [],
+   "publisher": "Congreso de la República del Perú",
+   "published_text": "www3.congreso.gob.pe",
+   "url": "https://www3.congreso.gob.pe/biblioteca/presidentes/1900-1950",
+   "archive_url": null,
+   "catalog_id": null,
+   "license_code": null,
+   "grade": "A",
+   "gradeBasis": "秘魯國會圖書館官方頁（歷任總統名錄），政府／議會官方頁"
+  },
+  "lobid-khan-6dc9": {
+   "title": "GND 權威檔（lobid）",
+   "authors": [],
+   "publisher": "GND 權威檔（lobid）",
+   "published_text": "GND 權威檔（lobid）",
+   "url": "https://lobid.org/gnd/1392250919.json",
+   "archive_url": null,
+   "catalog_id": null,
+   "license_code": null,
+   "grade": "A",
+   "gradeBasis": "德國國家圖書館 GND 人名權威檔（經 lobid），人名權威檔屬 A。"
+  }
+ },
+ "people": [
+  {
+   "key": "augusto-barcia-trelles",
+   "bioId": "01a1c440-bd33-77f2-9ba2-16546a2ad4e6",
+   "name": "Augusto Barcia Trelles",
+   "nameZh": "奧古斯托·巴爾西亞·特雷列斯",
+   "recordIds": [
+    "01a1aa4a-4a4d-722a-9792-790f6fe9669d"
+   ],
+   "thickness": "薄",
+   "paragraphs": [],
+   "positions": [],
+   "roleCandidates": [],
+   "gaps": [
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：0 段／0 字；已查 DBE（無人名命中）、GND／Deutsche Biographie（僅其弟 Camilo）、UNED、Gran Enciclopèdia Catalana（皆未評等）與學術期刊（主題為 Camilo），無 A／B 來源可引。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-24"
+    },
+    {
+     "target": "role:head_of_government",
+     "gapKind": "not_found",
+     "note": "不重建：spanish-republic 首腦 1936-05-10～1936-05-13 已在 5442（recordId 01a1aa4a-4a4d-722a-9792-790f6fe9669d）。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-24"
+    }
+   ],
+   "searchLog": [
+    {
+     "step": 1,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Augusto Barcia Trelles",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 6 個白名單網址；索引只用來找網址，不當出處"
+    },
+    {
+     "step": 2,
+     "sourceType": "authority",
+     "query": "Augusto Barcia Trelles（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Augusto%20Barcia%20Trelles&count=5",
+     "result": "no_result",
+     "note": "沒有命中"
+    },
+    {
+     "step": 3,
+     "sourceType": "authority",
+     "query": "Augusto Barcia Trelles（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Augusto%20Barcia%20Trelles&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選"
+    },
+    {
+     "step": 4,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/86838482",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 5,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（Biblioteca Nacional de España）",
+     "url": "https://datos.bne.es/resource/XX1130539",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 6,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（DB~e Real Academia de la Historia）",
+     "url": "https://dbe.rah.es/biografias/7819/augusto-barcia-trelles",
+     "result": "not_relevant",
+     "note": "fetched；49 字；沒有人名命中段落"
+    },
+    {
+     "step": 7,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000081615226",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 8,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/no2021062385",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 9,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "https://viaf.org/processed/CAOONL|ncf11605608",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 10,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1055256814.json",
+     "result": "found_A",
+     "note": "fetched；5928 字；有人名命中段落"
+    },
+    {
+     "step": 11,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1055256814.html",
+     "result": "found_A",
+     "note": "fetched；1313 字；有人名命中段落"
+    },
+    {
+     "step": 12,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（www.uned.es）",
+     "url": "https://www.uned.es/universidad/inicio/dam/jcr:818345cb-357b-442c-9d8b-9349bfda507f/augusto%20barcia.pdf",
+     "result": "unrated",
+     "note": "fetched；10809 字；有人名命中段落"
+    },
+    {
+     "step": 13,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（www.uned.es）",
+     "url": "https://www.uned.es/universidad/inicio/unidad/museo-virtual-historia-masoneria/sala-v-historia-de-la-masoneria-en-espana/augusto-barcia-trelles.html",
+     "result": "unrated",
+     "note": "fetched；13965 字；有人名命中段落"
+    },
+    {
+     "step": 14,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（www.enciclopedia.cat）",
+     "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/augusto-barcia-trelles",
+     "result": "unrated",
+     "note": "fetched；5544 字；有人名命中段落"
+    },
+    {
+     "step": 15,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（openlibrary.org）",
+     "url": "https://openlibrary.org/authors/OL123346A",
+     "result": "not_relevant",
+     "note": "fetched；1930 字；沒有人名命中段落"
+    },
+    {
+     "step": 16,
+     "sourceType": "web",
+     "query": "Augusto Barcia Trelles biografía Real Academia de la Historia ministro de Estado 1936",
+     "url": null,
+     "result": "unrated",
+     "note": "僅得 UNED、enciclopedia.cat 與 Wikipedia 系，無 A／B"
+    },
+    {
+     "step": 17,
+     "sourceType": "web",
+     "query": "Augusto Barcia Trelles Congreso de los Diputados histórico diputado",
+     "url": null,
+     "result": "unrated",
+     "note": "無國會官方頁"
+    },
+    {
+     "step": 18,
+     "sourceType": "academic_journal",
+     "query": "Boletín Americanista 85 Camilo Barcia",
+     "url": "https://revistes.ub.edu/index.php/BoletinAmericanista/article/download/39502/38960/111467",
+     "result": "not_relevant",
+     "note": "主題為其弟 Camilo"
+    }
+   ]
+  },
+  {
+   "key": "manuel-maria-ponce-brousset",
+   "bioId": "25b44ef9-5b03-4d27-aeec-67c8d21913bb",
+   "name": "Manuel María Ponce Brousset",
+   "nameZh": "曼努埃爾·龐塞",
+   "recordIds": [
+    "d78fb756-0884-414c-b2bc-d024bb49d771"
+   ],
+   "thickness": "薄",
+   "paragraphs": [
+    {
+     "ord": 1,
+     "period": {
+      "start": "1930-08-25",
+      "end": "1930-08-28"
+     },
+     "periodStartPrecision": "day",
+     "periodEndPrecision": "day",
+     "heading": {
+      "zh-Hant": "1930年短暫的政務委員會主席",
+      "en": "Brief head of the 1930 Junta de Gobierno"
+     },
+     "body": {
+      "zh-Hant": "曼努埃爾·龐塞（Manuel María Ponce Brousset）在1930年8月25日至28日擔任秘魯政務委員會主席。秘魯國會圖書館的名錄記載其職稱為Presidente de la Junta de Gobierno。名錄並載明此職務的來源是政變。",
+      "en": "Manuel María Ponce Brousset served as president of Peru's Junta de Gobierno from 25 to 28 August 1930. The Congress library list records his title as Presidente de la Junta de Gobierno. The list gives the origin of the office as a coup d'état."
+     },
+     "citations": [
+      {
+       "sourceKey": "www3-brousset-5aaa",
+       "locator": "正文（正規化後字元位置 3952）",
+       "quote": "Manuel María Ponce Brousset (25.08.1930 - 28.08.1930)",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "www3-brousset-5aaa",
+       "locator": "正文（正規化後字元位置 3342）",
+       "quote": "Cargo: Presidente de la Junta de Gobierno",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "www3-brousset-5aaa",
+       "locator": "正文（正規化後字元位置 2511）",
+       "quote": "Origen del cargo: Golpe de Estado",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    }
+   ],
+   "positions": [],
+   "roleCandidates": [],
+   "gaps": [
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：僅1段／約100字；查過國會圖書館名錄、兩次網路搜尋（結果多為百科轉載與無具名作者條目，未取得A/B來源）。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-24"
+    },
+    {
+     "target": "position:head_of_state",
+     "gapKind": "not_found",
+     "note": "不重建：首腦任期5442已有（1930-08-25至1930-08-28）。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-24"
+    }
+   ],
+   "searchLog": [
+    {
+     "step": 1,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Manuel María Ponce Brousset",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 2 個白名單網址；索引只用來找網址，不當出處"
+    },
+    {
+     "step": 2,
+     "sourceType": "authority",
+     "query": "Manuel María Ponce Brousset（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Manuel%20Mar%C3%ADa%20Ponce%20Brousset&count=5",
+     "result": "no_result",
+     "note": "沒有命中"
+    },
+    {
+     "step": 3,
+     "sourceType": "authority",
+     "query": "Manuel María Ponce Brousset（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Manuel%20Mar%C3%ADa%20Ponce%20Brousset&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中"
+    },
+    {
+     "step": 4,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/78106254",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 5,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n99013226",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 6,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（www3.congreso.gob.pe）",
+     "url": "https://www3.congreso.gob.pe/biblioteca/presidentes/1900-1950",
+     "result": "unrated",
+     "note": "copied；7531 字；有人名命中段落"
+    },
+    {
+     "step": 7,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（www.congreso.gob.pe）",
+     "url": "https://www.congreso.gob.pe:443/Docs/participacion/museo/congreso/files/mensajes/1921-1940/files/mensaje-1930-ag-03.pdf",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 8,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（www.buscabiografias.com）",
+     "url": "https://www.buscabiografias.com/biografia/verDetalle/10627/Manuel%20Maria%20Ponce%20Brousset",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 9,
+     "sourceType": "web",
+     "query": "Manuel María Ponce Brousset 1930 Junta de Gobierno Perú biografía",
+     "url": null,
+     "result": "not_relevant",
+     "note": "結果為百科轉載與buscabiografias，無A/B可用"
+    },
+    {
+     "step": 10,
+     "sourceType": "web",
+     "query": "Manuel Ponce Brousset general Lima 1930 Leguía golpe Arequipa Sánchez Cerro junta",
+     "url": null,
+     "result": "not_relevant",
+     "note": "結果多為轉載，無A/B可用"
+    }
+   ]
+  },
+  {
+   "key": "inayat-allah-khan",
+   "bioId": "01a1c440-bdc2-785a-98dd-88d2b0da0fa6",
+   "name": "ʿInāyat Allāh Khān",
+   "nameZh": "伊納亞圖拉汗",
+   "recordIds": [
+    "01a1aa4a-7e34-7c34-917b-6dbfa6d95faa"
+   ],
+   "thickness": "薄",
+   "paragraphs": [
+    {
+     "ord": 1,
+     "period": {
+      "start": "1888-10-20",
+      "end": "1888-10-21"
+     },
+     "periodStartPrecision": "day",
+     "periodEndPrecision": "day",
+     "heading": {
+      "zh-Hant": "出生與家世",
+      "en": "Birth and family"
+     },
+     "body": {
+      "zh-Hant": "伊納亞圖拉汗生於1888年10月20日。權威檔記其父為阿富汗艾米爾哈比布拉一世，其弟為阿富汗國王阿曼努拉汗。",
+      "en": "ʿInāyat Allāh Khān was born on 20 October 1888. The authority record names his father as Ḥabībullāh I, Emir of Afghanistan, and his brother as Amānullāh Khān, King of Afghanistan."
+     },
+     "citations": [
+      {
+       "sourceKey": "lobid-khan-6dc9",
+       "locator": "正文（正規化後字元位置 430）",
+       "quote": "\"dateOfBirth\": [ \"1888-10-20\" ]",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "lobid-khan-6dc9",
+       "locator": "正文（正規化後字元位置 1400）",
+       "quote": "\"label\": \"Ḥabīballāh I., Afghanistan, Emir\"",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "lobid-khan-6dc9",
+       "locator": "正文（正規化後字元位置 1309）",
+       "quote": "\"label\": \"Amānallāh Ḫān, Afghanistan, König\"",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    },
+    {
+     "ord": 2,
+     "period": {
+      "start": "1946-08-12",
+      "end": "1946-08-13"
+     },
+     "periodStartPrecision": "day",
+     "periodEndPrecision": "day",
+     "heading": {
+      "zh-Hant": "逝世",
+      "en": "Death"
+     },
+     "body": {
+      "zh-Hant": "他於1946年8月12日去世。",
+      "en": "He died on 12 August 1946."
+     },
+     "citations": [
+      {
+       "sourceKey": "lobid-khan-6dc9",
+       "locator": "正文（正規化後字元位置 309）",
+       "quote": "\"dateOfDeath\": [ \"1946-08-12\" ]",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    }
+   ],
+   "positions": [],
+   "roleCandidates": [],
+   "gaps": [
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：僅2段、約90字；查過 GND 權威檔（lobid），id.loc.gov 403、Deutsche Biographie 404，另兩次網搜只得維基鏡像與報紙，無 A/B 來源談其生平。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-24"
+    },
+    {
+     "target": "position:head_of_state",
+     "gapKind": "not_found",
+     "note": "不重建：1929-01-14至01-17 元首任期5442已有。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-24"
+    }
+   ],
+   "searchLog": [
+    {
+     "step": 1,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：ʿInāyat Allāh Khān",
+     "url": null,
+     "result": "no_result",
+     "note": "索引沒有可確認的同名人物"
+    },
+    {
+     "step": 2,
+     "sourceType": "authority",
+     "query": "ʿInāyat Allāh Khān（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=%CA%BFIn%C4%81yat%20All%C4%81h%20Kh%C4%81n&count=5",
+     "result": "found_A",
+     "note": "1 筆候選"
+    },
+    {
+     "step": 3,
+     "sourceType": "authority",
+     "query": "ʿInāyat Allāh Khān（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=%CA%BFIn%C4%81yat%20All%C4%81h%20Kh%C4%81n&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選"
+    },
+    {
+     "step": 4,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/names/n2009206166.html",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 5,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1392250919.json",
+     "result": "found_A",
+     "note": "fetched；3946 字；有人名命中段落"
+    },
+    {
+     "step": 6,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1392250919.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 7,
+     "sourceType": "web",
+     "query": "Inayatullah Khan Afghanistan 1929 Amanullah abdication three days king biography",
+     "url": null,
+     "result": "not_relevant",
+     "note": "僅維基與報紙，無A/B"
+    },
+    {
+     "step": 8,
+     "sourceType": "web",
+     "query": "ʿInāyat Allāh Khān Encyclopaedia Iranica Amanullah Kabul January 1929",
+     "url": null,
+     "result": "no_result",
+     "note": "無Iranica條目，僅維基鏡像"
+    }
+   ]
+  }
+ ]
+}

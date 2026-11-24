@@ -30,6 +30,7 @@ import { RegimeSheet } from '../../shared/regime-sheet/regime-sheet';
 import { PersonDialog, type PersonDialogState } from '../../shared/person-dialog/person-dialog';
 import { OverlayHistory } from '../../core/overlay-history';
 import { geometryBounds, nearestSnap, sheetLayout, type FocusInset, type LngLatBounds, type SheetSnap } from '../../shared/map/focus';
+import { factionCards } from '../../shared/map/faction-view';
 import { CAMP_FILL, campOf, campTonesFrom, controlLabels, darken, decorateFeatures, gapFeatures } from '../../shared/map/map-style';
 import { Timeline } from '../../shared/timeline/timeline';
 import { COMPLETE_FROM, nearestDate } from '../../shared/timeline/timeline-scale';
@@ -119,7 +120,7 @@ battlePageMode(); // 開頁當下就記住（之後網址會被改寫）
                 [fadeArmed]="fadeArmed()" (fadeConsumed)="fadeArmed.set(false)" (renderBusy)="mapRenderBusy.set($event)" (userMove)="onMapUserMove()"
                 [conflicts]="conflictIcons()" [popupEl]="mobile() ? null : conflictPopEl()?.nativeElement ?? null" [popupLngLat]="conflictLngLat()" (conflictClick)="onConflictClick($event)"
                 [capitals]="capitalsGeoJson()"
-                [sovereignty]="sovereigntyFc()" [boundarySource]="data.boundarySource" [date]="state.date()" [changePoints]="data.changePoints()" [regimeColors]="tileRegimeColors()" [tileSovPaint]="tileSovPaint()" [regimeNames]="tileRegimeNames()" (tileRegimeIds)="data.loadRegimes($event)" [showCamps]="showCamps()" [selectedRecordId]="campaignMode() ? null : focusRecord()"
+                [sovereignty]="sovereigntyFc()" [boundarySource]="data.boundarySource" [date]="state.date()" [changePoints]="data.changePoints()" [regimeColors]="tileRegimeColors()" [tileSovPaint]="tileSovPaint()" [regimeNames]="tileRegimeNames()" (tileRegimeIds)="data.loadRegimes($event)" [showCamps]="showCamps()" [factionView]="showCamps() && !campaignMode()" [factionCards]="factionCardList()" (factionCardClick)="onFactionCardClick($event)" [selectedRecordId]="campaignMode() ? null : focusRecord()"
                 [focusRecordId]="campaignMode() ? null : focusRecord()" [focusInset]="focusInset()" [uiPadding]="uiPadding()" [scalePos]="scalePos()" [campaign]="campaigns.campaign()" [campaignPhase]="campaigns.phase()" [campaignInset]="campaignInset()" [focusFitBounds]="focusFitBounds()"
                 (featureClick)="onFeatureClick($event)" (gapClick)="onGapClick($event)" (sovereigntyClick)="onSovereigntyClick($event)"
                 (emptyClick)="clearSelection(); state.legendOpen.set(false)" (featureHover)="onFeatureHover($event)" />
@@ -752,6 +753,25 @@ export class AtlasPage {
   /** 載入失敗而顯示舊日期資料時，不沿用舊的史料判斷：一律以推估（不明）樣式呈現（PRD §8.5 error 保守原則）。 */
   /** 陣營色（憲法 §6「陣營」）：只依 API 回傳的 controllerAlignment；沒有就是「陣營未建置」色，不推定。 */
   private readonly campTones = computed(() => campTonesFrom(this.data.control()));
+  /** 陣營視角的首都人物卡（Decision 6）：陣營與加入日取自 controllerAlignment，人物取自當日 leaders。 */
+  protected readonly factionCardList = computed(() => {
+    if (!this.showCamps()) return [];
+    const ctl = this.data.control();
+    const joined = new Map<string, string>();
+    for (const f of ctl?.featureCollection.features ?? []) {
+      const a = f.properties.controllerAlignment;
+      if (a && !joined.has(f.properties.controllerRegimeId)) joined.set(f.properties.controllerRegimeId, a.validPeriod.start ?? '');
+    }
+    const tones = this.campTones();
+    return factionCards({
+      campOf: (id) => tones.campFor(id),
+      joinedOn: (id) => joined.get(id) || null,
+      capitals: this.data.capitals()?.features ?? [],
+      leaders: this.data.leaders()?.features ?? [],
+      regimeName: (id) => regimeSelfName(this.data.regimes()[id], this.lang())?.display ?? '',
+      lang: this.lang(),
+    });
+  });
   protected readonly collection = computed(() => {
     const dto = this.data.control();
     const { toneFor } = this.campTones();
@@ -1132,6 +1152,11 @@ export class AtlasPage {
     }
   }
 
+  /** 陣營視角的首都人物卡：等同點該政權的主權範圍（打開政權面板，人物在面板內）。 */
+  protected onFactionCardClick(regimeId: string): void {
+    const f = this.data.sovereignty()?.featureCollection.features.find((x) => x.properties.regimeId === regimeId);
+    this.onSovereigntyClick({ recordId: f?.properties.recordId ?? '', regimeId, x: 0, y: 0 });
+  }
   protected onSovereigntyClick(e: MapSovereigntyEvent): void {
     if (this.mobile()) this.state.legendOpen.set(false); // §12 L1：點地圖關閉圖例 sheet
     if (this.mobile() && this.sheetNow() === null) this.sheetSnap.set('peek'); // §12：點國家開到 peek

@@ -19,7 +19,8 @@ import type { Popup } from 'maplibre-gl';
 import type { GeoJSONSource, GeoJSONSourceDiff, Map as MlMap, MapLayerMouseEvent, StyleSpecification, LayerSpecification } from 'maplibre-gl';
 import { captureMapCanvas } from './scan-snapshot';
 import { gapDotsImage, hatchImage, patternIds } from './hatch';
-import { DISPUTE_COLOR, DISPUTE_IMAGE_ID, GAP_IMAGE_ID, GAP_STYLE, MAP_COLORS, type ControlLabel, type DecoratedProps, type GapProps } from './map-style';
+import { CAMP_FILL, DISPUTE_COLOR, DISPUTE_IMAGE_ID, GAP_IMAGE_ID, GAP_STYLE, MAP_COLORS, type ControlLabel, type DecoratedProps, type GapProps } from './map-style';
+import type { FactionCard } from './faction-view';
 import { AtlasState, type Axis } from '../../core/atlas-state';
 import { AXIS_TRANSITION_MS } from '../../core/motion';
 import { focusMaskPath, focusPadding, geometryBounds, measuredPadding, polygonRings, type FocusInset, type LngLatBounds, type Padding } from './focus';
@@ -77,6 +78,9 @@ export const REGIME_OBSTACLE_ICON_ID = 'wl-obstacle-icon';
 /** 障礙格：24px 方塊無縫鋪滿 UI 框（誤差 ≤ 半格），不讓障礙比 UI 大太多。 */
 export const REGIME_OBSTACLE_ICON_SIZE = 24;
 const OBSTACLE_GRID_STEP = REGIME_OBSTACLE_ICON_SIZE;
+/** 陣營視角的傾角與轉場（Decision 6）。 */
+const FACTION_PITCH = 50;
+const FACTION_EASE_MS = 700;
 
 /** 政權名稱標籤排序鍵：數值越小越優先。控制區標籤（fit 未設）比國名標籤優先；同類中依 bbox 面積降序。 */
 export function regimeLabelSortKey(bbox: [number, number, number, number], fit?: number): number {
@@ -593,6 +597,15 @@ export class AtlasMap {
   private readonly popupLayer = viewChild<ElementRef<HTMLDivElement>>('popupLayer');
   private ScaleCtor: (typeof import('maplibre-gl'))['ScaleControl'] | null = null;
   private PopupCtor: (typeof import('maplibre-gl'))['Popup'] | null = null;
+  private MarkerCtor: (typeof import('maplibre-gl'))['Marker'] | null = null;
+  /**
+   * 陣營視角（憲法 §7 Decision 6，Tai 2026-11-24）：開啟時地圖傾斜成 2.5D、退為配角，首都上放陣營人物卡。
+   * 一般模式仍固定北方朝上、不傾斜（Tai 2026-11-04）；使用者手勢仍不能傾斜或旋轉，只有這個模式由程式設定傾角。
+   */
+  readonly factionView = input(false);
+  readonly factionCards = input<readonly FactionCard[]>([]);
+  readonly factionCardClick = output<string>();
+  private factionMarkers: { remove(): void }[] = [];
   /** §13 比例尺（S1／S2）：只用公里、zoom < 3 隱藏；位置由頁面決定（圖例按鈕右邊、戰役模式說明卡右邊、手機面板上方）。 */
   readonly scalePos = input<{ left: number; bottom: number; hidden: boolean }>({ left: 60, bottom: 12, hidden: false });
   protected readonly zoomLevel = signal(0);
@@ -846,6 +859,17 @@ export class AtlasMap {
       if (tiles) this.map!.setLayoutProperty(TILE_CAMP_LINE, 'visibility', on ? 'visible' : 'none');
     });
     effect(() => {
+      const on = this.factionView();
+      const reduced = this.reducedMotion();
+      if (!this.ready()) return;
+      untracked(() => this.applyFactionCamera(on, reduced ? 0 : FACTION_EASE_MS));
+    });
+    effect(() => {
+      const cards = this.factionView() ? this.factionCards() : [];
+      if (!this.ready()) return;
+      untracked(() => this.placeFactionCards(cards));
+    });
+    effect(() => {
       const id = this.selectedRecordId() ?? '';
       if (!this.ready()) return;
       this.map?.setFilter('sov-selected', ['==', ['get', 'recordId'], id]);
@@ -903,6 +927,7 @@ export class AtlasMap {
     try {
       const ml = await import('maplibre-gl');
       this.PopupCtor = ml.Popup;
+      this.MarkerCtor = ml.Marker;
       this.ScaleCtor = ml.ScaleControl;
       ml.setWorkerUrl(MAPLIBRE_WORKER_URL);
       const map = new ml.Map({
@@ -1119,6 +1144,63 @@ export class AtlasMap {
     if (cam) this.moveCamera(map, cam, duration);
     this.drawMask();
     if (duration === 0) queueMicrotask(() => this.fitArcs());
+  }
+
+  /** 進入陣營視角：記下原鏡頭，傾斜並框住所有成員首都；離開時回到原鏡頭（北方朝上、不傾斜）。 */
+  private factionReturnCamera: { center: [number, number]; zoom: number } | null = null;
+  private applyFactionCamera(on: boolean, duration: number): void {
+    const map = this.map;
+    if (!map) return;
+    if (!on) {
+      const back = this.factionReturnCamera;
+      this.factionReturnCamera = null;
+      map.easeTo({ pitch: 0, bearing: 0, duration, ...(back ?? {}) });
+      return;
+    }
+    if (!this.factionReturnCamera) {
+      const c = map.getCenter();
+      this.factionReturnCamera = { center: [c.lng, c.lat], zoom: map.getZoom() };
+    }
+    const pts = this.factionCards().map((c) => c.lngLat);
+    if (pts.length >= 2) {
+      const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+      map.fitBounds([[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]],
+        { pitch: FACTION_PITCH, padding: { top: 120, bottom: 80, left: 90, right: 90 }, maxZoom: 5.5, duration });
+    } else if (pts.length === 1) {
+      map.easeTo({ center: pts[0], pitch: FACTION_PITCH, duration });
+    } else {
+      map.easeTo({ pitch: FACTION_PITCH, duration });
+    }
+  }
+
+  private placeFactionCards(cards: readonly FactionCard[]): void {
+    for (const m of this.factionMarkers) m.remove();
+    this.factionMarkers = [];
+    const map = this.map;
+    if (!map || !this.MarkerCtor) return;
+    for (const c of cards) {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'wl-faction-card';
+      el.dataset['testid'] = 'faction-card';
+      el.dataset['regimeId'] = c.regimeId;
+      el.style.setProperty('--wl-faction-color', CAMP_FILL[c.camp]);
+      const head = document.createElement('span');
+      head.className = 'wl-faction-card__regime';
+      head.textContent = c.regimeName;
+      el.appendChild(head);
+      for (const l of c.leaders) {
+        const row = document.createElement('span');
+        row.className = 'wl-faction-card__leader';
+        row.textContent = l.name;
+        row.title = l.title;
+        el.appendChild(row);
+      }
+      el.addEventListener('click', (e) => { e.stopPropagation(); this.factionCardClick.emit(c.regimeId); });
+      const marker = new this.MarkerCtor({ element: el, anchor: 'bottom', pitchAlignment: 'viewport', rotationAlignment: 'viewport' })
+        .setLngLat(c.lngLat).addTo(map);
+      this.factionMarkers.push(marker);
+    }
   }
 
   private addScale(map: MlMap): void {

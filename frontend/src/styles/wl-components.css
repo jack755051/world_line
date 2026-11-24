@@ -107,3 +107,40 @@
   [role='tab'] { min-height: 44px; }
   .maplibregl-ctrl-attrib-button { width: 44px; height: 44px; }
 }
+
+/* 陣營視角首都人物卡（憲法 §7 Decision 6，Tai 2026-11-24）：陣營色左邊條、政權名＋元首／首腦。 */
+.wl-faction-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  max-width: 148px;
+  padding: 4px 8px 5px 10px;
+  border: 1px solid var(--wl-color-outline-variant);
+  border-left: 4px solid var(--wl-faction-color, var(--wl-color-outline));
+  border-radius: 6px;
+  background: var(--wl-color-surface, #fbf8f1);
+  color: var(--wl-color-on-surface);
+  box-shadow: 0 2px 6px rgb(58 47 40 / 0.18);
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+.wl-faction-card::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: var(--wl-faction-color, var(--wl-color-outline));
+  box-shadow: 0 0 0 2px var(--wl-color-surface, #fbf8f1);
+}
+.wl-faction-card__regime { font-weight: 600; }
+.wl-faction-card__leader { color: var(--wl-color-on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+@media (max-width: 767px) {
+  .wl-faction-card { max-width: 112px; font-size: 11px; padding: 3px 6px 4px 8px; }
+}

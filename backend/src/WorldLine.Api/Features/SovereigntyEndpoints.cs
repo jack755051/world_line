@@ -359,7 +359,7 @@ public static class SovereigntyEndpoints
         var eventIds = rows.SelectMany(x => new[] { x.StartEventId, x.EndEventId }).OfType<Guid>().Distinct().ToList();
         var events = await EventRefsAsync(db, eventIds, ct);
         var regimeIds = rows.Select(x => x.RegimeId).Distinct().ToList();
-        var alignments = await RegimeAlignmentsEndpoints.ActiveOnAsync(db, regimeIds, d, ct);
+        var alignments = await RegimeAlignmentsEndpoints.ActiveOnAsync(db, regimeIds, d, CampSystems.Ww2, ct); // 主權圖層維持二戰陣營
         var occupations = await OccupationsEndpoints.ActiveOnAsync(db, regimeIds, d, ct);
 
         // 幾何只對還沒簡化過的紀錄才從 PostGIS 取原始幾何（以前每次都把當天全部原始幾何讀進來，一天約 80 萬點）

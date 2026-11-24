@@ -64,7 +64,7 @@ public static class CampaignsEndpoints
             .Where(n => regimeIds.Contains(n.RegimeId) && n.IsPrimary && n.RetractedAt == null && n.ObserverRegimeId == null)
             .Select(n => new { n.RegimeId, n.Display, n.OriginalText }).ToListAsync(ct);
         var camps = await db.RegimeAlignments.AsNoTracking()
-            .Where(a => regimeIds.Contains(a.RegimeId) && a.RetractedAt == null && a.ValidPeriod.Contains(start))
+            .Where(a => regimeIds.Contains(a.RegimeId) && a.System == CampSystems.Ww2 && a.RetractedAt == null && a.ValidPeriod.Contains(start)) // 戰役沿用二戰陣營
             .Select(a => new { a.RegimeId, a.Camp }).ToListAsync(ct);
         var belligerents = belligerentRows.Select(b => new CampaignAssembler.Belligerent(
             b.Slug,

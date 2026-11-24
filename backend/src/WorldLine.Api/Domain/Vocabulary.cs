@@ -74,16 +74,38 @@ public static class DatePrecisions
 }
 
 /// <summary>
-/// 陣營（憲法 §6「陣營」，2026-10-28 拍板）：軸心、同盟、共同交戰／合作、中立／未結盟。
-/// 軸心與同盟只依有文件的正式加入判定；系統不依交戰關係自行推導。
+/// 陣營（憲法 §6「陣營」，2026-10-28 拍板；2026-11-24 擴為分體系）：
+/// 二戰：軸心、同盟、共同交戰／合作、中立／未結盟；一戰：協約國、同盟國、共同交戰／合作、中立。
+/// 正式陣營只依有文件的正式加入判定；系統不依交戰關係自行推導。各體系可用的值見 <see cref="CampSystems.CampsOf"/>。
 /// </summary>
 public static class Camps
 {
     public const string Axis = "axis";
     public const string Allies = "allies";
+    public const string Entente = "entente";
+    public const string Central = "central";
     public const string CoBelligerent = "co_belligerent";
     public const string Neutral = "neutral";
-    public static readonly string[] All = [Axis, Allies, CoBelligerent, Neutral];
+    public static readonly string[] All = [Axis, Allies, Entente, Central, CoBelligerent, Neutral];
+}
+
+/// <summary>
+/// 陣營體系（憲法 §6「陣營」、§7 Decision 6，2026-11-24 拍板）：陣營依體系分別判定，
+/// 同一政權在同一體系同一時間只屬一個陣營，不同體系互不影響。
+/// </summary>
+public static class CampSystems
+{
+    public const string Ww1 = "ww1";
+    public const string Ww2 = "ww2";
+    /// <summary>未指定體系時的預設（API 向下相容：既有資料與舊呼叫端都是二戰）。</summary>
+    public const string Default = Ww2;
+    public static readonly string[] All = [Ww1, Ww2];
+
+    public static readonly IReadOnlyDictionary<string, string[]> CampsOf = new Dictionary<string, string[]>
+    {
+        [Ww1] = [Camps.Entente, Camps.Central, Camps.CoBelligerent, Camps.Neutral],
+        [Ww2] = [Camps.Axis, Camps.Allies, Camps.CoBelligerent, Camps.Neutral],
+    };
 }
 
 /// <summary>事件參與角色（PRD §6.3 event_participants；TODO：清單待拍板）。</summary>

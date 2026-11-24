@@ -1539,6 +1539,7 @@ export interface components {
             note?: null | {
                 [key: string]: string;
             };
+            system?: null | string;
         };
         CreateRegimeRelationRequest: {
             /** Format: uuid */
@@ -1922,6 +1923,7 @@ export interface components {
             id: string;
             /** Format: uuid */
             regimeId: string;
+            system: string;
             camp: string;
             validPeriod: components["schemas"]["DatePeriodDto"];
             /** Format: uuid */
@@ -2754,7 +2756,9 @@ export interface operations {
     };
     GetRegimeAlignments: {
         parameters: {
-            query?: never;
+            query?: {
+                system?: string;
+            };
             header?: never;
             path: {
                 id: string;
@@ -4028,6 +4032,7 @@ export interface operations {
         parameters: {
             query?: {
                 date?: string;
+                system?: string;
             };
             header?: never;
             path?: never;

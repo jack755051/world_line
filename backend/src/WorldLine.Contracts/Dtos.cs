@@ -187,16 +187,19 @@ public sealed record EventDto(
 
 // ───────────── 陣營（憲法 §6「陣營」、PRD §6.3 regime_alignments） ─────────────
 /// <summary>
-/// 新增陣營切片。camp：axis | allies | co_belligerent | neutral。validPeriod.start 必填（正式加入日），迄日未知可留空。
+/// 新增陣營切片。system：陣營體系 ww1 | ww2；<b>省略時預設 ww2</b>（向下相容既有呼叫端）。
+/// camp 必須屬於該體系：ww1 為 entente | central | co_belligerent | neutral；ww2 為 axis | allies | co_belligerent | neutral。
+/// 同一政權在同一體系的有效切片不可重疊（409），不同體系互不影響。
+/// validPeriod.start 必填（正式加入日），迄日未知可留空。
 /// citations 至少一筆 role = primary（有 locator、授權在允許清單）。basisEventId 選填（依據事件）。
 /// </summary>
 public sealed record CreateRegimeAlignmentRequest(
     string? Camp, DatePeriodDto? ValidPeriod, IReadOnlyList<CitationInput>? Citations,
-    Guid? BasisEventId = null, IReadOnlyDictionary<string, string>? Note = null);
+    Guid? BasisEventId = null, IReadOnlyDictionary<string, string>? Note = null, string? System = null);
 
-/// <summary>陣營切片。validPeriod 為半開區間 [start, end)；end 為 null 表示迄日未定（不推測）。</summary>
+/// <summary>陣營切片。system：陣營體系（ww1 | ww2）。validPeriod 為半開區間 [start, end)；end 為 null 表示迄日未定（不推測）。</summary>
 public sealed record RegimeAlignmentDto(
-    Guid Id, Guid RegimeId, string Camp, DatePeriodDto ValidPeriod, Guid? BasisEventId,
+    Guid Id, Guid RegimeId, string System, string Camp, DatePeriodDto ValidPeriod, Guid? BasisEventId,
     IReadOnlyDictionary<string, string>? Note, IReadOnlyList<CitationDto> Citations);
 
 /// <summary>撤回（I5：不硬刪，只寫一次撤回時間與原因）。</summary>

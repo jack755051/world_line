@@ -2917,6 +2917,14 @@ namespace WorldLine.Api.Infrastructure.Migrations
                         .HasColumnType("text")
                         .HasColumnName("retraction_reason");
 
+                    b.Property<string>("System")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(8)
+                        .HasColumnType("character varying(8)")
+                        .HasDefaultValue("ww2")
+                        .HasColumnName("system");
+
                     b.Property<NpgsqlRange<DateOnly>>("ValidPeriod")
                         .HasColumnType("daterange")
                         .HasColumnName("valid_period");
@@ -2938,13 +2946,15 @@ namespace WorldLine.Api.Infrastructure.Migrations
 
                     b.ToTable("regime_alignments", null, t =>
                         {
-                            t.HasCheckConstraint("ck_regime_alignments_camp", "camp IN ('axis', 'allies', 'co_belligerent', 'neutral')");
+                            t.HasCheckConstraint("ck_regime_alignments_camp", "(system = 'ww1' AND camp IN ('entente', 'central', 'co_belligerent', 'neutral')) OR (system = 'ww2' AND camp IN ('axis', 'allies', 'co_belligerent', 'neutral'))");
 
                             t.HasCheckConstraint("ck_regime_alignments_note_object", "note IS NULL OR jsonb_typeof(note) = 'object'");
 
                             t.HasCheckConstraint("ck_regime_alignments_retraction_reason", "retracted_at IS NULL OR retraction_reason IS NOT NULL");
 
                             t.HasCheckConstraint("ck_regime_alignments_start_bounded", "NOT lower_inf(valid_period) AND NOT isempty(valid_period)");
+
+                            t.HasCheckConstraint("ck_regime_alignments_system", "system IN ('ww1', 'ww2')");
                         });
                 });
 

@@ -181,6 +181,8 @@ public sealed class RegimeAlignment
 {
     public Guid Id { get; set; }
     public Guid RegimeId { get; set; }
+    /// <summary>陣營體系（ww1｜ww2）；同一政權同一體系的有效切片不可重疊，不同體系互不影響。</summary>
+    public string System { get; set; } = CampSystems.Default;
     public string Camp { get; set; } = "";
     public NpgsqlRange<DateOnly> ValidPeriod { get; set; }
     public Guid? BasisEventId { get; set; }

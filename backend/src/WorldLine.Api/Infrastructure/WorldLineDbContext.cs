@@ -247,13 +247,17 @@ public sealed class WorldLineDbContext(DbContextOptions<WorldLineDbContext> opti
         {
             e.ToTable("regime_alignments", t =>
             {
-                t.HasCheckConstraint("ck_regime_alignments_camp", InList("camp", Camps.All));
+                t.HasCheckConstraint("ck_regime_alignments_system", InList("system", CampSystems.All));
+                // 陣營必須屬於該體系（一戰不可為 axis、二戰不可為 entente…）
+                t.HasCheckConstraint("ck_regime_alignments_camp", string.Join(" OR ",
+                    CampSystems.All.Select(sys => $"(system = '{sys}' AND {InList("camp", CampSystems.CampsOf[sys])})")));
                 // 起點＝條約簽署／參戰日，必須有界；迄日未知可無界（同 regime_relations）
                 t.HasCheckConstraint("ck_regime_alignments_start_bounded", "NOT lower_inf(valid_period) AND NOT isempty(valid_period)");
                 t.HasCheckConstraint("ck_regime_alignments_note_object", "note IS NULL OR jsonb_typeof(note) = 'object'");
                 t.HasCheckConstraint("ck_regime_alignments_retraction_reason", "retracted_at IS NULL OR retraction_reason IS NOT NULL");
             });
             e.Property(x => x.Id).HasDefaultValueSql("gen_random_uuid()");
+            e.Property(x => x.System).HasMaxLength(8).HasDefaultValue(CampSystems.Default);
             e.Property(x => x.Camp).HasMaxLength(16);
             e.Property(x => x.ValidPeriod).HasColumnType("daterange");
             e.Property(x => x.Note).HasColumnType("jsonb");

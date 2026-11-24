@@ -807,6 +807,13 @@
               "type": "string",
               "format": "uuid"
             }
+          },
+          {
+            "name": "system",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -2409,6 +2416,13 @@
             "schema": {
               "type": "string",
               "format": "date"
+            }
+          },
+          {
+            "name": "system",
+            "in": "query",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -6567,6 +6581,12 @@
             "additionalProperties": {
               "type": "string"
             }
+          },
+          "system": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -8274,6 +8294,7 @@
         "required": [
           "id",
           "regimeId",
+          "system",
           "camp",
           "validPeriod",
           "basisEventId",
@@ -8289,6 +8310,9 @@
           "regimeId": {
             "type": "string",
             "format": "uuid"
+          },
+          "system": {
+            "type": "string"
           },
           "camp": {
             "type": "string"

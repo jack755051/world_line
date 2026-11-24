@@ -7,7 +7,7 @@ namespace WorldLine.Api.Tests;
 
 /// <summary>
 /// 陣營時間切片（憲法 §6「陣營」、PRD §6.3 regime_alignments）：
-/// 每段都要有來源、起日必填、同政權不可重疊、/control 依日期帶出控制方陣營（沒有就是 null＝陣營未建置）。
+/// 每段都要有來源、起日必填、同政權同體系不可重疊（不同體系互不影響）、/control 依日期帶出控制方陣營（沒有就是 null＝陣營未建置）。
 /// 測試資料只寫進 Testcontainers 的測試資料庫。
 /// </summary>
 [Collection(PostGisCollection.Name)]
@@ -18,6 +18,9 @@ public sealed class RegimeAlignmentTests(PostGisFixture fx)
 
     private static object Body(string camp, string? start, string? end, params object[] citations) =>
         new { camp, validPeriod = new { start, end }, citations };
+
+    private static object SysBody(string system, string camp, string? start, string? end, params object[] citations) =>
+        new { system, camp, validPeriod = new { start, end }, citations };
 
     private static Task<HttpResponseMessage> Post(ApiTestKit k, Guid regime, object body) =>
         k.W.PostAsJsonAsync($"/api/v1/regimes/{regime}/alignments", body);
@@ -111,6 +114,77 @@ public sealed class RegimeAlignmentTests(PostGisFixture fx)
         await ApiTestKit.Expect(await Post(k, regime, Body("neutral", "1943-09-08", "1943-10-13", Cite(source, locator: "p. 4"))), HttpStatusCode.Created);
     }
 
+    [Fact] // 憲法 §6（2026-11-24）：一戰體系可建協約國切片，list 回傳 system
+    public async Task Ww1_entente_alignment_is_created()
+    {
+        var (k, regime, source) = await Setup(fx);
+        var data = (await ApiTestKit.Expect(await Post(k, regime, SysBody("ww1", "entente", "1914-09-05", "1918-11-11", Cite(source))), HttpStatusCode.Created))
+            .GetProperty("data");
+        Assert.Equal("ww1", data.GetProperty("system").GetString());
+        Assert.Equal("entente", data.GetProperty("camp").GetString());
+
+        var list = (await ApiTestKit.Expect(await k.R.GetAsync($"/api/v1/regimes/{regime}/alignments?system=ww1"), HttpStatusCode.OK)).GetProperty("data");
+        Assert.Equal("ww1", list.EnumerateArray().Single().GetProperty("system").GetString());
+        list = (await ApiTestKit.Expect(await k.R.GetAsync($"/api/v1/regimes/{regime}/alignments?system=ww2"), HttpStatusCode.OK)).GetProperty("data");
+        Assert.Equal(0, list.GetArrayLength());
+        await ApiTestKit.Expect(await k.R.GetAsync($"/api/v1/regimes/{regime}/alignments?system=cold_war"), HttpStatusCode.BadRequest, "VALIDATION_FAILED");
+    }
+
+    [Theory] // 陣營必須屬於該體系
+    [InlineData("ww1", "axis")]
+    [InlineData("ww1", "allies")]
+    [InlineData("ww2", "entente")]
+    [InlineData("ww2", "central")]
+    [InlineData("cold_war", "neutral")]
+    public async Task Camp_outside_its_system_is_rejected(string system, string camp)
+    {
+        var (k, regime, source) = await Setup(fx);
+        await ApiTestKit.Expect(await Post(k, regime, SysBody(system, camp, "1914-09-05", null, Cite(source))), HttpStatusCode.BadRequest, "VALIDATION_FAILED");
+    }
+
+    [Fact] // 不同體系互不影響；同體系重疊 → 409
+    public async Task Same_regime_may_hold_one_alignment_per_system()
+    {
+        var (k, regime, source) = await Setup(fx);
+        await ApiTestKit.Expect(await Post(k, regime, SysBody("ww1", "neutral", "1914-08-01", null, Cite(source))), HttpStatusCode.Created);
+        await ApiTestKit.Expect(await Post(k, regime, SysBody("ww2", "axis", "1940-09-27", null, Cite(source, locator: "p. 2"))), HttpStatusCode.Created);
+        await ApiTestKit.Expect(await Post(k, regime, SysBody("ww1", "central", "1930-01-01", "1931-01-01", Cite(source, locator: "p. 3"))),
+            HttpStatusCode.Conflict, "CONFLICTING_OFFICIAL_VERSION");
+        await ApiTestKit.Expect(await Post(k, regime, SysBody("ww2", "allies", "1943-01-01", "1944-01-01", Cite(source, locator: "p. 4"))),
+            HttpStatusCode.Conflict, "CONFLICTING_OFFICIAL_VERSION");
+    }
+
+    [Fact] // 向下相容：省略 system＝ww2
+    public async Task Missing_system_defaults_to_ww2()
+    {
+        var (k, regime, source) = await Setup(fx);
+        var data = (await ApiTestKit.Expect(await Post(k, regime, Body("allies", "1942-01-01", null, Cite(source))), HttpStatusCode.Created)).GetProperty("data");
+        Assert.Equal("ww2", data.GetProperty("system").GetString());
+        await ApiTestKit.Expect(await Post(k, regime, Body("entente", "1914-09-05", null, Cite(source, locator: "p. 2"))), HttpStatusCode.BadRequest, "VALIDATION_FAILED");
+    }
+
+    [Fact] // GET /control?system=：controllerAlignment 依體系取（預設 ww2）
+    public async Task Control_alignment_follows_requested_system()
+    {
+        var (k, regime, source) = await Setup(fx);
+        var map = await k.Source();
+        var theater = await k.Theater("wsys");
+        var snap = await k.Snapshot(theater, "1917-06-01");
+        var cr = await k.Id(await k.PostControl(ApiTestKit.ControlBody(regime, snap, map, "1917-06-01", "1918-01-01", ApiTestKit.Square(40, 40, 1))), "controlRecordId");
+        await ApiTestKit.Expect(await Post(k, regime, SysBody("ww1", "central", "1914-08-01", "1918-11-11", Cite(source))), HttpStatusCode.Created);
+
+        async Task<JsonElement> Alignment(string query) =>
+            (await ApiTestKit.Expect(await k.R.GetAsync($"/api/v1/control?date=1917-07-01{query}"), HttpStatusCode.OK))
+                .GetProperty("data").GetProperty("featureCollection").GetProperty("features").EnumerateArray()
+                .Single(f => f.GetProperty("properties").GetProperty("controlRecordId").GetGuid() == cr).GetProperty("properties").GetProperty("controllerAlignment");
+
+        Assert.Equal(JsonValueKind.Null, (await Alignment("")).ValueKind);
+        var al = await Alignment("&system=ww1");
+        Assert.Equal("ww1", al.GetProperty("system").GetString());
+        Assert.Equal("central", al.GetProperty("camp").GetString());
+        await ApiTestKit.Expect(await k.R.GetAsync("/api/v1/control?date=1917-07-01&system=x"), HttpStatusCode.BadRequest, "VALIDATION_FAILED");
+    }
+
     [Fact] // GET /control：依日期帶出控制方陣營；日期在切片之前 → null（前端顯示「陣營未建置」）
     public async Task Control_features_carry_controller_alignment_on_that_date()
     {
@@ -146,6 +220,14 @@ public sealed class RegimeAlignmentTests(PostGisFixture fx)
         Assert.Equal(PostgresErrorCodes.ExclusionViolation, ex.SqlState);
 
         ex = await Assert.ThrowsAsync<PostgresException>(() => Exec($"INSERT INTO regime_alignments (regime_id, camp, valid_period) VALUES ('{regime}', 'axis', daterange(NULL, '1939-01-01'))"));
+        Assert.Equal(PostgresErrorCodes.CheckViolation, ex.SqlState);
+
+        // 體系：預設 ww2；不同體系可重疊；陣營須屬於該體系
+        Assert.Equal("ww2", await Exec($"SELECT system FROM regime_alignments WHERE id = '{id}'"));
+        await Exec($"INSERT INTO regime_alignments (regime_id, system, camp, valid_period) VALUES ('{regime}', 'ww1', 'neutral', daterange('1940-01-01', NULL))");
+        ex = await Assert.ThrowsAsync<PostgresException>(() => Exec($"INSERT INTO regime_alignments (regime_id, system, camp, valid_period) VALUES ('{regime}', 'ww1', 'axis', daterange('1914-01-01','1915-01-01'))"));
+        Assert.Equal(PostgresErrorCodes.CheckViolation, ex.SqlState);
+        ex = await Assert.ThrowsAsync<PostgresException>(() => Exec($"INSERT INTO regime_alignments (regime_id, system, camp, valid_period) VALUES ('{regime}', 'ww3', 'neutral', daterange('1914-01-01','1915-01-01'))"));
         Assert.Equal(PostgresErrorCodes.CheckViolation, ex.SqlState);
 
         ex = await Assert.ThrowsAsync<PostgresException>(() => Exec($"DELETE FROM regime_alignments WHERE id = '{id}'"));

@@ -20,6 +20,8 @@ public static class RegimeAlignmentsEndpoints
     {
         read.MapGet("/regimes/{id:guid}/alignments", List).WithTags("Regimes").WithName("GetRegimeAlignments")
             .Ok<IReadOnlyList<RegimeAlignmentDto>>().Errors(404);
+        read.MapGet("/alignments", OnDate).WithTags("Regimes").WithName("GetAlignmentsOnDate")
+            .Ok<IReadOnlyList<RegimeAlignmentDto>>().Errors(400);
         write.MapPost("/regimes/{id:guid}/alignments", Create).WithTags("Regimes").WithName("CreateRegimeAlignment")
             .RequiresApiKey().Created<RegimeAlignmentDto>().Errors(400, 401, 404, 409);
         write.MapPost("/regimes/{id:guid}/alignments/{alignmentId:guid}/retraction", Retract).WithTags("Regimes").WithName("RetractRegimeAlignment")
@@ -44,6 +46,22 @@ public static class RegimeAlignmentsEndpoints
         if (n != 1)
             throw new ApiError(StatusCodes.Status409Conflict, ErrorCodes.ConflictingOfficialVersion, $"陣營切片 {alignmentId} 已被撤回。");
         return ApiResults.Ok(new RetractionDto(alignmentId, now, reason));
+    }
+
+    /// <summary>
+    /// 指定日期、指定體系所有政權的有效陣營切片（陣營視角用，憲法 §7 Decision 6）。system 省略＝ww2。
+    /// 不論該政權當天有沒有控制區或主權幾何都回傳；沒有切片的政權不在結果內（＝陣營未建置）。
+    /// </summary>
+    public static async Task<IResult> OnDate(DateOnly? date, string? system, WorldLineDbContext db, CancellationToken ct)
+    {
+        if (date is not { } d)
+            throw ApiError.BadRequest(ErrorCodes.ValidationFailed, "date 為必填（YYYY-MM-DD）。", "date");
+        var sys = Mapping.RequireOneOf(system ?? CampSystems.Default, CampSystems.All, "system");
+        var rows = await db.RegimeAlignments.AsNoTracking()
+            .Where(a => a.RetractedAt == null && a.System == sys && a.ValidPeriod.Contains(d))
+            .ToListAsync(ct);
+        var dtos = await ToDtosAsync(db, rows.OrderBy(a => a.ValidPeriod.LowerBound).ThenBy(a => a.RegimeId).ToList(), ct);
+        return ApiResults.Ok<IReadOnlyList<RegimeAlignmentDto>>(dtos);
     }
 
     /// <summary>列出政權的有效陣營切片。system（ww1｜ww2）選填：省略時回傳所有體系。</summary>

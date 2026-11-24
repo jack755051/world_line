@@ -260,4 +260,17 @@ public sealed class RegimeAlignmentTests(PostGisFixture fx)
             validPeriod = new { start = "1917-04-06", end = "1918-11-11" }, citations = new[] { Cite(source) } }), HttpStatusCode.Created)).GetProperty("data");
         Assert.Equal("entente", ww1.GetProperty("side").GetString());
     }
+
+    [Fact] // 陣營視角（Decision 6）：指定日期、體系的全部有效切片
+    public async Task Alignments_on_date_lists_active_slices_of_system()
+    {
+        var (k, regime, source) = await Setup(fx);
+        await ApiTestKit.Expect(await Post(k, regime, Body("axis", "1940-09-27", "1943-09-03", Cite(source))), HttpStatusCode.Created);
+        await ApiTestKit.Expect(await Post(k, regime, SysBody("ww1", "entente", "1915-05-23", "1918-11-11", Cite(source, locator: "p. 9"))), HttpStatusCode.Created);
+        var on = (await ApiTestKit.Expect(await k.R.GetAsync("/api/v1/alignments?date=1942-06-01"), HttpStatusCode.OK)).GetProperty("data");
+        Assert.Contains(on.EnumerateArray(), x => x.GetProperty("regimeId").GetGuid() == regime && x.GetProperty("camp").GetString() == "axis");
+        var ww1 = (await ApiTestKit.Expect(await k.R.GetAsync("/api/v1/alignments?date=1942-06-01&system=ww1"), HttpStatusCode.OK)).GetProperty("data");
+        Assert.DoesNotContain(ww1.EnumerateArray(), x => x.GetProperty("regimeId").GetGuid() == regime);
+        await ApiTestKit.Expect(await k.R.GetAsync("/api/v1/alignments"), HttpStatusCode.BadRequest, "VALIDATION_FAILED");
+    }
 }

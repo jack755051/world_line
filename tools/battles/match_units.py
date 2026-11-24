@@ -47,7 +47,8 @@ def classify(f, units, aliases):
             if any(u["unitKey"] == k for u in units):
                 return k, "matched", f"羅馬數字 {L} 軍，國別依讀圖註記（{nat}）"
             return None, "unmatched", f"羅馬數字 {L} 軍（{nat}）不在 R1 名冊"
-    a = aliases.get(f"{f.get('sideGuess')}|{L}")
+    # 帶 echelon 的別名優先（同號不同層級，如德軍集團軍「18」與第 18 師；同 classify_generic）
+    a = aliases.get(f"{f.get('sideGuess')}|{L}|{ech}") or aliases.get(f"{f.get('sideGuess')}|{L}")
     if a is not None:
         if a.get("unitKey") is None:
             return None, "unmatched", a.get("why", "名冊無此單位")

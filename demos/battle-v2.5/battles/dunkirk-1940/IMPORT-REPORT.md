@@ -8,8 +8,8 @@
 | 指揮官（R7） | 41 | 41 | |
 | 文字位置（R3） | 243 | 242 | 其中 125 筆畫上地圖（該單位當天沒有圖上位置、且關係表示部隊所在）；其餘只顯示在單位卡片 |
 | 非正式位置（只有 C 級出處） | 1 | 0 | 標「非正式」、不入庫、不算上線標準；同日已有正式位置而不上圖 1 筆：uk-bef 1940-05-26 Cassel |
-| 態勢圖 | 15 | 11 | 未通過配準門檻不用：usma-13-4jun；同日多張只取一張的標註 |
-| 圖上標註 | 706 | 483 | **已對到名冊 355 個**；其餘 0 個位置歸成 0 個「圖上標註」 |
+| 態勢圖 | 16 | 12 | 未通過配準門檻不用：usma-13-4jun；同日多張只取一張的標註 |
+| 圖上標註 | 763 | 496 | **已對到名冊 371 個**；其餘 0 個位置歸成 0 個「圖上標註」 |
 | 前線（R4 主期，讀圖） | 27 | 27 | 推估，虛線 |
 | 前線（R4 文字：前段＋主期無圖日） | 7＋1 | 9 | 推估，城鎮連線 |
 | 交戰（R5） | 28 | 18 | 未匯入：cand-hannut（第二輪待補（兩輪搜尋查無，Tai 2026-11-24））；cand-sedan（第二輪待補（兩輪搜尋查無，Tai 2026-11-24））；cand-dinant（第二輪待補（兩輪搜尋查無，Tai 2026-11-24））；cand-gembloux（第二輪待補（兩輪搜尋查無，Tai 2026-11-24））；cand-stonne（第二輪待補（兩輪搜尋查無，Tai 2026-11-24））；cand-montcornet（第二輪待補（兩輪搜尋查無，Tai 2026-11-24））；cand-abbeville（第二輪待補（兩輪搜尋查無，Tai 2026-11-24））；cand-arras（第二輪待補（兩輪搜尋查無，Tai 2026-11-24））；cand-aa（第二輪待補（兩輪搜尋查無，Tai 2026-11-24））；cand-boulogne（第二輪待補（兩輪搜尋查無，Tai 2026-11-24））；cand-abb2（第二輪待補（兩輪搜尋查無，Tai 2026-11-24）） |
@@ -21,8 +21,8 @@
 
 ## 沒對到名冊的圖上標註（待辦）
 
-設計規則 R2：不上圖、不進清單。119 個位置、79 種標號。補上 `unitKey` 後重跑就會掛到名冊單位上。
-盟「THIRD」×4、德「A」×3、德「B」×3、德「C」×3、盟「FOURTH」×3、盟「I」×3、盟「NINTH」×3、德「SECOND」×3、盟「SECOND」×3、盟「SEVENTH」×3、盟「SFF」×3、德「SIXTEENTH」×3、盟「1 DWR」×2、盟「1 E Lan R」×2、盟「1 KSLI」×2、盟「1 Loyals」×2、德「1, 28, 8, 83」×2、德「2」×2、盟「2 Hamps」×2、盟「2/5 Foresters」×2、盟「2/5 Leicesters」×2、盟「5 Border」×2、盟「9 Foresters」×2、盟「III」×2、德「NINTH」×2、盟「SIXTH」×2、德「TWELVE」×2、盟「」×1、德「1 ARMY」×1、盟「1 Coldm Gds」×1、盟「1 Gren Gds」×1、盟「1 KOSB」×1、盟「1 S Lan R」×1、盟「1 Suffolk」×1、盟「1/6 S Staffords」×1、盟「1/6 Surreys」×1、德「12 ARMY」×1、德「16 ARMY」×1、德「2 ARMY」×1、盟「2 Bedfs Herts」×1、盟「2 C?」×1、盟「2 DCLI」×1、盟「2 E Yorks」×1、盟「2 Gren Gds」×1、盟「2 Lincolns」×1、盟「2 RF」×1、盟「2 RUR」×1、盟「21 C.I.DIV」×1、盟「3 Gren Gds」×1、盟「4 E Yorks」×1、盟「4 Green Howards」×1、盟「4 NF」×1、盟「4 R Berks」×1、盟「5 Green Howards」×1、德「6 (Flank-guard)」×1、盟「6 Bw」×1、盟「6 DLI」×1、盟「6 Lincolns」×1、盟「6 Y&L」×1、德「68 DIV」×1、德「7 ARMY」×1、盟「8 DLI」×1、盟「88 A Fd R?」×1、盟「9 DLI」×1、德「?」×1、盟「? Own」×1、盟「ADAMFORCE」×1、德「ARMY GROUP C」×1、盟「Det 2 Foresters」×1、盟「EIGHTH」×1、盟「FIFTH」×1、德「FIRST」×1、盟「IX CORPS」×1、盟「King's Own」×1、德「SEVENTH」×1、盟「SIXTH RES.」×1、盟「TENTH」×1、德「TWELFTH」×1、盟「V」×1
+設計規則 R2：不上圖、不進清單。142 個位置、100 種標號。補上 `unitKey` 後重跑就會掛到名冊單位上。
+德「?」×6、盟「THIRD」×4、德「2」×3、德「C」×3、盟「FOURTH」×3、盟「I」×3、盟「NINTH」×3、德「SECOND」×3、盟「SECOND」×3、盟「SEVENTH」×3、盟「SFF」×3、德「SIXTEENTH」×3、盟「1 DWR」×2、盟「1 E Lan R」×2、盟「1 KSLI」×2、盟「1 Loyals」×2、德「1, 28, 8, 83」×2、盟「2 Hamps」×2、盟「2/5 Foresters」×2、盟「2/5 Leicesters」×2、盟「5 Border」×2、盟「9 Foresters」×2、盟「III」×2、德「NINTH」×2、盟「SIXTH」×2、德「TWELVE」×2、盟「」×1、德「1 ARMY」×1、盟「1 Coldm Gds」×1、盟「1 Gren Gds」×1、盟「1 KOSB」×1、盟「1 S Lan R」×1、盟「1 Suffolk」×1、盟「1/6 S Staffords」×1、盟「1/6 Surreys」×1、德「12」×1、德「12 ARMY」×1、德「16 ARMY」×1、德「2 ARMY」×1、盟「2 Bedfs Herts」×1、盟「2 C?」×1、盟「2 DCLI」×1、盟「2 E Yorks」×1、盟「2 Gren Gds」×1、盟「2 Lincolns」×1、盟「2 RF」×1、盟「2 RUR」×1、盟「21 C.I.DIV」×1、盟「3 Gren Gds」×1、盟「4 E Yorks」×1、盟「4 Green Howards」×1、盟「4 NF」×1、盟「4 R Berks」×1、盟「5 Green Howards」×1、德「6 (Flank-guard)」×1、盟「6 Bw」×1、盟「6 DLI」×1、盟「6 Lincolns」×1、盟「6 Y&L」×1、德「68 DIV」×1、德「7 ARMY」×1、盟「8 DLI」×1、盟「88 A Fd R?」×1、盟「9 DLI」×1、盟「? Own」×1、盟「ADAMFORCE」×1、德「ARMY GROUP C」×1、盟「Det 2 Foresters」×1、盟「EIGHTH」×1、盟「FIFTH」×1、德「FIRST」×1、盟「FRENCH FIRST ARMY」×1、盟「FRENCH SECOND ARMY」×1、盟「FRENCH SEVENTH ARMY」×1、盟「FRENCH SIXTH ARMY」×1、德「I」×1、盟「I & II」×1、德「II」×1、德「III」×1、德「IV」×1、盟「IX CORPS」×1、盟「King's Own」×1、德「SEVENTH」×1、盟「SIXTH RES.」×1、盟「TENTH」×1、德「TWELFTH」×1、德「V」×1、盟「V」×1、德「VI」×1、德「VII」×1、德「VIII」×1、德「XI」×1、德「XIII」×1、德「XVII」×1、德「XVIII」×1、德「XXVII」×1、德「XXX?VIII」×1、德「XXXX」×1、德「XXXX?III」×1、德「XXXXII」×1
 
 ## 示意圖形
 

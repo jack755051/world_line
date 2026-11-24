@@ -7,7 +7,7 @@
   "schema_version": 2,
   "generated_by": "tools/import_battle_data.py",
   "from": "data/seed/battles/dunkirk_1940/",
-  "note": "資料全部來自主線的考證檔（data/seed/battles/dunkirk_1940/），展示頁只搬運、不補。名冊 64 個單位中 62 個只有一個來源。地圖上的部隊符號是態勢圖上的標註，還沒有對到名冊。不含傷亡數字。",
+  "note": "資料全部來自主線的考證檔（data/seed/battles/dunkirk_1940/），展示頁只搬運、不補。名冊 65 個單位中 63 個只有一個來源。地圖上的部隊符號是態勢圖上的標註，還沒有對到名冊。不含傷亡數字。",
   "date_start": "1940-05-10",
   "date_end": "1940-06-04",
   "cameras": {
@@ -7537,6 +7537,42 @@
      ]
     }
    ]
+  },
+  {
+   "id": "uk-23-div",
+   "side": "allied",
+   "name_zh": "第 23 步兵師",
+   "name_orig": "23rd Division",
+   "echelon": "division",
+   "echelon_src": "division",
+   "branch": "infantry",
+   "parent_id": "uk-ii-corps",
+   "label": "23",
+   "display": "both",
+   "domain": "ground",
+   "roster": true,
+   "status": "sourced",
+   "period": {
+    "start": null,
+    "end": null,
+    "startPrecision": null,
+    "endPrecision": null,
+    "startBasis": "empty-no-source",
+    "endBasis": "empty-no-source"
+   },
+   "period_note": "起訖沒有出處，留空。引文只證明主期內在 II 軍之下、已失去戰力。",
+   "note": "2026-11-24 擴大名冊：Ellis 態勢圖 5/26–5/30 標「23」「23 DIV」（盟方）。名稱照 Ellis 正文寫法。",
+   "refs": [
+    {
+     "src": "ellis-war-in-france-flanders",
+     "quote": "In II Corps the 5th and 23rd Divisions were no longer capable",
+     "loc": "Ch. XV (HyperWar UK-NWE-Flanders-15.html)",
+     "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-15.html",
+     "grade": "A",
+     "checked": false
+    }
+   ],
+   "text_positions": []
   }
  ],
  "positions": [
@@ -8100,6 +8136,19 @@
    "map_date": "1940-05-26"
   },
   {
+   "unit_id": "uk-23-div",
+   "date": "1940-05-26",
+   "lng": 2.7849,
+   "lat": 50.6975,
+   "state": "move",
+   "status": "map",
+   "precision_m": 2800,
+   "place_zh": null,
+   "source": "map:ellis-sm-26may",
+   "map_label": "23",
+   "map_date": "1940-05-26"
+  },
+  {
    "unit_id": "uk-50-div",
    "date": "1940-05-26",
    "lng": 2.9657,
@@ -8630,6 +8679,19 @@
    "place_zh": null,
    "source": "map:ellis-sm-27may",
    "map_label": "2 DLM",
+   "map_date": "1940-05-27"
+  },
+  {
+   "unit_id": "uk-23-div",
+   "date": "1940-05-27",
+   "lng": 2.7301,
+   "lat": 50.8768,
+   "state": "move",
+   "status": "map",
+   "precision_m": 3100,
+   "place_zh": null,
+   "source": "map:ellis-sm-27may",
+   "map_label": "23",
    "map_date": "1940-05-27"
   },
   {
@@ -9218,6 +9280,19 @@
    "map_date": "1940-05-28"
   },
   {
+   "unit_id": "uk-23-div",
+   "date": "1940-05-28",
+   "lng": 2.7412,
+   "lat": 50.877,
+   "state": "move",
+   "status": "map",
+   "precision_m": 2900,
+   "place_zh": null,
+   "source": "map:ellis-sm-28may",
+   "map_label": "23",
+   "map_date": "1940-05-28"
+  },
+  {
    "unit_id": "uk-50-div",
    "date": "1940-05-28",
    "lng": 2.8687,
@@ -9790,6 +9865,19 @@
    "map_date": "1940-05-29"
   },
   {
+   "unit_id": "uk-23-div",
+   "date": "1940-05-29",
+   "lng": 2.6025,
+   "lat": 50.9608,
+   "state": "move",
+   "status": "map",
+   "precision_m": 2900,
+   "place_zh": null,
+   "source": "map:ellis-sm-29may",
+   "map_label": "23",
+   "map_date": "1940-05-29"
+  },
+  {
    "unit_id": "uk-42-div",
    "date": "1940-05-29",
    "lng": 2.6001,
@@ -10021,6 +10109,19 @@
    "place_zh": null,
    "source": "map:ellis-sm-30may",
    "map_label": "5 DIV",
+   "map_date": "1940-05-30"
+  },
+  {
+   "unit_id": "uk-23-div",
+   "date": "1940-05-30",
+   "lng": 2.6017,
+   "lat": 51.0543,
+   "state": "move",
+   "status": "map",
+   "precision_m": 3300,
+   "place_zh": null,
+   "source": "map:ellis-sm-30may",
+   "map_label": "23 DIV",
    "map_date": "1940-05-30"
   },
   {
@@ -12238,6 +12339,76 @@
    "region": true
   },
   {
+   "unit_id": "de-hgr-b",
+   "date": "1940-05-10",
+   "lng": 7.1477,
+   "lat": 51.4475,
+   "state": "move",
+   "status": "map",
+   "precision_m": 21700,
+   "place_zh": null,
+   "source": "map:ellis-xvii-10may",
+   "map_label": "ARMY GROUP B",
+   "map_date": "1940-05-10",
+   "coarse": true
+  },
+  {
+   "unit_id": "de-hgr-a",
+   "date": "1940-05-10",
+   "lng": 7.747,
+   "lat": 50.7456,
+   "state": "move",
+   "status": "map",
+   "precision_m": 21700,
+   "place_zh": null,
+   "source": "map:ellis-xvii-10may",
+   "map_label": "ARMY GROUP A",
+   "map_date": "1940-05-10",
+   "coarse": true
+  },
+  {
+   "unit_id": "de-18-armee",
+   "date": "1940-05-10",
+   "lng": 7.012,
+   "lat": 51.7521,
+   "state": "move",
+   "status": "map",
+   "precision_m": 21700,
+   "place_zh": null,
+   "source": "map:ellis-xvii-10may",
+   "map_label": "18 ARMY",
+   "map_date": "1940-05-10",
+   "coarse": true
+  },
+  {
+   "unit_id": "de-6-armee",
+   "date": "1940-05-10",
+   "lng": 6.5997,
+   "lat": 51.1277,
+   "state": "move",
+   "status": "map",
+   "precision_m": 21700,
+   "place_zh": null,
+   "source": "map:ellis-xvii-10may",
+   "map_label": "6 ARMY",
+   "map_date": "1940-05-10",
+   "coarse": true
+  },
+  {
+   "unit_id": "de-4-armee",
+   "date": "1940-05-10",
+   "lng": 6.6171,
+   "lat": 50.5531,
+   "state": "move",
+   "status": "map",
+   "precision_m": 21700,
+   "place_zh": null,
+   "source": "map:ellis-xvii-10may",
+   "map_label": "4 ARMY",
+   "map_date": "1940-05-10",
+   "coarse": true
+  },
+  {
    "unit_id": "de-9-pzdiv",
    "date": "1940-05-10",
    "lng": 6.497,
@@ -12374,48 +12545,6 @@
    "place_zh": null,
    "source": "map:ellis-xvii-10may",
    "map_label": "8",
-   "map_date": "1940-05-10",
-   "coarse": true
-  },
-  {
-   "unit_id": "de-18-armee",
-   "date": "1940-05-10",
-   "lng": 7.7814,
-   "lat": 52.4698,
-   "state": "move",
-   "status": "map",
-   "precision_m": 25400,
-   "place_zh": null,
-   "source": "map:usma-10-10may",
-   "map_label": "EIGHTEENTH",
-   "map_date": "1940-05-10",
-   "coarse": true
-  },
-  {
-   "unit_id": "de-6-armee",
-   "date": "1940-05-10",
-   "lng": 6.4639,
-   "lat": 51.0694,
-   "state": "move",
-   "status": "map",
-   "precision_m": 25400,
-   "place_zh": null,
-   "source": "map:usma-10-10may",
-   "map_label": "SIXTH",
-   "map_date": "1940-05-10",
-   "coarse": true
-  },
-  {
-   "unit_id": "de-4-armee",
-   "date": "1940-05-10",
-   "lng": 7.0119,
-   "lat": 50.8419,
-   "state": "move",
-   "status": "map",
-   "precision_m": 25400,
-   "place_zh": null,
-   "source": "map:usma-10-10may",
-   "map_label": "FOURTH",
    "map_date": "1940-05-10",
    "coarse": true
   },
@@ -12668,6 +12797,20 @@
    "place_zh": null,
    "source": "map:usma-12-21may",
    "map_label": "HOTH",
+   "map_date": "1940-05-21",
+   "coarse": true
+  },
+  {
+   "unit_id": "fr-xvi-ca",
+   "date": "1940-05-21",
+   "lng": 3.4735,
+   "lat": 51.3938,
+   "state": "move",
+   "status": "map",
+   "precision_m": 19100,
+   "place_zh": null,
+   "source": "map:usma-12-21may",
+   "map_label": "FR. XVI",
    "map_date": "1940-05-21",
    "coarse": true
   },

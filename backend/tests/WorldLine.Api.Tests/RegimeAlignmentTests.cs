@@ -22,6 +22,9 @@ public sealed class RegimeAlignmentTests(PostGisFixture fx)
     private static object SysBody(string system, string camp, string? start, string? end, params object[] citations) =>
         new { system, camp, validPeriod = new { start, end }, citations };
 
+    private static object SideBody(string camp, string? side, string? start, string? end, params object[] citations) =>
+        new { camp, side, validPeriod = new { start, end }, citations };
+
     private static Task<HttpResponseMessage> Post(ApiTestKit k, Guid regime, object body) =>
         k.W.PostAsJsonAsync($"/api/v1/regimes/{regime}/alignments", body);
 
@@ -108,7 +111,7 @@ public sealed class RegimeAlignmentTests(PostGisFixture fx)
     {
         var (k, regime, source) = await Setup(fx);
         await ApiTestKit.Expect(await Post(k, regime, Body("axis", "1940-09-27", "1943-09-08", Cite(source))), HttpStatusCode.Created);
-        await ApiTestKit.Expect(await Post(k, regime, Body("co_belligerent", "1943-10-13", null, Cite(source, locator: "p. 2"))), HttpStatusCode.Created);
+        await ApiTestKit.Expect(await Post(k, regime, SideBody("co_belligerent", "allies", "1943-10-13", null, Cite(source, locator: "p. 2"))), HttpStatusCode.Created);
         await ApiTestKit.Expect(await Post(k, regime, Body("allies", "1943-09-07", "1943-10-13", Cite(source, locator: "p. 3"))),
             HttpStatusCode.Conflict, "CONFLICTING_OFFICIAL_VERSION");
         await ApiTestKit.Expect(await Post(k, regime, Body("neutral", "1943-09-08", "1943-10-13", Cite(source, locator: "p. 4"))), HttpStatusCode.Created);
@@ -241,5 +244,20 @@ public sealed class RegimeAlignmentTests(PostGisFixture fx)
         await Exec($"INSERT INTO regime_alignments (regime_id, camp, valid_period) VALUES ('{regime}', 'allies', daterange('1943-01-01','1944-01-01'))");
         ex = await Assert.ThrowsAsync<PostgresException>(() => Exec($"UPDATE regime_alignments SET retraction_reason = 'x' WHERE id = '{id}'"));
         Assert.Equal(PostgresErrorCodes.RestrictViolation, ex.SqlState);
+    }
+
+    [Fact] // 憲法 §6（Tai 2026-11-24）：共同交戰必填站哪一邊，值須是該體系兩大陣營之一；其他陣營不可填
+    public async Task Co_belligerent_requires_side_of_its_system()
+    {
+        var (k, regime, source) = await Setup(fx);
+        await ApiTestKit.Expect(await Post(k, regime, Body("co_belligerent", "1941-12-21", null, Cite(source))), HttpStatusCode.BadRequest, "VALIDATION_FAILED");
+        await ApiTestKit.Expect(await Post(k, regime, SideBody("co_belligerent", "entente", "1941-12-21", null, Cite(source))), HttpStatusCode.BadRequest, "VALIDATION_FAILED");
+        await ApiTestKit.Expect(await Post(k, regime, SideBody("axis", "axis", "1941-12-21", null, Cite(source))), HttpStatusCode.BadRequest, "VALIDATION_FAILED");
+        var data = (await ApiTestKit.Expect(await Post(k, regime, SideBody("co_belligerent", "axis", "1941-12-21", null, Cite(source))), HttpStatusCode.Created))
+            .GetProperty("data");
+        Assert.Equal("axis", data.GetProperty("side").GetString());
+        var ww1 = (await ApiTestKit.Expect(await Post(k, regime, new { system = "ww1", camp = "co_belligerent", side = "entente",
+            validPeriod = new { start = "1917-04-06", end = "1918-11-11" }, citations = new[] { Cite(source) } }), HttpStatusCode.Created)).GetProperty("data");
+        Assert.Equal("entente", ww1.GetProperty("side").GetString());
     }
 }

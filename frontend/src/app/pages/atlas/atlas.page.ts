@@ -765,6 +765,7 @@ export class AtlasPage {
     const tones = this.campTones();
     return factionCards({
       campOf: (id) => tones.campFor(id),
+      colorOf: (id) => tones.toneFor(id),
       joinedOn: (id) => joined.get(id) || null,
       capitals: this.data.capitals()?.features ?? [],
       leaders: this.data.leaders()?.features ?? [],

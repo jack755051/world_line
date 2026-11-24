@@ -8,6 +8,7 @@ function inputs(over: Partial<FactionInputs> = {}): FactionInputs {
   return {
     campOf: (id) => camps[id] ?? null,
     joinedOn: (id) => joined[id] ?? null,
+    colorOf: (id) => `#${id}`,
     capitals: [
       { regimeId: 'uk', location: pt(-0.12, 51.5) },
       { regimeId: 'de', location: pt(13.4, 52.5) },

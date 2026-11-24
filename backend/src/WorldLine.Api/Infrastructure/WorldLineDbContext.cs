@@ -251,6 +251,9 @@ public sealed class WorldLineDbContext(DbContextOptions<WorldLineDbContext> opti
                 // 陣營必須屬於該體系（一戰不可為 axis、二戰不可為 entente…）
                 t.HasCheckConstraint("ck_regime_alignments_camp", string.Join(" OR ",
                     CampSystems.All.Select(sys => $"(system = '{sys}' AND {InList("camp", CampSystems.CampsOf[sys])})")));
+                // 共同交戰必填站哪一邊（該體系兩大陣營之一）；其他陣營不填
+                t.HasCheckConstraint("ck_regime_alignments_side", "(camp <> 'co_belligerent' AND side IS NULL) OR " + string.Join(" OR ",
+                    CampSystems.All.Select(sys => $"(camp = 'co_belligerent' AND system = '{sys}' AND {InList("side", CampSystems.SidesOf[sys])})")));
                 // 起點＝條約簽署／參戰日，必須有界；迄日未知可無界（同 regime_relations）
                 t.HasCheckConstraint("ck_regime_alignments_start_bounded", "NOT lower_inf(valid_period) AND NOT isempty(valid_period)");
                 t.HasCheckConstraint("ck_regime_alignments_note_object", "note IS NULL OR jsonb_typeof(note) = 'object'");
@@ -259,6 +262,7 @@ public sealed class WorldLineDbContext(DbContextOptions<WorldLineDbContext> opti
             e.Property(x => x.Id).HasDefaultValueSql("gen_random_uuid()");
             e.Property(x => x.System).HasMaxLength(8).HasDefaultValue(CampSystems.Default);
             e.Property(x => x.Camp).HasMaxLength(16);
+            e.Property(x => x.Side).HasMaxLength(16);
             e.Property(x => x.ValidPeriod).HasColumnType("daterange");
             e.Property(x => x.Note).HasColumnType("jsonb");
             e.Property(x => x.Version).HasDefaultValue(0);

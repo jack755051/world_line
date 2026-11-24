@@ -1540,6 +1540,7 @@ export interface components {
                 [key: string]: string;
             };
             system?: null | string;
+            side?: null | string;
         };
         CreateRegimeRelationRequest: {
             /** Format: uuid */
@@ -1932,6 +1933,7 @@ export interface components {
                 [key: string]: string;
             };
             citations: components["schemas"]["CitationDto"][];
+            side?: null | string;
         };
         RegimeDto: {
             /** Format: uuid */

@@ -19,7 +19,7 @@ import type { Popup } from 'maplibre-gl';
 import type { GeoJSONSource, GeoJSONSourceDiff, Map as MlMap, MapLayerMouseEvent, StyleSpecification, LayerSpecification } from 'maplibre-gl';
 import { captureMapCanvas } from './scan-snapshot';
 import { gapDotsImage, hatchImage, patternIds } from './hatch';
-import { CAMP_FILL, DISPUTE_COLOR, DISPUTE_IMAGE_ID, GAP_IMAGE_ID, GAP_STYLE, MAP_COLORS, type ControlLabel, type DecoratedProps, type GapProps } from './map-style';
+import { DISPUTE_COLOR, DISPUTE_IMAGE_ID, GAP_IMAGE_ID, GAP_STYLE, MAP_COLORS, type ControlLabel, type DecoratedProps, type GapProps } from './map-style';
 import type { FactionCard } from './faction-view';
 import { AtlasState, type Axis } from '../../core/atlas-state';
 import { AXIS_TRANSITION_MS } from '../../core/motion';
@@ -1184,7 +1184,7 @@ export class AtlasMap {
       el.className = 'wl-faction-card';
       el.dataset['testid'] = 'faction-card';
       el.dataset['regimeId'] = c.regimeId;
-      el.style.setProperty('--wl-faction-color', CAMP_FILL[c.camp]);
+      el.style.setProperty('--wl-faction-color', c.color);
       const head = document.createElement('span');
       head.className = 'wl-faction-card__regime';
       head.textContent = c.regimeName;

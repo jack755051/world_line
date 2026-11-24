@@ -184,6 +184,8 @@ public sealed class RegimeAlignment
     /// <summary>陣營體系（ww1｜ww2）；同一政權同一體系的有效切片不可重疊，不同體系互不影響。</summary>
     public string System { get; set; } = CampSystems.Default;
     public string Camp { get; set; } = "";
+    /// <summary>共同交戰／合作站哪一邊（camp = co_belligerent 時必填，見 <see cref="CampSystems.SidesOf"/>；其他陣營為 null）。</summary>
+    public string? Side { get; set; }
     public NpgsqlRange<DateOnly> ValidPeriod { get; set; }
     public Guid? BasisEventId { get; set; }
     public string? Note { get; set; }

@@ -106,6 +106,16 @@ public static class CampSystems
         [Ww1] = [Camps.Entente, Camps.Central, Camps.CoBelligerent, Camps.Neutral],
         [Ww2] = [Camps.Axis, Camps.Allies, Camps.CoBelligerent, Camps.Neutral],
     };
+
+    /// <summary>
+    /// 「共同交戰／合作」站哪一邊（憲法 §6「陣營」，Tai 2026-11-24）：只有 co_belligerent 要填，值是該體系兩大陣營之一；
+    /// 其他陣營不填。地圖用那一邊顏色的淺色。
+    /// </summary>
+    public static readonly IReadOnlyDictionary<string, string[]> SidesOf = new Dictionary<string, string[]>
+    {
+        [Ww1] = [Camps.Entente, Camps.Central],
+        [Ww2] = [Camps.Axis, Camps.Allies],
+    };
 }
 
 /// <summary>事件參與角色（PRD §6.3 event_participants；TODO：清單待拍板）。</summary>

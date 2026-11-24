@@ -105,9 +105,9 @@ axis = [
      {"sourceId": "{{SRC_DGFP_D11_HMSO}}", "role": "primary", "locator": "pp. 208–209，Editors' Note（Doc. No. 122 之後）",
       "evidenceNote": f"編者註：「{q('dgfp11', 'signed by Hungary on November 20, 1940, by Rumania on November 23')}」（同句年份 1940）。"},
      end_cite('p. 901（Armistice with Romania）', 'Entered into force September 12, 1944',
-              '莫斯科簽署的停戰協定；第 1 條另記羅馬尼亞自 1944-08-24 凌晨 4 時起停止對蘇作戰、退出對聯合國家的戰爭（掃描 OCR 誤作 1914）。本切片迄日暫取協定生效日，待 Tai 拍板。')],
-   "加入議定書簽署日 1940-11-23 起；迄日暫取停戰協定生效日 1944-09-12（協定第 1 條記 1944-08-24 起退出，兩者擇一待拍板）。",
-   "From the protocol of accession (1940-11-23) to the armistice's entry into force (1944-09-12); Art. 1 dates withdrawal from 1944-08-24 — choice pending decision."),
+              '莫斯科簽署的停戰協定；第 1 條另記羅馬尼亞自 1944-08-24 凌晨 4 時起停止對蘇作戰、退出對聯合國家的戰爭（掃描 OCR 誤作 1914）。依 Tai 2026-11-24 拍板，迄日取協定生效日。')],
+   "加入議定書簽署日 1940-11-23 起；迄日取停戰協定生效日 1944-09-12（Tai 2026-11-24 拍板：停戰一律取協定簽署或生效日；協定第 1 條另記 1944-08-24 起退出，只作補充）。",
+   "From the protocol of accession (1940-11-23) to the armistice's entry into force (1944-09-12); per Tai's 2026-11-24 decision armistices use the signing/entry-into-force date; Art. 1's 1944-08-24 is supplementary."),
   ('slovak-state-1939', 'slovakia', '1940-11-24', None, [
      {"sourceId": "{{SRC_DGFP_D11_HMSO}}", "role": "primary", "locator": "pp. 208–209，Editors' Note（Doc. No. 122 之後）",
       "evidenceNote": f"編者註：「{q('dgfp11', 'by Rumania on November 23, and by Slovakia on November 24')}」（同句年份 1940）。"}],
@@ -117,10 +117,24 @@ axis = [
      {"sourceId": "{{SRC_DGFP_D12_GPO}}", "role": "primary", "locator": "Doc. No. 114, p. 203, footnote 1",
       "evidenceNote": f"「{q('dgfp12a', 'For the text of the protocol of accession, signed at Vienna on Mar. 1, 1941')}」；本文為里賓特洛甫同日致保加利亞首相照會，提及保加利亞加入三國同盟條約。"},
      end_cite('p. 909（Armistice with Bulgaria）', 'Entered into force October 28, 1944',
-              '莫斯科簽署的停戰協定；第 1(a) 條另記保加利亞 9 月 6 日與德國斷交、9 月 9 日停止對蘇敵對行動。本切片迄日暫取協定生效日，待 Tai 拍板。')],
-   "加入議定書簽署日 1941-03-01 起；迄日暫取停戰協定生效日 1944-10-28（協定第 1(a) 條另記 9-06 斷交、9-09 停火，擇一待拍板）。",
-   "From the protocol of accession (1941-03-01) to the armistice's entry into force (1944-10-28); Art. 1(a) also cites Sept 6 / Sept 9 — choice pending decision."),
+              '莫斯科簽署的停戰協定；第 1(a) 條另記保加利亞 9 月 6 日與德國斷交、9 月 9 日停止對蘇敵對行動。依 Tai 2026-11-24 拍板，迄日取協定生效日。')],
+   "加入議定書簽署日 1941-03-01 起；迄日取停戰協定生效日 1944-10-28（Tai 2026-11-24 拍板；協定第 1(a) 條另記 9-06 斷交、9-09 停火，只作補充）。",
+   "From the protocol of accession (1941-03-01) to the armistice's entry into force (1944-10-28); per Tai's 2026-11-24 decision; Art. 1(a)'s Sept 6 / Sept 9 are supplementary."),
 ]
+# Italy, Pact of Steel (Tai 2026-11-24: same as Germany's AL_DE_AXIS_1939_GPO; same treaty, same citations)
+emit('02-axis-0-kingdom-of-italy-pact-of-steel.json', {
+  "_placeholder": "AL2_ITALY_AXIS_1939", "_post": "/api/v1/regimes/{{REGIME_KINGDOM_OF_ITALY}}/alignments",
+  "body": {"system": "ww2", "camp": "axis", "validPeriod": {"start": "1939-05-22", "end": "1940-09-27"},
+           "citations": [
+             {"sourceId": "{{SRC_DGFP_D6_GPO}}", "role": "primary",
+              "locator": "Doc. No. 426（德義《友好同盟條約》本文，Art. VII）；英國 HMSO 版 pp. 561–563，美國版頁碼未逐頁比對",
+              "evidenceNote": "條約本文：德國與義大利締結軍事同盟（Art. III），第 VII 條「簽署即生效」，文末署 Berlin, May 22, 1939，由 Ribbentrop 與 Ciano 簽署。義大利是締約方。（與 AL_DE_AXIS_1939_GPO 同一出處、同一 locator）"},
+             {"sourceId": "{{SRC_NCA_V}}", "role": "date_check",
+              "locator": "Vol. V, Doc. 2818-PS, p. 453（秘密附加議定書）",
+              "evidenceNote": "同約的秘密附加議定書，署 Berlin 22 May 1939，內文提到「the policy of the Axis」，與條約簽署日一致。"}],
+           "note": {"zh-Hant": "Tai 2026-11-24 拍板：比照德國（Tai 2026-10-30），以 1939-05-22 德義《鋼鐵條約》作為義大利在三國同盟條約之前屬軸心的依據。區間為半開 [1939-05-22, 1940-09-27)，與 AL2_ITALY_AXIS 相接、不重疊。",
+                    "en": "Decided by Tai 2026-11-24: as for Germany (2026-10-30), the Pact of Steel (signed 1939-05-22) is the basis for Italy's Axis membership before the Tripartite Pact. Half-open [1939-05-22, 1940-09-27); adjoins AL2_ITALY_AXIS without overlap."}}})
+
 n = 0
 for slug, short, start, end, cites, zh, en in axis:
     n += 1
@@ -203,17 +217,17 @@ for i, (slug, short, start, quote) in enumerate(later, 1):
       "body": {"system": "ww2", "camp": "allies", "validPeriod": {"start": start, "end": None},
                "citations": [{"sourceId": "{{SRC_BEVANS_V3}}", "role": "primary", "locator": "p. 698，Declaration by United Nations 文末方括號附註",
                               "evidenceNote": f"「{q('bevans_note', 'The declaration was subsequently signed for')}」…「{q('bevans_note', quote)}」。起日取宣言簽署日。"}],
-               "note": {"zh-Hant": f"Tai 2026-10-31 拍板原則：陣營只依最嚴謹的正式文件（聯合國家宣言）判定；本政權於 {start} 簽署宣言（Bevans 記的是簽署日，不是先前遞交加入照會的日期，兩者差異待拍板）。宣戰日只作補充。迄日未定。",
-                        "en": f"Per Tai's 2026-10-31 rule: Declaration by United Nations; signed for this regime on {start} (Bevans gives the signing date, not the earlier date of any note of adherence — pending decision). Declarations of war are supplementary. End left open."}}})
+               "note": {"zh-Hant": f"Tai 2026-10-31 拍板原則：陣營只依最嚴謹的正式文件（聯合國家宣言）判定；本政權於 {start} 簽署宣言（Tai 2026-11-24 拍板：後續加入國取在宣言上簽署的日期，不取先前遞交加入照會的日期）。宣戰日只作補充。迄日未定。",
+                        "en": f"Per Tai's 2026-10-31 rule: Declaration by United Nations; signed for this regime on {start} (per Tai's 2026-11-24 decision: the date of signing the Declaration, not any earlier note of adherence). Declarations of war are supplementary. End left open."}}})
 
 # ───────── co-belligerent ─────────
 emit('05-cobelligerent-1-kingdom-of-thailand.json', {
   "_placeholder": "AL2_THAILAND_COBELL", "_post": "/api/v1/regimes/{{REGIME_KINGDOM_OF_THAILAND}}/alignments",
-  "body": {"system": "ww2", "camp": "co_belligerent", "validPeriod": {"start": "1941-12-21", "end": None},
+  "body": {"system": "ww2", "camp": "co_belligerent", "side": "axis", "validPeriod": {"start": "1941-12-21", "end": None},
            "citations": [{"sourceId": "{{SRC_FRUS_1942_I}}", "role": "primary", "locator": "Doc. 803, p. 913, footnote 3（國務院致英國大使館備忘錄，1942-01-19）",
                           "evidenceNote": f"本文：「{q('frus42d803', 'the conclusion of a Treaty of Alliance between the Thai Government and Japan')}」；註 3：「{q('frus42d803', 'Signed at Bangkok, December 21, 1941.')}」"}],
-           "note": {"zh-Hant": "憲法 §6 明列泰國為「共同交戰／合作」。泰國未加入三國同盟條約；起日取泰日同盟條約簽署日 1941-12-21（正式合作文件）。1942-01-25 對英美宣戰只作補充。迄日未定，不推測。",
-                    "en": "Constitution §6 lists Thailand as co-belligerent. Not a Tripartite Pact party; start = Thai–Japanese Treaty of Alliance signed 1941-12-21. The 1942-01-25 declaration of war is supplementary. End left open."}}})
+           "note": {"zh-Hant": "憲法 §6 明列泰國為「共同交戰／合作」。泰國未加入三國同盟條約；起日取泰日同盟條約簽署日 1941-12-21（正式合作文件，Tai 2026-11-24 拍板）；站軸心一方（side = axis）。1942-01-25 對英美宣戰只作補充。迄日未定，不推測。",
+                    "en": "Constitution §6 lists Thailand as co-belligerent. Not a Tripartite Pact party; start = Thai–Japanese Treaty of Alliance signed 1941-12-21 (decided by Tai 2026-11-24); on the Axis side (side = axis). The 1942-01-25 declaration of war is supplementary. End left open."}}})
 
 # sanity: no duplicate placeholders, no in-batch overlap per regime
 phs = [json.load(open(os.path.join(REQ, f)))['_placeholder'] for f in files]

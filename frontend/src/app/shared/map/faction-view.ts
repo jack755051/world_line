@@ -16,6 +16,8 @@ export interface FactionCard {
   regimeId: string;
   regimeName: string;
   camp: Camp;
+  /** 卡片邊色：陣營代表色；共同交戰為所站那一邊的淺色。 */
+  color: string;
   lngLat: [number, number];
   joinedOn: string | null;
   leaders: FactionLeader[];
@@ -24,6 +26,8 @@ export interface FactionCard {
 export interface FactionInputs {
   /** regimeId → 陣營（只含 API 有陣營切片者）。 */
   campOf: (regimeId: string) => Camp | null;
+  /** regimeId → 陣營填色（與地圖同一套）。 */
+  colorOf: (regimeId: string) => string;
   /** regimeId → 陣營切片起日（加入日）。 */
   joinedOn: (regimeId: string) => string | null;
   capitals: readonly { regimeId: string; location: { type: string; coordinates: unknown } }[];
@@ -59,6 +63,7 @@ export function factionCards(i: FactionInputs): FactionCard[] {
       regimeId: c.regimeId,
       regimeName: i.regimeName(c.regimeId),
       camp,
+      color: i.colorOf(c.regimeId),
       lngLat: [coords[0], coords[1]],
       joinedOn: i.joinedOn(c.regimeId),
       leaders,

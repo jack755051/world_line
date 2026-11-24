@@ -67,6 +67,12 @@ public static class RegimeAlignmentsEndpoints
         // 省略 system＝ww2（向下相容）；camp 必須屬於該體系
         var system = Mapping.RequireOneOf(req.System ?? CampSystems.Default, CampSystems.All, "system");
         var camp = Mapping.RequireOneOf(req.Camp, CampSystems.CampsOf[system], "camp");
+        // 共同交戰必填站哪一邊；其他陣營不可填（憲法 §6，Tai 2026-11-24）
+        string? side = null;
+        if (camp == Camps.CoBelligerent)
+            side = Mapping.RequireOneOf(req.Side, CampSystems.SidesOf[system], "side");
+        else if (req.Side is not null)
+            throw ApiError.BadRequest(ErrorCodes.ValidationFailed, "只有 camp = co_belligerent 時才填 side。", "side");
         if (req.ValidPeriod?.Start is null)
             throw ApiError.BadRequest(ErrorCodes.PeriodRequired, "validPeriod.start 為必填（正式加入日：條約簽署、宣戰或參戰日）；迄日未知可留空。", "validPeriod");
         var period = Mapping.Optional(req.ValidPeriod, "validPeriod")!.Value;
@@ -115,6 +121,7 @@ public static class RegimeAlignmentsEndpoints
             RegimeId = id,
             System = system,
             Camp = camp,
+            Side = side,
             ValidPeriod = period,
             BasisEventId = req.BasisEventId,
             Note = Mapping.OptionalLocalized(req.Note, "note"),
@@ -152,6 +159,6 @@ public static class RegimeAlignmentsEndpoints
             .ToLookup(x => x.RegimeAlignmentId, x => x.Dto);
         return rows.Select(a => new RegimeAlignmentDto(
             a.Id, a.RegimeId, a.System, a.Camp, Mapping.ToDto((NpgsqlRange<DateOnly>?)a.ValidPeriod)!, a.BasisEventId,
-            Mapping.ReadLocalizedOrNull(a.Note), cites[a.Id].ToList())).ToList();
+            Mapping.ReadLocalizedOrNull(a.Note), cites[a.Id].ToList(), a.Side)).ToList();
     }
 }

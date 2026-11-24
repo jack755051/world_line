@@ -1,0 +1,30 @@
+{
+  "_placeholder": "AL2_ITALY_AXIS_1939",
+  "_post": "/api/v1/regimes/{{REGIME_KINGDOM_OF_ITALY}}/alignments",
+  "body": {
+    "system": "ww2",
+    "camp": "axis",
+    "validPeriod": {
+      "start": "1939-05-22",
+      "end": "1940-09-27"
+    },
+    "citations": [
+      {
+        "sourceId": "{{SRC_DGFP_D6_GPO}}",
+        "role": "primary",
+        "locator": "Doc. No. 426（德義《友好同盟條約》本文，Art. VII）；英國 HMSO 版 pp. 561–563，美國版頁碼未逐頁比對",
+        "evidenceNote": "條約本文：德國與義大利締結軍事同盟（Art. III），第 VII 條「簽署即生效」，文末署 Berlin, May 22, 1939，由 Ribbentrop 與 Ciano 簽署。義大利是締約方。（與 AL_DE_AXIS_1939_GPO 同一出處、同一 locator）"
+      },
+      {
+        "sourceId": "{{SRC_NCA_V}}",
+        "role": "date_check",
+        "locator": "Vol. V, Doc. 2818-PS, p. 453（秘密附加議定書）",
+        "evidenceNote": "同約的秘密附加議定書，署 Berlin 22 May 1939，內文提到「the policy of the Axis」，與條約簽署日一致。"
+      }
+    ],
+    "note": {
+      "zh-Hant": "Tai 2026-11-24 拍板：比照德國（Tai 2026-10-30），以 1939-05-22 德義《鋼鐵條約》作為義大利在三國同盟條約之前屬軸心的依據。區間為半開 [1939-05-22, 1940-09-27)，與 AL2_ITALY_AXIS 相接、不重疊。",
+      "en": "Decided by Tai 2026-11-24: as for Germany (2026-10-30), the Pact of Steel (signed 1939-05-22) is the basis for Italy's Axis membership before the Tripartite Pact. Half-open [1939-05-22, 1940-09-27); adjoins AL2_ITALY_AXIS without overlap."
+    }
+  }
+}

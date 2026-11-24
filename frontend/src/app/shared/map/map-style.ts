@@ -34,6 +34,21 @@ export function campOf(alignment: Pick<RegimeAlignmentDto, 'camp'> | null | unde
   return (alignment && API_CAMP[alignment.camp]) ?? null;
 }
 
+/** 共同交戰淺色的混白比例（Tai 2026-11-24：共同交戰用所站那一邊代表色的淺色）。 */
+const CO_BELLIGERENT_LIGHTEN = 0.45;
+
+/**
+ * 陣營切片的填色。共同交戰有 side（憲法 §6，Tai 2026-11-24）時取那一邊代表色的淺色；
+ * 沒有 side 的舊資料或一戰兩方（前端尚無一戰色系）退回共同交戰色。
+ */
+export function alignmentFill(alignment: Pick<RegimeAlignmentDto, 'camp' | 'side'> | null | undefined): string | null {
+  const camp = campOf(alignment);
+  if (!camp) return null;
+  if (camp === 'cobelligerent' && (alignment?.side === 'axis' || alignment?.side === 'allies'))
+    return lighten(CAMP_FILL[alignment.side], CO_BELLIGERENT_LIGHTEN);
+  return CAMP_FILL[camp];
+}
+
 export interface CampTones {
   /** 政權 → 色；沒有陣營資料的政權回「陣營未建置」色 */
   toneFor: ToneFor;
@@ -56,18 +71,17 @@ export const CAMP_FILL: Record<Camp, string> = {
 /** 依 API 回傳的 `controllerAlignment` 決定每個控制方的陣營與填色（PRD §12 Q11：色系由 regime_alignments 決定）。 */
 export function campTonesFrom(dto: ControlMapDto | null | undefined): CampTones {
   const camps = new Map<string, Camp>();
+  const fills = new Map<string, string>();
   for (const f of dto?.featureCollection.features ?? []) {
     const id = f.properties.controllerRegimeId;
     if (camps.has(id)) continue;
     const camp = campOf(f.properties.controllerAlignment);
-    if (camp) camps.set(id, camp);
+    const fill = alignmentFill(f.properties.controllerAlignment);
+    if (camp && fill) { camps.set(id, camp); fills.set(id, fill); }
   }
   const campFor = (id: string | null | undefined): Camp | null => (id && camps.get(id)) || null;
   return {
-    toneFor: (id) => {
-      const c = campFor(id);
-      return c ? CAMP_FILL[c] : CAMP_UNASSIGNED_TONE;
-    },
+    toneFor: (id) => (id && fills.get(id)) || CAMP_UNASSIGNED_TONE,
     campFor,
   };
 }
@@ -111,6 +125,13 @@ export function evidenceFor(theaterCode: string, theaters: readonly TheaterState
   const s = theaters?.find((x) => x.theaterCode === theaterCode)?.state;
   if (s === 'attested' || s === 'interpolated' || s === 'outside') return s;
   return 'unknown';
+}
+
+/** 與白色混合（amount 0–1）。 */
+export function lighten(hex: string, amount: number): string {
+  const n = parseInt(hex.slice(1), 16);
+  const f = (v: number) => Math.max(0, Math.min(255, Math.round(v + (255 - v) * amount)));
+  return `#${((1 << 24) | (f((n >> 16) & 255) << 16) | (f((n >> 8) & 255) << 8) | f(n & 255)).toString(16).slice(1)}`;
 }
 
 export function darken(hex: string, amount: number): string {

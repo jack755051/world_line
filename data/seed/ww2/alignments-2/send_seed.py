@@ -2,23 +2,24 @@
 """依序送出 requests/*.json（陣營歸屬第二批：二戰軸心、同盟、共同交戰；憲法 §6「陣營」）。
 
 預設只做 dry-run：列出要送的請求並做本機檢查，不連 API。Tai 同意後才加 --send。
-**這批只寫入本機開發資料庫**（worldline-borders-dev，DB 5442，API 預設 127.0.0.1:5052），拒絕送往 5051（appdb_ww2）。
+**這批只寫入本機開發資料庫**（worldline-borders-dev，DB 5442）。API 預設 127.0.0.1:5051＝本分支（world_line-battle-demo）的 API，連 5442，有 co_belligerent 的 side 欄；
+5052 是另一個資料夾的舊版程式（同樣連 5442，但不認得 side），不要用。2026-11-24 查過兩個行程的連線字串。
 前置 id（既有政權、既有來源）在 prior-ids.json（2026-11-24 從開發庫唯讀查出）；本批新來源的 id 送出後寫入 sent-ids.json。
 API key 從 --env 指定的檔案（WORLDLINE_API_KEY）安靜讀取，不會印出。
-用法：python3 send_seed.py [--send] [--base http://127.0.0.1:5052] [--env <env 檔>] [--prior prior-ids.json]
+用法：python3 send_seed.py [--send] [--base http://127.0.0.1:5051] [--env <env 檔>] [--prior prior-ids.json]
 """
 import argparse, glob, json, os, re, sys, urllib.request, urllib.error
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser()
 ap.add_argument('--send', action='store_true', help='真的送出（預設 dry-run）')
-ap.add_argument('--base', default='http://127.0.0.1:5052')
+ap.add_argument('--base', default='http://127.0.0.1:5051')
 ap.add_argument('--env', default=os.path.join(HERE, '../../../../.env'))
 ap.add_argument('--prior', action='append', default=None, help='前置 id 對照表（可重複；預設 prior-ids.json）')
 ap.add_argument('--ids', default=os.path.join(HERE, 'sent-ids.json'), help='本批寫入紀錄（只對應該資料庫）')
 a = ap.parse_args()
-if a.send and a.base.rstrip('/').endswith(':5051'):
-    sys.exit('拒絕：5051 是正式 appdb_ww2 的 API；這批只寫入開發資料庫。')
+if a.send and not a.base.rstrip('/').endswith(':5051'):
+    sys.exit('拒絕：這批只送本分支的 API（127.0.0.1:5051，連開發庫 5442）。')
 
 def api_key():
     for line in open(a.env, encoding='utf-8'):
@@ -30,7 +31,8 @@ def api_key():
 WW2_CAMPS = {'axis', 'allies', 'co_belligerent', 'neutral'}
 ROLES = {'primary', 'auxiliary_geometry', 'date_check'}
 LICENSES = {'us_federal_pd', 'pd_expired', 'cc0', 'cc_by', 'cc_by_sa'}
-EXISTING_LICENSE = {'SRC_FRUS_1942_I': 'us_federal_pd', 'SRC_FRUS_JAPAN_V2': 'us_federal_pd'}  # 開發庫 sources.license_code
+EXISTING_LICENSE = {'SRC_FRUS_1942_I': 'us_federal_pd', 'SRC_FRUS_JAPAN_V2': 'us_federal_pd',
+                    'SRC_DGFP_D6_GPO': 'us_federal_pd', 'SRC_NCA_V': 'us_federal_pd'}  # 開發庫 sources.license_code
 
 def check(name, req, licenses, periods):
     b, errs = req['body'], []
@@ -40,6 +42,8 @@ def check(name, req, licenses, periods):
         return errs
     if b.get('system') != 'ww2': errs.append('system 應明寫 ww2')
     if b.get('camp') not in WW2_CAMPS: errs.append(f"camp 不屬於 ww2：{b.get('camp')}")
+    if b.get('camp') == 'co_belligerent' and b.get('side') not in ('axis', 'allies'): errs.append('co_belligerent 要填 side（axis／allies）')
+    if b.get('camp') != 'co_belligerent' and 'side' in b: errs.append('只有 co_belligerent 填 side')
     vp = b.get('validPeriod') or {}
     if not vp.get('start'): errs.append('validPeriod.start 必填')
     if vp.get('end') and vp['end'] <= vp['start']: errs.append('迄日不晚於起日')

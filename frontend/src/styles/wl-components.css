@@ -142,9 +142,16 @@
   box-shadow: 0 0 0 2px var(--wl-color-surface, #fbf8f1);
 }
 .wl-faction-card__regime { font-weight: 600; }
-.wl-faction-card__leader { color: var(--wl-color-on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-/* 卡片互撞時的退化：只寫政權名；再撞只留首都上的陣營色點（滑過看 title） */
-.wl-faction-card--name .wl-faction-card__leader { display: none; }
+.wl-faction-card:focus-visible { outline: 2px solid var(--wl-color-primary); outline-offset: 1px; }
+/* 預設只寫政權名；展開（--open）才顯示元首／首腦與「查看政權」 */
+.wl-faction-card__more { display: none; flex-direction: column; gap: 2px; margin-top: 3px; padding-top: 3px; border-top: 1px solid var(--wl-color-outline-variant); width: 100%; }
+.wl-faction-card--open { max-width: 220px; z-index: 3 !important; box-shadow: 0 4px 14px rgb(58 47 40 / 0.28); }
+.wl-faction-card--open .wl-faction-card__more { display: flex; }
+.wl-faction-card__leader { display: flex; flex-direction: column; color: var(--wl-color-on-surface); }
+.wl-faction-card__leader-name { font-weight: 500; }
+.wl-faction-card__leader-title { font-size: 0.9em; color: var(--wl-color-on-surface-variant); }
+.wl-faction-card__link { align-self: flex-start; margin-top: 2px; padding: 0; border: 0; background: none; font-size: 0.9em; color: var(--wl-color-primary); text-decoration: underline; cursor: pointer; }
+/* 卡片互撞時退成只留首都上的陣營色點（滑過看 title） */
 .wl-faction-card--dot { visibility: hidden; z-index: 0; }
 /* 卡片疊在其他政權的色點之上（maplibregl-marker 為 absolute 定位） */
 .wl-faction-card:not(.wl-faction-card--dot) { z-index: 1; }
@@ -153,7 +160,9 @@
 .wl-faction-card--co { max-width: 120px; padding: 2px 6px 3px 7px; border-left-width: 3px; font-size: 10.5px; background: color-mix(in srgb, var(--wl-color-surface, #fbf8f1) 88%, transparent); box-shadow: 0 1px 3px rgb(58 47 40 / 0.14); }
 .wl-faction-card--co .wl-faction-card__regime { font-weight: 500; }
 .wl-faction-card--co::after { width: 6px; height: 6px; bottom: -5px; }
+.wl-faction-card--co.wl-faction-card--open { max-width: 220px; }
 @media (max-width: 767px) {
   .wl-faction-card { max-width: 112px; font-size: 11px; padding: 3px 6px 4px 8px; }
   .wl-faction-card--co { max-width: 96px; font-size: 10px; padding: 2px 5px 3px 6px; }
+  .wl-faction-card.wl-faction-card--open { max-width: 200px; }
 }

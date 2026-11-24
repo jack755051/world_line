@@ -1,6 +1,6 @@
-import { defaultCampSystem, factionCards, factionFills, factionMaskColor, factionMaskFilter, factionMembers, pickCardModes, type FactionInputs } from './faction-view';
+import { CAMP_SYSTEMS, defaultCampSystem, factionCards, factionFills, factionLegend, factionMaskColor, factionMaskFilter, factionMembers, pickCardModes, type FactionInputs } from './faction-view';
 import { tileDateFilter } from './boundary-tiles';
-import { CAMP_FILL, lighten } from './map-style';
+import { CAMP_FILL, FACTION_CO_LIGHTEN, FACTION_FILL, lighten } from './map-style';
 
 const pt = (x: number, y: number) => ({ type: 'Point', coordinates: [x, y] });
 
@@ -67,11 +67,11 @@ describe('factionMembers', () => {
       slice('de', 'axis', '1940-09-27'),
       slice('vichy', 'co_belligerent', '1940-07-11', 'axis'),
       slice('ch', 'neutral', '1939-09-01'),
-      slice('xx', 'entente', '1914-08-04'),
+      slice('xx', 'some_future_camp', '1914-08-04'),
     ] as never);
     expect([...m.keys()].sort()).toEqual(['de', 'vichy']);
-    expect(m.get('de')).toEqual({ camp: 'axis', side: 'axis', tier: 'member', color: CAMP_FILL.axis, joinedOn: '1940-09-27' });
-    expect(m.get('vichy')).toEqual({ camp: 'cobelligerent', side: 'axis', tier: 'co', color: lighten(CAMP_FILL.axis, 0.45), joinedOn: '1940-07-11' });
+    expect(m.get('de')).toEqual({ camp: 'axis', side: 'axis', tier: 'member', color: FACTION_FILL.axis, joinedOn: '1940-09-27' });
+    expect(m.get('vichy')).toEqual({ camp: 'cobelligerent', side: 'axis', tier: 'co', color: lighten(FACTION_FILL.axis, FACTION_CO_LIGHTEN), joinedOn: '1940-07-11' });
   });
 
   it('同一政權多筆切片取起日最早者', () => {
@@ -81,7 +81,7 @@ describe('factionMembers', () => {
 
   it('factionFills：regimeId → 遮罩色', () => {
     const fills = factionFills(factionMembers([slice('uk', 'allies', '1942-01-01')] as never));
-    expect(fills).toEqual({ uk: CAMP_FILL.allies });
+    expect(fills).toEqual({ uk: FACTION_FILL.allies });
   });
 
   it('沒有切片時（例：一戰資料尚未建置）沒有成員、沒有卡片', () => {
@@ -115,29 +115,46 @@ describe('factionMaskFilter／factionMaskColor', () => {
 
 describe('pickCardModes', () => {
   const r = (left: number, top: number, right: number, bottom: number) => ({ left, top, right, bottom });
-  it('不重疊時全部完整置中', () => {
-    const p = pickCardModes([{ full: r(0, 0, 100, 60), name: r(0, 40, 100, 60) }, { full: r(200, 0, 300, 60), name: r(200, 40, 300, 60) }]);
-    expect(p).toEqual([{ mode: 'full', shift: 0 }, { mode: 'full', shift: 0 }]);
+  it('不重疊時全部置中', () => {
+    expect(pickCardModes([r(0, 0, 100, 20), r(200, 0, 300, 20)])).toEqual([{ mode: 'name', shift: 0 }, { mode: 'name', shift: 0 }]);
   });
-  it('撞到時先試左右移，再退成只寫名稱，最後只留色點', () => {
+  it('撞到時先試往右、往左移，都撞才退成點', () => {
     const p = pickCardModes([
-      { full: r(100, 0, 200, 60), name: r(100, 40, 200, 60) },
-      // 置中撞、往右移 40（半寬 50 − 10）後與第一張仍撞；往左移 40 → 20..120 撞；名稱置中 110..190 y50..70 撞第一張；名稱右移 → 150..230 撞；左移 → 70..150 撞 → 點
-      { full: r(110, 10, 210, 70), name: r(110, 50, 210, 70) },
-      // 置中撞第一張；往右移 40 → 210..310 不撞
-      { full: r(170, 0, 270, 60), name: r(170, 40, 270, 60) },
+      r(100, 0, 200, 20),
+      // 置中撞；往右 40 → 210..310 不撞
+      r(170, 0, 270, 20),
+      // 置中撞；往右 40 → 150..250 撞；往左 40 → 70..170 撞 → 點
+      r(110, 5, 210, 25),
     ], 3, 10);
-    expect(p).toEqual([{ mode: 'full', shift: 0 }, { mode: 'dot', shift: 0 }, { mode: 'full', shift: 40 }]);
+    expect(p).toEqual([{ mode: 'name', shift: 0 }, { mode: 'name', shift: 40 }, { mode: 'dot', shift: 0 }]);
   });
-  it('完整卡放不下、只寫名稱放得下', () => {
-    const p = pickCardModes([
-      { full: r(0, 0, 300, 50), name: r(0, 30, 300, 50) },
-      { full: r(100, 20, 200, 120), name: r(100, 100, 200, 120) },
-    ]);
-    expect(p[1]).toEqual({ mode: 'name', shift: 0 });
+  it('浮動 UI（obstacles）底下不放卡', () => {
+    expect(pickCardModes([r(0, 0, 100, 20)], 3, 10, null, [r(-50, -10, 150, 40)])).toEqual([{ mode: 'dot', shift: 0 }]);
   });
   it('給了可見範圍時，超出右邊的卡改往左移', () => {
-    const p = pickCardModes([{ full: r(920, 0, 1020, 60), name: r(920, 40, 1020, 60) }], 3, 10, r(0, 0, 1000, 800));
-    expect(p).toEqual([{ mode: 'full', shift: -40 }]);
+    expect(pickCardModes([r(920, 0, 1020, 20)], 3, 10, r(0, 0, 1000, 800))).toEqual([{ mode: 'name', shift: -40 }]);
+  });
+});
+
+describe('陣營視角色與圖例', () => {
+  const slice = (regimeId: string, camp: string, start: string, side: string | null = null) => ({ regimeId, camp, side, validPeriod: { start, end: null } });
+  it('陣營視角色與一般地圖色分開；兩方對立色不同', () => {
+    expect(FACTION_FILL.allies).not.toBe(FACTION_FILL.axis);
+    expect(FACTION_FILL.allies).not.toBe(CAMP_FILL.allies);
+  });
+  it('一戰 entente／central 也認得', () => {
+    const m = factionMembers([slice('fr', 'entente', '1914-08-03'), slice('de', 'central', '1914-08-01'), slice('x', 'co_belligerent', '1917-04-06', 'entente')] as never);
+    expect(m.get('fr')).toEqual(expect.objectContaining({ camp: 'entente', side: 'entente', color: FACTION_FILL.entente }));
+    expect(m.get('de')?.color).toBe(FACTION_FILL.central);
+    expect(m.get('x')).toEqual(expect.objectContaining({ tier: 'co', side: 'entente', color: lighten(FACTION_FILL.entente, FACTION_CO_LIGHTEN) }));
+  });
+  it('圖例：二戰兩方＋兩方共同交戰，含成員數', () => {
+    const m = factionMembers([slice('uk', 'allies', '1942-01-01'), slice('us', 'allies', '1942-01-01'), slice('de', 'axis', '1940-09-27'), slice('vichy', 'co_belligerent', '1940-07-11', 'axis')] as never);
+    const rows = factionLegend(m, 'ww2', 'zh-Hant');
+    expect(rows.map((r) => [r.label, r.count])).toEqual([['同盟', 2], ['軸心', 1], ['共同交戰（同盟方）', 0], ['共同交戰（軸心方）', 1]]);
+    expect(rows[3].color).toBe(lighten(FACTION_FILL.axis, FACTION_CO_LIGHTEN));
+  });
+  it('體系清單可擴充：下拉選單由 CAMP_SYSTEMS 產生', () => {
+    expect(CAMP_SYSTEMS.map((x) => x.id)).toEqual(['ww1', 'ww2']);
   });
 });

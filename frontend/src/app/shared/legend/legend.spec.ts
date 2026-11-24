@@ -16,6 +16,21 @@ describe('Legend（PRD §8.4）', () => {
     expect(el.querySelector('[data-testid="legend-interpolated"]')).not.toBeNull();
   });
 
+  it('陣營視角：只列該體系的陣營與當日成員數，不列控制類型與政權', async () => {
+    const fixture = TestBed.createComponent(Legend);
+    fixture.componentRef.setInput('open', true);
+    fixture.componentRef.setInput('faction', [
+      { key: 'allies', label: '同盟', color: '#1f5fbf', count: 26, co: false },
+      { key: 'axis', label: '軸心', color: '#e4570f', count: 7, co: false },
+    ]);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('[data-testid="legend-faction-allies"]')?.textContent).toContain('26');
+    expect(el.querySelector('[data-testid="legend-faction-axis"]')?.textContent).toContain('軸心');
+    expect(el.querySelector('[data-testid="legend-control-type-direct_rule"]')).toBeNull();
+    expect(el.querySelector('[data-testid="legend-sovereignty"]')).toBeNull();
+  });
+
   it('政權清單：empty 與 success', async () => {
     const fixture = TestBed.createComponent(Legend);
     fixture.componentRef.setInput('open', true);

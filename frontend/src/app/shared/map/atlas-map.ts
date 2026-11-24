@@ -20,7 +20,7 @@ import type { GeoJSONSource, GeoJSONSourceDiff, Map as MlMap, MapLayerMouseEvent
 import { captureMapCanvas } from './scan-snapshot';
 import { gapDotsImage, hatchImage, patternIds } from './hatch';
 import { DISPUTE_COLOR, DISPUTE_IMAGE_ID, GAP_IMAGE_ID, GAP_STYLE, MAP_COLORS, type ControlLabel, type DecoratedProps, type GapProps } from './map-style';
-import { factionMaskColor, factionMaskFilter, pickCardModes, type FactionCard } from './faction-view';
+import { CAMP_VIEW_BOUNDS, factionMaskColor, factionMaskFilter, pickCardModes, type CampView, type FactionCard } from './faction-view';
 import { AtlasState, type Axis } from '../../core/atlas-state';
 import { AXIS_TRANSITION_MS } from '../../core/motion';
 import { focusMaskPath, focusPadding, geometryBounds, measuredPadding, polygonRings, type FocusInset, type LngLatBounds, type Padding } from './focus';
@@ -624,7 +624,10 @@ export class AtlasMap {
   readonly factionCards = input<readonly FactionCard[]>([]);
   /** 陣營視角的遮罩色：regimeId → 陣營色（共同交戰為所站那一邊的淺色）。 */
   readonly factionFills = input<Record<string, string>>({});
+  /** 展開卡片裡的「查看政權」：開啟政權面板（卡片本身點了只展開／收合）。 */
   readonly factionCardClick = output<string>();
+  /** 陣營視角的取景預設：歐洲／太平洋＝固定範圍；全球＝框住所有成員首都。 */
+  readonly factionPreset = input<CampView>('europe');
   private factionMarkers: { remove(): void }[] = [];
   /** §13 比例尺（S1／S2）：只用公里、zoom < 3 隱藏；位置由頁面決定（圖例按鈕右邊、戰役模式說明卡右邊、手機面板上方）。 */
   readonly scalePos = input<{ left: number; bottom: number; hidden: boolean }>({ left: 60, bottom: 12, hidden: false });
@@ -881,11 +884,12 @@ export class AtlasMap {
     });
     effect(() => {
       const on = this.factionView();
-      // 成員變了（陣營切片晚到、換體系、換日期成員增減）才重新取景
-      const key = on ? this.factionCards().map((c) => c.regimeId).sort().join(',') : '';
+      const preset = this.factionPreset();
+      // 換取景預設時重新取景；全球取景另外在成員變了時（陣營切片晚到、換體系、換日期成員增減）重新框
+      const key = !on ? '' : preset === 'global' ? `global:${this.factionCards().map((c) => c.regimeId).sort().join(',')}` : preset;
       const reduced = this.reducedMotion();
       if (!this.ready()) return;
-      untracked(() => this.applyFactionCamera(on, key, reduced ? 0 : FACTION_EASE_MS));
+      untracked(() => this.applyFactionCamera(on, preset, key, reduced ? 0 : FACTION_EASE_MS));
     });
     effect(() => {
       const on = this.factionView();
@@ -1176,10 +1180,10 @@ export class AtlasMap {
     if (duration === 0) queueMicrotask(() => this.fitArcs());
   }
 
-  /** 進入陣營視角：記下原鏡頭，傾斜並框住所有成員首都；離開時回到原鏡頭（北方朝上、不傾斜）。 */
+  /** 進入陣營視角：記下原鏡頭，傾斜並依取景預設取景；離開時回到原鏡頭（北方朝上、不傾斜）。 */
   private factionReturnCamera: { center: [number, number]; zoom: number } | null = null;
   private factionFitKey: string | null = null;
-  private applyFactionCamera(on: boolean, key: string, duration: number): void {
+  private applyFactionCamera(on: boolean, preset: CampView, key: string, duration: number): void {
     const map = this.map;
     if (!map) return;
     if (!on) {
@@ -1194,6 +1198,10 @@ export class AtlasMap {
     if (!this.factionReturnCamera) {
       const c = map.getCenter();
       this.factionReturnCamera = { center: [c.lng, c.lat], zoom: map.getZoom() };
+    }
+    if (preset !== 'global') {
+      map.fitBounds(CAMP_VIEW_BOUNDS[preset], { pitch: FACTION_PITCH, bearing: 0, padding: { top: 40, bottom: 20, left: 20, right: 20 }, duration });
+      return;
     }
     const pts = this.factionCards().map((c) => c.lngLat);
     if (pts.length >= 2) {
@@ -1258,25 +1266,41 @@ export class AtlasMap {
   /** 卡片元素，依避讓優先序（正式成員在前，各自依加入日）。 */
   private factionEls: HTMLElement[] = [];
   private factionMoveHooked = false;
+  /** 目前展開的卡片（同一時間只展開一張）。 */
+  private factionOpenId: string | null = null;
+  private setFactionOpen(id: string | null): void {
+    this.factionOpenId = id;
+    for (const el of this.factionEls) {
+      const open = el.dataset['regimeId'] === id;
+      el.classList.toggle('wl-faction-card--open', open);
+      el.setAttribute('aria-expanded', String(open));
+      // 展開的卡片若原本退成色點，展開時照樣顯示
+      if (open) el.classList.remove('wl-faction-card--dot');
+      else if (el.dataset['mode'] === 'dot') el.classList.add('wl-faction-card--dot');
+    }
+  }
   /** 卡片互撞時退成「只寫名稱」或「只留色點」（地圖停下後重算一次；移動中維持原樣）。 */
   private declutterFactionCards(): void {
     const els = this.factionEls;
     if (els.length === 0) return;
     const rect = (el: HTMLElement) => { const b = el.getBoundingClientRect(); return { left: b.left, top: b.top, right: b.right, bottom: b.bottom }; };
+    // 以收合（只寫政權名）的大小量；展開中的那張量完放回展開，而且一定顯示（不退成點）
     for (const el of els) {
-      el.classList.remove('wl-faction-card--dot', 'wl-faction-card--name');
+      el.classList.remove('wl-faction-card--dot', 'wl-faction-card--open');
       el.style.setProperty('--wl-faction-shift', '0px');
     }
-    const full = els.map(rect);
-    for (const el of els) el.classList.add('wl-faction-card--name');
-    const name = els.map(rect);
+    const rects = els.map(rect);
     const view = this.map ? rect(this.map.getContainer()) : null;
-    const picks = pickCardModes(els.map((_, i) => ({ full: full[i], name: name[i] })), undefined, undefined, view);
+    // 頁面上的陣營面板（浮在地圖左上）當障礙，卡片不放在它底下
+    const obstacles = [...document.querySelectorAll<HTMLElement>('[data-testid="camp-panel"]')].map(rect);
+    const picks = pickCardModes(rects, undefined, undefined, view, obstacles);
     els.forEach((el, i) => {
-      const { mode, shift } = picks[i];
-      el.classList.toggle('wl-faction-card--name', mode === 'name');
+      const open = el.dataset['regimeId'] === this.factionOpenId;
+      const mode = open ? 'name' : picks[i].mode;
       el.classList.toggle('wl-faction-card--dot', mode === 'dot');
-      el.style.setProperty('--wl-faction-shift', `${shift}px`);
+      el.classList.toggle('wl-faction-card--open', open);
+      el.setAttribute('aria-expanded', String(open));
+      el.style.setProperty('--wl-faction-shift', `${picks[i].shift}px`);
       el.dataset['mode'] = mode;
     });
   }
@@ -1290,10 +1314,16 @@ export class AtlasMap {
     if (!this.factionMoveHooked) {
       this.factionMoveHooked = true;
       map.on('moveend', () => this.declutterFactionCards());
+      // 點地圖其他地方收合展開的卡片
+      map.on('click', () => { if (this.factionOpenId) this.setFactionOpen(null); });
     }
+    if (this.factionOpenId && !cards.some((c) => c.regimeId === this.factionOpenId)) this.factionOpenId = null;
     for (const c of cards) {
-      const el = document.createElement('button');
-      el.type = 'button';
+      // 卡片預設只寫政權名；點了就地展開元首／首腦（憲法 Decision 6：首都要查得到兩者），再點或點別處收合
+      const el = document.createElement('div');
+      el.setAttribute('role', 'button');
+      el.tabIndex = 0;
+      el.setAttribute('aria-expanded', 'false');
       el.className = c.tier === 'co' ? 'wl-faction-card wl-faction-card--co' : 'wl-faction-card';
       el.dataset['testid'] = 'faction-card';
       el.dataset['tier'] = c.tier;
@@ -1304,14 +1334,45 @@ export class AtlasMap {
       head.className = 'wl-faction-card__regime';
       head.textContent = c.regimeName;
       el.appendChild(head);
+      const more = document.createElement('span');
+      more.className = 'wl-faction-card__more';
       for (const l of c.leaders) {
         const row = document.createElement('span');
         row.className = 'wl-faction-card__leader';
-        row.textContent = l.name;
-        row.title = l.title;
-        el.appendChild(row);
+        row.dataset['testid'] = 'faction-card-leader';
+        const name = document.createElement('span');
+        name.className = 'wl-faction-card__leader-name';
+        name.textContent = l.name;
+        row.appendChild(name);
+        if (l.title) {
+          const title = document.createElement('span');
+          title.className = 'wl-faction-card__leader-title';
+          title.textContent = l.title;
+          row.appendChild(title);
+        }
+        more.appendChild(row);
       }
-      el.addEventListener('click', (e) => { e.stopPropagation(); this.factionCardClick.emit(c.regimeId); });
+      if (c.leaders.length === 0) {
+        const none = document.createElement('span');
+        none.className = 'wl-faction-card__leader';
+        none.textContent = this.state.lang() === 'en' ? 'No leader record' : '尚無領導人資料';
+        more.appendChild(none);
+      }
+      const link = document.createElement('button');
+      link.type = 'button';
+      link.className = 'wl-faction-card__link';
+      link.dataset['testid'] = 'faction-card-regime';
+      link.textContent = this.state.lang() === 'en' ? 'View regime' : '查看政權';
+      link.addEventListener('click', (e) => { e.stopPropagation(); this.setFactionOpen(null); this.factionCardClick.emit(c.regimeId); });
+      more.appendChild(link);
+      el.appendChild(more);
+      const toggle = () => this.setFactionOpen(this.factionOpenId === c.regimeId ? null : c.regimeId);
+      el.addEventListener('click', (e) => { e.stopPropagation(); toggle(); });
+      el.addEventListener('keydown', (e) => {
+        if (e.target !== el) return;
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+        else if (e.key === 'Escape' && this.factionOpenId) { e.stopPropagation(); this.setFactionOpen(null); }
+      });
       const marker = new this.MarkerCtor({ element: el, anchor: 'bottom', pitchAlignment: 'viewport', rotationAlignment: 'viewport' })
         .setLngLat(c.lngLat).addTo(map);
       this.factionMarkers.push(marker);

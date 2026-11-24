@@ -25,7 +25,7 @@ import { ReleaseInfoService } from '../../core/release-info';
   template: `
     @if (compact()) {
       <!-- §12 手機（xs、sm）或高度 <500px：48px，只放 logo＋Sanring World Line、日期（H1）、⋯ 選單 -->
-      <header data-testid="topbar" data-compact="true" class="relative flex h-[var(--wl-topbar-height)] items-center gap-2 border-b border-wl-outline-variant bg-wl-surface px-3">
+      <header data-testid="topbar" data-compact="true" class="flex h-[var(--wl-topbar-height)] items-center gap-2 border-b border-wl-outline-variant bg-wl-surface px-3">
         <span class="flex flex-none items-center gap-1.5 whitespace-nowrap">
           <img src="logo.svg" alt="" width="24" height="24" class="size-6 flex-none rounded-[5px]" aria-hidden="true" />
           <span data-testid="topbar-brand" class="hidden font-wl-serif text-[16px] font-semibold text-wl-on-surface min-[520px]:inline">Sanring World Line</span>
@@ -58,10 +58,6 @@ import { ReleaseInfoService } from '../../core/release-info';
             </div>
           }
         </div>
-        @if (showCamps()) {
-          <!-- 一戰｜二戰：手機頂列放不下第二組，浮在頂列下方右側 -->
-          <div class="absolute right-3 top-full z-30 mt-2 shadow-[var(--wl-shadow-panel)]"><ng-container [ngTemplateOutlet]="systemSeg" /></div>
-        }
       </header>
     } @else {
     <header data-testid="topbar" class="flex h-[var(--wl-topbar-height)] items-center gap-4 border-b border-wl-outline-variant bg-wl-surface px-4">
@@ -84,9 +80,8 @@ import { ReleaseInfoService } from '../../core/release-info';
       <div class="ml-auto flex items-center gap-3">
         <ng-container [ngTemplateOutlet]="axisSeg" />
         <ng-container [ngTemplateOutlet]="langSeg" />
-        <!-- 地圖｜陣營（Tai 2026-11-24：陣營視角是主角）；陣營時再給一戰｜二戰 -->
+        <!-- 地圖｜陣營（Tai 2026-11-24：陣營視角是主角）；體系與取景是第二層，放在地圖上的陣營面板 -->
         <ng-container [ngTemplateOutlet]="viewSeg" />
-        @if (showCamps()) { <ng-container [ngTemplateOutlet]="systemSeg" /> }
         <button type="button" data-testid="legend-toggle" class="wl-icon-btn wl-outlined size-8" [attr.aria-pressed]="legendOpen()"
           [attr.aria-label]="tr('legend.toggle')" [attr.title]="tr('legend.toggle')" (click)="legendToggle.emit()"><svg lucideBookOpen class="size-4"></svg></button>
       </div>
@@ -104,12 +99,6 @@ import { ReleaseInfoService } from '../../core/release-info';
       <div class="wl-seg flex-none" role="group" data-testid="view-mode-toggle" [attr.data-mode]="showCamps() ? 'camps' : 'map'" [attr.aria-label]="tr('view.mode')">
         <button type="button" class="whitespace-nowrap" data-testid="view-mode-map" [attr.aria-pressed]="!showCamps()" (click)="setCamps(false)">{{ tr('view.map') }}</button>
         <button type="button" class="whitespace-nowrap" data-testid="camp-layer-toggle" [attr.aria-pressed]="showCamps()" (click)="setCamps(true)"><span data-testid="view-mode-camps">{{ tr('view.camps') }}</span></button>
-      </div>
-    </ng-template>
-    <ng-template #systemSeg>
-      <div class="wl-seg flex-none" role="group" data-testid="camp-system-toggle" [attr.data-system]="campSystem()" [attr.aria-label]="tr('camp.system')">
-        <button type="button" class="whitespace-nowrap" data-testid="camp-system-ww1" [attr.aria-pressed]="campSystem() === 'ww1'" (click)="campSystemChange.emit('ww1')">{{ tr('camp.ww1') }}</button>
-        <button type="button" class="whitespace-nowrap" data-testid="camp-system-ww2" [attr.aria-pressed]="campSystem() === 'ww2'" (click)="campSystemChange.emit('ww2')">{{ tr('camp.ww2') }}</button>
       </div>
     </ng-template>
     <ng-template #langSeg>
@@ -142,9 +131,6 @@ export class TopBar {
   readonly compact = input(false);
   readonly showCamps = input(false);
   readonly campsToggle = output<void>();
-  /** 陣營視角的體系（一戰｜二戰）。 */
-  readonly campSystem = input<'ww1' | 'ww2'>('ww2');
-  readonly campSystemChange = output<'ww1' | 'ww2'>();
   /** 手機版點日期：開啟時間軸的日期輸入（同一個日期選擇器）。 */
   readonly datePick = output<void>();
   protected readonly menuOpen = signal(false);

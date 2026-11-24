@@ -360,7 +360,7 @@ export class WorldLineApi {
   }
 
   /** GET /alignments?date=&system=：該日、該體系（ww1｜ww2）全部有效的陣營切片（陣營視角用，Decision 6）。 */
-  async alignments(date: string, system: 'ww1' | 'ww2', signal?: AbortSignal): Promise<RegimeAlignmentDto[]> {
+  async alignments(date: string, system: string, signal?: AbortSignal): Promise<RegimeAlignmentDto[]> {
     return this.getByDate<RegimeAlignmentDto[]>('/alignments', date, signal, { system });
   }
 

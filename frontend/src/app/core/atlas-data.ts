@@ -116,12 +116,12 @@ export class AtlasData {
    * 陣營切片（GET /alignments?date=&system=，陣營視角用，Decision 6）：只在陣營視角開著時取；依「體系:日期」快取。
    * 失敗時清空（不沿用別天或別體系的陣營，避免把舊歸屬畫成今天的）。
    */
-  readonly alignments = signal<{ date: string; system: 'ww1' | 'ww2'; slices: RegimeAlignmentDto[] } | null>(null);
+  readonly alignments = signal<{ date: string; system: string; slices: RegimeAlignmentDto[] } | null>(null);
   readonly alignmentsStatus = signal<LoadStatus>('idle');
   private readonly aliCache = new LruCache<RegimeAlignmentDto[]>(60);
   private aliSeq = 0;
 
-  async loadAlignments(date: string, system: 'ww1' | 'ww2'): Promise<void> {
+  async loadAlignments(date: string, system: string): Promise<void> {
     const my = ++this.aliSeq;
     this.restart('ali');
     const key = `${system}:${date}`;

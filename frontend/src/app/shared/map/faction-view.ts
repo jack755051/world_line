@@ -1,7 +1,7 @@
 import type { ExpressionSpecification, FilterSpecification } from 'maplibre-gl';
 import type { RegimeAlignmentDto } from '../../core/api/api-types';
 import { tileDateFilter } from './boundary-tiles';
-import { alignmentFill, campOf, type Camp } from './map-style';
+import { factionCampOf, factionColor, factionSideOf, type FactionCamp, type FactionSide } from './map-style';
 
 /**
  * 陣營視角（憲法 §7 Decision 6，Tai 2026-11-24）。
@@ -10,6 +10,7 @@ import { alignmentFill, campOf, type Camp } from './map-style';
  * - 排序依陣營內的加入日期（正式文件日期），不依國力；這裡只拿得到 API 給的陣營切片起日。
  * - 沒有首都座標的政權不出卡（不推估位置）；沒有領導人資料時卡片只寫政權名。
  * - 中立（neutral）不上色、不出卡。
+ * - 顏色用陣營視角專用的對立色（FACTION_FILL，藍 vs 橘紅），不用一般地圖的 CAMP_FILL。
  */
 export interface FactionLeader {
   name: string;
@@ -17,15 +18,15 @@ export interface FactionLeader {
   role: string;
 }
 
-/** 正式成員（axis／allies）或共同交戰（co_belligerent，卡片較小、顏色較淺）。 */
+/** 正式成員（axis／allies／entente／central）或共同交戰（co_belligerent，卡片較小、顏色較淺）。 */
 export type FactionTier = 'member' | 'co';
 
 export interface FactionMember {
-  camp: Camp;
+  camp: FactionCamp;
   /** 所站那一邊：正式成員＝自己的陣營；共同交戰＝API 的 side（沒有就 null）。 */
-  side: 'axis' | 'allies' | null;
+  side: FactionSide | null;
   tier: FactionTier;
-  /** 地圖遮罩與卡片邊色：陣營代表色；共同交戰為所站那一邊的淺色（alignmentFill）。 */
+  /** 地圖遮罩與卡片邊色：陣營視角色；共同交戰為所站那一邊的淺色（factionColor）。 */
   color: string;
   joinedOn: string | null;
 }
@@ -43,12 +44,11 @@ export function factionMembers(slices: readonly Pick<RegimeAlignmentDto, 'regime
   const sorted = [...slices].sort((a, b) => (a.validPeriod.start ?? '').localeCompare(b.validPeriod.start ?? ''));
   for (const a of sorted) {
     if (out.has(a.regimeId)) continue;
-    const camp = campOf(a);
-    const color = alignmentFill(a);
-    if (!camp || camp === 'neutral' || !color) continue;
+    const camp = factionCampOf(a.camp);
+    if (!camp) continue;
     const co = camp === 'cobelligerent';
-    const side = co ? (a.side === 'axis' || a.side === 'allies' ? a.side : null) : (camp as 'axis' | 'allies');
-    out.set(a.regimeId, { camp, side, tier: co ? 'co' : 'member', color, joinedOn: a.validPeriod.start ?? null });
+    const side = co ? factionSideOf(a.side) : (camp as FactionSide);
+    out.set(a.regimeId, { camp, side, tier: co ? 'co' : 'member', color: factionColor(camp, side), joinedOn: a.validPeriod.start ?? null });
   }
   return out;
 }
@@ -97,9 +97,53 @@ export function factionCards(i: FactionInputs): FactionCard[] {
   return out.sort((a, b) => (a.joinedOn ?? '9999').localeCompare(b.joinedOn ?? '9999') || a.regimeName.localeCompare(b.regimeName));
 }
 
+/**
+ * 陣營體系清單（下拉選單由此產生；之後加冷戰等體系只要在這裡加一筆，並給它的兩個對立方）。
+ * sides：圖例順序（[甲方, 乙方]），共同交戰依 side 分到這兩方之下。
+ */
+export const CAMP_SYSTEMS = [
+  { id: 'ww1', zh: '第一次世界大戰', en: 'World War I', sides: ['entente', 'central'] },
+  { id: 'ww2', zh: '第二次世界大戰', en: 'World War II', sides: ['allies', 'axis'] },
+] as const satisfies readonly { id: string; zh: string; en: string; sides: readonly [FactionSide, FactionSide] }[];
+export type CampSystem = (typeof CAMP_SYSTEMS)[number]['id'];
+
 /** 進入陣營視角時的預設體系：1919-06-28（凡爾賽條約）之前為一戰，之後為二戰。 */
-export function defaultCampSystem(date: string): 'ww1' | 'ww2' {
+export function defaultCampSystem(date: string): CampSystem {
   return date < '1919-06-28' ? 'ww1' : 'ww2';
+}
+
+/** 陣營視角的取景預設（Tai 2026-11-24）：歐洲、太平洋為固定範圍；全球＝框住所有成員首都。 */
+export type CampView = 'europe' | 'pacific' | 'global';
+export const CAMP_VIEW_BOUNDS: Record<Exclude<CampView, 'global'>, [[number, number], [number, number]]> = {
+  // 含北非與中東邊緣
+  europe: [[-12, 30], [45, 66]],
+  // 傾斜後畫面上緣（遠處）壓縮，範圍往南放：含澳洲北部、日本與中國沿海
+  pacific: [[95, -28], [180, 46]],
+};
+
+const SIDE_LABEL: Record<FactionSide, { zh: string; en: string; coZh: string; coEn: string }> = {
+  allies: { zh: '同盟', en: 'Allies', coZh: '共同交戰（同盟方）', coEn: 'Co-belligerent (Allied side)' },
+  axis: { zh: '軸心', en: 'Axis', coZh: '共同交戰（軸心方）', coEn: 'Co-belligerent (Axis side)' },
+  entente: { zh: '協約國', en: 'Entente', coZh: '共同交戰（協約方）', coEn: 'Co-belligerent (Entente side)' },
+  central: { zh: '中歐同盟國', en: 'Central Powers', coZh: '共同交戰（中歐同盟方）', coEn: 'Co-belligerent (Central side)' },
+};
+
+export interface FactionLegendRow { key: string; label: string; color: string; count: number; co: boolean }
+
+/** 陣營視角圖例：該體系兩方＋兩方的共同交戰，含當日成員數（政權數，不論有沒有首都）。 */
+export function factionLegend(members: ReadonlyMap<string, FactionMember>, system: CampSystem, lang: string): FactionLegendRow[] {
+  const sys = CAMP_SYSTEMS.find((x) => x.id === system) ?? CAMP_SYSTEMS[1];
+  const en = lang === 'en';
+  const rows: FactionLegendRow[] = [];
+  for (const side of sys.sides) {
+    const n = [...members.values()].filter((m) => m.tier === 'member' && m.side === side).length;
+    rows.push({ key: side, label: en ? SIDE_LABEL[side].en : SIDE_LABEL[side].zh, color: factionColor(side, side), count: n, co: false });
+  }
+  for (const side of sys.sides) {
+    const n = [...members.values()].filter((m) => m.tier === 'co' && m.side === side).length;
+    rows.push({ key: `co-${side}`, label: en ? SIDE_LABEL[side].coEn : SIDE_LABEL[side].coZh, color: factionColor('cobelligerent', side), count: n, co: true });
+  }
+  return rows;
 }
 
 /**
@@ -122,29 +166,27 @@ export function factionMaskColor(fills: Record<string, string>, day: number | nu
 }
 
 export interface CardRect { left: number; top: number; right: number; bottom: number }
-export type CardMode = 'full' | 'name' | 'dot';
+export type CardMode = 'name' | 'dot';
 export interface CardPlacement { mode: CardMode; /** 水平位移（px）：0＝置中於首都；正＝卡片往右、負＝往左（首都色點仍在首都）。 */ shift: number }
 
 /**
- * 卡片避讓（簡單貪婪法）：依給定順序（正式成員在前、各自依加入日）逐張放。
- * 每張依序試：完整卡置中／往右／往左 → 只寫政權名置中／往右／往左 → 只留首都上的陣營色點（滑過顯示政權名）。
- * 往右／往左＝卡片一側對齊首都（保留 edge px 讓色點仍落在卡片底邊上）。gap：卡片間最小間距（px）；view：地圖可見範圍（給了就不讓卡片超出左右邊）。
+ * 卡片避讓（簡單貪婪法）：卡片預設只寫政權名；依給定順序（正式成員在前、各自依加入日）逐張放，
+ * 每張依序試置中／往右／往左，都撞到才退成只留首都上的陣營色點（滑過顯示政權名）。
+ * 往右／往左＝卡片一側對齊首都（保留 edge px 讓色點仍落在卡片底邊上）。gap：卡片間最小間距（px）；view：地圖可見範圍（給了就不讓卡片超出左右邊）；obstacles：浮動 UI 的範圍。
  */
-export function pickCardModes(cards: readonly { full: CardRect; name: CardRect }[], gap = 3, edge = 6, view: CardRect | null = null): CardPlacement[] {
-  const kept: CardRect[] = [];
-  // 首都在畫面內、卡片卻超出左右邊（例：最東的坎培拉）也算放不下，改試往另一側移
+export function pickCardModes(cards: readonly CardRect[], gap = 3, edge = 6, view: CardRect | null = null, obstacles: readonly CardRect[] = []): CardPlacement[] {
+  // obstacles：地圖上的浮動 UI（例：陣營面板），卡片不放在它們底下
+  const kept: CardRect[] = [...obstacles];
+  // 首都在畫面內、卡片卻超出左右邊也算放不下，改試往另一側移
   const out = (r: CardRect) => !!view && (r.left < view.left || r.right > view.right);
   const hits = (r: CardRect) => out(r) || kept.some((k) => r.left < k.right + gap && r.right + gap > k.left && r.top < k.bottom + gap && r.bottom + gap > k.top);
   const moved = (r: CardRect, dx: number): CardRect => ({ left: r.left + dx, right: r.right + dx, top: r.top, bottom: r.bottom });
-  return cards.map((c) => {
-    for (const mode of ['full', 'name'] as const) {
-      const r = c[mode];
-      const half = Math.max(0, (r.right - r.left) / 2 - edge);
-      for (const dx of [0, half, -half]) {
-        const m = moved(r, dx);
-        if (!hits(m)) { kept.push(m); return { mode, shift: dx }; }
-      }
+  return cards.map((r) => {
+    const half = Math.max(0, (r.right - r.left) / 2 - edge);
+    for (const dx of [0, half, -half]) {
+      const m = moved(r, dx);
+      if (!hits(m)) { kept.push(m); return { mode: 'name' as const, shift: dx }; }
     }
-    return { mode: 'dot', shift: 0 };
+    return { mode: 'dot' as const, shift: 0 };
   });
 }

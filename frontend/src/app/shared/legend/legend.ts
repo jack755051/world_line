@@ -8,6 +8,7 @@ import { MOTION_DURATION, MotionService } from '../../core/motion';
 import { t, type I18nKey, type Lang } from '../../core/i18n';
 import { CAMP_FILL, CAMP_TONES, CAMP_UNASSIGNED_TONE, CONTROL_TYPES, darken, type Camp } from '../map/map-style';
 import { occupationTint, regimeColor } from '../map/sovereignty-style';
+import type { FactionLegendRow } from '../map/faction-view';
 
 export interface LegendRegime {
   id: string;
@@ -80,6 +81,22 @@ export interface LegendRegime {
     }
     <ng-template #bodyTpl let-embedded="embedded">
         <div id="wl-legend-body" class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto wl-text2" [class.border-t]="!embedded" [class.border-wl-outline-variant]="!embedded" [class.px-4]="!embedded" [class.py-3]="!embedded" [class.pt-2]="embedded">
+          @if (faction(); as rows) {
+          <!-- 陣營視角（Tai 2026-11-24）：只列該體系的陣營（陣營視角色＋當日成員數），不列政權／控制類型 -->
+          <div data-testid="legend-faction">
+            <h3 class="wl-label mb-2">{{ tr('legend.faction') }}</h3>
+            <ul class="flex flex-col gap-1.5">
+              @for (r of rows; track r.key) {
+                <li class="row" [attr.data-testid]="'legend-faction-' + r.key">
+                  <span class="sw" [style.background]="r.color" [style.opacity]="0.85" style="border:0.75px solid rgba(58,47,40,.5)"></span>
+                  <span class="flex-1" [class.text-wl-on-surface-variant]="r.co">{{ r.label }}</span>
+                  <span class="tabular-nums text-wl-on-surface-variant" data-testid="legend-faction-count">{{ r.count }}</span>
+                </li>
+              }
+            </ul>
+            <p class="mt-1.5 text-wl-on-surface-variant">{{ tr('legend.faction.note') }}</p>
+          </div>
+          } @else {
           <!-- 主權圖層（國界試驗 1938–1940） -->
           <div data-testid="legend-sovereignty">
             <h3 class="wl-label mb-2">{{ lang() === 'en' ? 'Borders (sovereignty layer)' : '國界（主權圖層）' }}
@@ -158,6 +175,7 @@ export interface LegendRegime {
             }
           </div>
           }
+          }
         </div>
     </ng-template>
   `,
@@ -170,6 +188,8 @@ export class Legend {
   readonly regimes = input<LegendRegime[]>([]);
   readonly regimesStatus = input<LoadStatus>('idle');
   readonly axis = input<Axis>('control');
+  /** 陣營視角的圖例列（有值時取代一般圖例內容）。 */
+  readonly faction = input<FactionLegendRow[] | null>(null);
   readonly toggle = output<void>();
 
   /** 收合過場進行中（面板仍在 DOM 內播放收合動畫）。 */

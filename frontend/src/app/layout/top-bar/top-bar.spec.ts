@@ -97,27 +97,21 @@ describe('TopBar：§12 手機精簡版', () => {
     expect(a?.getAttribute('href')).toBe('version');
   });
 
-  it('地圖｜陣營分段切換；陣營時出現一戰｜二戰', async () => {
+  it('地圖｜陣營分段切換；體系選單不在頂列', async () => {
     const fixture = TestBed.createComponent(TopBar);
     fixture.componentRef.setInput('date', '1942-06-01');
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
     const q = (id: string) => el.querySelector<HTMLElement>(`[data-testid="${id}"]`);
     let camps = 0;
-    const systems: string[] = [];
     fixture.componentInstance.campsToggle.subscribe(() => camps++);
-    fixture.componentInstance.campSystemChange.subscribe((s) => systems.push(s));
     expect(q('view-mode-map')?.getAttribute('aria-pressed')).toBe('true');
-    expect(q('camp-system-ww1')).toBeNull();
     q('view-mode-camps')!.click();
     expect(camps).toBe(1);
     fixture.componentRef.setInput('showCamps', true);
-    fixture.componentRef.setInput('campSystem', 'ww2');
     await fixture.whenStable();
     expect(q('camp-layer-toggle')?.getAttribute('aria-pressed')).toBe('true');
-    expect(q('camp-system-ww2')?.getAttribute('aria-pressed')).toBe('true');
-    q('camp-system-ww1')!.click();
-    expect(systems).toEqual(['ww1']);
+    expect(q('camp-system-select')).toBeNull();
     q('view-mode-map')!.click();
     expect(camps).toBe(2);
   });

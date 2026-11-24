@@ -153,7 +153,8 @@ def cmd_context(args):
 def cmd_discover(args):
     repo, battle, stage = resolve(args)
     u = discover.run(repo, battle, stage, informal=args.informal, model=args.model,
-                     searches=args.searches, budget=args.budget, max_gaps=args.max_gaps, dry=args.dry)
+                     searches=args.searches, budget=args.budget, max_gaps=args.max_gaps, dry=args.dry,
+                     focus=args.focus, tag=args.tag)
     print(json.dumps(u, ensure_ascii=False))
     return u
 
@@ -298,6 +299,8 @@ def build_parser():
     sp.add_argument("--budget", type=float, default=1.0, help="claude -p 的 --max-budget-usd 硬上限")
     sp.add_argument("--max-gaps", dest="max_gaps", type=int, default=25, help="每類缺口最多放幾筆進提示詞")
     sp.add_argument("--dry", action="store_true", help="只寫提示詞、印字數，不呼叫模型")
+    sp.add_argument("--focus", default="", help="本次搜尋重點，例如「德軍各步兵師的師史」")
+    sp.add_argument("--tag", default="", help="提示詞與用量紀錄的名稱後綴")
     sp.set_defaults(func=cmd_discover)
 
     sp = base("fetch", "抓 sources-candidates.json 的新網址（不繞過、不重抓）")

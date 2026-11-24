@@ -66,9 +66,10 @@ def compact_context(repo, battle, stage, informal, max_gaps):
     }
 
 
-def build_prompt(ctx, informal, searches, today):
+def build_prompt(ctx, informal, searches, today, focus=""):
     t = template_path().read_text(encoding="utf-8")
     for k, v in {"{BATTLE}": ctx["battle"], "{GRADE_RULE}": GRADE_RULE[informal],
+                 "{FOCUS}": focus or "不限，依缺口挑最有希望的",
                  "{GRADES}": "C" if informal else "A|B", "{SEARCHES}": str(searches),
                  "{TODAY}": today,
                  "{CONTEXT}": json.dumps(ctx, ensure_ascii=False, separators=(",", ":"))}.items():
@@ -131,14 +132,15 @@ def screen(out, informal, known_urls):
     return keep, rej
 
 
-def run(repo, battle, stage, *, informal=False, model="sonnet", searches=8, budget=1.0, max_gaps=25, dry=False):
+def run(repo, battle, stage, *, informal=False, model="sonnet", searches=8, budget=1.0, max_gaps=25, dry=False,
+        focus="", tag=""):
     stage = Path(stage)
     if not (stage / "gap-list.json").is_file():
         raise SystemExit(f"沒有 {stage / 'gap-list.json'}，先跑 plan")
     today = datetime.date.today().isoformat()
     ctx = compact_context(repo, battle, stage, informal, max_gaps)
-    prompt = build_prompt(ctx, informal, searches, today)
-    name = "discover-informal" if informal else "discover"
+    prompt = build_prompt(ctx, informal, searches, today, focus)
+    name = ("discover-informal" if informal else "discover") + (f"-{tag}" if tag else "")
     (stage / "prompts").mkdir(parents=True, exist_ok=True)
     (stage / "prompts" / f"{name}.md").write_text(prompt, encoding="utf-8")
     if dry:

@@ -25,13 +25,15 @@ import { ReleaseInfoService } from '../../core/release-info';
   template: `
     @if (compact()) {
       <!-- §12 手機（xs、sm）或高度 <500px：48px，只放 logo＋Sanring World Line、日期（H1）、⋯ 選單 -->
-      <header data-testid="topbar" data-compact="true" class="flex h-[var(--wl-topbar-height)] items-center gap-2 border-b border-wl-outline-variant bg-wl-surface px-3">
+      <header data-testid="topbar" data-compact="true" class="relative flex h-[var(--wl-topbar-height)] items-center gap-2 border-b border-wl-outline-variant bg-wl-surface px-3">
         <span class="flex flex-none items-center gap-1.5 whitespace-nowrap">
           <img src="logo.svg" alt="" width="24" height="24" class="size-6 flex-none rounded-[5px]" aria-hidden="true" />
-          <span data-testid="topbar-brand" class="font-wl-serif text-[16px] font-semibold text-wl-on-surface">Sanring World Line</span>
+          <span data-testid="topbar-brand" class="hidden font-wl-serif text-[16px] font-semibold text-wl-on-surface min-[520px]:inline">Sanring World Line</span>
         </span>
-        <button type="button" data-testid="topbar-date" class="mx-auto h-10 min-w-0 whitespace-nowrap px-2 font-mono text-[16px] font-bold tabular-nums text-wl-on-surface"
+        <button type="button" data-testid="topbar-date" class="mx-auto h-10 min-w-0 whitespace-nowrap px-1 font-mono text-[16px] font-bold tabular-nums text-wl-on-surface"
           [attr.datetime]="date()" [attr.aria-label]="(lang() === 'en' ? 'Date ' : '日期 ') + date()" (click)="datePick.emit()">{{ date() }}</button>
+        <!-- 地圖｜陣營（Tai 2026-11-24：陣營視角是主角，手機也留在頂列，不收進選單） -->
+        <ng-container [ngTemplateOutlet]="viewSeg" />
         <div class="relative flex-none" #menuWrap>
           <button type="button" data-testid="topbar-menu-button" class="wl-icon-btn size-10" aria-haspopup="menu" [attr.aria-expanded]="menuOpen()"
             [attr.aria-label]="lang() === 'en' ? 'Menu' : '選單'" (click)="menuOpen.set(!menuOpen())"><svg lucideEllipsis class="size-5"></svg></button>
@@ -47,11 +49,6 @@ import { ReleaseInfoService } from '../../core/release-info';
                 <span class="w-[168px] flex-none"><ng-container [ngTemplateOutlet]="langSeg" /></span>
               </div>
               <div class="my-1 h-px bg-wl-outline-variant" aria-hidden="true"></div>
-              <button type="button" role="menuitemcheckbox" data-testid="camp-layer-toggle" [attr.aria-checked]="showCamps()" [attr.aria-pressed]="showCamps()"
-                class="flex min-h-12 items-center justify-between gap-3 px-3 text-left hover:bg-wl-surface-container" (click)="campsToggle.emit()">
-                <span>{{ campText() }}</span>
-                <span class="relative h-5 w-9 flex-none rounded-full transition-colors" [class.bg-wl-primary]="showCamps()" [class.bg-wl-outline-variant]="!showCamps()" aria-hidden="true">
-                  <span class="absolute top-0.5 size-4 rounded-full bg-wl-surface shadow-sm transition-[left]" [style.left.px]="showCamps() ? 18 : 2"></span></span></button>
               <button type="button" role="menuitem" data-testid="topbar-menu-legend" class="flex min-h-12 items-center justify-between gap-3 px-3 text-left hover:bg-wl-surface-container"
                 (click)="menuOpen.set(false); legendToggle.emit()"><span>{{ tr('legend.title') }}</span><svg lucideBookOpen class="size-4 text-wl-on-surface-variant"></svg></button>
               <div class="my-1 h-px bg-wl-outline-variant" aria-hidden="true"></div>
@@ -61,6 +58,10 @@ import { ReleaseInfoService } from '../../core/release-info';
             </div>
           }
         </div>
+        @if (showCamps()) {
+          <!-- 一戰｜二戰：手機頂列放不下第二組，浮在頂列下方右側 -->
+          <div class="absolute right-3 top-full z-30 mt-2 shadow-[var(--wl-shadow-panel)]"><ng-container [ngTemplateOutlet]="systemSeg" /></div>
+        }
       </header>
     } @else {
     <header data-testid="topbar" class="flex h-[var(--wl-topbar-height)] items-center gap-4 border-b border-wl-outline-variant bg-wl-surface px-4">
@@ -83,10 +84,9 @@ import { ReleaseInfoService } from '../../core/release-info';
       <div class="ml-auto flex items-center gap-3">
         <ng-container [ngTemplateOutlet]="axisSeg" />
         <ng-container [ngTemplateOutlet]="langSeg" />
-        <!-- 陣營外框（補充）：§12 不再浮在地圖上，移進頂列 -->
-        <button type="button" data-testid="camp-layer-toggle" class="wl-outlined flex h-8 items-center gap-1.5 whitespace-nowrap rounded-wl-md px-2 wl-text2 hover:bg-wl-surface-container"
-          [attr.aria-pressed]="showCamps()" [attr.title]="campText()" (click)="campsToggle.emit()">
-          <span class="inline-block size-3 border border-wl-outline" [class.bg-wl-secondary]="showCamps()"></span>{{ bp() === 'md' ? (lang() === 'en' ? 'Camps' : '陣營') : campText() }}</button>
+        <!-- 地圖｜陣營（Tai 2026-11-24：陣營視角是主角）；陣營時再給一戰｜二戰 -->
+        <ng-container [ngTemplateOutlet]="viewSeg" />
+        @if (showCamps()) { <ng-container [ngTemplateOutlet]="systemSeg" /> }
         <button type="button" data-testid="legend-toggle" class="wl-icon-btn wl-outlined size-8" [attr.aria-pressed]="legendOpen()"
           [attr.aria-label]="tr('legend.toggle')" [attr.title]="tr('legend.toggle')" (click)="legendToggle.emit()"><svg lucideBookOpen class="size-4"></svg></button>
       </div>
@@ -98,6 +98,18 @@ import { ReleaseInfoService } from '../../core/release-info';
         <span #thumb class="wl-seg-thumb" data-testid="axis-toggle-thumb" aria-hidden="true"></span>
         <button #btnControl type="button" class="flex-1 whitespace-nowrap" data-testid="axis-toggle-control" [class.!h-11]="compact()" [attr.aria-pressed]="axis() === 'control'" (click)="pick('control')">{{ tr('axis.control') }}</button>
         <button #btnSov type="button" class="flex-1 whitespace-nowrap" data-testid="axis-toggle-sovereignty" [class.!h-11]="compact()" [attr.aria-pressed]="axis() === 'sovereignty'" (click)="pick('sovereignty')">{{ tr('axis.sovereignty') }}</button>
+      </div>
+    </ng-template>
+    <ng-template #viewSeg>
+      <div class="wl-seg flex-none" role="group" data-testid="view-mode-toggle" [attr.data-mode]="showCamps() ? 'camps' : 'map'" [attr.aria-label]="tr('view.mode')">
+        <button type="button" class="whitespace-nowrap" data-testid="view-mode-map" [attr.aria-pressed]="!showCamps()" (click)="setCamps(false)">{{ tr('view.map') }}</button>
+        <button type="button" class="whitespace-nowrap" data-testid="camp-layer-toggle" [attr.aria-pressed]="showCamps()" (click)="setCamps(true)"><span data-testid="view-mode-camps">{{ tr('view.camps') }}</span></button>
+      </div>
+    </ng-template>
+    <ng-template #systemSeg>
+      <div class="wl-seg flex-none" role="group" data-testid="camp-system-toggle" [attr.data-system]="campSystem()" [attr.aria-label]="tr('camp.system')">
+        <button type="button" class="whitespace-nowrap" data-testid="camp-system-ww1" [attr.aria-pressed]="campSystem() === 'ww1'" (click)="campSystemChange.emit('ww1')">{{ tr('camp.ww1') }}</button>
+        <button type="button" class="whitespace-nowrap" data-testid="camp-system-ww2" [attr.aria-pressed]="campSystem() === 'ww2'" (click)="campSystemChange.emit('ww2')">{{ tr('camp.ww2') }}</button>
       </div>
     </ng-template>
     <ng-template #langSeg>
@@ -130,11 +142,13 @@ export class TopBar {
   readonly compact = input(false);
   readonly showCamps = input(false);
   readonly campsToggle = output<void>();
+  /** 陣營視角的體系（一戰｜二戰）。 */
+  readonly campSystem = input<'ww1' | 'ww2'>('ww2');
+  readonly campSystemChange = output<'ww1' | 'ww2'>();
   /** 手機版點日期：開啟時間軸的日期輸入（同一個日期選擇器）。 */
   readonly datePick = output<void>();
   protected readonly menuOpen = signal(false);
   private readonly menuWrap = viewChild<ElementRef<HTMLElement>>('menuWrap');
-  protected readonly campText = computed(() => (this.lang() === 'en' ? 'Camp outlines (supplement)' : '陣營外框（補充）'));
 
   protected readonly display = computed(() => formatDisplayDate(this.date(), this.lang()));
   private readonly motion = inject(MotionService);
@@ -182,6 +196,10 @@ export class TopBar {
     });
   }
 
+  /** 地圖｜陣營：點已選的那一段不動作，點另一段才切換。 */
+  protected setCamps(on: boolean): void {
+    if (on !== this.showCamps()) this.campsToggle.emit();
+  }
   protected pick(axis: Axis): void {
     if (axis !== this.axis()) this.axisChange.emit(axis);
   }

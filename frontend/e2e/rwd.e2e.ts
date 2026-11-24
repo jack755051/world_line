@@ -19,20 +19,20 @@ for (const w of [360, 390, 768, 1024, 1180, 1440]) {
   });
 }
 
-test('§12 頂列手機：日期 ISO、⋯ 選單有檢視／語言／陣營外框／圖例，按鈕 ≥44px；陣營外框不再浮在地圖上', async ({ page }) => {
+test('§12 頂列手機：日期 ISO、地圖｜陣營留在頂列；⋯ 選單有檢視／語言／圖例，按鈕 ≥44px', async ({ page }) => {
   await open(page, 390);
   await expect(page.getByTestId('topbar-date')).toHaveText('1940-06-01');
-  await expect(page.getByTestId('camp-layer-toggle')).toHaveCount(0);
+  await expect(page.getByTestId('camp-layer-toggle')).toBeVisible();
   const mb = (await page.getByTestId('topbar-menu-button').boundingBox())!;
   expect(mb.width).toBeGreaterThanOrEqual(40);
   await page.getByTestId('topbar-menu-button').click();
   await expect(page.getByTestId('topbar-menu')).toBeVisible();
-  for (const id of ['axis-toggle-control', 'lang-toggle-en', 'camp-layer-toggle', 'topbar-menu-legend'])
+  for (const id of ['axis-toggle-control', 'lang-toggle-en', 'topbar-menu-legend'])
     expect((await page.getByTestId(id).boundingBox())!.height).toBeGreaterThanOrEqual(44);
-  await page.getByTestId('camp-layer-toggle').click();
-  await expect(page.getByTestId('map-canvas')).toHaveAttribute('data-camp-layer', 'on');
   await page.keyboard.press('Escape');
   await expect(page.getByTestId('topbar-menu')).toHaveCount(0);
+  await page.getByTestId('camp-layer-toggle').click();
+  await expect(page.getByTestId('map-canvas')).toHaveAttribute('data-camp-layer', 'on');
 });
 
 for (const w of [360, 390, 768, 1024, 1440]) {

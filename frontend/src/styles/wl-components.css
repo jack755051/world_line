@@ -126,11 +126,13 @@
   line-height: 1.3;
   text-align: left;
   cursor: pointer;
+  /* 避讓時的水平位移（--wl-faction-shift）：用獨立的 translate 屬性，不動 MapLibre 設定的 transform */
+  translate: var(--wl-faction-shift, 0px) 0;
 }
 .wl-faction-card::after {
   content: '';
   position: absolute;
-  left: 50%;
+  left: calc(50% - var(--wl-faction-shift, 0px));
   bottom: -6px;
   width: 8px;
   height: 8px;
@@ -141,6 +143,17 @@
 }
 .wl-faction-card__regime { font-weight: 600; }
 .wl-faction-card__leader { color: var(--wl-color-on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+/* 卡片互撞時的退化：只寫政權名；再撞只留首都上的陣營色點（滑過看 title） */
+.wl-faction-card--name .wl-faction-card__leader { display: none; }
+.wl-faction-card--dot { visibility: hidden; z-index: 0; }
+/* 卡片疊在其他政權的色點之上（maplibregl-marker 為 absolute 定位） */
+.wl-faction-card:not(.wl-faction-card--dot) { z-index: 1; }
+.wl-faction-card--dot::after { visibility: visible; }
+/* 共同交戰（co_belligerent）：較小、較淡，視覺上次於正式成員 */
+.wl-faction-card--co { max-width: 120px; padding: 2px 6px 3px 7px; border-left-width: 3px; font-size: 10.5px; background: color-mix(in srgb, var(--wl-color-surface, #fbf8f1) 88%, transparent); box-shadow: 0 1px 3px rgb(58 47 40 / 0.14); }
+.wl-faction-card--co .wl-faction-card__regime { font-weight: 500; }
+.wl-faction-card--co::after { width: 6px; height: 6px; bottom: -5px; }
 @media (max-width: 767px) {
   .wl-faction-card { max-width: 112px; font-size: 11px; padding: 3px 6px 4px 8px; }
+  .wl-faction-card--co { max-width: 96px; font-size: 10px; padding: 2px 5px 3px 6px; }
 }

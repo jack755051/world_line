@@ -30,7 +30,7 @@ import { RegimeSheet } from '../../shared/regime-sheet/regime-sheet';
 import { PersonDialog, type PersonDialogState } from '../../shared/person-dialog/person-dialog';
 import { OverlayHistory } from '../../core/overlay-history';
 import { geometryBounds, nearestSnap, sheetLayout, type FocusInset, type LngLatBounds, type SheetSnap } from '../../shared/map/focus';
-import { factionCards } from '../../shared/map/faction-view';
+import { defaultCampSystem, factionCards, factionFills, factionMembers, type FactionMember } from '../../shared/map/faction-view';
 import { CAMP_FILL, campOf, campTonesFrom, controlLabels, darken, decorateFeatures, gapFeatures } from '../../shared/map/map-style';
 import { Timeline } from '../../shared/timeline/timeline';
 import { COMPLETE_FROM, nearestDate } from '../../shared/timeline/timeline-scale';
@@ -112,7 +112,7 @@ battlePageMode(); // 開頁當下就記住（之後網址會被改寫）
             <wl-top-bar [date]="state.date()" [lang]="lang()" [legendOpen]="state.legendOpen()" [controlStatus]="data.controlStatus()"
               [theaters]="data.control()?.theaters ?? null" [featureCount]="featureCount()" [axis]="state.axis()" (axisChange)="setAxis($event)"
               (langChange)="state.lang.set($event)" (legendToggle)="toggleLegend()" (jump)="setDate($event)"
-              [bp]="vp.bp()" [compact]="vp.compact()" [showCamps]="showCamps()" (campsToggle)="showCamps.set(!showCamps())" (datePick)="openDatePicker()" />
+              [bp]="vp.bp()" [compact]="vp.compact()" [showCamps]="showCamps()" (campsToggle)="toggleCamps()" [campSystem]="campSystem()" (campSystemChange)="campSystem.set($event)" (datePick)="openDatePicker()" />
             }
             <div #mapArea data-testid="map-area" [attr.data-ready-for]="mapReady() ? state.date() : null" class="relative flex-1 overflow-hidden bg-[#cfdbe0]">
               <wl-atlas-map [collection]="collection()" [labels]="allLabels()" [gaps]="gaps()" [disputeZones]="disputeZonesFc()" [selectedVersionId]="selected()?.versionId ?? null" [engineErrorText]="tr('map.engineError')"
@@ -120,7 +120,7 @@ battlePageMode(); // 開頁當下就記住（之後網址會被改寫）
                 [fadeArmed]="fadeArmed()" (fadeConsumed)="fadeArmed.set(false)" (renderBusy)="mapRenderBusy.set($event)" (userMove)="onMapUserMove()"
                 [conflicts]="conflictIcons()" [popupEl]="mobile() ? null : conflictPopEl()?.nativeElement ?? null" [popupLngLat]="conflictLngLat()" (conflictClick)="onConflictClick($event)"
                 [capitals]="capitalsGeoJson()"
-                [sovereignty]="sovereigntyFc()" [boundarySource]="data.boundarySource" [date]="state.date()" [changePoints]="data.changePoints()" [regimeColors]="tileRegimeColors()" [tileSovPaint]="tileSovPaint()" [regimeNames]="tileRegimeNames()" (tileRegimeIds)="data.loadRegimes($event)" [showCamps]="showCamps()" [factionView]="showCamps() && !campaignMode()" [factionCards]="factionCardList()" (factionCardClick)="onFactionCardClick($event)" [selectedRecordId]="campaignMode() ? null : focusRecord()"
+                [sovereignty]="sovereigntyFc()" [boundarySource]="data.boundarySource" [date]="state.date()" [changePoints]="data.changePoints()" [regimeColors]="tileRegimeColors()" [tileSovPaint]="tileSovPaint()" [regimeNames]="tileRegimeNames()" (tileRegimeIds)="data.loadRegimes($event)" [showCamps]="showCamps()" [factionView]="showCamps() && !campaignMode()" [factionCards]="factionCardList()" [factionFills]="factionFillMap()" (factionCardClick)="onFactionCardClick($event)" [selectedRecordId]="campaignMode() ? null : focusRecord()"
                 [focusRecordId]="campaignMode() ? null : focusRecord()" [focusInset]="focusInset()" [uiPadding]="uiPadding()" [scalePos]="scalePos()" [campaign]="campaigns.campaign()" [campaignPhase]="campaigns.phase()" [campaignInset]="campaignInset()" [focusFitBounds]="focusFitBounds()"
                 (featureClick)="onFeatureClick($event)" (gapClick)="onGapClick($event)" (sovereigntyClick)="onSovereigntyClick($event)"
                 (emptyClick)="clearSelection(); state.legendOpen.set(false)" (featureHover)="onFeatureHover($event)" />
@@ -149,6 +149,13 @@ battlePageMode(); // 開頁當下就記住（之後網址會被改寫）
                     @if (data.controlDate(); as shown) { <span data-testid="map-error-showing" class="wl-text2 text-wl-on-surface-variant">{{ tr('map.errorShowing', { date: shown }) }}</span> }
                     <button type="button" data-testid="map-retry" class="wl-btn-secondary ml-4 h-7 px-3 wl-text2 text-wl-error" (click)="reloadControl()">{{ tr('map.retry') }}</button>
                   </div>
+                </div>
+              }
+
+              <!-- 陣營視角：當日該體系沒有陣營切片（一戰資料尚未建置）時的小提示，不擋地圖 -->
+              @if (factionEmptyNote(); as note) {
+                <div data-testid="faction-empty" class="pointer-events-none absolute left-1/2 top-16 z-20 -translate-x-1/2 md:top-4">
+                  <span class="wl-paper block whitespace-nowrap px-3 py-1.5 wl-text2 text-wl-on-surface-variant">{{ note }}</span>
                 </div>
               }
 
@@ -340,7 +347,14 @@ export class AtlasPage {
     const { w, h } = this.areaSize();
     return placeCard(x, y, w || window.innerWidth, h || window.innerHeight, cardW);
   }
+  /** 陣營視角開關（頂列「地圖｜陣營」）。 */
   protected readonly showCamps = signal(false);
+  /** 陣營視角的體系（頂列「一戰｜二戰」）：進入陣營視角時依日期預設，之後可自己切換。 */
+  protected readonly campSystem = signal<'ww1' | 'ww2'>('ww2');
+  protected toggleCamps(): void {
+    if (!this.showCamps()) this.campSystem.set(defaultCampSystem(this.state.date()));
+    this.showCamps.set(!this.showCamps());
+  }
   protected readonly vp = inject(ViewportService);
   /** §12 L1：手機開頁時圖例 sheet 一律關著（桌機記住的開關狀態不套用）。 */
   private readonly phoneLegendReset = this.vp.phone() ? this.state.legendOpen.set(false) : undefined;
@@ -753,20 +767,26 @@ export class AtlasPage {
   /** 載入失敗而顯示舊日期資料時，不沿用舊的史料判斷：一律以推估（不明）樣式呈現（PRD §8.5 error 保守原則）。 */
   /** 陣營色（憲法 §6「陣營」）：只依 API 回傳的 controllerAlignment；沒有就是「陣營未建置」色，不推定。 */
   private readonly campTones = computed(() => campTonesFrom(this.data.control()));
-  /** 陣營視角的首都人物卡（Decision 6）：陣營與加入日取自 controllerAlignment，人物取自當日 leaders。 */
+  /** 陣營視角的成員（Decision 6）：取自 GET /alignments?date=&system=（不取自控制區資料）；只用與目前日期、體系相符的那一份。 */
+  private readonly factionMemberMap = computed<Map<string, FactionMember>>(() => {
+    const a = this.data.alignments();
+    if (!this.showCamps() || !a || a.date !== this.state.date() || a.system !== this.campSystem()) return new Map();
+    return factionMembers(a.slices);
+  });
+  protected readonly factionFillMap = computed(() => factionFills(this.factionMemberMap()));
+  /** 當日該體系沒有任何陣營切片時的提示（一戰資料尚未建置）。 */
+  protected readonly factionEmptyNote = computed(() => {
+    const a = this.data.alignments();
+    if (!this.showCamps() || this.campaignMode() || this.data.alignmentsStatus() !== 'ok' || !a) return null;
+    if (a.date !== this.state.date() || a.system !== this.campSystem() || this.factionMemberMap().size > 0) return null;
+    return this.tr(a.system === 'ww1' ? 'camp.ww1Empty' : 'camp.empty');
+  });
+  /** 陣營視角的首都人物卡（Decision 6）：陣營與加入日取自陣營切片，人物取自當日 leaders。 */
   protected readonly factionCardList = computed(() => {
-    if (!this.showCamps()) return [];
-    const ctl = this.data.control();
-    const joined = new Map<string, string>();
-    for (const f of ctl?.featureCollection.features ?? []) {
-      const a = f.properties.controllerAlignment;
-      if (a && !joined.has(f.properties.controllerRegimeId)) joined.set(f.properties.controllerRegimeId, a.validPeriod.start ?? '');
-    }
-    const tones = this.campTones();
+    const members = this.factionMemberMap();
+    if (members.size === 0) return [];
     return factionCards({
-      campOf: (id) => tones.campFor(id),
-      colorOf: (id) => tones.toneFor(id),
-      joinedOn: (id) => joined.get(id) || null,
+      members,
       capitals: this.data.capitals()?.features ?? [],
       leaders: this.data.leaders()?.features ?? [],
       regimeName: (id) => regimeSelfName(this.data.regimes()[id], this.lang())?.display ?? '',
@@ -872,6 +892,13 @@ export class AtlasPage {
 
   constructor() {
     void this.campaigns.loadIndex();
+    // 陣營視角：開著時才取當日、該體系的陣營切片（依「體系:日期」快取）
+    effect(() => {
+      if (!this.showCamps() || this.campaignMode()) return;
+      const date = this.state.date();
+      const system = this.campSystem();
+      untracked(() => void this.data.loadAlignments(date, system));
+    });
     // 戰役階段變動 → 地圖日期跟到該階段起日（不清除選取，關閉時面板原樣恢復）
     effect(() => {
       const p = this.campaigns.current();

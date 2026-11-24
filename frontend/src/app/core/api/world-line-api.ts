@@ -14,6 +14,7 @@ import type {
   TimelineExtentDto,
   TimelineChangePointsDto,
   RegimeEventDto,
+  RegimeAlignmentDto,
 } from './api-types';
 
 export interface CapitalCityName {
@@ -356,6 +357,11 @@ export class WorldLineApi {
   /** GET /capitals?date=：該日首都記錄（城市名稱、位置）。 */
   async capitals(date: string, signal?: AbortSignal): Promise<CapitalsDto> {
     return this.getByDate<CapitalsDto>('/capitals', date, signal);
+  }
+
+  /** GET /alignments?date=&system=：該日、該體系（ww1｜ww2）全部有效的陣營切片（陣營視角用，Decision 6）。 */
+  async alignments(date: string, system: 'ww1' | 'ww2', signal?: AbortSignal): Promise<RegimeAlignmentDto[]> {
+    return this.getByDate<RegimeAlignmentDto[]>('/alignments', date, signal, { system });
   }
 
   /** GET /leaders?date=：該日領導人記錄（國家元首、政府首腦）。 */

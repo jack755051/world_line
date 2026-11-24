@@ -1,5 +1,5 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import type { ConflictMapDto, ControlMapDto, RegimeDto, SovereigntyMapDto, TimelineSnapshotDto, RegimeEventDto } from './api/api-types';
+import type { ConflictMapDto, ControlMapDto, RegimeDto, SovereigntyMapDto, TimelineSnapshotDto, RegimeEventDto, RegimeAlignmentDto } from './api/api-types';
 import { LruCache, addDaysIso, intervalKey, neighborDates } from './change-points';
 import { WorldLineApi } from './api/world-line-api';
 import type { CapitalsDto, DisputeZonesDto, LeadersDto } from './api/world-line-api';
@@ -113,6 +113,42 @@ export class AtlasData {
   private leaSeq = 0;
 
   /**
+   * 陣營切片（GET /alignments?date=&system=，陣營視角用，Decision 6）：只在陣營視角開著時取；依「體系:日期」快取。
+   * 失敗時清空（不沿用別天或別體系的陣營，避免把舊歸屬畫成今天的）。
+   */
+  readonly alignments = signal<{ date: string; system: 'ww1' | 'ww2'; slices: RegimeAlignmentDto[] } | null>(null);
+  readonly alignmentsStatus = signal<LoadStatus>('idle');
+  private readonly aliCache = new LruCache<RegimeAlignmentDto[]>(60);
+  private aliSeq = 0;
+
+  async loadAlignments(date: string, system: 'ww1' | 'ww2'): Promise<void> {
+    const my = ++this.aliSeq;
+    this.restart('ali');
+    const key = `${system}:${date}`;
+    const hit = this.aliCache.get(key);
+    if (hit) {
+      this.alignments.set({ date, system, slices: hit });
+      this.alignmentsStatus.set('ok');
+      return;
+    }
+    this.alignmentsStatus.set('loading');
+    try {
+      const slices = await this.api.alignments(date, system, this.begin('ali'));
+      this.aliCache.set(key, slices);
+      if (my === this.aliSeq) {
+        this.alignments.set({ date, system, slices });
+        this.alignmentsStatus.set('ok');
+      }
+    } catch (e) {
+      if (isAbort(e)) return;
+      if (my === this.aliSeq) {
+        this.alignments.set(null);
+        this.alignmentsStatus.set('error');
+      }
+    }
+  }
+
+  /**
    * 主權／衝突圖層的變動點（GET /timeline/change-points）。兩個相鄰變動點之間每天的結果相同，
    * 所以快取依「區間」而不是日期：播放一週一格、在同一區間裡跳日期都不必重新請求，也不重建地圖圖層。
    * 還沒載入（或失敗）時退回依日期快取。
@@ -145,12 +181,12 @@ export class AtlasData {
   }
 
   /** 每個圖層只保留最新一筆進行中的請求：新日期開始載入時中止舊的（快速連續跳日期不讓舊資料蓋新資料）。 */
-  private readonly inflight: Record<'control' | 'sov' | 'cf' | 'cap' | 'lea', AbortController | null> = { control: null, sov: null, cf: null, cap: null, lea: null };
-  private restart(k: 'control' | 'sov' | 'cf' | 'cap' | 'lea'): void {
+  private readonly inflight: Record<'control' | 'sov' | 'cf' | 'cap' | 'lea' | 'ali', AbortController | null> = { control: null, sov: null, cf: null, cap: null, lea: null, ali: null };
+  private restart(k: 'control' | 'sov' | 'cf' | 'cap' | 'lea' | 'ali'): void {
     this.inflight[k]?.abort();
     this.inflight[k] = null;
   }
-  private begin(k: 'control' | 'sov' | 'cf' | 'cap' | 'lea'): AbortSignal {
+  private begin(k: 'control' | 'sov' | 'cf' | 'cap' | 'lea' | 'ali'): AbortSignal {
     const c = new AbortController();
     this.inflight[k] = c;
     return c.signal;

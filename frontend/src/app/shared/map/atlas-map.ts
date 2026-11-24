@@ -16,11 +16,11 @@ import {
 import { staggerOnArcs, worldShiftArc } from './conflict-arc';
 import type { FeatureCollection, Geometry, Point as GeoJSONPoint, Position } from 'geojson';
 import type { Popup } from 'maplibre-gl';
-import type { GeoJSONSource, GeoJSONSourceDiff, Map as MlMap, MapLayerMouseEvent, StyleSpecification, LayerSpecification } from 'maplibre-gl';
+import type { GeoJSONSource, GeoJSONSourceDiff, Map as MlMap, MapLayerMouseEvent, StyleSpecification, LayerSpecification, FilterSpecification } from 'maplibre-gl';
 import { captureMapCanvas } from './scan-snapshot';
 import { gapDotsImage, hatchImage, patternIds } from './hatch';
 import { DISPUTE_COLOR, DISPUTE_IMAGE_ID, GAP_IMAGE_ID, GAP_STYLE, MAP_COLORS, type ControlLabel, type DecoratedProps, type GapProps } from './map-style';
-import type { FactionCard } from './faction-view';
+import { factionMaskColor, factionMaskFilter, pickCardModes, type FactionCard } from './faction-view';
 import { AtlasState, type Axis } from '../../core/atlas-state';
 import { AXIS_TRANSITION_MS } from '../../core/motion';
 import { focusMaskPath, focusPadding, geometryBounds, measuredPadding, polygonRings, type FocusInset, type LngLatBounds, type Padding } from './focus';
@@ -81,6 +81,24 @@ const OBSTACLE_GRID_STEP = REGIME_OBSTACLE_ICON_SIZE;
 /** 陣營視角的傾角與轉場（Decision 6）。 */
 const FACTION_PITCH = 50;
 const FACTION_EASE_MS = 700;
+/**
+ * 陣營視角的地圖底（Tai 2026-11-24：陣營是主角、地圖退為背景）：進入時插在國名層之下的自有圖層，
+ * 蓋住所有政權填色、佔領色、斜線、控制類型紋理；離開時整組移除，原本的圖層與樣式完全不動，所以還原是精確的。
+ */
+const FACTION_LAND = 'faction-land';
+/** 疆界圖磚／主權資料的海岸比 Natural Earth 細（小島、圩田），也鋪一層紙灰，避免原本的政權色從邊縫露出。 */
+const FACTION_LAND_DETAIL = 'faction-land-detail';
+/** 再沿同一批多邊形描一圈紙灰細線，蓋掉底下政權色在反鋸齒邊緣滲出的色邊（小島最明顯）。 */
+const FACTION_LAND_EDGE = 'faction-land-edge';
+const FACTION_MASK = 'faction-mask';
+const FACTION_BORDERS = 'faction-borders';
+const FACTION_COAST = 'faction-coast';
+const FACTION_LAYERS = [FACTION_LAND, FACTION_LAND_DETAIL, FACTION_LAND_EDGE, FACTION_MASK, FACTION_BORDERS, FACTION_COAST] as const;
+/** 陣營視角時隱藏的文字層（國名、首都）：只改 visibility，離開時還原成進入前的值。 */
+const FACTION_HIDDEN = ['regime-label', 'regime-label-obstacles', TILE_LABEL, 'capital-dot', 'capital-label'] as const;
+/** 陣營視角的陸地底色：安靜的紙灰。 */
+const FACTION_LAND_COLOR = '#e3e0d8';
+const FACTION_MASK_OPACITY = 0.7;
 
 /** 政權名稱標籤排序鍵：數值越小越優先。控制區標籤（fit 未設）比國名標籤優先；同類中依 bbox 面積降序。 */
 export function regimeLabelSortKey(bbox: [number, number, number, number], fit?: number): number {
@@ -604,6 +622,8 @@ export class AtlasMap {
    */
   readonly factionView = input(false);
   readonly factionCards = input<readonly FactionCard[]>([]);
+  /** 陣營視角的遮罩色：regimeId → 陣營色（共同交戰為所站那一邊的淺色）。 */
+  readonly factionFills = input<Record<string, string>>({});
   readonly factionCardClick = output<string>();
   private factionMarkers: { remove(): void }[] = [];
   /** §13 比例尺（S1／S2）：只用公里、zoom < 3 隱藏；位置由頁面決定（圖例按鈕右邊、戰役模式說明卡右邊、手機面板上方）。 */
@@ -851,7 +871,8 @@ export class AtlasMap {
       untracked(() => this.applyAxis(axis, reduced ? 0 : AXIS_TRANSITION_MS));
     });
     effect(() => {
-      const on = this.showCamps();
+      // 陣營視角時不畫舊的陣營外框（外框依控制區資料，且 line-offset 會畫到海上、從陣營底圖邊緣露出）
+      const on = this.showCamps() && !this.factionView();
       if (!this.ready()) return;
       // tiles 模式：陣營外框畫在圖磚層（sovereignty source 只有被選政權，不用 sov-camp-line）
       const tiles = !!this.map?.getLayer(TILE_CAMP_LINE);
@@ -860,9 +881,18 @@ export class AtlasMap {
     });
     effect(() => {
       const on = this.factionView();
+      // 成員變了（陣營切片晚到、換體系、換日期成員增減）才重新取景
+      const key = on ? this.factionCards().map((c) => c.regimeId).sort().join(',') : '';
       const reduced = this.reducedMotion();
       if (!this.ready()) return;
-      untracked(() => this.applyFactionCamera(on, reduced ? 0 : FACTION_EASE_MS));
+      untracked(() => this.applyFactionCamera(on, key, reduced ? 0 : FACTION_EASE_MS));
+    });
+    effect(() => {
+      const on = this.factionView();
+      const fills = this.factionFills();
+      const date = this.date() ?? this.state.date();
+      if (!this.ready()) return;
+      untracked(() => this.applyFactionBackdrop(on, fills, date));
     });
     effect(() => {
       const cards = this.factionView() ? this.factionCards() : [];
@@ -1148,15 +1178,19 @@ export class AtlasMap {
 
   /** 進入陣營視角：記下原鏡頭，傾斜並框住所有成員首都；離開時回到原鏡頭（北方朝上、不傾斜）。 */
   private factionReturnCamera: { center: [number, number]; zoom: number } | null = null;
-  private applyFactionCamera(on: boolean, duration: number): void {
+  private factionFitKey: string | null = null;
+  private applyFactionCamera(on: boolean, key: string, duration: number): void {
     const map = this.map;
     if (!map) return;
     if (!on) {
+      this.factionFitKey = null;
       const back = this.factionReturnCamera;
       this.factionReturnCamera = null;
-      map.easeTo({ pitch: 0, bearing: 0, duration, ...(back ?? {}) });
+      if (back) map.easeTo({ pitch: 0, bearing: 0, duration, ...back });
       return;
     }
+    if (this.factionFitKey === key) return;
+    this.factionFitKey = key;
     if (!this.factionReturnCamera) {
       const c = map.getCenter();
       this.factionReturnCamera = { center: [c.lng, c.lat], zoom: map.getZoom() };
@@ -1164,8 +1198,9 @@ export class AtlasMap {
     const pts = this.factionCards().map((c) => c.lngLat);
     if (pts.length >= 2) {
       const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+      // 左右邊距留寬一點：傾斜後畫面下緣（近處）比例變大，南半球的首都（例：坎培拉）容易被擠到邊上
       map.fitBounds([[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]],
-        { pitch: FACTION_PITCH, padding: { top: 120, bottom: 80, left: 90, right: 90 }, maxZoom: 5.5, duration });
+        { pitch: FACTION_PITCH, padding: { top: 120, bottom: 100, left: 170, right: 170 }, maxZoom: 5.5, duration });
     } else if (pts.length === 1) {
       map.easeTo({ center: pts[0], pitch: FACTION_PITCH, duration });
     } else {
@@ -1173,18 +1208,98 @@ export class AtlasMap {
     }
   }
 
+  /** 進入陣營視角前各文字層的 visibility（離開時照原值還原）。 */
+  private factionSavedVisibility: Map<string, string> | null = null;
+  private applyFactionBackdrop(on: boolean, fills: Record<string, string>, date: string): void {
+    const map = this.map;
+    if (!map) return;
+    if (!on) {
+      for (const id of FACTION_LAYERS) if (map.getLayer(id)) map.removeLayer(id);
+      const saved = this.factionSavedVisibility;
+      this.factionSavedVisibility = null;
+      if (saved) for (const [id, v] of saved) if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', v as 'visible' | 'none');
+      return;
+    }
+    const tiles = !!map.getSource(TILE_SOURCE);
+    const day = tiles ? dayNumber(date) : null;
+    const src = tiles ? { source: TILE_SOURCE, 'source-layer': 'boundaries' } : { source: 'sovereignty' };
+    if (!this.factionSavedVisibility) {
+      this.factionSavedVisibility = new Map();
+      for (const id of FACTION_HIDDEN) {
+        if (!map.getLayer(id)) continue;
+        this.factionSavedVisibility.set(id, (map.getLayoutProperty(id, 'visibility') as string | undefined) ?? 'visible');
+        map.setLayoutProperty(id, 'visibility', 'none');
+      }
+    }
+    if (!map.getLayer(FACTION_LAND)) {
+      const before = map.getLayer('regime-label') ? 'regime-label' : undefined;
+      const borders = tiles ? (['all', tileDateFilter(day!), ['!=', ['get', 'control_type'], 'not_sovereign']] as FilterSpecification) : (['==', ['get', 'wlPattern'], ''] as FilterSpecification);
+      const layers: LayerSpecification[] = [
+        { id: FACTION_LAND, type: 'fill', source: 'land', paint: { 'fill-color': FACTION_LAND_COLOR, 'fill-opacity': 1 } },
+        { id: FACTION_LAND_DETAIL, type: 'fill', ...src, ...(tiles ? { filter: tileDateFilter(day!) } : {}),
+          paint: { 'fill-color': FACTION_LAND_COLOR, 'fill-opacity': 1 } } as LayerSpecification,
+        { id: FACTION_LAND_EDGE, type: 'line', ...src, ...(tiles ? { filter: tileDateFilter(day!) } : {}),
+          paint: { 'line-color': FACTION_LAND_COLOR, 'line-width': 1.5 } } as LayerSpecification,
+        { id: FACTION_MASK, type: 'fill', ...src, filter: factionMaskFilter(fills, day),
+          paint: { 'fill-color': factionMaskColor(fills, day, FACTION_LAND_COLOR), 'fill-opacity': FACTION_MASK_OPACITY } } as LayerSpecification,
+        { id: FACTION_BORDERS, type: 'line', ...src, filter: borders,
+          paint: { 'line-color': MAP_COLORS.ink, 'line-width': 0.6, 'line-opacity': 0.3 } } as LayerSpecification,
+        { id: FACTION_COAST, type: 'line', source: 'land', paint: { 'line-color': MAP_COLORS.coast, 'line-width': 0.7, 'line-opacity': 0.9 } },
+      ];
+      for (const l of layers) map.addLayer(l, before);
+      return;
+    }
+    map.setFilter(FACTION_MASK, factionMaskFilter(fills, day));
+    map.setPaintProperty(FACTION_MASK, 'fill-color', factionMaskColor(fills, day, FACTION_LAND_COLOR));
+    if (tiles) for (const id of [FACTION_LAND_DETAIL, FACTION_LAND_EDGE]) map.setFilter(id, tileDateFilter(day!));
+    if (tiles) map.setFilter(FACTION_BORDERS, ['all', tileDateFilter(day!), ['!=', ['get', 'control_type'], 'not_sovereign']] as FilterSpecification);
+  }
+
+  /** 卡片元素，依避讓優先序（正式成員在前，各自依加入日）。 */
+  private factionEls: HTMLElement[] = [];
+  private factionMoveHooked = false;
+  /** 卡片互撞時退成「只寫名稱」或「只留色點」（地圖停下後重算一次；移動中維持原樣）。 */
+  private declutterFactionCards(): void {
+    const els = this.factionEls;
+    if (els.length === 0) return;
+    const rect = (el: HTMLElement) => { const b = el.getBoundingClientRect(); return { left: b.left, top: b.top, right: b.right, bottom: b.bottom }; };
+    for (const el of els) {
+      el.classList.remove('wl-faction-card--dot', 'wl-faction-card--name');
+      el.style.setProperty('--wl-faction-shift', '0px');
+    }
+    const full = els.map(rect);
+    for (const el of els) el.classList.add('wl-faction-card--name');
+    const name = els.map(rect);
+    const view = this.map ? rect(this.map.getContainer()) : null;
+    const picks = pickCardModes(els.map((_, i) => ({ full: full[i], name: name[i] })), undefined, undefined, view);
+    els.forEach((el, i) => {
+      const { mode, shift } = picks[i];
+      el.classList.toggle('wl-faction-card--name', mode === 'name');
+      el.classList.toggle('wl-faction-card--dot', mode === 'dot');
+      el.style.setProperty('--wl-faction-shift', `${shift}px`);
+      el.dataset['mode'] = mode;
+    });
+  }
+
   private placeFactionCards(cards: readonly FactionCard[]): void {
     for (const m of this.factionMarkers) m.remove();
     this.factionMarkers = [];
+    this.factionEls = [];
     const map = this.map;
     if (!map || !this.MarkerCtor) return;
+    if (!this.factionMoveHooked) {
+      this.factionMoveHooked = true;
+      map.on('moveend', () => this.declutterFactionCards());
+    }
     for (const c of cards) {
       const el = document.createElement('button');
       el.type = 'button';
-      el.className = 'wl-faction-card';
+      el.className = c.tier === 'co' ? 'wl-faction-card wl-faction-card--co' : 'wl-faction-card';
       el.dataset['testid'] = 'faction-card';
+      el.dataset['tier'] = c.tier;
       el.dataset['regimeId'] = c.regimeId;
       el.style.setProperty('--wl-faction-color', c.color);
+      el.title = c.regimeName;
       const head = document.createElement('span');
       head.className = 'wl-faction-card__regime';
       head.textContent = c.regimeName;
@@ -1201,6 +1316,10 @@ export class AtlasMap {
         .setLngLat(c.lngLat).addTo(map);
       this.factionMarkers.push(marker);
     }
+    // 避讓優先序：正式成員先於共同交戰，各自維持加入日順序
+    this.factionEls = this.factionMarkers.map((m, i) => ({ el: (m as unknown as { getElement(): HTMLElement }).getElement(), co: cards[i].tier === 'co' }))
+      .sort((a, b) => Number(a.co) - Number(b.co)).map((x) => x.el);
+    requestAnimationFrame(() => this.declutterFactionCards());
   }
 
   private addScale(map: MlMap): void {

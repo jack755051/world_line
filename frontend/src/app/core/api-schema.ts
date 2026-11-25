@@ -148,6 +148,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/events/{id}/citations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AppendEventCitation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/events/{id}/retraction": {
         parameters: {
             query?: never;
@@ -1191,6 +1207,17 @@ export interface components {
                 [key: string]: string[];
             };
         };
+        AppendEventCitationRequest: {
+            /** Format: uuid */
+            sourceId: null | string;
+            locator: null | string;
+            evidenceNote: null | string;
+            grade: null | string;
+            gradeBasis: null | string;
+            note: null | {
+                [key: string]: string;
+            };
+        };
         AppendEventParticipantRequest: {
             /** Format: uuid */
             regimeId: null | string;
@@ -1329,6 +1356,11 @@ export interface components {
             role: string;
             evidenceNote: string;
             grade?: null | string;
+            /** Format: date-time */
+            addedAt?: null | string;
+            additionNote?: null | {
+                [key: string]: string;
+            };
         };
         CitationInput: {
             /** Format: uuid */
@@ -2732,6 +2764,68 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["AppendEventParticipantRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfEventDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+        };
+    };
+    AppendEventCitation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppendEventCitationRequest"];
             };
         };
         responses: {

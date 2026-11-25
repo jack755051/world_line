@@ -22,6 +22,8 @@ public static class EventsEndpoints
             .RequiresApiKey().Created<EventDto>().Errors(400, 401);
         write.MapPost("/events/{id:guid}/participants", AppendParticipant).WithTags("Events").WithName("AppendEventParticipant")
             .RequiresApiKey().Created<EventDto>().Errors(400, 401, 404, 409);
+        write.MapPost("/events/{id:guid}/citations", AppendCitation).WithTags("Events").WithName("AppendEventCitation")
+            .RequiresApiKey().Created<EventDto>().Errors(400, 401, 404, 409);
         write.MapPost("/events/{id:guid}/retraction", Retract).WithTags("Events").WithName("RetractEvent")
             .RequiresApiKey().Ok<RetractionDto>().Errors(400, 401, 404, 409);
         read.MapGet("/events/{id:guid}", Get).WithTags("Events").WithName("GetEvent").Ok<EventDto>().Errors(404);
@@ -137,6 +139,52 @@ public static class EventsEndpoints
     }
 
     /// <summary>
+    /// 事後追加引用（Tai 2026-11-25，比照 AppendParticipant）：事件存在且未撤回、來源存在、
+    /// locator 必填且授權在允許清單（CitationPolicy.WhyNotQualifiedAlignmentPrimary）、evidenceNote 必填、理由必填；
+    /// grade 選填（A｜B｜C，填了 gradeBasis 必填，另寫 event_citation_grades）。
+    /// 同一來源＋locator 已存在 → 409（不重複、不覆蓋）。原有引用、參與方、事件欄位都不動（I5）。
+    /// </summary>
+    public static async Task<IResult> AppendCitation(Guid id, AppendEventCitationRequest req, WorldLineDbContext db, CancellationToken ct)
+    {
+        var e = await db.HistoricalEvents.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id && x.RetractedAt == null, ct)
+                ?? throw ApiError.NotFound("事件");
+        var source = req.SourceId is { } sid ? await db.Sources.AsNoTracking().FirstOrDefaultAsync(s => s.Id == sid, ct) : null;
+        if (source is null)
+            throw ApiError.BadRequest(ErrorCodes.CitationRequired, "引用的來源不存在。", "sourceId");
+        if (CitationPolicy.WhyNotQualifiedAlignmentPrimary(source, req.Locator ?? "") is { } why)
+            throw ApiError.BadRequest(ErrorCodes.SourceNotQualified, why, "sourceId");
+        var locator = req.Locator!.Trim();
+        var evidence = Mapping.RequireText(req.EvidenceNote, "evidenceNote");
+        EventCitationGrade? grade = null;
+        if (!string.IsNullOrWhiteSpace(req.Grade))
+        {
+            grade = new EventCitationGrade
+            {
+                Id = Guid.CreateVersion7(), EventId = id, SourceId = source.Id, Locator = locator,
+                Grade = Mapping.RequireOneOf(req.Grade, ["A", "B", "C"], "grade"),
+                GradeBasis = Mapping.RequireText(req.GradeBasis, "gradeBasis"),
+            };
+        }
+        var note = Mapping.RequireLocalized(req.Note, "note");
+        if (await db.EventCitations.AnyAsync(c => c.EventId == id && c.SourceId == source.Id && c.Locator == locator, ct))
+            throw new ApiError(StatusCodes.Status409Conflict, ErrorCodes.ConflictingOfficialVersion, "此事件已有同一來源與 locator 的引用。");
+        db.EventCitations.Add(new EventCitation
+        {
+            EventId = id, SourceId = source.Id, Locator = locator, EvidenceNote = evidence, AddedAt = DateTimeOffset.UtcNow, AdditionNote = note,
+        });
+        if (grade is not null) db.EventCitationGrades.Add(grade);
+        try
+        {
+            await db.SaveChangesAsync(ct); // 引用與等級同一 transaction
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is Npgsql.PostgresException { SqlState: "23505" })
+        {
+            throw new ApiError(StatusCodes.Status409Conflict, ErrorCodes.ConflictingOfficialVersion, "此事件已有同一來源與 locator 的引用。");
+        }
+        return ApiResults.Created($"/api/v1/events/{id}", (await ToDtosAsync(db, [e], ct)).Single());
+    }
+
+    /// <summary>
     /// 撤回事件（I5：不刪除，只寫一次 retracted_at＋原因；修正＝新增新事件後撤回舊的）。
     /// 仍被有效紀錄引用（國界起訖、衝突起訖、佔領依據、陣營依據、子事件）時拒絕（409），要先把引用紀錄撤回再新增指向新事件。
     /// 參與方與引用隨事件保留（不可改刪），只是不再出現在任何清單。
@@ -232,12 +280,14 @@ public static class EventsEndpoints
                 select new
                 {
                     c.EventId,
+                    c.AddedAt,
+                    c.AdditionNote,
                     Dto = new CitationDto(s.Id, s.Title, s.Publisher, s.LicenseCode, c.Locator, "event", c.EvidenceNote,
                         db.EventCitationGrades.Where(g => g.EventId == c.EventId && g.SourceId == c.SourceId && g.Locator == c.Locator && g.RetractedAt == null)
-                            .Select(g => g.Grade).FirstOrDefault() ?? s.Grade),
+                            .Select(g => g.Grade).FirstOrDefault() ?? s.Grade, null, null),
                 })
             .ToListAsync(ct))
-            .ToLookup(x => x.EventId, x => x.Dto);
+            .ToLookup(x => x.EventId, x => x.Dto with { AddedAt = x.AddedAt, AdditionNote = Mapping.ReadLocalizedOrNull(x.AdditionNote) });
         return rows.Select(e => new EventDto(
             e.Id, e.EventKind, e.ParentEventId, Mapping.ReadLocalizedOrNull(e.Summary), Mapping.ToDto(e.Occurred)!,
             e.DatePrecision, Mapping.ReadLocalizedOrNull(e.TimeNote),

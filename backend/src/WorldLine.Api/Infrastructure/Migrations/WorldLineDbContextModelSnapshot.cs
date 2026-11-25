@@ -1355,6 +1355,14 @@ namespace WorldLine.Api.Infrastructure.Migrations
                         .HasColumnType("text")
                         .HasColumnName("locator");
 
+                    b.Property<DateTimeOffset?>("AddedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("added_at");
+
+                    b.Property<string>("AdditionNote")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("addition_note");
+
                     b.Property<string>("EvidenceNote")
                         .IsRequired()
                         .HasColumnType("text")
@@ -1366,7 +1374,10 @@ namespace WorldLine.Api.Infrastructure.Migrations
                     b.HasIndex("SourceId")
                         .HasDatabaseName("ix_event_citations_source_id");
 
-                    b.ToTable("event_citations", (string)null);
+                    b.ToTable("event_citations", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_event_citations_addition", "(added_at IS NULL) = (addition_note IS NULL) AND (addition_note IS NULL OR jsonb_typeof(addition_note) = 'object')");
+                        });
                 });
 
             modelBuilder.Entity("WorldLine.Api.Domain.EventCitationGrade", b =>

@@ -1,6 +1,6 @@
 # 補引用：1939-09-03 英國對德宣戰（研究稿）
 
-> **狀態：研究稿，未寫庫。** 2026-11-25 準備。API 目前沒有「對既有事件追加引用」的端點，02 號請求送不出去（待拍板 1）。`send_seed.py --send` 在端點不存在時會直接拒絕，連 01 號來源也不送。
+> **狀態：未寫庫，待送。** 2026-11-25 準備。待拍板 1 Tai 2026-11-25 拍板 (a)：新增 `POST /api/v1/events/{id}/citations`（AppendEventCitation）；02 號請求已補必填的 `note`（追加理由，zh-Hant／en）。端點需等 5051 重啟並套用 migration `EventCitationAppend`（`event_citations` 加 `added_at`、`addition_note`）後才存在；`send_seed.py --send` 在端點不存在時會直接拒絕，連 01 號來源也不送。
 
 ## 為什麼要補
 
@@ -26,6 +26,7 @@
   - "No such undertaking was received by the time stipulated, and, consequently, this" / "country is at war with Germany"
 - No. 118 的電報日期在這份 OCR 裡被認成「September 8, 1989」，evidenceNote 已註明原書為 1939-09-03，沒有引這段錯字。
 - grade A，gradeBasis 寫在請求裡（會寫進 `event_citation_grades`）。
+- note（追加理由，必填）：事件建立時沒有附引用，事後補上 Cmd. 6106；事件欄位與參與方不變（會寫進 `event_citations.addition_note`，`added_at` 為寫入時間）。
 
 ## 其他 1939-09-01～1941-12-31 沒有引用的 war 事件
 
@@ -39,12 +40,12 @@
 
 ## 待拍板（請 Tai 決定；括號內為建議）
 
-1. **怎麼把引用掛到既有事件上。** `EventsEndpoints` 只在 `POST /events` 建立事件時收 `citations`，沒有追加引用的端點；`event_citations` 表本身只禁止 UPDATE／DELETE（觸發器），INSERT 是允許的。選項：(a) 比照 `POST /events/{id}/participants`（AppendParticipant）新增 `POST /events/{id}/citations`：事件存在且未撤回、來源存在、locator 必填、授權在允許清單（沿用 `CitationPolicy.WhyNotQualifiedAlignmentPrimary`）、同一來源＋locator 已存在回 409，可帶 grade／gradeBasis 一併寫 `event_citation_grades`；原有欄位都不動（I5）。(b) 依 I5「修正＝新增新事件後撤回舊的」：建一筆含引用的新事件、撤回舊的，參與方要重建，引用舊事件 id 的地方（例：陣營切片的 basisEventId、衝突紀錄）要跟著改。(c) 直接用 SQL INSERT（繞過 API 檢查，不建議）。（建議：(a)；本稿的 02 號請求就是照 (a) 的格式寫的，端點上線後直接重跑 `send_seed.py --check-api` 即可。）
+1. ✅ **已拍板 (a)（Tai 2026-11-25）。** **怎麼把引用掛到既有事件上。** `EventsEndpoints` 只在 `POST /events` 建立事件時收 `citations`，沒有追加引用的端點；`event_citations` 表本身只禁止 UPDATE／DELETE（觸發器），INSERT 是允許的。選項：(a) 比照 `POST /events/{id}/participants`（AppendParticipant）新增 `POST /events/{id}/citations`：事件存在且未撤回、來源存在、locator 必填、授權在允許清單（沿用 `CitationPolicy.WhyNotQualifiedAlignmentPrimary`）、同一來源＋locator 已存在回 409，可帶 grade／gradeBasis 一併寫 `event_citation_grades`；原有欄位都不動（I5）。(b) 依 I5「修正＝新增新事件後撤回舊的」：建一筆含引用的新事件、撤回舊的，參與方要重建，引用舊事件 id 的地方（例：陣營切片的 basisEventId、衝突紀錄）要跟著改。(c) 直接用 SQL INSERT（繞過 API 檢查，不建議）。（建議：(a)；本稿的 02 號請求就是照 (a) 的格式寫的，端點上線後直接重跑 `send_seed.py --check-api` 即可。）
 2. 事件的 `timeNote`「未找到正式出處（待查證）」寫入後不能改（I5）。補上引用後這句會跟引用並存。（建議：照 (a) 補引用即可，畫面上以引用為準；若要改 timeNote 只能走 (b)。）
 
 ## 檔案
 
-- `requests/`：01＝新來源，02＝追加引用（打提議中的端點）。
+- `requests/`：01＝新來源，02＝追加引用（`POST /api/v1/events/{id}/citations`）。
 - `prior-ids.json`：既有事件 id（2026-11-25 從開發庫唯讀查出）。
 - `send_seed.py`：預設 dry-run；`--check-api` 以 GET 確認事件存在、目前引用數、並讀 `/openapi/v1.json` 看端點有沒有；`--send` 只接受 `http://127.0.0.1:5051`，而且端點不存在就拒絕。
 - `build/make_requests.py`：產生 requests 並逐字比對引文：`python3 -I build/make_requests.py . build/extracts`。

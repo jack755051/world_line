@@ -255,6 +255,10 @@ public sealed class EventCitation
     public Guid SourceId { get; set; }
     public string Locator { get; set; } = "";
     public string EvidenceNote { get; set; } = "";
+    /// <summary>事後追加（POST /events/{id}/citations，Tai 2026-11-25）的時間；隨事件一起寫入的為 null。</summary>
+    public DateTimeOffset? AddedAt { get; set; }
+    /// <summary>追加理由（多語 jsonb，追加時必填）。</summary>
+    public string? AdditionNote { get; set; }
 }
 
 /// <summary>

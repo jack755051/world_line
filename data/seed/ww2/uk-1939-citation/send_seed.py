@@ -2,7 +2,7 @@
 """依序送出 requests/*.json：替既有事件「1939-09-03 英國對德宣戰」補引用（研究稿）。
 
 **研究稿，未寫庫。** 預設只做 dry-run：列出要送的請求並做本機檢查，不寫任何東西。
---check-api：dry-run 時另以 GET（只讀）確認事件存在、目前沒有引用、API 是否已有 POST /api/v1/events/{id}/citations（讀 /openapi/v1.json）。
+--check-api：dry-run 時另以 GET（只讀）確認事件存在、目前沒有引用、API 是否已有 POST /api/v1/events/{id}/citations（讀 /openapi/v1.json；Tai 2026-11-25 拍板 (a)）。
 --send：真的送出；只接受 http://127.0.0.1:5051（本分支 API，連開發庫 5442），而且 API 必須已有追加引用的端點，否則拒絕。
 API key 從 --env 指定的檔案（WORLDLINE_API_KEY）安靜讀取，不會印出；dry-run 不讀。
 用法：python3 -I send_seed.py [--check-api] [--send] [--env <env 檔>]
@@ -47,7 +47,7 @@ has_append = None
 if a.check_api or a.send:
     spec = get('/openapi/v1.json')
     has_append = APPEND in spec.get('paths', {}) and 'post' in spec['paths'][APPEND]
-    print(f"API 追加引用端點 POST {APPEND}：{'有' if has_append else '沒有（研究稿的 02 號請求目前送不出去，見 README 待拍板 1）'}")
+    print(f"API 追加引用端點 POST {APPEND}：{'有' if has_append else '沒有（API 未部署追加引用端點；02 號請求送不出去）'}")
     if a.send and not has_append:
         sys.exit('拒絕：API 沒有追加事件引用的端點，不送出任何請求（避免只寫入來源、引用卻掛不上）。')
 key = api_key() if a.send else None
@@ -64,6 +64,9 @@ for path in sorted(glob.glob(os.path.join(HERE, 'requests', '*.json'))):
         if not (b.get('evidenceNote') or '').strip(): errs.append('缺 evidenceNote')
         if b.get('grade') and b['grade'] not in ('A', 'B', 'C'): errs.append('grade 不合法')
         if b.get('grade') and not (b.get('gradeBasis') or '').strip(): errs.append('有 grade 要附 gradeBasis')
+        n = b.get('note') or {}
+        if not isinstance(n, dict) or not (n.get('zh-Hant') or '').strip() or not (n.get('en') or '').strip():
+            errs.append('缺 note（追加理由，zh-Hant／en）')
         sp = re.fullmatch(r'\{\{(\w+)\}\}', b.get('sourceId') or '')
         if sp and licenses.get(sp.group(1), 'pd_expired' if sp.group(1) in known else None) not in LICENSES:
             errs.append(f"來源授權不在允許清單：{b.get('sourceId')}")
@@ -102,4 +105,4 @@ for path in sorted(glob.glob(os.path.join(HERE, 'requests', '*.json'))):
 print('\n' + (f'錯誤 {bad}' if bad else '無錯誤'))
 if bad: sys.exit(1)
 if not a.send:
-    print('（dry-run，未送出。研究稿：待 Tai 拍板 README「待拍板」後，才由 Tai 加 --send。）')
+    print('（dry-run，未送出。由 Tai 加 --send 實際寫入。）')

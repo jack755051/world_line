@@ -3,9 +3,8 @@
 
 用法：python3 -I build/make_requests.py . build/extracts
 每段引文 ≤80 字，且必須逐字（正規化空白、斷行連字號、彎引號後）出現在 build/extracts/ 的原文摘錄裡，否則中止。
-注意：API 目前沒有「對既有事件追加引用」的端點（EventsEndpoints 只在建立事件時收 citations；
-event_citations 表只禁止 UPDATE／DELETE）。02 號請求打的是**提議中的** POST /api/v1/events/{id}/citations，
-比照 AppendParticipant；端點不存在時 send_seed.py 會拒絕送出。見 README「待拍板」。
+02 號請求打 POST /api/v1/events/{id}/citations（追加事件引用，比照 AppendParticipant；Tai 2026-11-25 拍板選項 (a)），
+body 含必填的多語 note（追加理由）。API 未部署該端點時 send_seed.py 會拒絕送出。
 """
 import json, os, re, sys
 
@@ -56,7 +55,7 @@ files = [
         }}),
     emit('02-citation-ev_uk_de_war_1939.json', {
         "_placeholder": "CITE_UK_DE_WAR_1939", "_post": "/api/v1/events/{{EV_UK_DE_WAR_1939}}/citations",
-        "_endpointStatus": "提議中（API 尚無此端點；見 README 待拍板 1）",
+        "_endpointStatus": "POST /api/v1/events/{id}/citations（AppendEventCitation，Tai 2026-11-25 拍板 (a)）",
         "body": {
             "sourceId": "{{SRC_CMD6106}}",
             "locator": "No. 118, p. 175（Halifax 致 Henderson 電，1939-09-03 05:00）；No. 120, pp. 178–179（首相下議院演說，1939-09-03）",
@@ -67,7 +66,11 @@ files = [
                 f"首相同日在下議院：「{q('cmd6106', 'No such undertaking was received by the time stipulated, and, consequently, this')}」"
                 f"「{q('cmd6106', 'country is at war with Germany')}」（No. 120）。證明 1939-09-03 上午 11 時起英德進入戰爭狀態；英國己方文件。"),
             "grade": "A",
-            "gradeBasis": "英國政府提交國會的敕令文書（Cmd. 6106），刊載英國外交部電報與首相國會演說本文——當事方英國自己的原始文件。逐字核對 archive.org 全文，2026-11-25。"
+            "gradeBasis": "英國政府提交國會的敕令文書（Cmd. 6106），刊載英國外交部電報與首相國會演說本文——當事方英國自己的原始文件。逐字核對 archive.org 全文，2026-11-25。",
+            "note": {
+                "zh-Hant": "此事件建立時沒有附引用（timeNote 記「未找到正式出處（待查證）」），事後補上英國己方原始文件 Cmd. 6106 為出處；事件欄位與參與方不變（Tai 2026-11-25 拍板 (a)）。",
+                "en": "Appended because the event was created without a citation (its timeNote says no formal source had been found); adds the UK's own primary document Cmd. 6106 as the source. Event fields and participants are unchanged (approved by Tai, 2026-11-25, option (a))."
+            }
         }}),
 ]
 print(len(files), 'files written; all quotes verified')

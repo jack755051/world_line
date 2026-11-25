@@ -309,8 +309,13 @@ public sealed class WorldLineDbContext(DbContextOptions<WorldLineDbContext> opti
 
         b.Entity<EventCitation>(e =>
         {
-            e.ToTable("event_citations");
+            e.ToTable("event_citations", t =>
+            {
+                // 事後追加（Tai 2026-11-25）：追加時間與理由必須同時有或同時沒有
+                t.HasCheckConstraint("ck_event_citations_addition", "(added_at IS NULL) = (addition_note IS NULL) AND (addition_note IS NULL OR jsonb_typeof(addition_note) = 'object')");
+            });
             e.HasKey(x => new { x.EventId, x.SourceId, x.Locator });
+            e.Property(x => x.AdditionNote).HasColumnType("jsonb");
             e.HasOne<HistoricalEvent>().WithMany().HasForeignKey(x => x.EventId).OnDelete(DeleteBehavior.Restrict);
             e.HasOne<Source>().WithMany().HasForeignKey(x => x.SourceId).OnDelete(DeleteBehavior.Restrict);
         });

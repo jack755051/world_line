@@ -61,9 +61,10 @@ public sealed record CreateControlRecordRequest(
 
 public sealed record ControlRecordCreatedDto(Guid ControlRecordId, Guid VersionId);
 
+/// <summary>addedAt／additionNote：只有事後追加（POST /events/{id}/citations）的事件引用才有；其餘為 null。</summary>
 public sealed record CitationDto(
     Guid SourceId, string SourceTitle, string Publisher, string? LicenseCode, string Locator, string Role, string EvidenceNote,
-    string? Grade = null);
+    string? Grade = null, DateTimeOffset? AddedAt = null, IReadOnlyDictionary<string, string>? AdditionNote = null);
 
 /// <summary>
 /// <c>controllerAlignment</c>：控制方在該日期的陣營切片（憲法 §6「陣營」），附引用；
@@ -179,6 +180,14 @@ public sealed record EventParticipantDto(Guid RegimeId, string Role, DateTimeOff
 /// 事件本身與引用不變；要改事件內容仍走撤回再新增。
 /// </summary>
 public sealed record AppendEventParticipantRequest(Guid? RegimeId, string? Role, IReadOnlyDictionary<string, string>? Note);
+
+/// <summary>
+/// 事後追加事件引用（Tai 2026-11-25，比照 AppendEventParticipantRequest）：只新增、不改不刪原有引用；
+/// 檢查同建立事件時的引用（來源存在、locator 必填、授權在允許清單、evidenceNote 必填；grade A｜B｜C 選填，填了要附 gradeBasis）。
+/// note 為追加理由（多語，必填）。事件本身與參與方不變。
+/// </summary>
+public sealed record AppendEventCitationRequest(
+    Guid? SourceId, string? Locator, string? EvidenceNote, string? Grade, string? GradeBasis, IReadOnlyDictionary<string, string>? Note);
 
 public sealed record EventDto(
     Guid Id, string EventKind, Guid? ParentEventId, IReadOnlyDictionary<string, string>? Summary,

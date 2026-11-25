@@ -177,6 +177,19 @@ public sealed class HistoricalEvent
 /// 起點＝有文件的正式加入日（條約簽署、宣戰／參戰日）；迄日未知可無界。同一政權的有效切片不可重疊（EXCLUDE）。
 /// 修正走軟撤回（retracted_at＋原因，I5），不硬刪。
 /// </summary>
+/// <summary>
+/// 陣營體系的戰爭起訖（陣營視角時間軸的範圍，Tai 2026-11-25）：起點、終點各指向一筆既有的歷史事件，日期與出處都取自該事件，這裡不另存日期。
+/// 只決定時間軸顯示範圍，不構成陣營歸類（憲法 §6 陣營只依正式加入文件）。
+/// </summary>
+public sealed class CampSystemPeriod
+{
+    public string System { get; set; } = "";
+    public Guid StartEventId { get; set; }
+    public Guid EndEventId { get; set; }
+    public string? Note { get; set; }
+    public DateTimeOffset CreatedAt { get; set; }
+}
+
 public sealed class RegimeAlignment
 {
     public Guid Id { get; set; }

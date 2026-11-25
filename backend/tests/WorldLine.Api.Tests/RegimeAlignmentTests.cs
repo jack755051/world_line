@@ -273,4 +273,26 @@ public sealed class RegimeAlignmentTests(PostGisFixture fx)
         Assert.DoesNotContain(ww1.EnumerateArray(), x => x.GetProperty("regimeId").GetGuid() == regime);
         await ApiTestKit.Expect(await k.R.GetAsync("/api/v1/alignments"), HttpStatusCode.BadRequest, "VALIDATION_FAILED");
     }
+
+    [Fact] // 陣營體系期間（Tai 2026-11-25）：起訖取自事件日期；兩大陣營都有切片後才有 bothCampsFrom
+    public async Task Camp_systems_return_period_from_events_and_both_camps_date()
+    {
+        var (k, regime, source) = await Setup(fx);
+        var other = await k.Regime("allied");
+        await using var c = new NpgsqlConnection(fx.ConnectionString);
+        await c.OpenAsync();
+        async Task<object?> Exec(string sql) { await using var cmd = new NpgsqlCommand(sql, c); return await cmd.ExecuteScalarAsync(); }
+        var s = (Guid)(await Exec("INSERT INTO historical_events (event_kind, occurred, date_precision) VALUES ('war', daterange('1939-09-01','1939-09-02'), 'day') RETURNING id"))!;
+        var e = (Guid)(await Exec("INSERT INTO historical_events (event_kind, occurred, date_precision) VALUES ('surrender', daterange('1945-09-02','1945-09-03'), 'day') RETURNING id"))!;
+        await Exec($"INSERT INTO camp_system_periods (system, start_event_id, end_event_id) VALUES ('ww2', '{s}', '{e}') ON CONFLICT (system) DO UPDATE SET start_event_id = EXCLUDED.start_event_id, end_event_id = EXCLUDED.end_event_id");
+
+        await ApiTestKit.Expect(await Post(k, regime, Body("axis", "1940-09-27", null, Cite(source))), HttpStatusCode.Created);
+        await ApiTestKit.Expect(await Post(k, other, Body("allies", "1942-01-01", null, Cite(source, locator: "p. 3"))), HttpStatusCode.Created);
+        var data = (await ApiTestKit.Expect(await k.R.GetAsync("/api/v1/alignments/systems"), HttpStatusCode.OK)).GetProperty("data");
+        var ww2 = data.EnumerateArray().Single(x => x.GetProperty("system").GetString() == "ww2");
+        Assert.Equal("1939-09-01", ww2.GetProperty("start").GetString());
+        Assert.Equal("1945-09-02", ww2.GetProperty("end").GetString());
+        Assert.Equal(s, ww2.GetProperty("startEventId").GetGuid());
+        Assert.NotEqual(JsonValueKind.Null, ww2.GetProperty("bothCampsFrom").ValueKind);
+    }
 }

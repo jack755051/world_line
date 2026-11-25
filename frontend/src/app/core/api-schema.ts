@@ -660,6 +660,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/alignments/systems": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetCampSystems"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/sovereignty": {
         parameters: {
             query?: never;
@@ -897,6 +913,16 @@ export interface components {
             statusCode: number | string;
             message: string;
             data: null | components["schemas"]["EventDto"];
+            code?: null | string;
+            errors?: null | {
+                [key: string]: string[];
+            };
+        };
+        ApiResponseOfIReadOnlyListOfCampSystemDto: {
+            /** Format: int32 */
+            statusCode: number | string;
+            message: string;
+            data: null | components["schemas"]["CampSystemDto"][];
             code?: null | string;
             errors?: null | {
                 [key: string]: string[];
@@ -1215,6 +1241,19 @@ export interface components {
             t14Rule: null | string;
             note: null | string;
             citations: components["schemas"]["BioDetailCitationDto"][];
+        };
+        CampSystemDto: {
+            system: string;
+            /** Format: date */
+            start: string;
+            /** Format: date */
+            end: string;
+            /** Format: uuid */
+            startEventId: string;
+            /** Format: uuid */
+            endEventId: string;
+            /** Format: date */
+            bothCampsFrom: null | string;
         };
         CapitalFeature: {
             /** Format: uuid */
@@ -4284,6 +4323,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+        };
+    };
+    GetCampSystems: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfIReadOnlyListOfCampSystemDto"];
                 };
             };
         };

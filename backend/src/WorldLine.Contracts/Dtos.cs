@@ -199,6 +199,12 @@ public sealed record CreateRegimeAlignmentRequest(
     Guid? BasisEventId = null, IReadOnlyDictionary<string, string>? Note = null, string? System = null, string? Side = null);
 
 /// <summary>陣營切片。system：陣營體系（ww1 | ww2）。side：共同交戰站哪一邊（其他陣營為 null）。validPeriod 為半開區間 [start, end)；end 為 null 表示迄日未定（不推測）。</summary>
+/// <summary>
+/// 陣營體系的戰爭期間（陣營視角時間軸用）：start／end 取自起訖事件的日期（含首尾兩天）；
+/// bothCampsFrom＝該體系兩大陣營都至少有一筆有效正式切片的第一天（沒有則 null）。
+/// </summary>
+public sealed record CampSystemDto(string System, DateOnly Start, DateOnly End, Guid StartEventId, Guid EndEventId, DateOnly? BothCampsFrom);
+
 public sealed record RegimeAlignmentDto(
     Guid Id, Guid RegimeId, string System, string Camp, DatePeriodDto ValidPeriod, Guid? BasisEventId,
     IReadOnlyDictionary<string, string>? Note, IReadOnlyList<CitationDto> Citations, string? Side = null);

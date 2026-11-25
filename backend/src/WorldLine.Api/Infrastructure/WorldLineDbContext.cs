@@ -19,6 +19,7 @@ public sealed class WorldLineDbContext(DbContextOptions<WorldLineDbContext> opti
     public DbSet<RegimeRelation> RegimeRelations => Set<RegimeRelation>();
     public DbSet<HistoricalEvent> HistoricalEvents => Set<HistoricalEvent>();
     public DbSet<RegimeAlignment> RegimeAlignments => Set<RegimeAlignment>();
+    public DbSet<CampSystemPeriod> CampSystemPeriods => Set<CampSystemPeriod>();
     public DbSet<RegimeAlignmentCitation> RegimeAlignmentCitations => Set<RegimeAlignmentCitation>();
     public DbSet<EventParticipant> EventParticipants => Set<EventParticipant>();
     public DbSet<EventCitation> EventCitations => Set<EventCitation>();
@@ -243,6 +244,15 @@ public sealed class WorldLineDbContext(DbContextOptions<WorldLineDbContext> opti
         });
 
         // 陣營時間切片（憲法 §6「陣營」、PRD §6.3）。EXCLUDE（同政權有效切片不重疊）在 migration 以 SQL 建立。
+        b.Entity<CampSystemPeriod>(e =>
+        {
+            e.ToTable("camp_system_periods", t => t.HasCheckConstraint("ck_camp_system_periods_system", InList("system", CampSystems.All)));
+            e.HasKey(x => x.System);
+            e.Property(x => x.System).HasMaxLength(8);
+            e.Property(x => x.CreatedAt).HasDefaultValueSql("now()");
+            e.HasOne<HistoricalEvent>().WithMany().HasForeignKey(x => x.StartEventId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne<HistoricalEvent>().WithMany().HasForeignKey(x => x.EndEventId).OnDelete(DeleteBehavior.Restrict);
+        });
         b.Entity<RegimeAlignment>(e =>
         {
             e.ToTable("regime_alignments", t =>

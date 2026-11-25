@@ -22,6 +22,8 @@ public static class RegimeAlignmentsEndpoints
             .Ok<IReadOnlyList<RegimeAlignmentDto>>().Errors(404);
         read.MapGet("/alignments", OnDate).WithTags("Regimes").WithName("GetAlignmentsOnDate")
             .Ok<IReadOnlyList<RegimeAlignmentDto>>().Errors(400);
+        read.MapGet("/alignments/systems", Systems).WithTags("Regimes").WithName("GetCampSystems")
+            .Ok<IReadOnlyList<CampSystemDto>>();
         write.MapPost("/regimes/{id:guid}/alignments", Create).WithTags("Regimes").WithName("CreateRegimeAlignment")
             .RequiresApiKey().Created<RegimeAlignmentDto>().Errors(400, 401, 404, 409);
         write.MapPost("/regimes/{id:guid}/alignments/{alignmentId:guid}/retraction", Retract).WithTags("Regimes").WithName("RetractRegimeAlignment")
@@ -62,6 +64,32 @@ public static class RegimeAlignmentsEndpoints
             .ToListAsync(ct);
         var dtos = await ToDtosAsync(db, rows.OrderBy(a => a.ValidPeriod.LowerBound).ThenBy(a => a.RegimeId).ToList(), ct);
         return ApiResults.Ok<IReadOnlyList<RegimeAlignmentDto>>(dtos);
+    }
+
+    /// <summary>
+    /// 陣營體系的戰爭期間（陣營視角時間軸範圍，Tai 2026-11-25）：起訖日期取自 camp_system_periods 指向的歷史事件；
+    /// bothCampsFrom＝兩大陣營（<see cref="CampSystems.SidesOf"/>）各自最早有效切片起日的較晚者（任一陣營沒有切片則 null）。
+    /// 沒有設定期間的體系不回傳。
+    /// </summary>
+    public static async Task<IResult> Systems(WorldLineDbContext db, CancellationToken ct)
+    {
+        var periods = await db.CampSystemPeriods.AsNoTracking().ToListAsync(ct);
+        var ids = periods.SelectMany(p => new[] { p.StartEventId, p.EndEventId }).ToList();
+        var events = await db.HistoricalEvents.AsNoTracking().Where(e => ids.Contains(e.Id) && e.RetractedAt == null)
+            .ToDictionaryAsync(e => e.Id, e => e.Occurred, ct);
+        var firsts = await db.RegimeAlignments.AsNoTracking().Where(a => a.RetractedAt == null)
+            .GroupBy(a => new { a.System, a.Camp }).Select(g => new { g.Key.System, g.Key.Camp, First = g.Min(a => a.ValidPeriod.LowerBound) })
+            .ToListAsync(ct);
+        var result = new List<CampSystemDto>();
+        foreach (var sys in CampSystems.All)
+        {
+            var p = periods.FirstOrDefault(x => x.System == sys);
+            if (p is null || !events.TryGetValue(p.StartEventId, out var s) || !events.TryGetValue(p.EndEventId, out var e)) continue;
+            var mains = CampSystems.SidesOf[sys].Select(c => firsts.FirstOrDefault(f => f.System == sys && f.Camp == c)?.First).ToList();
+            DateOnly? both = mains.All(m => m is not null) ? mains.Max() : null;
+            result.Add(new CampSystemDto(sys, s.LowerBound, e.LowerBound, p.StartEventId, p.EndEventId, both));
+        }
+        return ApiResults.Ok<IReadOnlyList<CampSystemDto>>(result);
     }
 
     /// <summary>列出政權的有效陣營切片。system（ww1｜ww2）選填：省略時回傳所有體系。</summary>

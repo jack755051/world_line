@@ -803,6 +803,46 @@ namespace WorldLine.Api.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("WorldLine.Api.Domain.CampSystemPeriod", b =>
+                {
+                    b.Property<string>("System")
+                        .HasMaxLength(8)
+                        .HasColumnType("character varying(8)")
+                        .HasColumnName("system");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid>("EndEventId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("end_event_id");
+
+                    b.Property<string>("Note")
+                        .HasColumnType("text")
+                        .HasColumnName("note");
+
+                    b.Property<Guid>("StartEventId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("start_event_id");
+
+                    b.HasKey("System")
+                        .HasName("pk_camp_system_periods");
+
+                    b.HasIndex("EndEventId")
+                        .HasDatabaseName("ix_camp_system_periods_end_event_id");
+
+                    b.HasIndex("StartEventId")
+                        .HasDatabaseName("ix_camp_system_periods_start_event_id");
+
+                    b.ToTable("camp_system_periods", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_camp_system_periods_system", "system IN ('ww1', 'ww2')");
+                        });
+                });
+
             modelBuilder.Entity("WorldLine.Api.Domain.CapitalRecord", b =>
                 {
                     b.Property<Guid>("Id")
@@ -3868,6 +3908,23 @@ namespace WorldLine.Api.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_battle_unit_citations_battle_units_unit_id");
+                });
+
+            modelBuilder.Entity("WorldLine.Api.Domain.CampSystemPeriod", b =>
+                {
+                    b.HasOne("WorldLine.Api.Domain.HistoricalEvent", null)
+                        .WithMany()
+                        .HasForeignKey("EndEventId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_camp_system_periods_historical_events_end_event_id");
+
+                    b.HasOne("WorldLine.Api.Domain.HistoricalEvent", null)
+                        .WithMany()
+                        .HasForeignKey("StartEventId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_camp_system_periods_historical_events_start_event_id");
                 });
 
             modelBuilder.Entity("WorldLine.Api.Domain.CapitalRecord", b =>

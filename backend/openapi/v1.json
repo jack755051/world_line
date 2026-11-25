@@ -2750,6 +2750,26 @@
         }
       }
     },
+    "/api/v1/alignments/systems": {
+      "get": {
+        "tags": [
+          "Regimes"
+        ],
+        "operationId": "GetCampSystems",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfIReadOnlyListOfCampSystemDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/sovereignty": {
       "get": {
         "tags": [
@@ -3642,6 +3662,54 @@
                 "$ref": "#/components/schemas/EventDto"
               }
             ]
+          },
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "errors": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "ApiResponseOfIReadOnlyListOfCampSystemDto": {
+        "required": [
+          "statusCode",
+          "message",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/CampSystemDto"
+            }
           },
           "code": {
             "type": [
@@ -5129,6 +5197,45 @@
             "items": {
               "$ref": "#/components/schemas/BioDetailCitationDto"
             }
+          }
+        }
+      },
+      "CampSystemDto": {
+        "required": [
+          "system",
+          "start",
+          "end",
+          "startEventId",
+          "endEventId",
+          "bothCampsFrom"
+        ],
+        "type": "object",
+        "properties": {
+          "system": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string",
+            "format": "date"
+          },
+          "end": {
+            "type": "string",
+            "format": "date"
+          },
+          "startEventId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "endEventId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "bothCampsFrom": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
           }
         }
       },

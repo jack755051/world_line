@@ -88,13 +88,19 @@ export interface LegendRegime {
             <ul class="flex flex-col gap-1.5">
               @for (r of rows; track r.key) {
                 <li class="row" [attr.data-testid]="'legend-faction-' + r.key">
-                  <span class="sw" [style.background]="r.color" [style.opacity]="0.85" style="border:0.75px solid rgba(58,47,40,.5)"></span>
-                  <span class="flex-1" [class.text-wl-on-surface-variant]="r.co">{{ r.label }}</span>
+                  @if (r.supp) {
+                    <span class="sw" [style.background]="'repeating-linear-gradient(135deg, ' + r.color + ' 0 1.5px, transparent 1.5px 4.5px)'" style="border:0.75px solid rgba(58,47,40,.5)"></span>
+                    <span class="flex-1 text-wl-on-surface-variant">{{ r.label }} <span class="wl-badge" data-testid="legend-faction-supp-badge">{{ tr('camp.supp.badge') }}</span></span>
+                  } @else {
+                    <span class="sw" [style.background]="r.color" [style.opacity]="0.85" style="border:0.75px solid rgba(58,47,40,.5)"></span>
+                    <span class="flex-1" [class.text-wl-on-surface-variant]="r.co">{{ r.label }}</span>
+                  }
                   <span class="tabular-nums text-wl-on-surface-variant" data-testid="legend-faction-count">{{ r.count }}</span>
                 </li>
               }
             </ul>
             <p class="mt-1.5 text-wl-on-surface-variant">{{ tr('legend.faction.note') }}</p>
+            @if (hasSupp(rows)) { <p class="mt-1 text-wl-on-surface-variant" data-testid="legend-faction-supp-note">{{ tr('legend.faction.suppNote') }}</p> }
           </div>
           } @else {
           <!-- 主權圖層（國界試驗 1938–1940） -->
@@ -280,6 +286,9 @@ export class Legend {
   protected readonly camps = Object.keys(CAMP_TONES) as Camp[];
   protected readonly unassigned = CAMP_UNASSIGNED_TONE;
 
+  protected hasSupp(rows: readonly FactionLegendRow[]): boolean {
+    return rows.some((r) => r.supp);
+  }
   protected tr(key: I18nKey): string {
     return t(key, this.lang());
   }

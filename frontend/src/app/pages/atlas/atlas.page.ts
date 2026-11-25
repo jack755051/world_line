@@ -30,7 +30,7 @@ import { RegimeSheet } from '../../shared/regime-sheet/regime-sheet';
 import { PersonDialog, type PersonDialogState } from '../../shared/person-dialog/person-dialog';
 import { OverlayHistory } from '../../core/overlay-history';
 import { geometryBounds, nearestSnap, sheetLayout, type FocusInset, type LngLatBounds, type SheetSnap } from '../../shared/map/focus';
-import { CAMP_SYSTEMS, campDomain, campEntry, campLandingDay, campPeriods, defaultCampSystem, factionCards, factionFills, factionLegend, factionMembers, type CampSystem, type CampView, type FactionMember } from '../../shared/map/faction-view';
+import { CAMP_SYSTEMS, campDomain, campEntry, campLandingDay, campPeriods, defaultCampSystem, factionCards, factionFills, factionLegend, factionMembers, factionSupplementLabel, factionSupplementPatterns, factionSupplements, type CampSystem, type CampView, type FactionMember, type FactionSupplement } from '../../shared/map/faction-view';
 import { CAMP_FILL, campOf, campTonesFrom, controlLabels, darken, decorateFeatures, gapFeatures } from '../../shared/map/map-style';
 import { Timeline, type TimelineFocus } from '../../shared/timeline/timeline';
 import { WlSelect } from '../../shared/select/select';
@@ -121,7 +121,7 @@ battlePageMode(); // 開頁當下就記住（之後網址會被改寫）
                 [fadeArmed]="fadeArmed()" (fadeConsumed)="fadeArmed.set(false)" (renderBusy)="mapRenderBusy.set($event)" (userMove)="onMapUserMove()"
                 [conflicts]="conflictIcons()" [popupEl]="mobile() ? null : conflictPopEl()?.nativeElement ?? null" [popupLngLat]="conflictLngLat()" (conflictClick)="onConflictClick($event)"
                 [capitals]="capitalsGeoJson()"
-                [sovereignty]="sovereigntyFc()" [boundarySource]="data.boundarySource" [date]="state.date()" [changePoints]="data.changePoints()" [regimeColors]="tileRegimeColors()" [tileSovPaint]="tileSovPaint()" [regimeNames]="tileRegimeNames()" (tileRegimeIds)="data.loadRegimes($event)" [showCamps]="showCamps()" [factionView]="showCamps() && !campaignMode()" [factionCards]="factionCardList()" [factionFills]="factionFillMap()" [factionPreset]="campView()" (factionCardClick)="onFactionCardClick($event)" [selectedRecordId]="campaignMode() ? null : focusRecord()"
+                [sovereignty]="sovereigntyFc()" [boundarySource]="data.boundarySource" [date]="state.date()" [changePoints]="data.changePoints()" [regimeColors]="tileRegimeColors()" [tileSovPaint]="tileSovPaint()" [regimeNames]="tileRegimeNames()" (tileRegimeIds)="data.loadRegimes($event)" [showCamps]="showCamps()" [factionView]="showCamps() && !campaignMode()" [factionCards]="factionCardList()" [factionFills]="factionFillMap()" [factionSupplements]="factionSuppPatterns()" [factionPreset]="campView()" (factionCardClick)="onFactionCardClick($event)" [selectedRecordId]="campaignMode() ? null : focusRecord()"
                 [focusRecordId]="campaignMode() ? null : focusRecord()" [focusInset]="focusInset()" [uiPadding]="uiPadding()" [scalePos]="scalePos()" [campaign]="campaigns.campaign()" [campaignPhase]="campaigns.phase()" [campaignInset]="campaignInset()" [focusFitBounds]="focusFitBounds()"
                 (featureClick)="onFeatureClick($event)" (gapClick)="onGapClick($event)" (sovereigntyClick)="onSovereigntyClick($event)"
                 (emptyClick)="clearSelection(); state.legendOpen.set(false)" (featureHover)="onFeatureHover($event)" />
@@ -230,7 +230,7 @@ battlePageMode(); // 開頁當下就記住（之後網址會被改寫）
                     <wl-sovereignty-card [embedded]="true" class="flex min-h-0 flex-1 flex-col" [props]="s.props" [claimantNames]="regimeDisplayNames()" [regimeName]="s.name" [originalName]="s.original" [originalLang]="s.originalLang" [occupierName]="s.occupierName" [lang]="lang()"
                       [conflicts]="sovConflicts()" [regimeEvents]="data.regimeEvents()[s.props.regimeId] ?? null" [eventsStatus]="data.regimeEventsStatus()[s.props.regimeId] ?? 'loading'"
                       [currentDate]="state.date()" [capital]="selectedCapital()" [leaders]="selectedLeaders()" [inheritedLeaders]="inheritedLeaders().leaders" [inheritedFrom]="inheritedLeaders().from" (personOpen)="openPerson($event)" [tab]="sovTab()" (tabChange)="sovTab.set($event)" (conflictSelect)="selectConflict($event)" (eventJump)="jumpToEvent($event)" [highlightEvent]="conflictHighlight()"
-                      [controlZone]="sh.control" />
+                      [controlZone]="sh.control" [factionSupplement]="selectedFactionSupp()" />
                   } @else if (sh.conflict; as c) {
                     @if (returnSov(); as back) {
                       <button type="button" data-testid="regime-sheet-back" class="mb-2 flex flex-none items-center gap-1 self-start wl-text2 text-wl-on-surface-variant hover:text-wl-on-surface" (click)="backToRegime()">
@@ -824,9 +824,31 @@ export class AtlasPage {
     return factionMembers(a.slices);
   });
   protected readonly factionFillMap = computed(() => factionFills(this.factionMemberMap()));
+  /** 「2b」補充（已參戰、未簽宣言／未簽約）：與切片同一份回應（同日同體系）；不是成員，不出卡、不算成員數。 */
+  private readonly factionSuppMap = computed<Map<string, FactionSupplement>>(() => {
+    const a = this.data.alignments();
+    if (!this.showCamps() || !a || a.date !== this.state.date() || a.system !== this.campSystem()) return new Map();
+    return factionSupplements(a.supplements, this.factionMemberMap(), this.campSystem());
+  });
+  protected readonly factionSuppPatterns = computed(() => factionSupplementPatterns(this.factionSuppMap()));
   /** 陣營視角時圖例改列該體系的陣營（陣營視角色＋當日成員數）；不在陣營視角時為 null（顯示原本的圖例）。 */
   protected readonly factionLegendRows = computed(() =>
-    this.showCamps() && !this.campaignMode() ? factionLegend(this.factionMemberMap(), this.campSystem(), this.lang()) : null);
+    this.showCamps() && !this.campaignMode() ? factionLegend(this.factionMemberMap(), this.campSystem(), this.lang(), this.factionSuppMap()) : null);
+  /** 政權面板（陣營視角）：被選政權的「2b」補充——標示、交戰對象、依據事件（摘要、日期、引用）。 */
+  protected readonly selectedFactionSupp = computed(() => {
+    const id = this.selectedSovInfo()?.props.regimeId;
+    const s = id && !this.campaignMode() ? this.factionSuppMap().get(id) : undefined;
+    if (!id || !s) return null;
+    const names = this.regimeDisplayNames();
+    const against = [...new Set(s.events.flatMap((e) => e.participants.filter((p) => p.role === 'belligerent' && p.regimeId !== id).map((p) => p.regimeId)))];
+    return {
+      label: factionSupplementLabel(this.campSystem(), this.lang()),
+      side: s.side,
+      color: s.color,
+      against: against.map((x) => names[x] ?? '').filter(Boolean),
+      events: s.events,
+    };
+  });
   /** 當日該體系沒有任何陣營切片時的提示（一戰資料尚未建置）。 */
   protected readonly factionEmptyNote = computed(() => {
     const a = this.data.alignments();
@@ -952,6 +974,11 @@ export class AtlasPage {
       const d = this.state.date();
       if (!f || (d >= f.domain.start && d <= f.domain.end)) return;
       untracked(() => this.state.setDate(d < f.domain.start ? f.domain.start : f.domain.end));
+    });
+    // 「2b」補充的交戰對象名稱（可能不在畫面上，先載入政權名）
+    effect(() => {
+      const ids = [...new Set([...this.factionSuppMap().values()].flatMap((s) => s.events.flatMap((e) => e.participants.map((p) => p.regimeId))))];
+      if (ids.length) untracked(() => void this.data.loadRegimes(ids));
     });
     // 陣營視角：開著時才取當日、該體系的陣營切片（依「體系:日期」快取）
     effect(() => {

@@ -16,6 +16,7 @@ import type {
   RegimeEventDto,
   RegimeAlignmentDto,
   CampSystemDto,
+  AlignmentSupplementDto,
 } from './api-types';
 
 export interface CapitalCityName {
@@ -369,6 +370,14 @@ export class WorldLineApi {
   /** GET /alignments?date=&system=：該日、該體系（ww1｜ww2）全部有效的陣營切片（陣營視角用，Decision 6）。 */
   async alignments(date: string, system: string, signal?: AbortSignal): Promise<RegimeAlignmentDto[]> {
     return this.getByDate<RegimeAlignmentDto[]>('/alignments', date, signal, { system });
+  }
+
+  /**
+   * GET /alignments/supplements?date=&system=：陣營視角的「已參戰（未簽宣言／未簽約）」補充——當日在該體系沒有切片、
+   * 但戰爭期間已與某一大陣營成員交戰的政權（憲法 §6：參戰日只作補充，不構成陣營歸類）。
+   */
+  async alignmentSupplements(date: string, system: string, signal?: AbortSignal): Promise<AlignmentSupplementDto[]> {
+    return this.getByDate<AlignmentSupplementDto[]>('/alignments/supplements', date, signal, { system });
   }
 
   /** GET /leaders?date=：該日領導人記錄（國家元首、政府首腦）。 */

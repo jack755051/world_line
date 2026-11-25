@@ -552,3 +552,29 @@ describe('SovereigntyCard（國界資訊卡）', () => {
     expect(items()[1].querySelector('[data-testid="sovereignty-card-timeline-detail"]')).toBeNull();
   });
 });
+
+describe('SovereigntyCard 陣營視角「2b」補充（Tai 2026-11-25）', () => {
+  it('列出「已參戰（未簽宣言）」、交戰對象、依據事件（日期、摘要、引用上標），標「補充」；沒有時不顯示', async () => {
+    const { fixture, el } = await render(props());
+    expect(q(el, 'sovereignty-card-faction-supp')).toBeNull();
+    fixture.componentRef.setInput('factionSupplement', {
+      label: '已參戰（未簽宣言）', side: 'allies', color: '#628fd2', against: ['德意志國'],
+      events: [{
+        eventId: 'w1', eventKind: 'war', occurred: { start: '1939-09-01', end: null }, summary: { 'zh-Hant': '德國進攻波蘭', en: 'Invasion of Poland' }, participants: [],
+        citations: [{ sourceId: 's9', sourceTitle: 'FRUS 1939, vol. I', publisher: 'GPO', licenseCode: 'us_federal_pd', locator: 'Doc. 400', role: 'event', evidenceNote: '' }],
+      }],
+    });
+    await fixture.whenStable();
+    const row = q(el, 'sovereignty-card-faction-supp')!;
+    expect(row.getAttribute('data-side')).toBe('allies');
+    expect(row.textContent).toContain('已參戰（未簽宣言）');
+    expect(q(el, 'sovereignty-card-faction-supp-badge')?.textContent).toContain('補充');
+    expect(q(el, 'sovereignty-card-faction-supp-against')?.textContent).toContain('德意志國');
+    const e = q(el, 'sovereignty-card-faction-supp-event')!;
+    expect(e.textContent).toContain('1939-09-01');
+    expect(e.textContent).toContain('德國進攻波蘭');
+    expect(e.querySelector('[data-testid="sovereignty-card-sup"]')).not.toBeNull();
+    expect(q(el, 'sovereignty-card-sources-panel')?.textContent).toContain('Doc. 400');
+    expect(row.textContent).toContain('不是陣營歸類');
+  });
+});

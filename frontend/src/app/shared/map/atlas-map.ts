@@ -92,9 +92,11 @@ const FACTION_LAND_DETAIL = 'faction-land-detail';
 /** 再沿同一批多邊形描一圈紙灰細線，蓋掉底下政權色在反鋸齒邊緣滲出的色邊（小島最明顯）。 */
 const FACTION_LAND_EDGE = 'faction-land-edge';
 const FACTION_MASK = 'faction-mask';
+/** 「2b」補充（已參戰、未簽宣言／未簽約）：對立那一方的淡色斜線，疊在陣營色之上、國界線之下。 */
+const FACTION_SUPP = 'faction-supp';
 const FACTION_BORDERS = 'faction-borders';
 const FACTION_COAST = 'faction-coast';
-const FACTION_LAYERS = [FACTION_LAND, FACTION_LAND_DETAIL, FACTION_LAND_EDGE, FACTION_MASK, FACTION_BORDERS, FACTION_COAST] as const;
+const FACTION_LAYERS = [FACTION_LAND, FACTION_LAND_DETAIL, FACTION_LAND_EDGE, FACTION_MASK, FACTION_SUPP, FACTION_BORDERS, FACTION_COAST] as const;
 /** 陣營視角時隱藏的文字層（國名、首都）：只改 visibility，離開時還原成進入前的值。 */
 const FACTION_HIDDEN = ['regime-label', 'regime-label-obstacles', TILE_LABEL, 'capital-dot', 'capital-label'] as const;
 /**
@@ -109,6 +111,8 @@ const FACTION_KEEP_UNDER = new Set(['land', 'coast']);
 /** 陣營視角的陸地底色：安靜的紙灰。 */
 const FACTION_LAND_COLOR = '#e3e0d8';
 const FACTION_MASK_OPACITY = 0.7;
+/** 沒有補充時 fill-pattern 的預設圖樣（filter 為 false，不會畫出；只是讓樣式合法）。 */
+const FACTION_SUPP_FALLBACK = 'wl-hatch-partial-8fafe5';
 
 /** 政權名稱標籤排序鍵：數值越小越優先。控制區標籤（fit 未設）比國名標籤優先；同類中依 bbox 面積降序。 */
 export function regimeLabelSortKey(bbox: [number, number, number, number], fit?: number): number {
@@ -634,6 +638,8 @@ export class AtlasMap {
   readonly factionCards = input<readonly FactionCard[]>([]);
   /** 陣營視角的遮罩色：regimeId → 陣營色（共同交戰為所站那一邊的淺色）。 */
   readonly factionFills = input<Record<string, string>>({});
+  /** 「2b」補充：regimeId → 斜線圖樣 id（faction-view factionSupplementPatterns）；不是陣營成員。 */
+  readonly factionSupplements = input<Record<string, string>>({});
   /** 展開卡片裡的「查看政權」：開啟政權面板（卡片本身點了只展開／收合）。 */
   readonly factionCardClick = output<string>();
   /** 陣營視角的取景預設：歐洲／太平洋＝固定範圍；全球＝框住所有成員首都。 */
@@ -904,9 +910,10 @@ export class AtlasMap {
     effect(() => {
       const on = this.factionView();
       const fills = this.factionFills();
+      const supps = this.factionSupplements();
       const date = this.date() ?? this.state.date();
       if (!this.ready()) return;
-      untracked(() => this.applyFactionBackdrop(on, fills, date));
+      untracked(() => this.applyFactionBackdrop(on, fills, supps, date));
     });
     effect(() => {
       const cards = this.factionView() ? this.factionCards() : [];
@@ -1230,7 +1237,7 @@ export class AtlasMap {
 
   /** 進入陣營視角前各文字層的 visibility（離開時照原值還原）。 */
   private factionSavedVisibility: Map<string, string> | null = null;
-  private applyFactionBackdrop(on: boolean, fills: Record<string, string>, date: string): void {
+  private applyFactionBackdrop(on: boolean, fills: Record<string, string>, supps: Record<string, string>, date: string): void {
     const map = this.map;
     if (!map) return;
     if (!on) {
@@ -1244,6 +1251,11 @@ export class AtlasMap {
     const tiles = !!map.getSource(TILE_SOURCE);
     const day = tiles ? dayNumber(date) : null;
     const src = tiles ? { source: TILE_SOURCE, 'source-layer': 'boundaries' } : { source: 'sovereignty' };
+    // 斜線圖樣先畫好再排版（styleimagemissing 在排版之後才補圖，第一次缺圖的圖徵不會重排）
+    const patterns = [...new Set(Object.values(supps))];
+    for (const id of patterns) this.addHatch(id);
+    const suppFallback = patterns[0] ?? FACTION_SUPP_FALLBACK;
+    if (!patterns.length) this.addHatch(suppFallback);
     if (!this.factionSavedVisibility) {
       this.factionSavedVisibility = new Map();
       for (const id of FACTION_HIDDEN) {
@@ -1263,6 +1275,8 @@ export class AtlasMap {
           paint: { 'line-color': FACTION_LAND_COLOR, 'line-width': 1.5 } } as LayerSpecification,
         { id: FACTION_MASK, type: 'fill', ...src, filter: factionMaskFilter(fills, day),
           paint: { 'fill-color': factionMaskColor(fills, day, FACTION_LAND_COLOR), 'fill-opacity': FACTION_MASK_OPACITY } } as LayerSpecification,
+        { id: FACTION_SUPP, type: 'fill', ...src, filter: factionMaskFilter(supps, day),
+          paint: { 'fill-pattern': factionMaskColor(supps, day, suppFallback) } } as LayerSpecification,
         { id: FACTION_BORDERS, type: 'line', ...src, filter: borders,
           paint: { 'line-color': MAP_COLORS.ink, 'line-width': 0.6, 'line-opacity': 0.3 } } as LayerSpecification,
         { id: FACTION_COAST, type: 'line', source: 'land', paint: { 'line-color': MAP_COLORS.coast, 'line-width': 0.7, 'line-opacity': 0.9 } },
@@ -1274,6 +1288,9 @@ export class AtlasMap {
     this.setFactionCovered(map, true);
     map.setFilter(FACTION_MASK, factionMaskFilter(fills, day));
     map.setPaintProperty(FACTION_MASK, 'fill-color', factionMaskColor(fills, day, FACTION_LAND_COLOR));
+    // 補充斜線：與陣營色同一幀更新（同一個來源只重新排版一次；值沒變時 MapLibre 自己略過）
+    map.setFilter(FACTION_SUPP, factionMaskFilter(supps, day));
+    map.setPaintProperty(FACTION_SUPP, 'fill-pattern', factionMaskColor(supps, day, suppFallback));
     if (tiles) for (const id of [FACTION_LAND_DETAIL, FACTION_LAND_EDGE]) map.setFilter(id, tileDateFilter(day!));
     if (tiles) map.setFilter(FACTION_BORDERS, ['all', tileDateFilter(day!), ['!=', ['get', 'control_type'], 'not_sovereign']] as FilterSpecification);
   }

@@ -1,9 +1,9 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { afterNextRender, ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, Injector, input, output, signal, untracked, viewChild } from '@angular/core';
 import { LucideX } from '@lucide/angular';
-import type { ControlFeatureProperties, RegimeEventDto, SovereigntyFeatureProperties, TheaterStateDto } from '../../core/api/api-types';
+import type { AlignmentSupplementDto, ControlFeatureProperties, RegimeEventDto, SovereigntyFeatureProperties, TheaterStateDto } from '../../core/api/api-types';
 import type { CapitalRecord, LeaderRecord } from '../../core/api/world-line-api';
-import { localized, type Lang } from '../../core/i18n';
+import { localized, t as tr, type Lang } from '../../core/i18n';
 import { theaterLabel } from '../../core/theater-tracks';
 import { SANRING_TABS_IMPORTS } from '../../components/ui/tabs';
 import { campOf, type Evidence } from '../map/map-style';
@@ -14,6 +14,15 @@ import { capitalSourceItems, citationItems, geometrySourceItems } from '../../co
 import { numberSources } from '../../core/footnotes';
 import { FootnoteList, FootnoteSups, StatusChip } from '../footnotes/footnote-ui';
 import { groupLeaders } from '../../core/person-format';
+
+/** 陣營視角「2b」補充（atlas 頁組好傳入）：label＝依體系的「已參戰（未簽宣言／未簽約）」，against＝交戰對象名稱。 */
+export interface FactionSupplementSection {
+  label: string;
+  side: string;
+  color: string;
+  against: string[];
+  events: AlignmentSupplementDto['events'];
+}
 
 /** 控制區欄位（從 atlas 頁傳入，顯示在面板「概要」分頁的控制區區塊）。 */
 export interface ControlZoneSection {
@@ -404,6 +413,23 @@ const CAMP_NAME: Record<string, { 'zh-Hant': string; en: string }> = {
           {{ campText() }}
           <div class="text-wl-on-surface-variant">{{ t().campNote }}</div>
         </dd>
+        @if (factionSupp(); as fs) {
+          <!-- 陣營視角「2b」補充（Tai 2026-11-25）：已參戰但沒有正式加入文件；只是補充，不是陣營歸類 -->
+          <dt class="text-wl-on-surface-variant"><span class="wl-badge" data-testid="sovereignty-card-faction-supp-badge">{{ suppBadge() }}</span></dt>
+          <dd data-testid="sovereignty-card-faction-supp" [attr.data-side]="fs.side" class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span aria-hidden="true" class="inline-block size-3 flex-none rounded-[2px] border border-[rgba(58,47,40,.5)]" [style.background]="'repeating-linear-gradient(135deg, ' + fs.color + ' 0 1.5px, transparent 1.5px 4.5px)'"></span>
+              <span class="font-semibold">{{ fs.label }}</span>
+            </div>
+            @if (fs.against.length) { <div data-testid="sovereignty-card-faction-supp-against">{{ suppAgainst(fs.against) }}</div> }
+            @for (e of factionSuppEvents(); track e.eventId) {
+              <div class="mt-1" data-testid="sovereignty-card-faction-supp-event">
+                <span class="mr-1.5 tabular-nums">{{ e.date }}</span><span>{{ e.summary }}</span><ng-container *ngTemplateOutlet="sup; context: { $implicit: notesFor('fsupp:' + e.eventId) }" />
+              </div>
+            }
+            <div class="mt-1 text-wl-on-surface-variant">{{ suppNote() }}</div>
+          </dd>
+        }
         @if (props().confidence; as conf) {
           <dt class="text-wl-on-surface-variant">{{ t().confidence }}</dt>
           <dd data-testid="sovereignty-card-confidence" [attr.data-confidence]="conf" class="min-w-0">
@@ -463,6 +489,7 @@ export class SovereigntyCard {
         { key: 'cz-camp', label: t.czCamp, items: citationItems(this.czPrimaryAlignmentCitations()) },
         ...this.czSupplements().map((e) => ({ key: 'cz-supp:' + e.eventId, label: t.czSupplement, items: citationItems(e.citations) })),
       ] : []),
+      ...this.factionSuppEvents().map((e) => ({ key: 'fsupp:' + e.eventId, label: this.suppBadge(), items: citationItems(e.citations) })),
       { key: 'occupation', label: t.occBasis, items: citationItems(p.occupation?.basisEvent?.citations) },
       { key: 'capital', label: t.capital, items: this.capitalSources() },
       { key: 'start', label: t.start, items: citationItems(p.startEvent?.citations) },
@@ -518,6 +545,26 @@ export class SovereigntyCard {
   readonly controlZone = input<ControlZoneSection | null>(null);
   /** §13「在時間線上看」：選取並捲到這則事件（交戰方之一的面板，同時高亮）。 */
   readonly highlightEvent = input<string | null>(null);
+  /** 陣營視角「2b」補充（已參戰、未簽宣言／未簽約；頁面依 GET /alignments/supplements 組好）：不是陣營歸類，只列依據事件。 */
+  readonly factionSupplement = input<FactionSupplementSection | null>(null);
+  protected readonly factionSupp = computed(() => this.factionSupplement());
+  protected readonly factionSuppEvents = computed(() =>
+    (this.factionSupplement()?.events ?? []).map((e) => ({
+      eventId: e.eventId,
+      date: e.occurred.start ?? '',
+      summary: localized(e.summary as Record<string, string> | null, this.lang()).text,
+      citations: e.citations,
+    })),
+  );
+  protected suppBadge(): string {
+    return tr('camp.supp.badge', this.lang());
+  }
+  protected suppNote(): string {
+    return tr('camp.supp.note', this.lang());
+  }
+  protected suppAgainst(names: readonly string[]): string {
+    return tr('camp.supp.against', this.lang(), { names: names.join(this.lang() === 'en' ? ', ' : '、') });
+  }
   readonly tabChange = output<SovereigntyTab>();
   readonly closed = output<void>();
   readonly conflictSelect = output<string>();

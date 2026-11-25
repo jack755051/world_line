@@ -25,6 +25,7 @@ export type RegimeDto = Schemas['RegimeDto'];
 export type RegimeNameDto = Schemas['RegimeNameDto'];
 export type RegimeAlignmentDto = Schemas['RegimeAlignmentDto'];
 export type CampSystemDto = Schemas['CampSystemDto'];
+export type AlignmentSupplementDto = Schemas['AlignmentSupplementDto'];
 export type CoverageNoteDto = Schemas['CoverageNoteDto'];
 export type SupplementEventDto = Schemas['SupplementEventDto'];
 

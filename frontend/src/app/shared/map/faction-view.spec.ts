@@ -1,6 +1,6 @@
-import { CAMP_SYSTEMS, campDomain, campEntry, campLandingDay, campPeriods, defaultCampSystem, factionCards, factionFills, factionLegend, factionMaskColor, factionMaskFilter, factionMembers, pickCardModes, type FactionInputs } from './faction-view';
+import { CAMP_SYSTEMS, campDomain, campEntry, campLandingDay, campPeriods, defaultCampSystem, factionCards, factionFills, factionLegend, factionMaskColor, factionMaskFilter, factionMembers, factionSupplementColor, factionSupplementLabel, factionSupplementPatterns, factionSupplements, pickCardModes, type FactionInputs } from './faction-view';
 import { tileDateFilter } from './boundary-tiles';
-import { CAMP_FILL, FACTION_CO_LIGHTEN, FACTION_FILL, lighten } from './map-style';
+import { CAMP_FILL, FACTION_CO_LIGHTEN, FACTION_FILL, hatchImageId, lighten } from './map-style';
 
 const pt = (x: number, y: number) => ({ type: 'Point', coordinates: [x, y] });
 
@@ -197,5 +197,39 @@ describe('陣營視角時間軸（Tai 2026-11-25）', () => {
   it('時間軸範圍＝戰爭起訖前後各 3 個月', () => {
     expect(campDomain(ww1)).toEqual({ start: '1914-04-28', end: '1919-02-11' });
     expect(campDomain(ww2)).toEqual({ start: '1939-06-01', end: '1945-12-02' });
+  });
+});
+
+describe('「2b」補充：已參戰（未簽宣言／未簽約）（Tai 2026-11-25）', () => {
+  const ev = (id: string, start: string, a: string, b: string) => ({
+    eventId: id, eventKind: 'war', occurred: { start, end: null }, summary: { 'zh-Hant': `開戰 ${start}` },
+    participants: [{ regimeId: a, role: 'belligerent' }, { regimeId: b, role: 'belligerent' }], citations: [],
+  });
+  const supp = (regimeId: string, side: string, system = 'ww2', events = [ev('e1', '1939-09-01', 'de', regimeId)]) => ({ regimeId, system, side, events });
+  const members = factionMembers([slice('de', 'axis', '1939-05-22')] as never);
+
+  it('只留該體系兩方；已是成員的政權、沒有事件的略過；淡色斜線圖樣依那一方', () => {
+    const m = factionSupplements([supp('pl', 'allies'), supp('de', 'allies'), supp('x', 'entente'), supp('y', 'allies', 'ww1'), { ...supp('z', 'allies'), events: [] }] as never, members, 'ww2');
+    expect([...m.keys()]).toEqual(['pl']);
+    const pl = m.get('pl')!;
+    expect(pl.side).toBe('allies');
+    expect(pl.color).toBe(factionSupplementColor('allies'));
+    expect(pl.color).not.toBe(FACTION_FILL.allies);
+    expect(pl.pattern).toBe(hatchImageId(pl.color, 'partial'));
+    expect(factionSupplementPatterns(m)).toEqual({ pl: pl.pattern });
+  });
+
+  it('文字依體系：二戰「未簽宣言」、一戰「未簽約」', () => {
+    expect(factionSupplementLabel('ww2', 'zh-Hant')).toBe('已參戰（未簽宣言）');
+    expect(factionSupplementLabel('ww1', 'zh-Hant')).toBe('已參戰（未簽約）');
+  });
+
+  it('圖例：有補充時另列補充列（標 supp、數量是補充政權數、不算成員數）；沒有補充不列', () => {
+    expect(factionLegend(members, 'ww2', 'zh-Hant').some((r) => r.supp)).toBe(false);
+    const m = factionSupplements([supp('pl', 'allies'), supp('fr', 'allies')] as never, members, 'ww2');
+    const rows = factionLegend(members, 'ww2', 'zh-Hant', m);
+    const s = rows.filter((r) => r.supp);
+    expect(s.map((r) => [r.key, r.label, r.count])).toEqual([['supp-allies', '同盟方・已參戰（未簽宣言）', 2]]);
+    expect(rows.find((r) => r.key === 'allies')!.count).toBe(0);
   });
 });

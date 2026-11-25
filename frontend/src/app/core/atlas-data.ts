@@ -1,5 +1,5 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import type { ConflictMapDto, ControlMapDto, RegimeDto, SovereigntyMapDto, TimelineSnapshotDto, RegimeEventDto, RegimeAlignmentDto, CampSystemDto } from './api/api-types';
+import type { ConflictMapDto, ControlMapDto, RegimeDto, SovereigntyMapDto, TimelineSnapshotDto, RegimeEventDto, RegimeAlignmentDto, CampSystemDto, AlignmentSupplementDto } from './api/api-types';
 import { LruCache, addDaysIso, intervalKey, neighborDates } from './change-points';
 import { WorldLineApi } from './api/world-line-api';
 import type { CapitalsDto, DisputeZonesDto, LeadersDto } from './api/world-line-api';
@@ -115,10 +115,12 @@ export class AtlasData {
   /**
    * 陣營切片（GET /alignments?date=&system=，陣營視角用，Decision 6）：只在陣營視角開著時取；依「體系:日期」快取。
    * 失敗時清空（不沿用別天或別體系的陣營，避免把舊歸屬畫成今天的）。
+   * supplements：同日同體系的「已參戰（未簽宣言／未簽約）」補充（GET /alignments/supplements），與切片一起到、一起換，
+   * 地圖只更新一次。補充取不到時當作沒有（不影響陣營切片），也不寫進快取，下次再取。
    */
-  readonly alignments = signal<{ date: string; system: string; slices: RegimeAlignmentDto[] } | null>(null);
+  readonly alignments = signal<{ date: string; system: string; slices: RegimeAlignmentDto[]; supplements: AlignmentSupplementDto[] } | null>(null);
   readonly alignmentsStatus = signal<LoadStatus>('idle');
-  private readonly aliCache = new LruCache<RegimeAlignmentDto[]>(60);
+  private readonly aliCache = new LruCache<{ slices: RegimeAlignmentDto[]; supplements: AlignmentSupplementDto[] }>(60);
   private aliSeq = 0;
 
   /** 陣營體系的戰爭起訖（GET /alignments/systems）：整個工作階段只取一次；失敗時回 null，下次再試。 */
@@ -146,16 +148,25 @@ export class AtlasData {
     const key = `${system}:${date}`;
     const hit = this.aliCache.get(key);
     if (hit) {
-      this.alignments.set({ date, system, slices: hit });
+      this.alignments.set({ date, system, ...hit });
       this.alignmentsStatus.set('ok');
       return;
     }
     this.alignmentsStatus.set('loading');
     try {
-      const slices = await this.api.alignments(date, system, this.begin('ali'));
-      this.aliCache.set(key, slices);
+      const signal = this.begin('ali');
+      let suppOk = true;
+      const [slices, supplements] = await Promise.all([
+        this.api.alignments(date, system, signal),
+        this.api.alignmentSupplements(date, system, signal).catch((e: unknown) => {
+          if (isAbort(e)) throw e;
+          suppOk = false;
+          return [] as AlignmentSupplementDto[];
+        }),
+      ]);
+      if (suppOk) this.aliCache.set(key, { slices, supplements });
       if (my === this.aliSeq) {
-        this.alignments.set({ date, system, slices });
+        this.alignments.set({ date, system, slices, supplements });
         this.alignmentsStatus.set('ok');
       }
     } catch (e) {

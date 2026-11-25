@@ -1,8 +1,9 @@
 import type { ExpressionSpecification, FilterSpecification } from 'maplibre-gl';
-import type { RegimeAlignmentDto } from '../../core/api/api-types';
+import type { AlignmentSupplementDto, RegimeAlignmentDto } from '../../core/api/api-types';
+import { t, type Lang } from '../../core/i18n';
 import { addMonths, toDayNumber } from '../../core/dates';
 import { tileDateFilter } from './boundary-tiles';
-import { factionCampOf, factionColor, factionSideOf, type FactionCamp, type FactionSide } from './map-style';
+import { FACTION_FILL, factionCampOf, factionColor, factionSideOf, hatchImageId, lighten, type FactionCamp, type FactionSide } from './map-style';
 
 /**
  * 陣營視角（憲法 §7 Decision 6，Tai 2026-11-24）。
@@ -59,6 +60,49 @@ export function factionFills(members: ReadonlyMap<string, FactionMember>): Recor
   const out: Record<string, string> = {};
   for (const [id, m] of members) out[id] = m.color;
   return out;
+}
+
+/**
+ * 「2b」補充（Tai 2026-11-25；憲法 §6「陣營」：參戰日只作補充，不構成陣營歸類）：當日在該體系沒有切片、
+ * 但已與某一大陣營成員交戰的政權（GET /alignments/supplements）。地圖以對立那一方的淡色斜線呈現；不出首都卡、不算成員數。
+ */
+export interface FactionSupplement {
+  side: FactionSide;
+  /** 斜線色（該方代表色的淡色） */
+  color: string;
+  /** MapLibre 圖樣 id（hatchImageId，styleimagemissing／addHatch 依 id 畫出） */
+  pattern: string;
+  events: AlignmentSupplementDto['events'];
+}
+/** 補充斜線的淡化程度（與白色混合）：比共同交戰的實心淡色（0.5）略深，斜線才看得清楚。 */
+export const FACTION_SUPP_LIGHTEN = 0.4;
+export function factionSupplementColor(side: FactionSide): string {
+  return lighten(FACTION_FILL[side], FACTION_SUPP_LIGHTEN);
+}
+
+/** API 補充 → 各政權的補充；只留該體系兩方，已是成員（有切片）的政權略過（API 已排除，這裡再防一次）。 */
+export function factionSupplements(list: readonly AlignmentSupplementDto[] | null | undefined, members: ReadonlyMap<string, FactionMember>, system: CampSystem): Map<string, FactionSupplement> {
+  const sides = new Set<string>((CAMP_SYSTEMS.find((x) => x.id === system) ?? CAMP_SYSTEMS[1]).sides);
+  const out = new Map<string, FactionSupplement>();
+  for (const x of list ?? []) {
+    if (x.system !== system || !sides.has(x.side) || members.has(x.regimeId) || x.events.length === 0) continue;
+    const side = x.side as FactionSide;
+    const color = factionSupplementColor(side);
+    out.set(x.regimeId, { side, color, pattern: hatchImageId(color, 'partial'), events: x.events });
+  }
+  return out;
+}
+
+/** 補充斜線圖樣：regimeId → 圖樣 id。 */
+export function factionSupplementPatterns(supps: ReadonlyMap<string, FactionSupplement>): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [id, s] of supps) out[id] = s.pattern;
+  return out;
+}
+
+/** 補充的文字（依體系：二戰「未簽宣言」、一戰「未簽約」）。 */
+export function factionSupplementLabel(system: CampSystem, lang: Lang): string {
+  return t(system === 'ww1' ? 'camp.supp.ww1' : 'camp.supp.ww2', lang);
 }
 
 export interface FactionInputs {
@@ -181,10 +225,17 @@ const SIDE_LABEL: Record<FactionSide, { zh: string; en: string; coZh: string; co
   central: { zh: '中歐同盟國', en: 'Central Powers', coZh: '共同交戰（中歐同盟方）', coEn: 'Co-belligerent (Central side)' },
 };
 
-export interface FactionLegendRow { key: string; label: string; color: string; count: number; co: boolean }
+export interface FactionLegendRow {
+  key: string; label: string; color: string; count: number; co: boolean;
+  /** 補充（2b）：淡色斜線樣本＋「補充」標記，不是陣營 */
+  supp?: boolean;
+}
 
-/** 陣營視角圖例：該體系兩方＋兩方的共同交戰，含當日成員數（政權數，不論有沒有首都）。 */
-export function factionLegend(members: ReadonlyMap<string, FactionMember>, system: CampSystem, lang: string): FactionLegendRow[] {
+/**
+ * 陣營視角圖例：該體系兩方＋兩方的共同交戰，含當日成員數（政權數，不論有沒有首都）。
+ * 當日有「2b」補充時，另列各方的補充列（淡色斜線，標「補充」；數量是補充的政權數，不算成員）。
+ */
+export function factionLegend(members: ReadonlyMap<string, FactionMember>, system: CampSystem, lang: string, supps: ReadonlyMap<string, FactionSupplement> = new Map()): FactionLegendRow[] {
   const sys = CAMP_SYSTEMS.find((x) => x.id === system) ?? CAMP_SYSTEMS[1];
   const en = lang === 'en';
   const rows: FactionLegendRow[] = [];
@@ -195,6 +246,13 @@ export function factionLegend(members: ReadonlyMap<string, FactionMember>, syste
   for (const side of sys.sides) {
     const n = [...members.values()].filter((m) => m.tier === 'co' && m.side === side).length;
     rows.push({ key: `co-${side}`, label: en ? SIDE_LABEL[side].coEn : SIDE_LABEL[side].coZh, color: factionColor('cobelligerent', side), count: n, co: true });
+  }
+  const l = en ? 'en' : 'zh-Hant';
+  for (const side of sys.sides) {
+    const n = [...supps.values()].filter((x) => x.side === side).length;
+    if (n === 0) continue;
+    const label = t('camp.supp.side', l, { side: en ? SIDE_LABEL[side].en : SIDE_LABEL[side].zh, label: factionSupplementLabel(sys.id, l) });
+    rows.push({ key: `supp-${side}`, label, color: factionSupplementColor(side), count: n, co: true, supp: true });
   }
   return rows;
 }

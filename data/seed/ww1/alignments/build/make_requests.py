@@ -46,8 +46,28 @@ def q(key, quote):
 files = []
 
 
+# 2026-11-25 Tai「照建議」後暫緩：primary 只有 Martens（第三方彙編轉錄，依 source-rules 記 B，不到陣營 A），
+# 或 primary 是美國公使轉發（第三方當時官方紀錄，B）。找到 A 級原件再補。
+HOLD = ('02-entente-6-empire-of-japan', '02-entente-7-kingdom-of-romania',
+        '03-central-1-austria-hungary', '03-central-2-german-empire',
+        '04-cobelligerent-1-empire-of-japan', '04-cobelligerent-3-republic-of-china-beiyang')
+held = []
+
+
+def decided(t):
+    # README 的「待拍板」已由 Tai 2026-11-25 回覆「照建議」；寫進庫的註記改成已決。
+    t = t.replace('README 待拍板', '待拍板')
+    t = re.sub(r'待拍板 (\d+)\*?\*?：', r'README 決定 \1（Tai 2026-11-25 照建議）：', t)
+    t = re.sub(r'(?<!README )待拍板 (\d+)', r'README 決定 \1（Tai 2026-11-25 照建議）', t)
+    return t.replace('**', '')
+
+
 def emit(name, obj):
+    if name.startswith(HOLD):
+        held.append(name)
+        return
     files.append(name)
+    obj = json.loads(decided(json.dumps(obj, ensure_ascii=False)))
     json.dump(obj, open(os.path.join(REQ, name), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
 
 
@@ -133,8 +153,8 @@ emit('01-source-4-src_martens_nrg3_x.json', {
     "licenseEvidenceUrl": "https://archive.org/details/nouveaurecueilgn10mart",
     "url": "https://archive.org/details/nouveaurecueilgn10mart",
     "catalogId": "Martens NRG 3e série, t. X",
-    "grade": "A",
-    "gradeBasis": "依任務指示把 Martens《Nouveau recueil général》列為國家級權威條約彙編（A）。各件均註明原刊出處；是否應依 source-rules「轉錄本記 B」改評，列於 README 待拍板。",
+    "grade": "B",
+    "gradeBasis": "學者（Triepel）編的私人條約彙編，各件轉錄自原刊（英國 Treaty Series、Pribram、Fauchille、《Le Temps》等）；依 source-rules「讀到的是第三方逐字轉錄本時，原件是 A 的一律記 B」記 B（2026-11-25）。本批只作 date_check，不當陣營 primary。",
     "family": "martens-nrg",
     "note": "1920 年出版（Triepel 1946 年歿），1960 年為照相重印，著作權已屆滿。2026-11-25 在 archive.org 全文（渥太華大學藏本）核對：No. 1（pp. 3–7）德奧同盟條約 1879-10-07，原刊 Pribram；No. 106–108（pp. 324–328）三國宣言、日本加入（原刊英國 Treaty Series 1915）、義大利加入（原刊 Fauchille）；No. 112（pp. 342–343）羅馬尼亞與協約國同盟條約 1916-08-17，原刊《Le Temps》1919-02-04（報紙）；No. 228（p. 855）布夫泰和平預備條約 1918-03-05（Copie officielle）；No. 229（p. 856）布加勒斯特和約 1918-05-07，編者註「Non ratifié」。掃描 OCR 有錯字（例：英文欄出現 complète、adhérence），引文照 OCR 逐字抄錄。"
   }})
@@ -258,4 +278,4 @@ slice_('04-cobelligerent-4-kingdom-of-serbia.json', 'AL1_RS_COBELL',
 
 phs = [json.load(open(os.path.join(REQ, f)))['_placeholder'] for f in files]
 assert len(phs) == len(set(phs)), 'duplicate placeholder'
-print(len(files), 'files written; all quotes verified')
+print(len(files), 'files written; all quotes verified; held:', held)

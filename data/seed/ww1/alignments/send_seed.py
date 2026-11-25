@@ -49,11 +49,11 @@ EXISTING_LICENSE = {'SRC_FRUS_1914S': 'us_federal_pd', 'SRC_FRUS_1917S1': 'us_fe
 UUID = re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
 
 
-def check(name, req, licenses, periods):
+def check(name, req, licenses, periods):  # grades：本批新來源的等級（既有來源已在 README 逐件評等）
     b, errs = req['body'], []
     if req['_post'] == '/api/v1/sources':
         if not b.get('title') or not b.get('publisher') or not b.get('sourceKind'): errs.append('來源缺 title／publisher／sourceKind')
-        if b.get('grade') != 'A': errs.append('陣營來源最低等級 A')
+        grades[req['_placeholder']] = b.get('grade')
         licenses[req['_placeholder']] = b.get('licenseCode')
         return errs
     if b.get('system') != SYSTEM: errs.append('system 應明寫 ww1')
@@ -79,6 +79,7 @@ def check(name, req, licenses, periods):
             ph = re.fullmatch(r'\{\{(\w+)\}\}', c.get('sourceId') or '')
             lic = licenses.get(ph.group(1)) if ph else None
             if lic not in LICENSES: errs.append(f"primary 來源授權不在允許清單：{c.get('sourceId')}（{lic}）")
+            if ph and grades.get(ph.group(1), 'A') != 'A': errs.append(f"陣營 primary 最低等級 A：{c.get('sourceId')}（{grades.get(ph.group(1))}）")
     regime = re.search(r'\{\{(REGIME_\w+)\}\}', req['_post']).group(1)
     s, e = vp.get('start'), vp.get('end') or '9999-12-31'
     for (s2, e2, other) in periods.get(regime, []):
@@ -94,6 +95,7 @@ for p in priors:
 mine = json.load(open(a.ids, encoding='utf-8')) if os.path.exists(a.ids) else {}
 ids, key = {**prior, **mine}, (api_key() if a.send else None)
 licenses, periods, known, bad = dict(EXISTING_LICENSE), {}, set(ids), 0
+grades = {}
 counts = {}
 for path in sorted(glob.glob(os.path.join(HERE, 'requests', '*.json'))):
     req = json.load(open(path, encoding='utf-8'))

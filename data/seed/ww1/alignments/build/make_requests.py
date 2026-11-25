@@ -55,7 +55,8 @@ files = []
 # 1888-02-03《Reichs-Anzeiger》官報為 date_check；中國改以中國外交部 1918 年出版的文件集（A）為 primary。三筆解除暫緩。
 # 日本（加入與共同交戰兩筆）、羅馬尼亞仍找不到 A 級原件，繼續暫緩（README「缺口」）。
 HOLD = ('02-entente-6-empire-of-japan', '02-entente-7-kingdom-of-romania',
-        '04-cobelligerent-1-empire-of-japan')
+        '04-cobelligerent-1-empire-of-japan',
+        '01-source-6-src_reichsanzeiger')  # 官報引文為人工轉寫，不送（待拍板 16，Tai 2026-11-25 照建議）
 held = []
 
 
@@ -279,9 +280,9 @@ DUAL_RA = cite('SRC_REICHSANZEIGER_1888_30', 'date_check', 'S. 1, amtlicher Teil
             f"官報報頭「{q('ra1888', 'Berlin, Freitag, den 3. Februar, Abends. 1888.')}」：「{q('ra1888', 'Die Regierungen Deutschlands und der österreichisch-ungarischen Monarchie')}」決定公布「{q('ra1888', 'ihres am 7. Oktober 1879 abgeschlossenen Bündnisses entschlossen')}」；第 I 條「{q('ra1888', 'Einander mit der gesammten Kriegsmacht Ihrer Reiche beizustehen')}」；文末「{q('ra1888', 'Geschehen zu Wien, am 7. Oktober 1879.')}」（引文取自 Claude 依掃描的轉寫，見來源註記）。")
 DUAL_M = cite('SRC_MARTENS_NRG3_X', 'date_check', 'No. 1, pp. 5–7（德奧同盟條約，維也納 1879-10-07）',
             f"第 I 條「{q('m_no1', 'einander mit der gesammten Kriegsmacht ihrer Reiche beizustehen')}」；文末「{q('m_no1', 'Geschehen zu Wien, am 7. October 1879.')}」。Martens 記原刊為 Pribram（第三方轉錄，B）。")
-DUAL = [DUAL_GP, DUAL_GP2, DUAL_RA, DUAL_M]
-ZH_DUAL = "**待拍板 2**：依據為 1879 年德奧同盟條約（防禦性、早於本專案期間；1883 年起多次延長）。起日取一戰陣營體系起日 1914-07-28（奧匈對塞爾維亞宣戰），依憲法 §6 一戰判定細則。條約本文 primary 為德國外交部委託出版的《Die Große Politik》Bd. 3（A），另以 1888-02-03 帝國官報公布本對照。"
-EN_DUAL = "Decision 2 (Tai 2026-11-25): basis = Austro-German Dual Alliance of 1879 (defensive; renewed from 1883). Start = 1914-07-28, start of the ww1 camp system. Primary: Die Grosse Politik vol. 3 (published by the German Foreign Office, A); checked against the official Reichs-Anzeiger publication of 1888-02-03."
+DUAL = [DUAL_GP, DUAL_GP2, DUAL_M]  # DUAL_RA 不送：引文是依掃描人工轉寫、非存檔原文（Tai 2026-11-25 照建議拿掉，待拍板 16）
+ZH_DUAL = "**待拍板 2**：依據為 1879 年德奧同盟條約（防禦性、早於本專案期間；1883 年起多次延長）。起日取一戰陣營體系起日 1914-07-28（奧匈對塞爾維亞宣戰），依憲法 §6 一戰判定細則。條約本文 primary 為德國外交部委託出版的《Die Große Politik》Bd. 3（A），日期另以同書 Nr. 582 延長議定書對照。"
+EN_DUAL = "Decision 2 (Tai 2026-11-25): basis = Austro-German Dual Alliance of 1879 (defensive; renewed from 1883). Start = 1914-07-28, start of the ww1 camp system. Primary: Die Grosse Politik vol. 3 (published by the German Foreign Office, A); date checked against the 1883 renewal protocol in the same volume (Nr. 582)."
 slice_('03-central-1-austria-hungary.json', 'AL1_AH_CENTRAL',
        'austria-hungary', 'central', '1914-07-28', '1918-11-04',
        [*DUAL,

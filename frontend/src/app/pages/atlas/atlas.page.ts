@@ -30,9 +30,9 @@ import { RegimeSheet } from '../../shared/regime-sheet/regime-sheet';
 import { PersonDialog, type PersonDialogState } from '../../shared/person-dialog/person-dialog';
 import { OverlayHistory } from '../../core/overlay-history';
 import { geometryBounds, nearestSnap, sheetLayout, type FocusInset, type LngLatBounds, type SheetSnap } from '../../shared/map/focus';
-import { CAMP_SYSTEMS, defaultCampSystem, factionCards, factionFills, factionLegend, factionMembers, type CampSystem, type CampView, type FactionMember } from '../../shared/map/faction-view';
+import { CAMP_SYSTEMS, campDomain, campEntry, campLandingDay, campPeriods, defaultCampSystem, factionCards, factionFills, factionLegend, factionMembers, type CampSystem, type CampView, type FactionMember } from '../../shared/map/faction-view';
 import { CAMP_FILL, campOf, campTonesFrom, controlLabels, darken, decorateFeatures, gapFeatures } from '../../shared/map/map-style';
-import { Timeline } from '../../shared/timeline/timeline';
+import { Timeline, type TimelineFocus } from '../../shared/timeline/timeline';
 import { WlSelect } from '../../shared/select/select';
 import { COMPLETE_FROM, nearestDate } from '../../shared/timeline/timeline-scale';
 import { ScanRevealComponent, type ScanPhase, type ScanSnapshot } from '../../shared/map/scan-reveal';
@@ -285,7 +285,7 @@ battlePageMode(); // 開頁當下就記住（之後網址會被改寫）
               </div>
             </div>
             <div class="h-[var(--wl-timeline-height)] flex-none" [class.hidden]="campaignFull()" [class.pointer-events-none]="campaignMode()" [class.opacity-60]="campaignMode()" [attr.aria-disabled]="campaignMode() || null" data-testid="timeline-wrap">
-              <wl-timeline [compact]="vp.compact()" [date]="state.date()" [snapshots]="data.snapshots()" [earliestData]="data.earliestEvent()" [snapshotsStatus]="data.snapshotsStatus()" [lang]="lang()"
+              <wl-timeline [compact]="vp.compact()" [focus]="timelineFocus()" [date]="state.date()" [snapshots]="data.snapshots()" [earliestData]="data.earliestEvent()" [snapshotsStatus]="data.snapshotsStatus()" [lang]="lang()"
                 [ready]="mapReady()" (playingChange)="playing.set($event)"
                 (dateChange)="setDate($event)" (retry)="data.loadSnapshots()" (invalidInput)="onInvalidInput()" />
             </div>
@@ -372,16 +372,38 @@ export class AtlasPage {
   protected campViewKey(v: CampView): I18nKey {
     return `camp.view.${v}` as I18nKey;
   }
+  /** 陣營體系的戰爭期間（GET /alignments/systems，開頁就預先取一次）。 */
+  private readonly campPeriodList = computed(() => campPeriods(this.data.campSystems()));
+  private readonly campPeriod = computed(() => this.campPeriodList().find((p) => p.system === this.campSystem()) ?? null);
+  /** 陣營視角時時間軸縮到那場戰爭（Tai 2026-11-25 規則 3）；離開陣營視角回完整時間軸、日期不動。 */
+  protected readonly timelineFocus = computed<TimelineFocus | null>(() => {
+    const p = this.showCamps() && !this.campaignMode() ? this.campPeriod() : null;
+    return p ? { domain: campDomain(p), war: { start: p.start, end: p.end }, shadeFrom: campLandingDay(p) } : null;
+  });
+  /** 規則 2：用下拉切換體系 → 日期跳到該體系的落地日（兩方陣營都正式存在的起日；沒有就用開戰日）。 */
   protected setCampSystem(id: string): void {
     const sys = CAMP_SYSTEMS.find((x) => x.id === id);
-    if (sys) this.campSystem.set(sys.id);
+    if (!sys || sys.id === this.campSystem()) return;
+    this.campSystem.set(sys.id);
+    const p = this.campPeriod();
+    if (p && this.state.date() !== campLandingDay(p)) this.setDate(campLandingDay(p));
   }
-  protected toggleCamps(): void {
-    if (!this.showCamps()) {
-      this.campSystem.set(defaultCampSystem(this.state.date()));
-      this.campView.set('europe');
+  /**
+   * 規則 1：進入陣營視角時依日期選體系——在某場戰爭期間內就選它、日期不動；都不在就選最近的戰爭、日期跳到它的落地日。
+   * 體系起訖還沒取到時先等它（已預先載入，通常立即可用）；取不到則退回 defaultCampSystem、不跳日期。
+   */
+  protected async toggleCamps(): Promise<void> {
+    if (this.showCamps()) {
+      this.showCamps.set(false);
+      return;
     }
-    this.showCamps.set(!this.showCamps());
+    const list = campPeriods(await this.data.loadCampSystems());
+    if (this.showCamps()) return; // 等待期間已被別的操作打開
+    const entry = campEntry(this.state.date(), list);
+    this.campSystem.set(entry?.system ?? defaultCampSystem(this.state.date()));
+    this.campView.set('europe');
+    if (entry && entry.date !== this.state.date()) this.setDate(entry.date);
+    this.showCamps.set(true);
   }
   protected readonly vp = inject(ViewportService);
   /** §12 L1：手機開頁時圖例 sheet 一律關著（桌機記住的開關狀態不套用）。 */
@@ -923,6 +945,14 @@ export class AtlasPage {
 
   constructor() {
     void this.campaigns.loadIndex();
+    void this.data.loadCampSystems();
+    // 規則 4：陣營視角中日期被其他途徑（網址、跳到事件…）改到這場戰爭的時間軸範圍外 → 夾回範圍內（不換體系）
+    effect(() => {
+      const f = this.timelineFocus();
+      const d = this.state.date();
+      if (!f || (d >= f.domain.start && d <= f.domain.end)) return;
+      untracked(() => this.state.setDate(d < f.domain.start ? f.domain.start : f.domain.end));
+    });
     // 陣營視角：開著時才取當日、該體系的陣營切片（依「體系:日期」快取）
     effect(() => {
       if (!this.showCamps() || this.campaignMode()) return;

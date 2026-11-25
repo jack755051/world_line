@@ -1,5 +1,6 @@
 import type { ExpressionSpecification, FilterSpecification } from 'maplibre-gl';
 import type { RegimeAlignmentDto } from '../../core/api/api-types';
+import { addMonths, toDayNumber } from '../../core/dates';
 import { tileDateFilter } from './boundary-tiles';
 import { factionCampOf, factionColor, factionSideOf, type FactionCamp, type FactionSide } from './map-style';
 
@@ -107,9 +108,61 @@ export const CAMP_SYSTEMS = [
 ] as const satisfies readonly { id: string; zh: string; en: string; sides: readonly [FactionSide, FactionSide] }[];
 export type CampSystem = (typeof CAMP_SYSTEMS)[number]['id'];
 
-/** 進入陣營視角時的預設體系：1919-06-28（凡爾賽條約）之前為一戰，之後為二戰。 */
+/**
+ * 後備：體系起訖（GET /alignments/systems）取不到時進入陣營視角用的體系（不跳日期）：1919-06-28（凡爾賽條約）之前為一戰，之後為二戰。
+ * 正常情況走 campEntry。
+ */
 export function defaultCampSystem(date: string): CampSystem {
   return date < '1919-06-28' ? 'ww1' : 'ww2';
+}
+
+/** 陣營體系的戰爭期間（GET /alignments/systems；Tai 2026-11-25「時間軸跟著陣營視角」）。 */
+export interface CampPeriod {
+  system: CampSystem;
+  /** 戰爭起訖（含） */
+  start: string;
+  end: string;
+  /** 兩方陣營都正式存在的起日；null＝還沒有（例：一戰陣營資料尚未建置） */
+  bothCampsFrom: string | null;
+}
+
+/** API 回應 → 只留前端認得的體系（CAMP_SYSTEMS）。 */
+export function campPeriods(list: readonly { system: string; start: string; end: string; bothCampsFrom?: string | null }[] | null | undefined): CampPeriod[] {
+  const ids = new Set<string>(CAMP_SYSTEMS.map((s) => s.id));
+  return (list ?? [])
+    .filter((x) => ids.has(x.system))
+    .map((x) => ({ system: x.system as CampSystem, start: x.start, end: x.end, bothCampsFrom: x.bothCampsFrom ?? null }));
+}
+
+/** 規則 2：切到某體系時日期跳到它的「落地日」＝兩方陣營都正式存在的起日；沒有就用戰爭起日。 */
+export function campLandingDay(p: CampPeriod): string {
+  return p.bothCampsFrom ?? p.start;
+}
+
+/**
+ * 規則 1：進入陣營視角時選體系。日期在某場戰爭 [start, end] 內 → 選它、日期不動；
+ * 都不在 → 選時間上最近的戰爭（距起訖較近的一端），日期跳到它的落地日。沒有任何體系資料 → null。
+ */
+export function campEntry(date: string, periods: readonly CampPeriod[]): { system: CampSystem; date: string } | null {
+  const inside = periods.find((p) => date >= p.start && date <= p.end);
+  if (inside) return { system: inside.system, date };
+  const d = toDayNumber(date);
+  let best: CampPeriod | null = null;
+  let bestDist = Infinity;
+  for (const p of periods) {
+    const dist = Math.min(Math.abs(d - toDayNumber(p.start)), Math.abs(d - toDayNumber(p.end)));
+    if (dist < bestDist) {
+      best = p;
+      bestDist = dist;
+    }
+  }
+  return best ? { system: best.system, date: campLandingDay(best) } : null;
+}
+
+/** 規則 3：陣營視角時間軸的範圍＝戰爭起訖前後各多 3 個月。 */
+export const CAMP_TIMELINE_PAD_MONTHS = 3;
+export function campDomain(p: CampPeriod): { start: string; end: string } {
+  return { start: addMonths(p.start, -CAMP_TIMELINE_PAD_MONTHS), end: addMonths(p.end, CAMP_TIMELINE_PAD_MONTHS) };
 }
 
 /** 陣營視角的取景預設（Tai 2026-11-24）：歐洲、太平洋為固定範圍；全球＝框住所有成員首都。 */

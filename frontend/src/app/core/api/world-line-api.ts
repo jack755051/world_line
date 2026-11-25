@@ -15,6 +15,7 @@ import type {
   TimelineChangePointsDto,
   RegimeEventDto,
   RegimeAlignmentDto,
+  CampSystemDto,
 } from './api-types';
 
 export interface CapitalCityName {
@@ -357,6 +358,12 @@ export class WorldLineApi {
   /** GET /capitals?date=：該日首都記錄（城市名稱、位置）。 */
   async capitals(date: string, signal?: AbortSignal): Promise<CapitalsDto> {
     return this.getByDate<CapitalsDto>('/capitals', date, signal);
+  }
+
+  /** GET /alignments/systems：各陣營體系（ww1｜ww2）的戰爭起訖、兩方陣營都正式存在的起日（陣營視角時間軸用，Tai 2026-11-25）。 */
+  async campSystems(): Promise<CampSystemDto[]> {
+    const res = await firstValueFrom(this.http.get<ApiEnvelope<CampSystemDto[]>>(`${WorldLineApi.base}/alignments/systems`));
+    return res.data;
   }
 
   /** GET /alignments?date=&system=：該日、該體系（ww1｜ww2）全部有效的陣營切片（陣營視角用，Decision 6）。 */

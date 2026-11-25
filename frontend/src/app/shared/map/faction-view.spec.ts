@@ -1,4 +1,4 @@
-import { CAMP_SYSTEMS, defaultCampSystem, factionCards, factionFills, factionLegend, factionMaskColor, factionMaskFilter, factionMembers, pickCardModes, type FactionInputs } from './faction-view';
+import { CAMP_SYSTEMS, campDomain, campEntry, campLandingDay, campPeriods, defaultCampSystem, factionCards, factionFills, factionLegend, factionMaskColor, factionMaskFilter, factionMembers, pickCardModes, type FactionInputs } from './faction-view';
 import { tileDateFilter } from './boundary-tiles';
 import { CAMP_FILL, FACTION_CO_LIGHTEN, FACTION_FILL, lighten } from './map-style';
 
@@ -156,5 +156,46 @@ describe('陣營視角色與圖例', () => {
   });
   it('體系清單可擴充：下拉選單由 CAMP_SYSTEMS 產生', () => {
     expect(CAMP_SYSTEMS.map((x) => x.id)).toEqual(['ww1', 'ww2']);
+  });
+});
+
+describe('陣營視角時間軸（Tai 2026-11-25）', () => {
+  // GET /alignments/systems 的實際值
+  const periods = campPeriods([
+    { system: 'ww1', start: '1914-07-28', end: '1918-11-11', bothCampsFrom: null },
+    { system: 'ww2', start: '1939-09-01', end: '1945-09-02', bothCampsFrom: '1942-01-01' },
+    { system: 'coldwar', start: '1947-03-12', end: '1991-12-26', bothCampsFrom: null },
+  ]);
+  const ww1 = periods.find((p) => p.system === 'ww1')!;
+  const ww2 = periods.find((p) => p.system === 'ww2')!;
+
+  it('campPeriods：只留前端認得的體系', () => {
+    expect(periods.map((p) => p.system)).toEqual(['ww1', 'ww2']);
+    expect(campPeriods(null)).toEqual([]);
+  });
+
+  it('落地日＝兩方陣營都正式存在的起日；沒有就用戰爭起日', () => {
+    expect(campLandingDay(ww2)).toBe('1942-01-01');
+    expect(campLandingDay(ww1)).toBe('1914-07-28');
+  });
+
+  it('進入：日期在戰爭期間內 → 選該體系、日期不動（含起訖兩端）', () => {
+    expect(campEntry('1918-06-01', periods)).toEqual({ system: 'ww1', date: '1918-06-01' });
+    expect(campEntry('1944-03-01', periods)).toEqual({ system: 'ww2', date: '1944-03-01' });
+    expect(campEntry('1914-07-28', periods)).toEqual({ system: 'ww1', date: '1914-07-28' });
+    expect(campEntry('1945-09-02', periods)).toEqual({ system: 'ww2', date: '1945-09-02' });
+  });
+
+  it('進入：日期不在任何戰爭內 → 時間上最近的戰爭、跳到它的落地日', () => {
+    expect(campEntry('1910-01-01', periods)).toEqual({ system: 'ww1', date: '1914-07-28' });
+    expect(campEntry('1925-01-01', periods)).toEqual({ system: 'ww1', date: '1914-07-28' });
+    expect(campEntry('1937-07-07', periods)).toEqual({ system: 'ww2', date: '1942-01-01' });
+    expect(campEntry('1945-09-30', periods)).toEqual({ system: 'ww2', date: '1942-01-01' });
+    expect(campEntry('1942-01-01', [])).toBeNull();
+  });
+
+  it('時間軸範圍＝戰爭起訖前後各 3 個月', () => {
+    expect(campDomain(ww1)).toEqual({ start: '1914-04-28', end: '1919-02-11' });
+    expect(campDomain(ww2)).toEqual({ start: '1939-06-01', end: '1945-12-02' });
   });
 });

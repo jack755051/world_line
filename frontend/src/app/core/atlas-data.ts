@@ -1,5 +1,5 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import type { ConflictMapDto, ControlMapDto, RegimeDto, SovereigntyMapDto, TimelineSnapshotDto, RegimeEventDto, RegimeAlignmentDto } from './api/api-types';
+import type { ConflictMapDto, ControlMapDto, RegimeDto, SovereigntyMapDto, TimelineSnapshotDto, RegimeEventDto, RegimeAlignmentDto, CampSystemDto } from './api/api-types';
 import { LruCache, addDaysIso, intervalKey, neighborDates } from './change-points';
 import { WorldLineApi } from './api/world-line-api';
 import type { CapitalsDto, DisputeZonesDto, LeadersDto } from './api/world-line-api';
@@ -120,6 +120,25 @@ export class AtlasData {
   readonly alignmentsStatus = signal<LoadStatus>('idle');
   private readonly aliCache = new LruCache<RegimeAlignmentDto[]>(60);
   private aliSeq = 0;
+
+  /** 陣營體系的戰爭起訖（GET /alignments/systems）：整個工作階段只取一次；失敗時回 null，下次再試。 */
+  readonly campSystems = signal<CampSystemDto[] | null>(null);
+  private campSystemsReq: Promise<CampSystemDto[] | null> | null = null;
+  loadCampSystems(): Promise<CampSystemDto[] | null> {
+    const have = this.campSystems();
+    if (have) return Promise.resolve(have);
+    this.campSystemsReq ??= this.api.campSystems().then(
+      (list) => {
+        this.campSystems.set(list);
+        return list;
+      },
+      () => {
+        this.campSystemsReq = null;
+        return null;
+      },
+    );
+    return this.campSystemsReq;
+  }
 
   async loadAlignments(date: string, system: string): Promise<void> {
     const my = ++this.aliSeq;

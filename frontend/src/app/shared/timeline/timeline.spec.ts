@@ -1,0 +1,72 @@
+import { TestBed } from '@angular/core/testing';
+import { Timeline, type TimelineFocus } from './timeline';
+
+const WW2: TimelineFocus = { domain: { start: '1939-06-01', end: '1945-12-02' }, war: { start: '1939-09-01', end: '1945-09-02' }, shadeFrom: '1942-01-01' };
+
+async function setup(date: string, focus: TimelineFocus | null) {
+  const fixture = TestBed.createComponent(Timeline);
+  fixture.componentRef.setInput('date', date);
+  fixture.componentRef.setInput('focus', focus);
+  const emitted: string[] = [];
+  fixture.componentInstance.dateChange.subscribe((d) => {
+    emitted.push(d);
+    fixture.componentRef.setInput('date', d);
+  });
+  await fixture.whenStable();
+  const el = fixture.nativeElement as HTMLElement;
+  const q = (id: string) => el.querySelector<HTMLElement>(`[data-testid="${id}"]`);
+  const all = (id: string) => [...el.querySelectorAll<HTMLElement>(`[data-testid="${id}"]`)];
+  const key = async (k: string, shiftKey = false) => {
+    q('timeline-handle')!.dispatchEvent(new KeyboardEvent('keydown', { key: k, shiftKey, bubbles: true, cancelable: true }));
+    await fixture.whenStable();
+  };
+  return { fixture, el, q, all, key, emitted };
+}
+
+describe('Timeline 陣營視角縮放（Tai 2026-11-25）', () => {
+  it('沒有 focus：完整時間軸，沒有戰爭區段與月刻點', async () => {
+    const { q, all } = await setup('1942-06-01', null);
+    expect(q('timeline-handle')!.getAttribute('aria-valuemin')).toBe(String(Date.UTC(1937, 6, 1) / 86400000));
+    expect(q('timeline-war-band')).toBeNull();
+    expect(all('timeline-month-dot').length).toBe(0);
+  });
+
+  it('有 focus：範圍縮到 domain，畫兩方陣營區段、開戰／結束標記、每月刻點、每年標字', async () => {
+    const { q, all } = await setup('1944-03-01', WW2);
+    const h = q('timeline-handle')!;
+    expect(h.getAttribute('aria-valuemin')).toBe(String(Date.UTC(1939, 5, 1) / 86400000));
+    expect(h.getAttribute('aria-valuemax')).toBe(String(Date.UTC(1945, 11, 2) / 86400000));
+    const band = q('timeline-war-band')!;
+    // 1942-01-01 在 1939-06-01～1945-12-02 的 40.0%；1945-09-02 在 96.1%
+    expect(parseFloat(band.style.left)).toBeCloseTo(40.0, 0);
+    expect(parseFloat(band.style.left) + parseFloat(band.style.width)).toBeCloseTo(96.1, 0);
+    expect(band.getAttribute('title')).toContain('1942-01-01');
+    expect(parseFloat(q('timeline-war-start')!.style.left)).toBeCloseTo(3.9, 0);
+    expect(q('timeline-war-end')!.getAttribute('title')).toContain('1945-09-02');
+    expect(all('timeline-month-dot').length).toBeGreaterThan(60);
+    expect(all('timeline-year-label').map((e) => e.textContent?.trim())).toEqual(['1940', '1941', '1942', '1943', '1944', '1945']);
+  });
+
+  it('有 focus：鍵盤、Home／End、輸入日期都夾在 domain 內', async () => {
+    const { q, key, emitted, fixture } = await setup('1945-11-30', WW2);
+    await key('ArrowRight');
+    expect(emitted.at(-1)).toBe('1945-12-02');
+    await key('Home');
+    expect(emitted.at(-1)).toBe('1939-06-01');
+    await key('ArrowLeft', true);
+    expect(emitted.at(-1)).toBe('1939-06-01');
+    const input = q('timeline-date-input') as HTMLInputElement;
+    input.value = '1950-01-01';
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    await fixture.whenStable();
+    expect(emitted.at(-1)).toBe('1945-12-02');
+  });
+
+  it('focus 拿掉：回到完整時間軸', async () => {
+    const { fixture, q } = await setup('1944-03-01', WW2);
+    fixture.componentRef.setInput('focus', null);
+    await fixture.whenStable();
+    expect(q('timeline-war-band')).toBeNull();
+    expect(q('timeline-handle')!.getAttribute('aria-valuemax')).toBe(String(Date.UTC(1945, 8, 30) / 86400000));
+  });
+});

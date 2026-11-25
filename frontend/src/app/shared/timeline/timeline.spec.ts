@@ -70,3 +70,44 @@ describe('Timeline 陣營視角縮放（Tai 2026-11-25）', () => {
     expect(q('timeline-handle')!.getAttribute('aria-valuemax')).toBe(String(Date.UTC(1945, 8, 30) / 86400000));
   });
 });
+
+describe('Timeline 陣營視角：起點標籤與資料不完整標示（Tai 2026-11-25）', () => {
+  const WW1: TimelineFocus = { domain: { start: '1914-04-28', end: '1919-03-28' }, war: { start: '1914-07-28', end: '1918-12-28' }, shadeFrom: '1914-07-28' };
+  const setWidth = async (fixture: Awaited<ReturnType<typeof setup>>['fixture'], w: number) => {
+    (fixture.componentInstance as unknown as { barWidth: { set(v: number): void } }).barWidth.set(w);
+    await fixture.whenStable();
+  };
+  const labels = (all: Awaited<ReturnType<typeof setup>>['all']) => all('timeline-year-label').map((x) => x.textContent?.trim());
+
+  it('手機寬度（起點 1939-06 離 1940 不到 48px）：不標 YYYY-MM 起點，1940 照標', async () => {
+    const { fixture, q, all } = await setup('1944-03-01', WW2);
+    await setWidth(fixture, 350);
+    expect(q('timeline-start-label')).toBeNull();
+    expect(labels(all)).toContain('1940');
+  });
+
+  it('桌機寬度（放得下）：起點 YYYY-MM 與 1940 都標', async () => {
+    const { fixture, q, all } = await setup('1944-03-01', WW2);
+    await setWidth(fixture, 1200);
+    expect(q('timeline-start-label')!.textContent?.trim()).toBe('1939-06');
+    expect(labels(all)).toContain('1940');
+  });
+
+  it('一般地圖不變：起點標籤優先，太近的年份不標', async () => {
+    const { fixture, q } = await setup('1942-06-01', null);
+    await setWidth(fixture, 350);
+    // 完整時間軸起點 1937-07-01（非 1 月 1 日）照標
+    expect(q('timeline-start-label')!.textContent?.trim()).toBe('1937-07');
+  });
+
+  it('陣營視角不畫 1937-07 以前的「資料不保證完整」斜線底與 ⓘ；一般地圖照畫', async () => {
+    const camp = await setup('1916-06-01', WW1);
+    expect(camp.q('timeline-incomplete')).toBeNull();
+    expect(camp.q('timeline-incomplete-info')).toBeNull();
+    const plain = await setup('1936-06-01', null);
+    plain.fixture.componentRef.setInput('earliestData', '1914-01-01');
+    await plain.fixture.whenStable();
+    expect(plain.q('timeline-incomplete')).not.toBeNull();
+    expect(plain.q('timeline-incomplete-info')).not.toBeNull();
+  });
+});

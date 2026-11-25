@@ -1035,7 +1035,8 @@ export class AtlasPage {
     });
     // 資料不完整提示（M3-a 方案 A）：第一次進到 1937-07 以前的日期時顯示一次 toast，之後只留時間軸日期旁的 ⓘ
     effect(() => {
-      if (!this.everLoaded() || this.state.date() >= COMPLETE_FROM) return;
+      // 陣營視角不提示（一戰時段整段都早於 1937-07；Tai 2026-11-25）；離開陣營視角後若仍在這段期間才提示
+      if (!this.everLoaded() || this.state.date() >= COMPLETE_FROM || (this.showCamps() && !this.campaignMode())) return;
       untracked(() => {
         if (incompleteToastSeen()) return;
         markIncompleteToastSeen();

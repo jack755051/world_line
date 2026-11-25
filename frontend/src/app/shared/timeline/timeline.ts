@@ -298,7 +298,7 @@ export class Timeline {
   });
   /**
    * 年份文字刻度（§12）：每個標籤至少 36px，間隔從 1／5／10／20 年挑放得下的最小者（手機至少 10 年）；每年一個小點。
-   * 有起點標籤時，離左端不到 48px 的年份不標字（避免疊字，刻點照畫）。
+   * 有起點標籤時，離左端不到 72px 的年份不標字（避免疊字，刻點照畫）。
    */
   protected readonly labelEvery = computed(() => {
     const w = this.barWidth();
@@ -306,16 +306,35 @@ export class Timeline {
     const minStep = this.compact() && !this.focus() ? 10 : 1;
     return w > 0 ? labelStep(w, this.range(), minStep) : this.focus() ? 1 : this.compact() ? 10 : 5;
   });
-  protected readonly years = computed(() => {
-    const ys = yearTicks(this.range(), 16, this.labelEvery());
+  private readonly rawYears = computed(() => yearTicks(this.range(), 16, this.labelEvery()));
+  /**
+   * 起點標籤佔用的寬度（比例）：左端這麼近的年份標籤會與它疊字。
+   * YYYY-MM 標籤約 48px（靠左）、年份標籤置中約半寬 15px，再留 8px 間距 → 72px（原 48px 在手機上仍會黏成「1914-041915」）。
+   */
+  private readonly startGap = computed(() => {
     const w = this.barWidth();
-    const minF = this.startLabel() ? (w > 0 ? 48 / w : 0.05) : -1;
+    return w > 0 ? 72 / w : 0.05;
+  });
+  protected readonly years = computed(() => {
+    const ys = this.rawYears();
+    const w = this.barWidth();
+    const minF = this.startLabel() ? this.startGap() : -1;
     return ys.map((y) => (y.label && (y.f < minF || (w > 0 && (1 - y.f) * w < 14)) ? { ...y, label: undefined } : y));
   });
-  protected readonly startLabel = computed(() => (this.range().start.slice(5) === '01-01' ? null : this.range().start.slice(0, 7)));
+  /**
+   * 起點不是 1 月 1 日時左端標 YYYY-MM。陣營視角（縮到單場戰爭，起點常在年中，如 1939-06）改成年份優先：
+   * 左端 72px 內有年份標籤就不標起點，免得手機上把下一個年份（1940）擠掉（Tai 2026-11-25）。
+   */
+  protected readonly startLabel = computed(() => {
+    const r = this.range();
+    if (r.start.slice(5) === '01-01') return null;
+    if (this.focus() && this.rawYears().some((y) => y.label && y.f < this.startGap())) return null;
+    return r.start.slice(0, 7);
+  });
   protected readonly handleF = computed(() => fraction(this.date(), this.range()));
-  protected readonly incompleteWidth = computed(() => (this.range().start < COMPLETE_FROM ? fraction(COMPLETE_FROM, this.range()) : 0));
-  protected readonly incomplete = computed(() => this.date() < COMPLETE_FROM);
+  /** 1937-07 以前「資料不保證完整」的斜線底與 ⓘ：只在一般地圖；陣營視角（focus）不標（Tai 2026-11-25）。 */
+  protected readonly incompleteWidth = computed(() => (!this.focus() && this.range().start < COMPLETE_FROM ? fraction(COMPLETE_FROM, this.range()) : 0));
+  protected readonly incomplete = computed(() => !this.focus() && this.date() < COMPLETE_FROM);
   protected readonly dayMin = computed(() => toDayNumber(this.range().start));
   protected readonly dayMax = computed(() => toDayNumber(this.range().end));
   protected readonly dayNow = computed(() => toDayNumber(this.date()));

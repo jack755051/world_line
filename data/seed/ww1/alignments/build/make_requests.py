@@ -34,6 +34,9 @@ TEXT = {k: norm(open(os.path.join(DL, f), encoding='utf-8').read()) for k, f in 
     'f17b_75': 'frus1917s2v1_d75.txt',
     'f18_368': 'frus1918s1v1_d368.txt', 'f18_828': 'frus1918s1v1_d828.txt',
     'p2_1': 'frus1919p2_d1.txt', 'p2_110': 'frus1919p2_d110.txt', 'p2_162': 'frus1919p2_d162.txt',
+    'gp3': 'grossepolitik3_nr485_501_582.txt',          # 2026-11-25 補 A：德國外交部委託出版
+    'ra1888': 'reichsanzeiger_1888-02-03_nr30.txt',     # 2026-11-25 補 A：帝國官報（Claude 依掃描轉寫，非 OCR）
+    'cnmfa': 'cn_mfa1917_no12-13.txt',                  # 2026-11-25 補 A：中國外交部自己出版
 }.items()}
 
 
@@ -48,9 +51,11 @@ files = []
 
 # 2026-11-25 Tai「照建議」後暫緩：primary 只有 Martens（第三方彙編轉錄，依 source-rules 記 B，不到陣營 A），
 # 或 primary 是美國公使轉發（第三方當時官方紀錄，B）。找到 A 級原件再補。
+# 2026-11-25 補研究：德國、奧匈改以《Die Große Politik》Bd. 3（德國外交部委託出版，A）為 primary、
+# 1888-02-03《Reichs-Anzeiger》官報為 date_check；中國改以中國外交部 1918 年出版的文件集（A）為 primary。三筆解除暫緩。
+# 日本（加入與共同交戰兩筆）、羅馬尼亞仍找不到 A 級原件，繼續暫緩（README「缺口」）。
 HOLD = ('02-entente-6-empire-of-japan', '02-entente-7-kingdom-of-romania',
-        '03-central-1-austria-hungary', '03-central-2-german-empire',
-        '04-cobelligerent-1-empire-of-japan', '04-cobelligerent-3-republic-of-china-beiyang')
+        '04-cobelligerent-1-empire-of-japan')
 held = []
 
 
@@ -159,6 +164,57 @@ emit('01-source-4-src_martens_nrg3_x.json', {
     "note": "1920 年出版（Triepel 1946 年歿），1960 年為照相重印，著作權已屆滿。2026-11-25 在 archive.org 全文（渥太華大學藏本）核對：No. 1（pp. 3–7）德奧同盟條約 1879-10-07，原刊 Pribram；No. 106–108（pp. 324–328）三國宣言、日本加入（原刊英國 Treaty Series 1915）、義大利加入（原刊 Fauchille）；No. 112（pp. 342–343）羅馬尼亞與協約國同盟條約 1916-08-17，原刊《Le Temps》1919-02-04（報紙）；No. 228（p. 855）布夫泰和平預備條約 1918-03-05（Copie officielle）；No. 229（p. 856）布加勒斯特和約 1918-05-07，編者註「Non ratifié」。掃描 OCR 有錯字（例：英文欄出現 complète、adhérence），引文照 OCR 逐字抄錄。"
   }})
 
+emit('01-source-5-src_grosse_politik_3.json', {
+  "_placeholder": "SRC_GROSSE_POLITIK_3", "_post": "/api/v1/sources",
+  "body": {
+    "sourceKind": "official_record",
+    "title": "Die Große Politik der Europäischen Kabinette 1871–1914. Sammlung der Diplomatischen Akten des Auswärtigen Amtes, 3. Band: Das Bismarck'sche Bündnissystem",
+    "authors": "Im Auftrage des Auswärtigen Amtes herausgegeben von Johannes Lepsius, Albrecht Mendelssohn Bartholdy, Friedrich Thimme",
+    "publisher": "Deutsche Verlagsgesellschaft für Politik und Geschichte, Berlin（Auswärtiges Amt 委託出版）",
+    "publishedText": "1922",
+    "licenseCode": "pd_expired",
+    "licenseEvidenceUrl": "https://archive.org/details/diegrossepolitik03germ",
+    "url": "https://archive.org/details/diegrossepolitik03germ",
+    "catalogId": "Die Große Politik der Europäischen Kabinette, Bd. 3（1922）",
+    "grade": "A",
+    "gradeBasis": "德國外交部委託出版的外交部檔案集（書名頁：Im Auftrage des Auswärtigen Amtes），與已評 A 的 Kautsky 文件集同為德國外交部自己公開的檔案；引用的是外交部檔案中的德奧同盟條約本文（Nr. 485，編者註明 1879-10-07 簽署本與之逐字相同）、帝國首相電報（Nr. 501）與 1883 年延長議定書（Nr. 582）——當事機關的原始文件。",
+    "family": "de-aa-grosse-politik",
+    "note": "1922 年出版；編者 Lepsius（1926 年歿）、Mendelssohn Bartholdy（1936 年歿）、Thimme（1938 年歿），著作權已屆滿（美國 1929 年前出版亦屬公有領域）。與 Kautsky 文件集同為德國外交部的檔案，依 source-rules §4 算同一機構。2026-11-25 在 archive.org 全文（Brigham Young University 藏本）核對：Nr. 485（pp. 101–103）第 I 條；Nr. 501（p. 118）1879-10-07 電報與編者註；Nr. 582（pp. 257–258）。"
+  }})
+emit('01-source-6-src_reichsanzeiger_1888_30.json', {
+  "_placeholder": "SRC_REICHSANZEIGER_1888_30", "_post": "/api/v1/sources",
+  "body": {
+    "sourceKind": "official_record",
+    "title": "Deutscher Reichs-Anzeiger und Königlich Preußischer Staats-Anzeiger, Nr. 30（Berlin, 3. Februar 1888, Abends）",
+    "publisher": "Expedition des Deutschen Reichs-Anzeigers und Königlich Preußischen Staats-Anzeigers, Berlin",
+    "publishedText": "1888-02-03",
+    "licenseCode": "pd_expired",
+    "licenseEvidenceUrl": "https://digi.bib.uni-mannheim.de/reichsanzeiger/ausgaben/1888/5/30",
+    "url": "https://digi.bib.uni-mannheim.de/reichsanzeiger/ausgaben/1888/5/30",
+    "catalogId": "Reichsanzeiger 1888 Nr. 30（Mannheim 膠卷 084-8003／0323）",
+    "grade": "A",
+    "gradeBasis": "德意志帝國官報的「amtlicher Teil」（欄目 Deutsches Reich，在 Nichtamtliches 之前），刊出德奧兩國政府決定公布的 1879 年同盟條約全文（政府公報；當事機關的原始文件）。",
+    "family": "de-reichsanzeiger",
+    "note": "1888 年官報，著作權已屆滿。掃描來自曼海姆大學圖書館。Mannheim 的 OCR 因欄位裁切只剩片段，build/extracts 的文字是 Claude 2026-11-25 對照掃描影像逐字轉寫（非 OCR），檔頭附可重看影像的區域網址；只作 date_check，primary 用《Die Große Politik》。奧地利《Wiener Zeitung》同日公布版（ÖNB ANNO）有 Cloudflare Turnstile 驗證，沒有繞過。"
+  }})
+emit('01-source-7-src_cn_mfa_1917.json', {
+  "_placeholder": "SRC_CN_MFA_1917", "_post": "/api/v1/sources",
+  "body": {
+    "sourceKind": "official_record",
+    "title": "Official Documents Relating to the War (For the Year 1917)",
+    "authors": "China. Wai chiao pu（外交部）",
+    "publisher": "Ministry of Foreign Affairs, Peking（Printed by the \"Peking Leader\" Press）",
+    "publishedText": "1918",
+    "licenseCode": "pd_expired",
+    "licenseEvidenceUrl": "https://archive.org/details/officialdocument00chin",
+    "url": "https://archive.org/details/officialdocument00chin",
+    "catalogId": "Official Documents Relating to the War, 1917（MFA Peking）",
+    "grade": "A",
+    "gradeBasis": "中華民國（北洋）外交部自己出版的戰時外交文件集；引用的是大總統宣戰布告（No. 12）與大總統令（No. 13），外交部自己附的英譯（[Translation.]）——當事政府的原始文件。",
+    "family": "cn-beiyang-mfa",
+    "note": "1918 年中國政府出版品（書目年 1918；美國 1929 年前出版屬公有領域），著作權已屆滿。2026-11-25 在 archive.org 全文（美國國會圖書館藏本）核對：No. 12（pp. 13–15）大總統宣戰布告，民國六年八月十四日，段祺瑞等副署；No. 13（p. 15）大總統令。《政府公報》1917-08-14 原件：網路上沒有找到可讀的掃描（國家圖書館政府公報網沒有北洋時期全文；HathiTrust 有 Cloudflare 驗證，沒有繞過）。"
+  }})
+
 # ───────── 02 entente ─────────
 LONDON_5 = cite('SRC_CMD671', 'primary', 'p. 7（Declaration II：義大利加入 1914-09-05 倫敦宣言）',
                 f"英國敕令文書所刊 1915-04-26 宣言：義大利政府決定「{q('cmd671', 'accede to the Declaration made at London, the 5th September, 1914')}」，即英法俄三國政府的宣言。")
@@ -215,20 +271,27 @@ slice_('02-entente-7-kingdom-of-romania.json', 'AL1_RO_ENTENTE',
        "Pending decisions 6, 10: start = treaty of alliance 1916-08-17. Draft end = Preliminary Peace of Buftea 1918-03-05 (in force on signature); alternatives: Focșani armistice 1917-12-09 (later denounced) or Treaty of Bucharest 1918-05-07 (never ratified). No A source found for re-entry on 1918-11-10.")
 
 # ───────── 03 central ─────────
-DUAL = cite('SRC_MARTENS_NRG3_X', 'primary', 'No. 1, pp. 5–7（德奧同盟條約，維也納 1879-10-07）',
-            f"第 I 條：一方遭俄國攻擊時雙方「{q('m_no1', 'einander mit der gesammten Kriegsmacht ihrer Reiche beizustehen')}」並只能共同媾和；文末「{q('m_no1', 'Geschehen zu Wien, am 7. October 1879.')}」。Martens 記原刊為 Pribram, Die politischen Geheimverträge Österreich-Ungarns I。")
-ZH_DUAL = "**待拍板 2**：依據為 1879 年德奧同盟條約（防禦性、早於本專案期間）。起日草稿取 1914-07-28（一戰陣營體系的起日＝奧匈對塞爾維亞宣戰）；選項另有德國取 1914-08-01 對俄宣戰、或取資料起點 1908-01-01。"
-EN_DUAL = "Pending decision 2: basis = Austro-German Dual Alliance of 1879 (defensive, predates the project period). Draft start = 1914-07-28 (start of the ww1 camp system); alternatives: 1914-08-01 for Germany, or the data start 1908-01-01."
+DUAL_GP = cite('SRC_GROSSE_POLITIK_3', 'primary', 'Nr. 485, pp. 101–103（德奧同盟條約本文）；Nr. 501, p. 118（1879-10-07 電報與編者註）',
+            f"第 I 條：一方遭俄國攻擊時「{q('gp3', 'einander mit der gesamten Kriegsmacht Ihrer Reiche beizustehen und')}」並只能共同媾和。Nr. 485 是擬稿，編者註「{q('gp3', 'Da die Vertragsausfertigung vom 7. Oktober wörtlich mit dem unter Nr. 485')}」abgedruckten Entwurf übereinstimmt；Nr. 501「{q('gp3', 'Nr. 47 Berlin, den 7. Oktober 1879')}」：「{q('gp3', 'Prinz Reuß meldet telegraphisch, daß die Unterschrift des Vertrages')}」當天早上完成。")
+DUAL_GP2 = cite('SRC_GROSSE_POLITIK_3', 'date_check', 'Nr. 582, pp. 257–258（1883-03-22 延長議定書）',
+            f"延長議定書稱該約為「{q('gp3', '7. Oktober 1879 unterzeichneten, am 21. desselben Monats ratifizierten')}」的秘密條約。")
+DUAL_RA = cite('SRC_REICHSANZEIGER_1888_30', 'date_check', 'S. 1, amtlicher Teil「Deutsches Reich.」（1888-02-03 Abends）',
+            f"官報報頭「{q('ra1888', 'Berlin, Freitag, den 3. Februar, Abends. 1888.')}」：「{q('ra1888', 'Die Regierungen Deutschlands und der österreichisch-ungarischen Monarchie')}」決定公布「{q('ra1888', 'ihres am 7. Oktober 1879 abgeschlossenen Bündnisses entschlossen')}」；第 I 條「{q('ra1888', 'Einander mit der gesammten Kriegsmacht Ihrer Reiche beizustehen')}」；文末「{q('ra1888', 'Geschehen zu Wien, am 7. Oktober 1879.')}」（引文取自 Claude 依掃描的轉寫，見來源註記）。")
+DUAL_M = cite('SRC_MARTENS_NRG3_X', 'date_check', 'No. 1, pp. 5–7（德奧同盟條約，維也納 1879-10-07）',
+            f"第 I 條「{q('m_no1', 'einander mit der gesammten Kriegsmacht ihrer Reiche beizustehen')}」；文末「{q('m_no1', 'Geschehen zu Wien, am 7. October 1879.')}」。Martens 記原刊為 Pribram（第三方轉錄，B）。")
+DUAL = [DUAL_GP, DUAL_GP2, DUAL_RA, DUAL_M]
+ZH_DUAL = "**待拍板 2**：依據為 1879 年德奧同盟條約（防禦性、早於本專案期間；1883 年起多次延長）。起日取一戰陣營體系起日 1914-07-28（奧匈對塞爾維亞宣戰），依憲法 §6 一戰判定細則。條約本文 primary 為德國外交部委託出版的《Die Große Politik》Bd. 3（A），另以 1888-02-03 帝國官報公布本對照。"
+EN_DUAL = "Decision 2 (Tai 2026-11-25): basis = Austro-German Dual Alliance of 1879 (defensive; renewed from 1883). Start = 1914-07-28, start of the ww1 camp system. Primary: Die Grosse Politik vol. 3 (published by the German Foreign Office, A); checked against the official Reichs-Anzeiger publication of 1888-02-03."
 slice_('03-central-1-austria-hungary.json', 'AL1_AH_CENTRAL',
        'austria-hungary', 'central', '1914-07-28', '1918-11-04',
-       [DUAL,
+       [*DUAL,
         cite('SRC_FRUS_1919P2', 'primary', 'Doc. 110, pp. 175–178（對奧匈停戰條件，1918-11-03 簽署）',
              f"迄日依據：「{q('p2_110', 'Terms of the Armistice With Austria-Hungary, Signed November 3, 1918')}」；附議定書：敵對行動「{q('p2_110', "at 3 o'clock on November 4 (Central European time)")}」停止（p. 178）。停戰條件本文（本件 A；整冊在來源登記評 B，見待拍板 11）。")],
        ZH_DUAL + "迄日取 Villa Giusti 停戰協定生效日 1918-11-04（11-03 簽署，11-04 15 時停火；待拍板 7）。",
        EN_DUAL + " End = Villa Giusti armistice effective 1918-11-04 (signed 11-03; pending decision 7).")
 slice_('03-central-2-german-empire.json', 'AL1_DE_EMP_CENTRAL',
        'german-empire', 'central', '1914-07-28', '1918-11-09',
-       [DUAL,
+       [*DUAL,
         cite('SRC_KAUTSKY_3', 'date_check', 'Nr. 733, pp. 183–185（德鄂同盟條約本文）',
              f"德國另與鄂圖曼締約：「{q('kautsky', 'Constantinople, le 2 aoüt 1914')}」（aoüt 為 OCR 原樣）；德國是締約方。")],
        ZH_DUAL + "迄日 1918-11-09 是本政權在資料庫的存續迄日（由 deutsches-reich 接續），依政權期間截斷；1918-11-11 停戰由接續政權簽署（FRUS Paris 1919 II Doc. 1, p. 7），見待拍板 8。",
@@ -263,9 +326,11 @@ slice_('04-cobelligerent-2-united-states-of-america.json', 'AL1_US_COBELL',
        side='entente', basis='EV_US_DE_WAR_1917')
 slice_('04-cobelligerent-3-republic-of-china-beiyang.json', 'AL1_CN_COBELL',
        'republic-of-china-beiyang', 'co_belligerent', '1917-08-14', None,
-       [cite('SRC_FRUS_1917S1', 'primary', 'Doc. 653, p. 456（美國公使逐字轉發中國外交部照會，1917-08-14）',
-             f"照會本文：「{q('f17_653', 'the Chinese Government has therefore declared that a state of war exists')}」對德、奧匈，時間為上午 10 時「{q('f17_653', 'of the 14th day, 8th month of the 6th year of the Republic of China')}」。照會是中國政府自己的文書，FRUS 逐字刊出（本件評 A 的理由；若 Tai 認為轉發即算第三方紀錄則為 B，見待拍板 11）。")],
-       "憲法 §6 明列：中國只宣戰、未簽加入文件，歸共同交戰／合作，站協約國一方。起日＝對德、奧匈宣戰日 1917-08-14（民國六年八月十四日上午十時）。開發庫沒有這場宣戰的事件，basisEventId 留空。迄日未定（待拍板 9）。",
+       [cite('SRC_CN_MFA_1917', 'primary', 'No. 12, pp. 13–15（大總統宣戰布告，1917-08-14）；No. 13, p. 15（大總統令）',
+             f"布告（外交部英譯）：「{q('cnmfa', 'Therefore, it is hereby declared, that a state of war exists')}」於中國與德、奧匈之間，「{q('cnmfa', "commencing from ten o'clock of this, the 14th day of")}」「{q('cnmfa', 'the 8th month of the 6th year of the Republic of China.')}」；署「{q('cnmfa', '[August 14th 1917.]')}」。同日大總統令：「{q('cnmfa', 'This country is now in a. state of war against Germany and')}」（a. 為 OCR 原樣）。"),
+        cite('SRC_FRUS_1917S1', 'date_check', 'Doc. 653, p. 456（美國公使逐字轉發中國外交部照會，1917-08-14）',
+             f"照會本文：「{q('f17_653', 'the Chinese Government has therefore declared that a state of war exists')}」，時間為上午 10 時「{q('f17_653', 'of the 14th day, 8th month of the 6th year of the Republic of China')}」。美國公使轉發，第三方紀錄（B），只作日期核對。")],
+       "憲法 §6 明列：中國只宣戰、未簽加入文件，歸共同交戰／合作，站協約國一方。起日＝對德、奧匈宣戰日 1917-08-14（民國六年八月十四日上午十時；中國外交部出版的大總統宣戰布告）。開發庫沒有這場宣戰的事件，basisEventId 留空。迄日未定（待拍板 9）。",
        "Constitution §6 names China: declared war on Germany and Austria-Hungary on 1917-08-14 without an accession document → co-belligerent, Entente side. No matching event in the DB. End left open (pending decision 9).",
        side='entente')
 slice_('04-cobelligerent-4-kingdom-of-serbia.json', 'AL1_RS_COBELL',

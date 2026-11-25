@@ -2770,6 +2770,53 @@
         }
       }
     },
+    "/api/v1/alignments/supplements": {
+      "get": {
+        "tags": [
+          "Regimes"
+        ],
+        "operationId": "GetAlignmentSupplementsOnDate",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "system",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfIReadOnlyListOfAlignmentSupplementDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/sovereignty": {
       "get": {
         "tags": [
@@ -3144,6 +3191,33 @@
   },
   "components": {
     "schemas": {
+      "AlignmentSupplementDto": {
+        "required": [
+          "regimeId",
+          "system",
+          "side",
+          "events"
+        ],
+        "type": "object",
+        "properties": {
+          "regimeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "system": {
+            "type": "string"
+          },
+          "side": {
+            "type": "string"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SupplementEventDto"
+            }
+          }
+        }
+      },
       "ApiResponseOfCapitalMapDto": {
         "required": [
           "statusCode",
@@ -3662,6 +3736,54 @@
                 "$ref": "#/components/schemas/EventDto"
               }
             ]
+          },
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "errors": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "ApiResponseOfIReadOnlyListOfAlignmentSupplementDto": {
+        "required": [
+          "statusCode",
+          "message",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/AlignmentSupplementDto"
+            }
           },
           "code": {
             "type": [

@@ -205,6 +205,13 @@ public sealed record CreateRegimeAlignmentRequest(
 /// </summary>
 public sealed record CampSystemDto(string System, DateOnly Start, DateOnly End, Guid StartEventId, Guid EndEventId, DateOnly? BothCampsFrom);
 
+/// <summary>
+/// 陣營視角的補充（憲法 §6「陣營」：參戰日只作補充，不構成陣營歸類）：政權在該日、該體系沒有陣營切片，
+/// 但已在戰爭期間內與某一大陣營的成員交戰。side＝地圖以哪一邊的淡色斜線呈現（交戰對手陣營的對立陣營）；
+/// events＝依據的交戰事件（附引用）。這不是陣營切片。
+/// </summary>
+public sealed record AlignmentSupplementDto(Guid RegimeId, string System, string Side, IReadOnlyList<SupplementEventDto> Events);
+
 public sealed record RegimeAlignmentDto(
     Guid Id, Guid RegimeId, string System, string Camp, DatePeriodDto ValidPeriod, Guid? BasisEventId,
     IReadOnlyDictionary<string, string>? Note, IReadOnlyList<CitationDto> Citations, string? Side = null);

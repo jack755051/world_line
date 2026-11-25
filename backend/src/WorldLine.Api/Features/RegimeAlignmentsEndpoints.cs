@@ -24,6 +24,8 @@ public static class RegimeAlignmentsEndpoints
             .Ok<IReadOnlyList<RegimeAlignmentDto>>().Errors(400);
         read.MapGet("/alignments/systems", Systems).WithTags("Regimes").WithName("GetCampSystems")
             .Ok<IReadOnlyList<CampSystemDto>>();
+        read.MapGet("/alignments/supplements", Supplements).WithTags("Regimes").WithName("GetAlignmentSupplementsOnDate")
+            .Ok<IReadOnlyList<AlignmentSupplementDto>>().Errors(400);
         write.MapPost("/regimes/{id:guid}/alignments", Create).WithTags("Regimes").WithName("CreateRegimeAlignment")
             .RequiresApiKey().Created<RegimeAlignmentDto>().Errors(400, 401, 404, 409);
         write.MapPost("/regimes/{id:guid}/alignments/{alignmentId:guid}/retraction", Retract).WithTags("Regimes").WithName("RetractRegimeAlignment")
@@ -90,6 +92,95 @@ public static class RegimeAlignmentsEndpoints
             result.Add(new CampSystemDto(sys, s.LowerBound, e.LowerBound, p.StartEventId, p.EndEventId, both));
         }
         return ApiResults.Ok<IReadOnlyList<CampSystemDto>>(result);
+    }
+
+    /// <summary>
+    /// 陣營視角的「已參戰（未簽約／未簽宣言）」補充（憲法 §6「陣營」：參戰日只作補充呈現，不構成陣營歸類；Tai 2026-11-25「2b」）。
+    /// 條件：政權在 d 當天、該體系沒有任何有效切片；在該體系戰爭期間內、d 當日或之前，是某場 war 事件的交戰方；
+    /// 該事件恰好兩個交戰方（多方事件分不出誰打誰，不採用），另一方在事件當日（沒有就看 d）是該體系兩大陣營之一的有效成員。
+    /// side＝另一方陣營的對立陣營（例：英法 1939-09 對德國 → allies）。事件須附引用（同 GET /control 的 controllerSupplements）。
+    /// 同一政權若打過兩邊，取最近一場事件那一邊，只列支持那一邊的事件。不寫入、不暗示任何陣營切片。
+    /// </summary>
+    public static async Task<IResult> Supplements(DateOnly? date, string? system, WorldLineDbContext db, CancellationToken ct)
+    {
+        if (date is not { } d)
+            throw ApiError.BadRequest(ErrorCodes.ValidationFailed, "date 為必填（YYYY-MM-DD）。", "date");
+        var sys = Mapping.RequireOneOf(system ?? CampSystems.Default, CampSystems.All, "system");
+        var result = await SupplementsOnAsync(db, d, sys, ct);
+        return ApiResults.Ok<IReadOnlyList<AlignmentSupplementDto>>(result);
+    }
+
+    internal static async Task<List<AlignmentSupplementDto>> SupplementsOnAsync(WorldLineDbContext db, DateOnly d, string sys, CancellationToken ct)
+    {
+        var period = await db.CampSystemPeriods.AsNoTracking().FirstOrDefaultAsync(p => p.System == sys, ct);
+        if (period is null) return [];
+        var bounds = await db.HistoricalEvents.AsNoTracking()
+            .Where(e => (e.Id == period.StartEventId || e.Id == period.EndEventId) && e.RetractedAt == null)
+            .ToDictionaryAsync(e => e.Id, e => e.Occurred.LowerBound, ct);
+        if (!bounds.TryGetValue(period.StartEventId, out var warStart) || !bounds.TryGetValue(period.EndEventId, out var warEnd)) return [];
+        if (d < warStart) return [];
+        var until = d < warEnd ? d : warEnd;
+
+        // 戰爭期間內、d 當日或之前、附引用、恰好兩個交戰方的 war 事件
+        var bel = EventParticipantRoles.Belligerent;
+        var events = await db.HistoricalEvents.AsNoTracking()
+            .Where(e => e.RetractedAt == null && e.EventKind == "war"
+                        && e.Occurred.LowerBound >= warStart && e.Occurred.LowerBound <= until
+                        && db.EventCitations.Any(c => c.EventId == e.Id)
+                        && db.EventParticipants.Count(p => p.EventId == e.Id && p.Role == bel) == 2)
+            .ToListAsync(ct);
+        if (events.Count == 0) return [];
+        var eventIds = events.Select(e => e.Id).ToList();
+        var pairs = (await db.EventParticipants.AsNoTracking()
+                .Where(p => eventIds.Contains(p.EventId) && p.Role == bel)
+                .Select(p => new { p.EventId, p.RegimeId })
+                .ToListAsync(ct))
+            .GroupBy(p => p.EventId).ToDictionary(g => g.Key, g => g.Select(p => p.RegimeId).ToArray());
+        var regimeIds = pairs.Values.SelectMany(x => x).Distinct().ToList();
+        var slices = await db.RegimeAlignments.AsNoTracking()
+            .Where(a => a.RetractedAt == null && a.System == sys && regimeIds.Contains(a.RegimeId))
+            .Select(a => new { a.RegimeId, a.Camp, a.ValidPeriod })
+            .ToListAsync(ct);
+        var mains = CampSystems.SidesOf[sys];
+        bool Covers(NpgsqlRange<DateOnly> r, DateOnly x) =>
+            (r.LowerBoundInfinite || (r.LowerBoundIsInclusive ? r.LowerBound <= x : r.LowerBound < x))
+            && (r.UpperBoundInfinite || (r.UpperBoundIsInclusive ? x <= r.UpperBound : x < r.UpperBound));
+        bool HasSliceOn(Guid regime, DateOnly x) => slices.Any(a => a.RegimeId == regime && Covers(a.ValidPeriod, x));
+        string? MainCampOn(Guid regime, DateOnly x) =>
+            slices.FirstOrDefault(a => a.RegimeId == regime && mains.Contains(a.Camp) && Covers(a.ValidPeriod, x))?.Camp;
+
+        // 政權 → 依事件日排序的（事件, 顯示那一邊）
+        var hits = new Dictionary<Guid, List<(HistoricalEvent Event, string Side)>>();
+        foreach (var e in events.OrderBy(e => e.Occurred.LowerBound).ThenBy(e => e.Id))
+        {
+            if (!pairs.TryGetValue(e.Id, out var two) || two.Length != 2) continue;
+            var on = e.Occurred.LowerBound;
+            for (var i = 0; i < 2; i++)
+            {
+                var self = two[i];
+                var other = two[1 - i];
+                if (self == other || HasSliceOn(self, d)) continue;
+                var otherCamp = MainCampOn(other, on) ?? MainCampOn(other, d);
+                if (otherCamp is null) continue;
+                var side = mains.First(c => c != otherCamp);
+                if (!hits.TryGetValue(self, out var list)) hits[self] = list = [];
+                list.Add((e, side));
+            }
+        }
+        if (hits.Count == 0) return [];
+        var used = hits.Values.SelectMany(l => l.Select(h => h.Event)).DistinctBy(e => e.Id).ToList();
+        var dtos = (await EventsEndpoints.ToDtosAsync(db, used, ct)).ToDictionary(x => x.Id);
+        return hits
+            .Select(kv =>
+            {
+                var side = kv.Value[^1].Side;
+                var evs = kv.Value.Where(h => h.Side == side).Select(h => dtos[h.Event.Id])
+                    .Select(x => new SupplementEventDto(x.Id, x.EventKind, x.Occurred, x.Summary, x.Participants ?? [], x.Citations ?? []))
+                    .ToList();
+                return new AlignmentSupplementDto(kv.Key, sys, side, evs);
+            })
+            .OrderBy(x => x.Events[0].Occurred.Start).ThenBy(x => x.RegimeId)
+            .ToList();
     }
 
     /// <summary>列出政權的有效陣營切片。system（ww1｜ww2）選填：省略時回傳所有體系。</summary>

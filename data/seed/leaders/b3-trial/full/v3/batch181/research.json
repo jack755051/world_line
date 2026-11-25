@@ -47,6 +47,24 @@
    "license_code": null,
    "grade": "B",
    "gradeBasis": "智利大學學術期刊 Revista de Historia 的具名作者論文"
+  },
+  "adh-nouel-pdf": {
+   "title": "Adolfo Alejandro Nouel Bobadilla (Sillón B)",
+   "authors": [],
+   "publisher": "Academia Dominicana de la Historia",
+   "published_text": null,
+   "url": "https://academiadominicanahistoria.org.do/wp-content/uploads/2017/07/NouelBobadilla.pdf",
+   "grade": "B",
+   "gradeBasis": "學術機構（多明尼加歷史學院）會員傳記頁"
+  },
+  "bcn-ruido-sables": {
+   "title": "El \"Ruido de sables\" y las Fuerzas Armadas",
+   "authors": [],
+   "publisher": "Biblioteca del Congreso Nacional de Chile",
+   "published_text": null,
+   "url": "https://www.bcn.cl/constitucion1925/ruido.html",
+   "grade": "A",
+   "gradeBasis": "國會圖書館官方專題頁"
   }
  },
  "people": [
@@ -64,18 +82,18 @@
    "roleCandidates": [],
    "gaps": [
     {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：0段／0字；預查無含人名來源，補查 WebSearch 2 次僅得無法引用的清單／網頁摘要，PUCP 論文 403 放棄，radionacional 403。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-23"
-    },
-    {
      "target": "role:head_of_government",
      "gapKind": "not_found",
      "note": "不重建：5442 已有 peru head_of_government 1908-01-01～1908-09-24。",
      "candidateCitations": [],
      "checkedOn": "2026-11-23"
+    },
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：0段／0字；預查無含人名來源，WebSearch 4次（西班牙文人名＋職稱）僅得無法引用的清單與搜尋摘要，PUCP論文403放棄，未找到A/B傳記頁。",
+     "checkedOn": "2026-11-24",
+     "candidateCitations": []
     }
    ],
    "searchLog": [
@@ -134,8 +152,129 @@
      "url": "https://repositorio.pucp.edu.pe/index/bitstream/handle/123456789/113738/9737-Texto%20del%20art%C3%ADculo-38526-1-10-20140729.pdf?sequence=2",
      "result": "blocked_403",
      "note": "放棄"
+    },
+    {
+     "step": 8,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Carlos Alberto Washburn Salas",
+     "url": null,
+     "result": "no_result",
+     "note": "取得 0 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 9,
+     "sourceType": "authority",
+     "query": "Carlos Alberto Washburn Salas（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Carlos%20Alberto%20Washburn%20Salas&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 10,
+     "sourceType": "authority",
+     "query": "Carlos Alberto Washburn Salas（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Carlos%20Alberto%20Washburn%20Salas&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 11,
+     "query": "Carlos Washburn Salas presidente del Consejo de Ministros 1908 Perú",
+     "result": "only lists/summaries, no A/B page with biography",
+     "round": "stage2"
+    },
+    {
+     "step": 12,
+     "query": "Carlos Washburn presidente Consejo de Ministros Perú Leguía 1908 biografía",
+     "result": "only lists, no biography",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "query": "\"Carlos Washburn\" Perú ministro 1908 rector Universidad de Trujillo biografía",
+     "result": "no results mentioning him",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-24",
+    "sources": {
+     "c-wp-de-2f40ab": {
+      "url": "https://de.wikipedia.org/wiki/Carlos_A._Washburn_Salas",
+      "title": "Carlos A. Washburn Salas – Wikipedia（de）",
+      "publisher": "Wikipedia",
+      "lang": "de",
+      "grade": "C",
+      "accessedOn": "2026-11-24"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-de-2f40ab",
+      "url": "https://de.wikipedia.org/wiki/Carlos_A._Washburn_Salas",
+      "quote": "1854 in Trujillo , Region La Libertad",
+      "quoteLang": "de",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1289）",
+      "text": {
+       "zh-Hant": "他於1854年生於 Trujillo。",
+       "en": "He was born in Trujillo in 1854."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-de-2f40ab",
+      "url": "https://de.wikipedia.org/wiki/Carlos_A._Washburn_Salas",
+      "quote": "Sohn des US-amerikanischen Ingenieurs Luis Washburn",
+      "quoteLang": "de",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1606）",
+      "text": {
+       "zh-Hant": "他的父親是美國工程師 Luis Washburn。",
+       "en": "His father was the American engineer Luis Washburn."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-de-2f40ab",
+      "url": "https://de.wikipedia.org/wiki/Carlos_A._Washburn_Salas",
+      "quote": "peruanischer Jurist , Diplomat und Politiker",
+      "quoteLang": "de",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1362）",
+      "text": {
+       "zh-Hant": "他是秘魯的法學家、外交官與政治人物。",
+       "en": "He was a Peruvian jurist, diplomat and politician."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-de-2f40ab",
+      "url": "https://de.wikipedia.org/wiki/Carlos_A._Washburn_Salas",
+      "quote": "wurde er schließlich 1924 Präsident des Obersten Gerichtshofs",
+      "quoteLang": "de",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 4565）",
+      "text": {
+       "zh-Hant": "1924年，他出任最高法院院長。",
+       "en": "In 1924 he became president of the Supreme Court."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "adolfo-alejandro-nouel-y-bobadilla",
@@ -289,18 +428,191 @@
       }
      ],
      "relatedRecordIds": []
+    },
+    {
+     "ord": 4,
+     "period": {
+      "start": "1862-12-12",
+      "end": "1885-01-01"
+     },
+     "periodStartPrecision": "day",
+     "periodEndPrecision": "year",
+     "heading": {
+      "zh-Hant": "求學與受神品",
+      "en": "Education and ordination"
+     },
+     "body": {
+      "zh-Hant": "諾埃爾1862年12月12日生於聖多明各。他先入聖多明各的神學院就讀，後赴義大利攻讀神學，在當地停留十年。1883年，他取得格里高利大學的哲學博士，以及神學與教會法學士。1885年，他隨梅里尼奧主教返回聖多明各，在聖多明各主教座堂領受司鐸聖秩。",
+      "en": "Nouel was born in Santo Domingo on 12 December 1862. He studied at the seminary of Santo Domingo, then went to Italy to study theology and stayed there for ten years. In 1883 he received a doctorate in philosophy and a licentiate in theology and canon law from the Gregorian University. In 1885 he returned to Santo Domingo with Monsignor Meriño and was ordained a priest in the cathedral."
+     },
+     "citations": [
+      {
+       "sourceKey": "adh-nouel-pdf",
+       "locator": "正文（正規化後字元位置 137）",
+       "quote": "Nació: Santo Domingo, 12 de diciembre de 1862.",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "B",
+       "datePrecision": "day",
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "adh-nouel-pdf",
+       "locator": "正文（正規化後字元位置 477）",
+       "quote": "Cursó estudio en el seminario de Santo Domingo.",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "adh-nouel-pdf",
+       "locator": "正文（正規化後字元位置 525）",
+       "quote": "Luego fue a estudiar Teología a Italia, donde permaneció por 10 años.",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "adh-nouel-pdf",
+       "locator": "正文（正規化後字元位置 595）",
+       "quote": "En 1883 recibió un doctorado en Filosofía y una licenciatura en Teología",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "B",
+       "datePrecision": "year",
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "adh-nouel-pdf",
+       "locator": "正文（正規化後字元位置 717）",
+       "quote": "En 1885, acompañado por monseñor Meriño, regresó a Santo Domingo",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "B",
+       "datePrecision": "year",
+       "claimSpan": [
+        4
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "adh-nouel-pdf",
+       "locator": "正文（正規化後字元位置 784）",
+       "quote": "recibió el sagrado orden del sacerdocio en la Catedral de Santo Domingo",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        4
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    },
+    {
+     "ord": 5,
+     "period": {
+      "start": "1912-11-30",
+      "end": "1937-06-27"
+     },
+     "periodStartPrecision": "day",
+     "periodEndPrecision": "day",
+     "heading": {
+      "zh-Hant": "出任總統與逝世",
+      "en": "Presidency and death"
+     },
+     "body": {
+      "zh-Hant": "諾埃爾是神父，也是教育家。他在擔任聖多明各大主教期間，由國民議會任命為多明尼加共和國總統。據多明尼加歷史學院的傳記，他自1912年11月30日任職，至1913年4月26日止。他於1937年6月26日在聖多明各去世。",
+      "en": "Nouel was a priest and educator. While archbishop of Santo Domingo he was named President of the Dominican Republic by the National Congress. According to the Dominican Academy of History, he held the office from 30 November 1912 to 26 April 1913. He died in Santo Domingo on 26 June 1937."
+     },
+     "citations": [
+      {
+       "sourceKey": "adh-nouel-pdf",
+       "locator": "正文（正規化後字元位置 230）",
+       "quote": "Sacerdote y educador dominicano.",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "adh-nouel-pdf",
+       "locator": "正文（正規化後字元位置 317）",
+       "quote": "fue nombrado por el Congreso Nacional presidente de la República Dominicana",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "adh-nouel-pdf",
+       "locator": "正文（正規化後字元位置 414）",
+       "quote": "desde el 30 de noviembre de 1912 hasta el 26 de abril de 1913",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "B",
+       "datePrecision": "day",
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "adh-nouel-pdf",
+       "locator": "正文（正規化後字元位置 184）",
+       "quote": "Falleció: Santo Domingo, 26 de junio de 1937.",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "B",
+       "datePrecision": "day",
+       "claimSpan": [
+        4
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
     }
    ],
    "positions": [],
    "roleCandidates": [],
    "gaps": [
-    {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：3段／約120字；預查僅1份B來源（Sáez編），其餘為未評或C（學院頁、Catholic-Hierarchy）；未補查。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-23"
-    },
     {
      "target": "identity",
      "gapKind": "not_found",
@@ -413,6 +725,99 @@
      "url": "https://catalogo.academiadominicanahistoria.org.do/opac-tmpl/files/libros/ArchivoGeneraldelaNacion-DocumentosIneditosdelArzobispoAdolfoAlejandroNouelTomoI.pdf",
      "result": "unrated",
      "note": "fetched；882703 字；有人名命中段落"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Adolfo Alejandro Nouel y Bobadilla",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 6 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "Adolfo Alejandro Nouel y Bobadilla（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Adolfo%20Alejandro%20Nouel%20y%20Bobadilla&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "Adolfo Alejandro Nouel y Bobadilla（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Adolfo%20Alejandro%20Nouel%20y%20Bobadilla&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/48415744",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n92001774",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000041336927",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（Biblioteca Nacional de España）",
+     "url": "https://datos.bne.es/resource/XX1182735",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "sourceType": "named_encyclopedia",
+     "query": "直接開啟候選頁（Britannica（須具名作者））",
+     "url": "https://www.britannica.com/biography/Adolfo-Nouel",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（BnF 權威檔）",
+     "url": "https://catalogue.bnf.fr/ark:/12148/cb17726777q",
+     "result": "found_A",
+     "note": "fetched；3025 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "query": "阿道弗·亚历杭德罗·诺埃尔 多米尼加 大主教 临时总统",
+     "result": "僅百科類",
+     "round": "stage2"
+    },
+    {
+     "step": 24,
+     "query": "Adolfo Alejandro Nouel y Bobadilla arzobispo presidente provisional 1912",
+     "result": "取得 Academia Dominicana de la Historia 傳記頁",
+     "round": "stage2"
     }
    ]
   },
@@ -598,18 +1003,157 @@
       }
      ],
      "relatedRecordIds": []
+    },
+    {
+     "ord": 4,
+     "period": {
+      "start": "1924-09-03",
+      "end": "1925-01-23"
+     },
+     "periodStartPrecision": "day",
+     "periodEndPrecision": "day",
+     "heading": {
+      "zh-Hant": "軍刀喧響與第一軍政委員會",
+      "en": "The Sabre Rattling and the First Military Junta"
+     },
+     "body": {
+      "zh-Hant": "9月3日，參議院討論議員津貼時，年輕軍官在旁聽席上抗議，引發「軍刀喧響」事件。9月5日，軍官組成的軍事委員會向總統阿萊桑德里遞交請願書。阿萊桑德里於9月9日請辭，國會未接受，改給他六個月的憲法休假。權力落入由阿爾塔米拉諾將軍領導的政務委員會，他在9月11日解散國會。這屆軍政委員會代表傳統的高階軍官團，阿爾塔米拉諾與其他將軍組成保守的軍事體制。1925年1月23日，對該委員會失望的軍官發動政變，阿爾塔米拉諾被罷黜。",
+      "en": "On 3 September 1924, while the Senate discussed a parliamentary allowance, young officers protested from the galleries in the episode known as the 'Ruido de sables'. On 5 September the Military Committee handed President Alessandri a list of demands. Alessandri resigned on 9 September; Congress did not accept it and granted him a six-month constitutional leave instead. Power passed to a Government Junta headed by General Luis Altamirano Talavera, who dissolved Congress on 11 September. This first military junta represented the traditional senior officer corps, and Altamirano governed with two other generals in a conservative military triad. On 23 January 1925 officers disillusioned with the junta staged a second coup and Altamirano was deposed."
+     },
+     "citations": [
+      {
+       "sourceKey": "bcn-ruido-sables",
+       "locator": "正文（正規化後字元位置 2159）",
+       "quote": "El 3 de septiembre, mientras el Senado discutía asignar una dieta parlamentaria",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "bcn-ruido-sables",
+       "locator": "正文（正規化後字元位置 2862）",
+       "quote": "el 5 de septiembre de 1924 entregaron al presidente Alessandri",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "bcn-ruido-sables",
+       "locator": "正文（正規化後字元位置 3712）",
+       "quote": "Alessandri optó por renunciar a su cargo el 9 de septiembre de 1924",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "bcn-ruido-sables",
+       "locator": "正文（正規化後字元位置 3822）",
+       "quote": "otorgándose a cambio un permiso constitucional de seis meses",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "bcn-ruido-sables",
+       "locator": "正文（正規化後字元位置 4059）",
+       "quote": "que encabezó el General Luis Altamirano Talavera",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        4
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "bcn-ruido-sables",
+       "locator": "正文（正規化後字元位置 4145）",
+       "quote": "quien disolvió el Congreso Nacional el 11 de septiembre",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": [
+        4
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "bcn-ruido-sables",
+       "locator": "正文（正規化後字元位置 4394）",
+       "quote": "representó a la alta oficialidad tradicional",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        5
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "bcn-ruido-sables",
+       "locator": "正文（正規化後字元位置 4540）",
+       "quote": "Altamirano gobernó con otros dos generales en una tríada militar conservadora",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        5
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "bcn-ruido-sables",
+       "locator": "正文（正規化後字元位置 5094）",
+       "quote": "El desencanto con la Junta de Altamirano culminó el 23 de enero de 1925",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": [
+        6
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
     }
    ],
    "positions": [],
    "roleCandidates": [],
    "gaps": [
-    {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：3段／約200字；已查BCN官方頁、學術期刊論文、Memoria Chilena（未評等，僅C）與2次網路搜尋，無其他A／B來源。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-23"
-    },
     {
      "target": "position:interior_minister",
      "gapKind": "not_found",
@@ -697,6 +1241,51 @@
      "url": null,
      "result": "no_result",
      "note": "無BCN個人傳記頁"
+    },
+    {
+     "step": 10,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Luis Altamirano Talavera",
+     "url": null,
+     "result": "no_result",
+     "note": "取得 0 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 11,
+     "sourceType": "authority",
+     "query": "Luis Altamirano Talavera（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Luis%20Altamirano%20Talavera&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 12,
+     "sourceType": "authority",
+     "query": "Luis Altamirano Talavera（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Luis%20Altamirano%20Talavera&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "query": "Luis Altamirano Talavera general 1924 Junta de Gobierno biografía",
+     "result": "僅維基類與 Memoria Chilena（C），無新 A/B",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "query": "Luis Altamirano Talavera Chile general vicepresidente 1924 ministro del Interior nombrado",
+     "result": "僅維基類、Wikisource；FRUS 威斯康辛頁抓取逾時",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "query": "\"Luis Altamirano\" general Ejército de Chile 1924 Junta de Gobierno Nef Bennett biblioteca nacional",
+     "result": "找到 BCN 軍刀喧響頁（A），已抓取並補段",
+     "round": "stage2"
     }
    ]
   }

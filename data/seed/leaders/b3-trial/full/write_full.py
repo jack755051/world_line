@@ -22,7 +22,7 @@ def main():
     base = HERE / opt("--dir") if opt("--dir") else HERE          # 例：--dir v3（批次在 full/v3/batchNNN）
     replace = set((opt("--replace") or "").split(",")) - {""}       # 例：--replace <bioId>：先撤回該人既有段落／經歷／角色／缺口，再寫新版（I5 不刪）
     exclude = set((opt("--exclude") or "").split(",")) - {""}       # 例：--exclude <personKey>：審查退回或待補缺口的人不寫
-    names = [n for n in names if n not in (opt("--dir"), opt("--replace"), opt("--exclude"))]
+    names = [n for n in names if n not in (opt("--dir"), opt("--replace"), opt("--exclude"), opt("--why"))]
     if not names:
         raise SystemExit("請指定批次（例：batch001 batch002）")
     batches = [(n, json.loads((base / n / "research.json").read_text(encoding="utf-8"))) for n in names]
@@ -41,7 +41,7 @@ def main():
     sql = w3.build_sql(P)
     lines = sql.split("\n"); assert lines[0] == "BEGIN;" and lines[-1] == "COMMIT;"
     if replace:
-        why = "b3-v3-replace-2026-11-15：由 B3 full v3 規格版本取代（Tai 2026-11-15 同意寫入）"
+        why = opt("--why") or "b3-v3-replace-2026-11-15：由 B3 full v3 規格版本取代（Tai 2026-11-15 同意寫入）"   # --why：本次取代的撤回原因
         L = w3.sql_lit
         pre = []
         for bio in sorted(replace):

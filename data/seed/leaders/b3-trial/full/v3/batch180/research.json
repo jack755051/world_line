@@ -743,8 +743,160 @@
      "url": "https://eng.kavkaz-uzel.eu/articles/402",
      "result": "unrated",
      "note": "無具名作者，C"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Alexander Khatisian",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 5 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "Alexander Khatisian（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Alexander%20Khatisian&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "Alexander Khatisian（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Alexander%20Khatisian&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/2093293",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/140151028",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/no98130489",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000073585557",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（BnF 權威檔）",
+     "url": "https://catalogue.bnf.fr/ark:/12148/cb12181602v",
+     "result": "not_relevant",
+     "note": "cached；3343 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "query": "亞歷山大·哈蒂西揚 亞美尼亞 總理 1919",
+     "result": "只有維基與已有 C 級來源，無 A/B",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "query": "Alexander Khatisian Prime Minister Armenia 1919 biography",
+     "result": "同上；gov.am 頁面抓取為 Page not found",
+     "round": "stage2"
+    },
+    {
+     "step": 24,
+     "query": "亞歷山大·哈蒂西揚 達什納克 醫生 提弗利斯",
+     "result": "只有維基、已有 C 級來源與部落格，無 A/B",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-24",
+    "sources": {
+     "c-wp-ru-105166": {
+      "url": "https://ru.wikipedia.org/wiki/%D0%A5%D0%B0%D1%82%D0%B8%D1%81%D0%BE%D0%B2%2C_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80_%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%87",
+      "title": "Хатисов, Александр Иванович – Wikipedia（ru）",
+      "publisher": "Wikipedia",
+      "lang": "ru",
+      "grade": "C",
+      "accessedOn": "2026-11-24"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ru-105166",
+      "url": "https://ru.wikipedia.org/wiki/%D0%A5%D0%B0%D1%82%D0%B8%D1%81%D0%BE%D0%B2%2C_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80_%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%87",
+      "quote": "17 февраля 1874 , Тифлис — 10 марта 1945 , Париж",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 6032）",
+      "text": {
+       "zh-Hant": "他生於1874年，1945年逝世於巴黎。",
+       "en": "Russian Wikipedia records that he was born in 1874 and died in Paris in 1945, an Armenian political and public figure."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ru-105166",
+      "url": "https://ru.wikipedia.org/wiki/%D0%A5%D0%B0%D1%82%D0%B8%D1%81%D0%BE%D0%B2%2C_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80_%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%87",
+      "quote": "Окончил Тифлисскую гимназию (1891)",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 6213）",
+      "text": {
+       "zh-Hant": "他於1891年從提弗利斯中學畢業，之後在醫學院就讀。",
+       "en": "He graduated from the Tiflis gymnasium in 1891 and then studied at medical faculties."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ru-105166",
+      "url": "https://ru.wikipedia.org/wiki/%D0%A5%D0%B0%D1%82%D0%B8%D1%81%D0%BE%D0%B2%2C_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80_%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%87",
+      "quote": "В 1897 году окончил университет с отличием",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 6326）",
+      "text": {
+       "zh-Hant": "他於1897年以優異成績完成大學學業，取得文憑。",
+       "en": "In 1897 he finished university with distinction and received a diploma."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "david-samanez-ocampo-y-sobrino",

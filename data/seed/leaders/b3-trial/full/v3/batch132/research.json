@@ -196,18 +196,18 @@
    "roleCandidates": [],
    "gaps": [
     {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：3段／約100字；查過 BnF 權威檔（A）、GND 權威檔、Deutsche Biographie（無人名）、Kerepeszki 專書評論（未評等）及一次 WebSearch，無其他 A／B 可用；Britannica、lira.hu、VIAF 被擋。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-23"
-    },
-    {
      "target": "identity",
      "gapKind": "not_found",
      "note": "不重建：5442 已有 kingdom-of-hungary head_of_government 1936-10-06～1938-05-14 兩筆任期；本草稿僅 BnF 年份級佐證。",
      "candidateCitations": [],
      "checkedOn": "2026-11-23"
+    },
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：3段／約93字；查過 BnF 權威檔（A）、GND 權威檔、Deutsche Biographie、Britannica（403）、EHRI 權威檔（挑戰頁），無可用 A／B 新來源",
+     "checkedOn": "2026-11-24",
+     "candidateCitations": []
     }
    ],
    "searchLog": [
@@ -378,8 +378,211 @@
      "url": null,
      "result": "not_relevant",
      "note": "未得可用 A／B 頁面；Britannica、lira.hu 先前 403"
+    },
+    {
+     "step": 22,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Kálmán Darányi",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 7 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "sourceType": "authority",
+     "query": "Kálmán Darányi（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=K%C3%A1lm%C3%A1n%20Dar%C3%A1nyi&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 24,
+     "sourceType": "authority",
+     "query": "Kálmán Darányi（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=K%C3%A1lm%C3%A1n%20Dar%C3%A1nyi&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "2 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 25,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/56020587",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 26,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n2005055018",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 27,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/1055973508",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 28,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000079066731",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 29,
+     "sourceType": "named_encyclopedia",
+     "query": "直接開啟候選頁（Britannica（須具名作者））",
+     "url": "https://www.britannica.com/biography/Kalman-Daranyi",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 30,
+     "sourceType": "authority",
+     "query": "候選網址",
+     "url": "https://viaf.org/en/processed/NSZL%7C000000020518",
+     "result": "not_relevant",
+     "note": "同網域本輪已被擋，不再試",
+     "round": "stage2"
+    },
+    {
+     "step": 31,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1055973508.json",
+     "result": "found_A",
+     "note": "cached；6954 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 32,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1055973508.html",
+     "result": "not_relevant",
+     "note": "cached；2114 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 33,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1182064515.json",
+     "result": "found_A",
+     "note": "cached；3095 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 34,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1182064515.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 35,
+     "query": "達拉尼·卡爾曼 匈牙利 總理 1936 Darányi Kálmán",
+     "result": "僅 Britannica(403)、EHRI(挑戰頁)、維基類",
+     "round": "stage2"
+    },
+    {
+     "step": 36,
+     "query": "Kálmán Darányi prime minister Hungary 1936 1938 biography",
+     "result": "同上，無可抓 A/B",
+     "round": "stage2"
+    },
+    {
+     "step": 37,
+     "query": "達拉尼·卡爾曼 匈牙利首相 國會議長 1939",
+     "result": "同上；僅維基類與 Britannica(403)，無新 A/B",
+     "round": "stage2"
+    },
+    {
+     "step": 38,
+     "query": "Darányi Kálmán miniszterelnök 1936 1938 életrajz",
+     "result": "僅書評 PDF 與維基類，未取得可用 A/B 全文",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-24",
+    "sources": {
+     "c-wp-zh-ce6db7": {
+      "url": "https://zh.wikipedia.org/wiki/%E9%81%94%E6%8B%89%E5%B0%BC%C2%B7%E5%8D%A1%E7%88%BE%E6%9B%BC",
+      "title": "達拉尼·卡爾曼 – Wikipedia（zh）",
+      "publisher": "Wikipedia",
+      "lang": "zh",
+      "grade": "C",
+      "accessedOn": "2026-11-24"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-ce6db7",
+      "url": "https://zh.wikipedia.org/wiki/%E9%81%94%E6%8B%89%E5%B0%BC%C2%B7%E5%8D%A1%E7%88%BE%E6%9B%BC",
+      "quote": "1917年退伍後出任佐廖姆縣首席行政長官，以31歲的年齡成為了當時最年輕的縣級首長",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1176）",
+      "text": {
+       "zh-Hant": "他於1917年退伍後出任佐廖姆縣首席行政長官，以31歲成為當時最年輕的縣級首長。",
+       "en": "After leaving the army in 1917, he became chief administrator of Zólyom county at age 31, the youngest county head of his time."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-ce6db7",
+      "url": "https://zh.wikipedia.org/wiki/%E9%81%94%E6%8B%89%E5%B0%BC%C2%B7%E5%8D%A1%E7%88%BE%E6%9B%BC",
+      "quote": "最終於1937年的大規模修憲祭出了他的回應，修憲包括更關注工人權益的社會政策，例如引入八小時工作制和有薪假",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1742）",
+      "text": {
+       "zh-Hant": "1937年的大規模修憲引入八小時工作制和有薪假。",
+       "en": "The large-scale constitutional revision of 1937 introduced the eight-hour working day and paid leave."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-ce6db7",
+      "url": "https://zh.wikipedia.org/wiki/%E9%81%94%E6%8B%89%E5%B0%BC%C2%B7%E5%8D%A1%E7%88%BE%E6%9B%BC",
+      "quote": "1938年12月，達拉尼出任眾議院院長",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1944）",
+      "text": {
+       "zh-Hant": "1938年12月，他出任眾議院院長。",
+       "en": "In December 1938 he became Speaker of the House of Representatives."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "jan-cerny",
@@ -663,8 +866,186 @@
      "url": null,
      "result": "not_relevant",
      "note": "結果多為維基或未評等頁，無可用A/B來源"
+    },
+    {
+     "step": 17,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Jan Černý",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 4 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "sourceType": "authority",
+     "query": "Jan Černý（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Jan%20%C4%8Cern%C3%BD&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "sourceType": "authority",
+     "query": "Jan Černý（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Jan%20%C4%8Cern%C3%BD&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "3 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/84022656",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/142779334",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000106781483",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/no2017135215",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 24,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/117847089X.json",
+     "result": "found_A",
+     "note": "cached；2126 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 25,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd117847089X.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 26,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd142779334.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 27,
+     "query": "Jan Černý předseda vlády 1874 Uherský Ostroh",
+     "result": "僅維基類與未評等來源，未採用",
+     "round": "stage2"
+    },
+    {
+     "step": 28,
+     "query": "Jan Černý Czechoslovak prime minister 1874–1959 biography",
+     "result": "僅維基類來源，未採用",
+     "round": "stage2"
+    },
+    {
+     "step": 29,
+     "query": "\"Jan Černý\" zemský prezident Morava 1874 1959 slovník osobnosti",
+     "result": "僅維基、旅遊網站與書目，未採用",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-24",
+    "sources": {
+     "c-wp-pl-48e076": {
+      "url": "https://pl.wikipedia.org/wiki/Jan_%C4%8Cern%C3%BD_%28premier%29",
+      "title": "Jan Černý (premier) – Wikipedia（pl）",
+      "publisher": "Wikipedia",
+      "lang": "pl",
+      "grade": "C",
+      "accessedOn": "2026-11-24"
+     },
+     "c-wp-ja-8f040e": {
+      "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%B3%E3%83%BB%E3%83%81%E3%82%A7%E3%83%AB%E3%83%8B%E3%83%BC",
+      "title": "ヤン・チェルニー – Wikipedia（ja）",
+      "publisher": "Wikipedia",
+      "lang": "ja",
+      "grade": "C",
+      "accessedOn": "2026-11-24"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-pl-48e076",
+      "url": "https://pl.wikipedia.org/wiki/Jan_%C4%8Cern%C3%BD_%28premier%29",
+      "quote": "W 1894 ukończył gimnazjum w mieście Uherské Hradiště , a w 1898 wydział",
+      "quoteLang": "pl",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1849）",
+      "text": {
+       "zh-Hant": "他於1894年在Uherské Hradiště完成中學學業，並於1898年畢業於布拉格大學法學院。",
+       "en": "He finished gymnasium in Uherské Hradiště in 1894 and graduated from the Prague law faculty in 1898."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ja-8f040e",
+      "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%B3%E3%83%BB%E3%83%81%E3%82%A7%E3%83%AB%E3%83%8B%E3%83%BC",
+      "quote": "1926年3月、 アントニーン・シュヴェフラ 第2次政権の崩壊を受けて再び首相に就任し",
+      "quoteLang": "ja",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2518）",
+      "text": {
+       "zh-Hant": "1926年3月，他在前一屆政府崩潰後再度出任首相，領導以官僚為主的內閣。",
+       "en": "In March 1926 he became prime minister again after the previous government collapsed, leading a largely bureaucratic cabinet."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ja-8f040e",
+      "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%B3%E3%83%BB%E3%83%81%E3%82%A7%E3%83%AB%E3%83%8B%E3%83%BC",
+      "quote": "1939年、公職を引退した",
+      "quoteLang": "ja",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2788）",
+      "text": {
+       "zh-Hant": "他於1939年退出公職。",
+       "en": "He retired from public office in 1939."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "gil-alberto-enriquez-gallo",

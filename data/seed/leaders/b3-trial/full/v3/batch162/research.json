@@ -795,7 +795,7 @@
        "grade": "A",
        "datePrecision": null,
        "claimSpan": [
-        4
+        5
        ],
        "policyVersion": "bio-2026-11-v0"
       },
@@ -809,7 +809,7 @@
        "grade": "A",
        "datePrecision": null,
        "claimSpan": [
-        4
+        5
        ],
        "policyVersion": "bio-2026-11-v0"
       }
@@ -1197,8 +1197,184 @@
      "url": "https://www.deutsche-biographie.de/pnd1116575965.html",
      "result": "no_result",
      "note": "http_404；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Enrico Celio",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 6 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "Enrico Celio（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Enrico%20Celio&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "Enrico Celio（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Enrico%20Celio&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "2 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/90714123",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（BnF 權威檔）",
+     "url": "https://catalogue.bnf.fr/ark:/12148/cb10889344t",
+     "result": "found_A",
+     "note": "cached；3333 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/1046349104",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000066023230",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1046349104.html",
+     "result": "found_A",
+     "note": "cached；1131 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1046349104.json",
+     "result": "found_A",
+     "note": "cached；4822 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1116575965.json",
+     "result": "found_A",
+     "note": "cached；2138 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1116575965.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 24,
+     "query": "Enrico Celio Consigliere di Stato Ticino 1932 1940 successore",
+     "url": "https://hls-dhs-dss.ch/articles/004644",
+     "result": "fetched",
+     "round": "stage2"
+    },
+    {
+     "step": 25,
+     "query": "Enrico Celio Tessiner Staatsrat Nachfolger",
+     "url": "https://www.eda.admin.ch/en/fifth-president-of-the-swiss-confederation-from-ticino",
+     "result": "skipped:無州政府迄日",
+     "round": "stage2"
+    },
+    {
+     "step": 26,
+     "query": "\"Enrico Celio\" Consiglio di Stato Ticino 1940 eletto in sostituzione",
+     "url": "https://hls-dhs-dss.ch/it/articles/004644/",
+     "result": "skipped:同HLS，無迄日",
+     "round": "stage2"
+    },
+    {
+     "step": 27,
+     "query": "Enrico Celio Staatsrat Tessin 1940 Rücktritt Nachfolger",
+     "url": "https://www.eda.admin.ch/de/der-fuenfte-tessiner-bundespraesident",
+     "result": "skipped:無州政府迄日",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-24",
+    "sources": {
+     "c-wp-ru-b904ed": {
+      "url": "https://ru.wikipedia.org/wiki/%D0%A7%D0%B5%D0%BB%D0%B8%D0%BE%2C_%D0%AD%D0%BD%D1%80%D0%B8%D0%BA%D0%BE",
+      "title": "Челио, Энрико – Wikipedia（ru）",
+      "publisher": "Wikipedia",
+      "lang": "ru",
+      "grade": "C",
+      "accessedOn": "2026-11-24"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ru-b904ed",
+      "url": "https://ru.wikipedia.org/wiki/%D0%A7%D0%B5%D0%BB%D0%B8%D0%BE%2C_%D0%AD%D0%BD%D1%80%D0%B8%D0%BA%D0%BE",
+      "quote": "Супруга Розали Гролимон",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2025）",
+      "text": {
+       "zh-Hant": "配偶為Розали Гролимон。",
+       "en": "Spouse: Розали Гролимон."
+      }
+     }
+    ],
+    "dates": [
+     {
+      "target": "position:ticino-staatsrat.end",
+      "cKey": "c-wp-ru-b904ed",
+      "url": "https://ru.wikipedia.org/wiki/%D0%A7%D0%B5%D0%BB%D0%B8%D0%BE%2C_%D0%AD%D0%BD%D1%80%D0%B8%D0%BA%D0%BE",
+      "quote": "Член Федерального совета Швейцарии 22 февраля 1940 года",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1561）",
+      "value": "1940-02-22",
+      "precision": "day",
+      "status": "待查證（只有 C 級來源）",
+      "confirmed": false
+     }
+    ]
+   }
   },
   {
    "key": "ernst-wetter",

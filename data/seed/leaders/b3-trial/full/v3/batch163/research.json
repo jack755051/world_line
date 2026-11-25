@@ -893,10 +893,10 @@
      "positionKind": "other",
      "period": {
       "start": "1905-01-01",
-      "end": null
+      "end": "1931-01-01"
      },
      "startPrecision": "year",
-     "endPrecision": null,
+     "endPrecision": "year",
      "t14Rule": "R5",
      "t14Reason": "地方長官／州政府委員，且主要在時間窗外起任",
      "citations": [
@@ -911,27 +911,26 @@
        "datePrecision": "year",
        "claimSpan": null,
        "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "hls-dhs-dss-baumann-af44",
+       "locator": "正文（正規化後字元位置 2618）",
+       "quote": "1931 trat er aus der Kantonsregierung zurück.",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "A",
+       "datePrecision": "year",
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
       }
      ]
     }
    ],
    "roleCandidates": [],
-   "gaps": [
-    {
-     "target": "position:regierungsrat-appenzell-ar",
-     "gapKind": "not_found",
-     "note": "待查證：缺迄日；預查段落 HLS 截斷，未見州政府委員任滿日",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-23"
-    },
-    {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：3 段／約 330 字；查過 HLS、BnF、GND、Deutsche Biographie，聯邦委員確切日期與部門未見；聯邦主席任期不重建",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-23"
-    }
-   ],
+   "gaps": [],
    "searchLog": [
     {
      "step": 1,
@@ -1028,6 +1027,133 @@
      "url": "https://lobid.org/gnd/1271926393.json",
      "result": "found_A",
      "note": "fetched；2408 字；有人名命中段落"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Johannes Baumann",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 6 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "Johannes Baumann（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Johannes%20Baumann&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "Johannes Baumann（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Johannes%20Baumann&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "3 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/1045515728",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/306001460",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000425143382",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1045515728.html",
+     "result": "found_A",
+     "note": "cached；1960 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/11608846X.json",
+     "result": "found_A",
+     "note": "cached；2689 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd11608846X.html",
+     "result": "found_A",
+     "note": "cached；1080 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1271926393.json",
+     "result": "found_A",
+     "note": "cached；2408 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1271926393.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 24,
+     "query": "Johannes Baumann Regierungsrat Appenzell Ausserrhoden 1905 bis 1934 Bundesrat Wahl",
+     "url": "https://hls-dhs-dss.ch/de/articles/004139/",
+     "result": "fetched",
+     "round": "stage2"
+    },
+    {
+     "step": 25,
+     "query": "Johannes Baumann Bundesrat gewählt 1934 Nachfolger Schulthess Amtsantritt",
+     "url": "https://www.admin.ch/gov/en/start/bundesrat/mitglieder-des-bundesrates/heinrich-haeberlin.html",
+     "result": "skipped:無關",
+     "round": "stage2"
+    },
+    {
+     "step": 26,
+     "query": "\"Johannes Baumann\" Landammann Appenzell Ausserrhoden 1931 Rücktritt Regierungsrat",
+     "url": "https://hls-dhs-dss.ch/articles/004139",
+     "result": "fetched",
+     "round": "stage2"
+    },
+    {
+     "step": 27,
+     "query": "Johannes Baumann Bundesrat 1934 Wahl admin.ch",
+     "url": "https://dodis.ch/P4292",
+     "result": "skipped:僅人物索引",
+     "round": "stage2"
     }
    ]
   },

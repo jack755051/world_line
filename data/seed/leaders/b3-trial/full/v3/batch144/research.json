@@ -95,6 +95,15 @@
    "license_code": null,
    "grade": "B",
    "gradeBasis": "Treccani 機構百科條目"
+  },
+  "catalogue-luther-0cd0": {
+   "title": "Notice de personne \"Luther, Hans (1879-1962)\"",
+   "authors": [],
+   "publisher": "Bibliothèque nationale de France",
+   "published_text": "BnF 權威檔",
+   "url": "https://catalogue.bnf.fr/ark:/12148/cb12817063m",
+   "grade": "A",
+   "gradeBasis": "國家圖書館人名權威檔"
   }
  },
  "people": [
@@ -726,8 +735,156 @@
      "url": null,
      "result": "not_relevant",
      "note": "僅維基類、La Estrella、Georgetown PDBA、archontology，無新A/B來源"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Ernesto Tisdel Lefevre",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 4 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "Ernesto Tisdel Lefevre（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Ernesto%20Tisdel%20Lefevre&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "Ernesto Tisdel Lefevre（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Ernesto%20Tisdel%20Lefevre&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/25897796",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n80027671",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000024557840",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "query": "Ernesto Tisdel Lefevre Panama Designado 1920",
+     "result": "僅維基類與無具名作者報章，無 A/B 來源",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "query": "埃內斯托·蒂斯德爾·勒菲弗爾 巴拿馬 1920",
+     "result": "僅維基類鏡像，無 A/B 來源",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "query": "艾尼斯圖·蒂斯戴·列斐伏爾 巴拿馬",
+     "result": "僅維基鏡像、La Estrella、La Prensa 專欄（無具名／評論類），無 A/B 來源",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-24",
+    "sources": {
+     "c-wp-ru-5427c3": {
+      "url": "https://ru.wikipedia.org/wiki/%D0%A2%D0%B8%D1%81%D0%B4%D0%B5%D0%BB%D1%8C%2C_%D0%AD%D1%80%D0%BD%D0%B5%D1%81%D1%82%D0%BE",
+      "title": "Тисдель, Эрнесто – Wikipedia（ru）",
+      "publisher": "Wikipedia",
+      "lang": "ru",
+      "grade": "C",
+      "accessedOn": "2026-11-24"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ru-5427c3",
+      "url": "https://ru.wikipedia.org/wiki/%D0%A2%D0%B8%D1%81%D0%B4%D0%B5%D0%BB%D1%8C%2C_%D0%AD%D1%80%D0%BD%D0%B5%D1%81%D1%82%D0%BE",
+      "quote": "Стал одним из первых панамцев, сколотивших крупное состояние.",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1849）",
+      "text": {
+       "zh-Hant": "俄文維基百科稱，他是巴拿馬最早積累大筆財富的人之一，屬商人出身的政治人物。",
+       "en": "Russian Wikipedia says he was one of the first Panamanians to build a large fortune, a businessman turned politician."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ru-5427c3",
+      "url": "https://ru.wikipedia.org/wiki/%D0%A2%D0%B8%D1%81%D0%B4%D0%B5%D0%BB%D1%8C%2C_%D0%AD%D1%80%D0%BD%D0%B5%D1%81%D1%82%D0%BE",
+      "quote": "стал генеральным директором Почты и Телеграфа",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1948）",
+      "text": {
+       "zh-Hant": "該文又稱他曾擔任郵政電報總局長，為其公職經歷之一。",
+       "en": "It adds that he served as director general of the Post and Telegraph, part of his public career."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ru-5427c3",
+      "url": "https://ru.wikipedia.org/wiki/%D0%A2%D0%B8%D1%81%D0%B4%D0%B5%D0%BB%D1%8C%2C_%D0%AD%D1%80%D0%BD%D0%B5%D1%81%D1%82%D0%BE",
+      "quote": "наложил вето на принятый Национальной ассамблеей закон",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2971）",
+      "text": {
+       "zh-Hant": "該文並稱，他在代行總統期間否決了國民議會通過的一項法律，以防公款被浪費。",
+       "en": "It also says that while acting president he vetoed a law passed by the National Assembly, to prevent waste of public funds."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ru-5427c3",
+      "url": "https://ru.wikipedia.org/wiki/%D0%A2%D0%B8%D1%81%D0%B4%D0%B5%D0%BB%D1%8C%2C_%D0%AD%D1%80%D0%BD%D0%B5%D1%81%D1%82%D0%BE",
+      "quote": "были выведены американские войска из провинции Чирики",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 3086）",
+      "text": {
+       "zh-Hant": "據同一來源，他任內美軍從奇里基省撤出，此說僅為維基類轉述。",
+       "en": "The same source says US troops were withdrawn from the province during his term; this is only a Wikipedia-type account."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "hans-luther",
@@ -921,6 +1078,68 @@
        "datePrecision": "year",
        "claimSpan": [
         3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    },
+    {
+     "ord": 4,
+     "period": {
+      "start": "1904-01-01",
+      "end": "1905-01-01"
+     },
+     "periodStartPrecision": "year",
+     "periodEndPrecision": "year",
+     "heading": {
+      "zh-Hant": "法學背景",
+      "en": "Legal background"
+     },
+     "body": {
+      "zh-Hant": "盧瑟早年受法學訓練，法國國家圖書館權威檔稱他為法學家與政治人物。他在1904年提交的就職論文，題目是討論聯邦參議院裁決帝國內王位爭議的權限。",
+      "en": "Luther was trained in law, and the BnF authority record describes him as a jurist and politician. His 1904 inaugural dissertation dealt with the competence of the Bundesrat to decide throne disputes within the German Reich."
+     },
+     "citations": [
+      {
+       "sourceKey": "catalogue-luther-0cd0",
+       "locator": "正文（正規化後字元位置 1427）",
+       "quote": "Juriste. - Homme politique.",
+       "quoteLang": "fr",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "catalogue-luther-0cd0",
+       "locator": "正文（正規化後字元位置 1675）",
+       "quote": "Die Zuständigkeit des Bundesrats zur Entscheidung von Thronstreitigkeiten",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "catalogue-luther-0cd0",
+       "locator": "正文（正規化後字元位置 1819）",
+       "quote": "von Hans Luther, 1904",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "A",
+       "datePrecision": "year",
+       "claimSpan": [
+        2
        ],
        "policyVersion": "bio-2026-11-v0"
       }
@@ -1130,13 +1349,6 @@
      "note": "Treccani 記 1930-32，GND 記 1930-1933，兩來源終年不一致；暫採 GND。",
      "candidateCitations": [],
      "checkedOn": "2026-11-23"
-    },
-    {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：預查來源僅有 NDB 索引頁、GND、Treccani 簡條，未取得 NDB 全文傳記。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-23"
     }
    ],
    "searchLog": [
@@ -1251,6 +1463,111 @@
      "url": "https://lobid.org/gnd/118575422.json",
      "result": "found_A",
      "note": "fetched；9181 字；有人名命中段落"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Hans Luther",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 8 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "Hans Luther（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Hans%20Luther&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "authority",
+     "query": "Hans Luther（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Hans%20Luther&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "3 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/18014285",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/118575422",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n86027924",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（BnF 權威檔）",
+     "url": "https://catalogue.bnf.fr/ark:/12148/cb12817063m",
+     "result": "found_A",
+     "note": "fetched；3394 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "sourceType": "named_encyclopedia",
+     "query": "直接開啟候選頁（Britannica（須具名作者））",
+     "url": "https://www.britannica.com/biography/Hans-Luther",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000080976943",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 24,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1060151235.json",
+     "result": "found_A",
+     "note": "cached；3261 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 25,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1060151235.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 26,
+     "query": "預查段落（BnF、GND）",
+     "result": "採用BnF權威檔補第4段",
+     "round": "stage2"
     }
    ]
   }

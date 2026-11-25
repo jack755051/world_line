@@ -619,8 +619,168 @@
      "url": null,
      "result": "no_result",
      "note": "僅維基鏡像、無可用 A/B"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Antti Tulenheimo",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 6 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "authority",
+     "query": "Antti Tulenheimo（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Antti%20Tulenheimo&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "sourceType": "authority",
+     "query": "Antti Tulenheimo（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Antti%20Tulenheimo&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/117438332",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/47539851",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "sourceType": "official",
+     "query": "直接開啟候選頁（Eduskunta）",
+     "url": "https://www.eduskunta.fi/kansanedustajat-ja-toimielimet/kansanedustajat/911634",
+     "result": "not_relevant",
+     "note": "cached；9 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Kansallisbiografia）",
+     "url": "https://kansallisbiografia.fi/kansallisbiografia/henkilo/653",
+     "result": "not_relevant",
+     "note": "cached；460 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000391379564",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 24,
+     "query": "Antti Tulenheimo 1879 1952 pääministeri Helsingin kaupunginjohtaja",
+     "result": "僅維基類結果，不採用",
+     "round": "stage2"
+    },
+    {
+     "step": 25,
+     "query": "安蒂·圖倫海莫 芬蘭總理 1925",
+     "result": "僅維基類結果，不採用",
+     "round": "stage2"
+    },
+    {
+     "step": 26,
+     "query": "data.nationallibrary.fi/au/pn/000061266",
+     "result": "blocked_403",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-24",
+    "sources": {
+     "c-wp-zh-489b6e": {
+      "url": "https://zh.wikipedia.org/wiki/%E5%AE%89%E8%92%82%C2%B7%E5%9B%BE%E4%BC%A6%E6%B5%B7%E8%8E%AB",
+      "title": "安蒂·图伦海莫 – Wikipedia（zh）",
+      "publisher": "Wikipedia",
+      "lang": "zh",
+      "grade": "C",
+      "accessedOn": "2026-11-24"
+     },
+     "c-wp-ru-0b16b0": {
+      "url": "https://ru.wikipedia.org/wiki/%D0%A2%D1%83%D0%BB%D0%B5%D0%BD%D1%85%D0%B5%D0%B9%D0%BC%D0%BE%2C_%D0%90%D0%BD%D1%82%D1%82%D0%B8",
+      "title": "Туленхеймо, Антти – Wikipedia（ru）",
+      "publisher": "Wikipedia",
+      "lang": "ru",
+      "grade": "C",
+      "accessedOn": "2026-11-24"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-489b6e",
+      "url": "https://zh.wikipedia.org/wiki/%E5%AE%89%E8%92%82%C2%B7%E5%9B%BE%E4%BC%A6%E6%B5%B7%E8%8E%AB",
+      "quote": "1918年11月至1919年4月他担任内务部长",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 927）",
+      "text": {
+       "zh-Hant": "1918年11月至1919年4月，他曾擔任內務部長。",
+       "en": "From November 1918 to April 1919, he served as Minister of the Interior."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-489b6e",
+      "url": "https://zh.wikipedia.org/wiki/%E5%AE%89%E8%92%82%C2%B7%E5%9B%BE%E4%BC%A6%E6%B5%B7%E8%8E%AB",
+      "quote": "1931至1944年间担任 赫尔辛基 市长",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 958）",
+      "text": {
+       "zh-Hant": "1931至1944年間，他擔任赫爾辛基市長。",
+       "en": "From 1931 to 1944 he was mayor of Helsinki."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ru-0b16b0",
+      "url": "https://ru.wikipedia.org/wiki/%D0%A2%D1%83%D0%BB%D0%B5%D0%BD%D1%85%D0%B5%D0%B9%D0%BC%D0%BE%2C_%D0%90%D0%BD%D1%82%D1%82%D0%B8",
+      "quote": "преподавал с 1911 по 1918 в Хельсинкском университете",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2569）",
+      "text": {
+       "zh-Hant": "1911至1918年間，他在赫爾辛基大學任教。",
+       "en": "From 1911 to 1918 he taught at the University of Helsinki."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "damaskinos-dimitrios-papandreou-archbish",

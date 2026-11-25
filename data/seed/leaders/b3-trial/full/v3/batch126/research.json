@@ -83,6 +83,29 @@
    "license_code": null,
    "grade": "B",
    "gradeBasis": "學術期刊論文，具名作者 Carlos Fernando Yerbabuena Torres，國立欽博拉索大學"
+  },
+  "biografiasyvidas-holguin-jorge": {
+   "title": "Biografia de Jorge Holguín",
+   "authors": [
+    "Tomás Fernández",
+    "Elena Tamaro"
+   ],
+   "publisher": "Editorial Biografías y Vidas",
+   "published_text": null,
+   "url": "https://www.biografiasyvidas.com/biografia/h/holguin_jorge.htm",
+   "grade": "B",
+   "gradeBasis": "具名作者（Tomás Fernández、Elena Tamaro）的出版社傳記百科條目"
+  },
+  "hokudai-inoue-14": {
+   "title": "浜口雄幸総裁期の立憲民政党と北海道の地方組織の分裂：1927年-1931年",
+   "authors": [
+    "井上敬介"
+   ],
+   "publisher": "北海道大学大学院文学研究院『北方人文研究』14",
+   "published_text": null,
+   "url": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/80848/14_02_Inoue.pdf",
+   "grade": "B",
+   "gradeBasis": "具名作者的大學機構學術論文"
   }
  },
  "people": [
@@ -585,10 +608,10 @@
      },
      "period": {
       "start": "1927-01-01",
-      "end": null
+      "end": "1931-05-01"
      },
      "startPrecision": "year",
-     "endPrecision": null,
+     "endPrecision": "month",
      "citations": [
       {
        "sourceKey": "ndl-portrait-168",
@@ -601,18 +624,23 @@
        "datePrecision": "year",
        "claimSpan": null,
        "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "hokudai-inoue-14",
+       "locator": "正文（正規化後字元位置 364）",
+       "quote": "本論は、立憲民政党の絶頂期だった浜口雄幸総裁期（1927 年⚖月～1931 年⚔月",
+       "quoteLang": "ja",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "B",
+       "datePrecision": "month",
+       "claimSpan": null,
+       "policyVersion": "bio-2026-11-v0"
       }
      ]
     }
    ],
    "gaps": [
-    {
-     "target": "role:minseito-president",
-     "gapKind": "not_found",
-     "note": "待查證：缺迄日；已查 NDL 近代日本人の肖像、日記の世界、史料にみる日本の近代，均無總裁卸任日。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-23"
-    },
     {
      "target": "position:finance-minister-kato",
      "gapKind": "not_found",
@@ -780,6 +808,164 @@
      "url": null,
      "result": "unrated",
      "note": "僅用以定位 NDL 頁"
+    },
+    {
+     "step": 20,
+     "sourceType": "official",
+     "query": "日本人物：コトバンク詞條、首相官邸歷代內閣一覽（索引頁）",
+     "url": null,
+     "result": "unrated",
+     "note": "候選 3 頁；JACAR／NDL 由 agent 用原文姓名查",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：濱口雄幸",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 11 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "sourceType": "authority",
+     "query": "濱口雄幸（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=%E6%BF%B1%E5%8F%A3%E9%9B%84%E5%B9%B8&count=5",
+     "result": "found_A",
+     "note": "1 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "sourceType": "authority",
+     "query": "濱口雄幸（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=%E6%BF%B1%E5%8F%A3%E9%9B%84%E5%B9%B8&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 24,
+     "sourceType": "named_encyclopedia",
+     "query": "直接開啟候選頁（コトバンク（只收具名執筆者的辭典條目））",
+     "url": "https://kotobank.jp/word/%E6%BF%B1%E5%8F%A3%E9%9B%84%E5%B9%B8",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 25,
+     "sourceType": "named_encyclopedia",
+     "query": "直接開啟候選頁（コトバンク（只收具名執筆者的辭典條目））",
+     "url": "https://kotobank.jp/word/%E6%B5%9C%E5%8F%A3%E9%9B%84%E5%B9%B8",
+     "result": "not_relevant",
+     "note": "fetched；7546 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 26,
+     "sourceType": "official",
+     "query": "直接開啟候選頁（首相官邸）",
+     "url": "https://www.kantei.go.jp/jp/rekidainaikaku/027.html",
+     "result": "found_A",
+     "note": "fetched；482 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 27,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/33430331",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 28,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000084376195",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 29,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n85124781",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 30,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（NDL 權威檔）",
+     "url": "https://id.ndl.go.jp/auth/ndlna/00006682",
+     "result": "not_relevant",
+     "note": "cached；1481 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 31,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/1050545265",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 32,
+     "sourceType": "named_encyclopedia",
+     "query": "直接開啟候選頁（Britannica（須具名作者））",
+     "url": "https://www.britannica.com/biography/Hamaguchi-Osachi",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 33,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（BnF 權威檔）",
+     "url": "https://catalogue.bnf.fr/ark:/12148/cb16768581k",
+     "result": "found_A",
+     "note": "cached；3400 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 34,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1050545265.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 35,
+     "sourceType": "authority",
+     "query": "候選網址",
+     "url": "https://id.loc.gov/authorities/names/n85124781.html",
+     "result": "not_relevant",
+     "note": "同網域本輪已被擋，不再試",
+     "round": "stage2"
+    },
+    {
+     "step": 36,
+     "query": "浜口雄幸 民政党総裁 辞任 若槻礼次郎 総裁 1931",
+     "url": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/80848/14_02_Inoue.pdf",
+     "result": "fetched",
+     "round": "stage2"
+    },
+    {
+     "step": 37,
+     "query": "若槻礼次郎 立憲民政党総裁 就任 昭和6年4月",
+     "url": "https://www.ndl.go.jp/modern/cha3/description14.html",
+     "result": "fetched",
+     "round": "stage2"
     }
    ]
   },
@@ -1009,18 +1195,143 @@
       }
      ],
      "relatedRecordIds": []
+    },
+    {
+     "ord": 4,
+     "period": {
+      "start": "1885-01-01",
+      "end": "1923-01-01"
+     },
+     "periodStartPrecision": "year",
+     "periodEndPrecision": "year",
+     "heading": {
+      "zh-Hant": "仕途與施政重點",
+      "en": "Career and Priorities"
+     },
+     "body": {
+      "zh-Hant": "他原是工業家、記者與商人，並在內戰中與保守派並肩作戰，獲得共和國將軍軍階。1885年他被任命為財政部長。卡羅政府（1892至1898年）時期，他出任外交部長。之後他曾任戰爭部長，並在雷耶斯政府時期擔任總統代理人。其短暫任期內，他主要關心北方鐵路與太平洋鐵路的發展。",
+      "en": "A industrialist, journalist and merchant, he fought alongside the Conservatives in the civil wars and attained the rank of general of the Republic. In 1885 he was appointed Minister of the Treasury. In the cabinet of Miguel Antonio Caro (1892–1898) he took the Foreign Relations portfolio. He later served as Minister of War and as a designado under Rafael Reyes. During his 1921–1922 term he concentrated mainly on developing the Northern and Pacific railways."
+     },
+     "citations": [
+      {
+       "sourceKey": "biografiasyvidas-holguin-jorge",
+       "locator": "正文（正規化後字元位置 407）",
+       "quote": "Industrial, periodista y comerciante",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "biografiasyvidas-holguin-jorge",
+       "locator": "正文（正規化後字元位置 530）",
+       "quote": "combatió en las guerras civiles al lado del conservatismo",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "biografiasyvidas-holguin-jorge",
+       "locator": "正文（正規化後字元位置 590）",
+       "quote": "obtuvo el grado de general de la República",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "biografiasyvidas-holguin-jorge",
+       "locator": "正文（正規化後字元位置 648）",
+       "quote": "En 1885 fue nombrado ministro del Tesoro",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "B",
+       "datePrecision": "year",
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "biografiasyvidas-holguin-jorge",
+       "locator": "正文（正規化後字元位置 697）",
+       "quote": "en el gabinete de Miguel Antonio Caro (1892-1898)",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "B",
+       "datePrecision": "year",
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "biografiasyvidas-holguin-jorge",
+       "locator": "正文（正規化後字元位置 748）",
+       "quote": "asumió la cartera de Relaciones Exteriores",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "biografiasyvidas-holguin-jorge",
+       "locator": "正文（正規化後字元位置 792）",
+       "quote": "Posteriormente fue ministro de Guerra y designado",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        4
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "biografiasyvidas-holguin-jorge",
+       "locator": "正文（正規化後字元位置 1430）",
+       "quote": "el desarrollo de los ferrocarriles del Norte y del Pacífico",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-24",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        5
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
     }
    ],
    "positions": [],
    "roleCandidates": [],
    "gaps": [
-    {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：3 段／約 280 字；僅 GND 權威檔與 Encyclopedia.com（Delpar）可用，未補查。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-23"
-    },
     {
      "target": "role:head_of_state",
      "gapKind": "not_found",
@@ -1109,6 +1420,99 @@
      "url": "https://encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/holguin-jorge-1848-1928",
      "result": "unrated",
      "note": "fetched；6143 字；有人名命中段落"
+    },
+    {
+     "step": 11,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Jorge Holguín Mallarino",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 4 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 12,
+     "sourceType": "authority",
+     "query": "Jorge Holguín Mallarino（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Jorge%20Holgu%C3%ADn%20Mallarino&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "Jorge Holguín Mallarino（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Jorge%20Holgu%C3%ADn%20Mallarino&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/52994821",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n80129044",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000021502430",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/1056436093",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1056436093.json",
+     "result": "found_A",
+     "note": "cached；4445 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1056436093.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "query": "豪尔赫·奥尔金 哥伦比亚 总统 1909",
+     "result": "僅維基類結果",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "query": "Jorge Holguín Mallarino biografía presidente 1909 1921 1922",
+     "result": "取得 biografiasyvidas",
+     "round": "stage2"
     }
    ]
   },
@@ -1171,8 +1575,8 @@
       "en": "Departure in 1933"
      },
      "body": {
-      "zh-Hant": "學術論文指出，他於1933年10月14日在一連串民眾抗議中離開總統職位。他被指控以不正當手段上台，也被指控未促進投票自由。",
-      "en": "A scholarly article states that he left the presidency on 14 October 1933 amid a series of popular protests. He was accused of having come to power fraudulently and of not promoting freedom of suffrage."
+      "zh-Hant": "學術論文指出，他於1933年10月14日離開總統職位。他被指控以不正當手段上台，也被指控未促進投票自由。",
+      "en": "A scholarly article states that he left the presidency on 14 October 1933. He was accused of having come to power fraudulently and of not promoting freedom of suffrage."
      },
      "citations": [
       {
@@ -1228,18 +1632,18 @@
    "roleCandidates": [],
    "gaps": [
     {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：僅2段、約100字；查過 GND 權威檔、UCR 學術論文摘要、El Universo（未評等，不可引用）及一次網路搜尋，無其他 A/B 來源",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-23"
-    },
-    {
      "target": "position:head_of_state",
      "gapKind": "not_found",
      "note": "不重建：5442 已有元首／首腦任期（1932-12-05～1933-10-20）",
      "candidateCitations": [],
      "checkedOn": "2026-11-23"
+    },
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：僅2段、約117字；查過 GND 權威檔、UCR 學術論文摘要、El Universo（未評等）、EcuRed（未評等）及兩次網路搜尋，無其他 A/B 來源",
+     "checkedOn": "2026-11-24",
+     "candidateCitations": []
     }
    ],
    "searchLog": [
@@ -1331,8 +1735,142 @@
      "sourceType2": null,
      "result": "not_relevant",
      "note": "僅得 Wikipedia、EcuRed 等不可用來源及已有的 UCR／El Universo"
+    },
+    {
+     "step": 12,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Juan de Dios Martínez Mera",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 2 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "Juan de Dios Martínez Mera（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Juan%20de%20Dios%20Mart%C3%ADnez%20Mera&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "Juan de Dios Martínez Mera（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Juan%20de%20Dios%20Mart%C3%ADnez%20Mera&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n85300592",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/8574147270530035700009",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd105632810X.html",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "query": "Juan de Dios Martínez Mera presidente Ecuador biografía 1932 1933",
+     "result": "僅 EcuRed、El Universo、維基類，無 A/B",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "query": "Juan de Dios Martínez Mera Ecuador president biography Encyclopedia",
+     "result": "無 A/B",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "query": "\"Martínez Mera\" Juan de Dios Guayaquil ministro de Hacienda presidente 1932 historia académica",
+     "result": "僅已有 UCR 論文與未評等條目，無新 A/B",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-24",
+    "sources": {
+     "c-wp-en-f16bb7": {
+      "url": "https://en.wikipedia.org/wiki/Juan_de_Dios_Mart%C3%ADnez",
+      "title": "Juan de Dios Martínez – Wikipedia（en）",
+      "publisher": "Wikipedia",
+      "lang": "en",
+      "grade": "C",
+      "accessedOn": "2026-11-24"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-f16bb7",
+      "url": "https://en.wikipedia.org/wiki/Juan_de_Dios_Mart%C3%ADnez",
+      "quote": "He was President of the Chamber of Deputies in 1921.",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1619）",
+      "text": {
+       "zh-Hant": "他於1921年擔任眾議院議長。",
+       "en": "He was President of the Chamber of Deputies in 1921."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-f16bb7",
+      "url": "https://en.wikipedia.org/wiki/Juan_de_Dios_Mart%C3%ADnez",
+      "quote": "He was Minister of Finance from 1929 to 1930, and from 1931 to 1932.",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1672）",
+      "text": {
+       "zh-Hant": "他曾於1929年至1930年及1931年至1932年擔任財政部長。",
+       "en": "He was Minister of Finance from 1929 to 1930, and from 1931 to 1932."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-f16bb7",
+      "url": "https://en.wikipedia.org/wiki/Juan_de_Dios_Mart%C3%ADnez",
+      "quote": "In Quito , a main avenue is named after him.",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1741）",
+      "text": {
+       "zh-Hant": "基多有一條主要大道以他命名。",
+       "en": "In Quito, a main avenue is named after him."
+      }
+     }
+    ],
+    "dates": []
+   }
   }
  ]
 }

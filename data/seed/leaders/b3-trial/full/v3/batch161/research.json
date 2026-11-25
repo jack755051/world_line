@@ -954,10 +954,10 @@
      "positionKind": "minister",
      "period": {
       "start": "1887-01-01",
-      "end": null
+      "end": "1912-08-01"
      },
      "startPrecision": "year",
-     "endPrecision": null,
+     "endPrecision": "month",
      "t14Overlap": "cabinet",
      "t14Rule": "R5",
      "t14Reason": "商業、工業與農業部非外交、國防、財政、內政四部",
@@ -973,19 +973,27 @@
        "datePrecision": "year",
        "claimSpan": null,
        "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "hls-dhs-dss-deucher-5cca",
+       "locator": "正文（正規化後字元位置 1477）",
+       "quote": "15.2.1831 Wipkingen (heute Gemeinde Zürich), 10.7.1912 Bern",
+       "quoteLang": "de",
+       "evidenceNote": "推論：HLS 載 1887-1912 主掌該部，卒於 1912-07-10，視為在任中去世",
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
       }
-     ]
+     ],
+     "evidenceNote": "推論上限：不晚於 1912-07-10（引文沒寫後任任命那一天）"
     }
    ],
    "roleCandidates": [],
    "gaps": [
-    {
-     "target": "position:economy-dept-head",
-     "gapKind": "not_found",
-     "note": "待查證：缺迄日；HLS 僅寫 1887-1912，未給卸任日，另有 NDB 頁面片段亦無。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-23"
-    },
     {
      "target": "role:head-of-state-1909",
      "gapKind": "not_found",
@@ -1090,6 +1098,112 @@
      "url": "https://www.deutsche-biographie.de/pnd1390837033.html",
      "result": "no_result",
      "note": "http_404；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Adolf Deucher",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 6 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "Adolf Deucher（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Adolf%20Deucher&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "Adolf Deucher（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Adolf%20Deucher&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "3 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/32805908",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/no98126565",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/119410826",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000040754756",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd119410826.html",
+     "result": "found_A",
+     "note": "cached；5452 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/119410826.json",
+     "result": "found_A",
+     "note": "cached；7073 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1390837033.json",
+     "result": "found_A",
+     "note": "cached；2087 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1390837033.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 24,
+     "query": "harvest deep:161",
+     "url": "",
+     "result": "skipped:harvest 無 A/B 候選網址",
+     "round": "stage2"
     }
    ]
   },

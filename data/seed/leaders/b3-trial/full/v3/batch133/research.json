@@ -278,18 +278,18 @@
    "roleCandidates": [],
    "gaps": [
     {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：3段／約140字；查過 NDL／GND 權威檔、中研院人物傳記資料庫，補查 Britannica 403、WebSearch 僅得 Wikipedia 鏡像與私人彙編",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-23"
-    },
-    {
      "target": "identity",
      "gapKind": "conflict",
      "note": "生年 NDL 記 1858，中研院記 1855，GND 記 1855-10-23；採中研院",
      "candidateCitations": [],
      "checkedOn": "2026-11-23"
+    },
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：3段／約139字；查過 NDL／GND 權威檔、中研院人物資訊系統、UZH China and the West 條目（僅生卒與總統任期）、WebSearch 多次，CBDB 404，其餘僅百科或新聞無法評等",
+     "checkedOn": "2026-11-24",
+     "candidateCitations": []
     }
    ],
    "searchLog": [
@@ -436,8 +436,229 @@
      "url": null,
      "result": "not_relevant",
      "note": "僅 Wikipedia 鏡像與 archontology（X）"
+    },
+    {
+     "step": 19,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Xu Shichang",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 9 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "sourceType": "authority",
+     "query": "Xu Shichang（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Xu%20Shichang&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "sourceType": "authority",
+     "query": "Xu Shichang（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Xu%20Shichang&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "3 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n81028897",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/100394168",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 24,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/139194142",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 25,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000082851765",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 26,
+     "sourceType": "official",
+     "query": "直接開啟候選頁（中央研究院）",
+     "url": "http://db1.ihp.sinica.edu.tw/cbdbc/cbdbkmeng?~~AAA0061791",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 27,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（NDL 權威檔）",
+     "url": "https://id.ndl.go.jp/auth/ndlna/00547666",
+     "result": "found_A",
+     "note": "cached；1529 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 28,
+     "sourceType": "authority",
+     "query": "候選網址",
+     "url": "https://viaf.org/processed/CYT|AC000208209",
+     "result": "not_relevant",
+     "note": "同網域本輪已被擋，不再試",
+     "round": "stage2"
+    },
+    {
+     "step": 29,
+     "sourceType": "official",
+     "query": "直接開啟候選頁（中央研究院）",
+     "url": "https://mhdb.mh.sinica.edu.tw/mhpeople/result.php?peopleId=uljojojiokooqxs",
+     "result": "found_A",
+     "note": "cached；1952 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 30,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/139194142.json",
+     "result": "found_A",
+     "note": "cached；6354 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 31,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd139194142.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 32,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1205490655.json",
+     "result": "found_A",
+     "note": "cached；2464 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 33,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1205490655.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 34,
+     "query": "徐世昌 傳 國務卿 大總統 翰林 東三省總督",
+     "result": "無A/B新來源",
+     "round": "stage2"
+    },
+    {
+     "step": 35,
+     "query": "Xu Shichang biography president Republic of China",
+     "result": "UZH條目過薄",
+     "round": "stage2"
+    },
+    {
+     "step": 36,
+     "query": "徐世昌 1855 1939 進士 翰林院編修",
+     "result": "CBDB 404",
+     "round": "stage2"
+    },
+    {
+     "step": 37,
+     "query": "Xu Shichang Qing viceroy dictionary of biography",
+     "result": "無A/B新來源",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-24",
+    "sources": {
+     "c-wp-ja-87faa6": {
+      "url": "https://ja.wikipedia.org/wiki/%E5%BE%90%E4%B8%96%E6%98%8C",
+      "title": "徐世昌 – Wikipedia（ja）",
+      "publisher": "Wikipedia",
+      "lang": "ja",
+      "grade": "C",
+      "accessedOn": "2026-11-24"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ja-87faa6",
+      "url": "https://ja.wikipedia.org/wiki/%E5%BE%90%E4%B8%96%E6%98%8C",
+      "quote": "光緒 8年（ 1881年 ）に 郷試 に合格した",
+      "quoteLang": "ja",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2739）",
+      "text": {
+       "zh-Hant": "光緒8年（1881年）通過鄉試。",
+       "en": "He passed the provincial examination in 1881."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ja-87faa6",
+      "url": "https://ja.wikipedia.org/wiki/%E5%BE%90%E4%B8%96%E6%98%8C",
+      "quote": "光緒13年（ 1886年 ）に徐世昌は科挙に及第し、エリートコースとされる 翰林院 に配属された",
+      "quoteLang": "ja",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2920）",
+      "text": {
+       "zh-Hant": "光緒13年（1886年）科舉及第，被分發至翰林院。",
+       "en": "In 1886 he passed the examination and was assigned to the Hanlin Academy."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ja-87faa6",
+      "url": "https://ja.wikipedia.org/wiki/%E5%BE%90%E4%B8%96%E6%98%8C",
+      "quote": "光緒22年（ 1895年 ）、袁世凱により編成された 新建陸軍 の参謀に就任してからである",
+      "quoteLang": "ja",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 3012）",
+      "text": {
+       "zh-Hant": "光緒22年（1895年）出任袁世凱所編新建陸軍的參謀。",
+       "en": "In 1895 he became a staff officer of Yuan Shikai's New Army."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "mohammad-ali-shah-qajar",

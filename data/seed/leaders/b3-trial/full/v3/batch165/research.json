@@ -1272,8 +1272,210 @@
      "url": null,
      "result": "not_relevant",
      "note": "僅 Wikipedia 類結果與無關條目，無 A／B"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Vintilă Brătianu",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 7 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "authority",
+     "query": "Vintilă Brătianu（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Vintil%C4%83%20Br%C4%83tianu&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "sourceType": "authority",
+     "query": "Vintilă Brătianu（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Vintil%C4%83%20Br%C4%83tianu&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "3 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/43031081",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000019156364",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/133562794",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/1117840018",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/no2012050691",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 24,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd133562794.html",
+     "result": "not_relevant",
+     "note": "cached；2511 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 25,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/133562794.json",
+     "result": "found_A",
+     "note": "cached；6380 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 26,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1401725074.json",
+     "result": "found_A",
+     "note": "cached；1689 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 27,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1401725074.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 28,
+     "query": "Vintilă Brătianu 1867 1930 prim-ministru Partidul Național Liberal biografie",
+     "result": "僅 Wikipedia 類與 capital.ro（報章、429 無法抓取），無 A／B",
+     "round": "stage2"
+    },
+    {
+     "step": 29,
+     "query": "溫蒂勒·布勒蒂亞努 1867 1930 羅馬尼亞 總理",
+     "result": "僅 Wikipedia 類結果，不可用",
+     "round": "stage2"
+    },
+    {
+     "step": 30,
+     "query": "Vintilă Brătianu 1867-1930 Dicționar biografic politician liberal ministru de finanțe primar București",
+     "result": "Wikipedia 類、capital.ro、eumed.net 私人彙編、rri.ro；無 A／B 可抓",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-24",
+    "sources": {
+     "c-wp-zh-b7fcdb": {
+      "url": "https://zh.wikipedia.org/wiki/%E6%B8%A9%E8%92%82%E5%8B%92%C2%B7%E5%B8%83%E5%8B%92%E8%92%82%E4%BA%9A%E5%8A%AA",
+      "title": "温蒂勒·布勒蒂亚努 – Wikipedia（zh）",
+      "publisher": "Wikipedia",
+      "lang": "zh",
+      "grade": "C",
+      "accessedOn": "2026-11-24"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-b7fcdb",
+      "url": "https://zh.wikipedia.org/wiki/%E6%B8%A9%E8%92%82%E5%8B%92%C2%B7%E5%B8%83%E5%8B%92%E8%92%82%E4%BA%9A%E5%8A%AA",
+      "quote": "斯特凡内什蒂（Ştefăneşti），曾在法国学习，回国后进入罗马尼亚政坛。",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 667）",
+      "text": {
+       "zh-Hant": "他出生於阿爾傑什縣斯特凡內什蒂（Ştefăneşti），曾在法國學習，回國後進入羅馬尼亞政壇。",
+       "en": "He was born in Ştefăneşti in Argeș County, studied in France, and entered Romanian politics after returning home."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-b7fcdb",
+      "url": "https://zh.wikipedia.org/wiki/%E6%B8%A9%E8%92%82%E5%8B%92%C2%B7%E5%B8%83%E5%8B%92%E8%92%82%E4%BA%9A%E5%8A%AA",
+      "quote": "自由党内阁的经济事务顾问，在第一次世界大战期间，他担任过弹药部长。",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 770）",
+      "text": {
+       "zh-Hant": "他曾任兄長揚·布勒蒂亞努自由黨內閣的經濟事務顧問，第一次世界大戰期間擔任彈藥部長。",
+       "en": "He served as economic adviser to his brother Ion Brătianu's Liberal cabinet and as minister of munitions during the First World War."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-b7fcdb",
+      "url": "https://zh.wikipedia.org/wiki/%E6%B8%A9%E8%92%82%E5%8B%92%C2%B7%E5%B8%83%E5%8B%92%E8%92%82%E4%BA%9A%E5%8A%AA",
+      "quote": "战后从1922年开始他在内阁担任了六年财政部长。",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 803）",
+      "text": {
+       "zh-Hant": "戰後自1922年起，他在內閣擔任六年財政部長。",
+       "en": "After the war, from 1922, he served six years as finance minister in the cabinet."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-b7fcdb",
+      "url": "https://zh.wikipedia.org/wiki/%E6%B8%A9%E8%92%82%E5%8B%92%C2%B7%E5%B8%83%E5%8B%92%E8%92%82%E4%BA%9A%E5%8A%AA",
+      "quote": "1927年他的哥哥 扬·布勒蒂亚努 在首相任上因病去世，温蒂勒接任首相，1928年被迫辞职",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-24",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 828）",
+      "text": {
+       "zh-Hant": "1927年其兄在首相任上病逝，他接任首相，1928年被迫辭職。",
+       "en": "In 1927 his brother died in office as prime minister and he succeeded him; he was forced to resign in 1928."
+      }
+     }
+    ],
+    "dates": []
+   }
   }
  ]
 }

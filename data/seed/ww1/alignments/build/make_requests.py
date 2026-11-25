@@ -37,6 +37,7 @@ TEXT = {k: norm(open(os.path.join(DL, f), encoding='utf-8').read()) for k, f in 
     'gp3': 'grossepolitik3_nr485_501_582.txt',          # 2026-11-25 補 A：德國外交部委託出版
     'ra1888': 'reichsanzeiger_1888-02-03_nr30.txt',     # 2026-11-25 補 A：帝國官報（Claude 依掃描轉寫，非 OCR）
     'cnmfa': 'cn_mfa1917_no12-13.txt',                  # 2026-11-25 補 A：中國外交部自己出版
+    'tc23': 'trattati23_xv_xi.txt',                     # 2026-11-26 補 A：義大利外交部自己出版的條約集
 }.items()}
 
 
@@ -54,8 +55,10 @@ files = []
 # 2026-11-25 補研究：德國、奧匈改以《Die Große Politik》Bd. 3（德國外交部委託出版，A）為 primary、
 # 1888-02-03《Reichs-Anzeiger》官報為 date_check；中國改以中國外交部 1918 年出版的文件集（A）為 primary。三筆解除暫緩。
 # 日本（加入與共同交戰兩筆）、羅馬尼亞仍找不到 A 級原件，繼續暫緩（README「缺口」）。
-HOLD = ('02-entente-6-empire-of-japan', '02-entente-7-kingdom-of-romania',
-        '04-cobelligerent-1-empire-of-japan',
+# 2026-11-26 補研究：日本加入改以義大利外交部《Trattati e convenzioni》vol. 23 No. XV（1915-11-30 五國宣言，日本大使簽署，
+# 記日本 1915-10-19 加入；A）為 primary，日本兩筆解除暫緩。羅馬尼亞起日找到同書 No. XI（1916 年同盟條約本文，A），
+# 但迄日（布夫泰預備和約 1918-03-05）仍只有 B，繼續暫緩，待 Tai 決定（README 待拍板 19）。
+HOLD = ('02-entente-7-kingdom-of-romania',
         '01-source-6-src_reichsanzeiger')  # 官報引文為人工轉寫，不送（待拍板 16，Tai 2026-11-25 照建議）
 held = []
 
@@ -63,8 +66,10 @@ held = []
 def decided(t):
     # README 的「待拍板」已由 Tai 2026-11-25 回覆「照建議」；寫進庫的註記改成已決。
     t = t.replace('README 待拍板', '待拍板')
-    t = re.sub(r'待拍板 (\d+)\*?\*?：', r'README 決定 \1（Tai 2026-11-25 照建議）：', t)
-    t = re.sub(r'(?<!README )待拍板 (\d+)', r'README 決定 \1（Tai 2026-11-25 照建議）', t)
+    # 只有 1–17 已決；18 起是 2026-11-26 新增、尚待 Tai 決定，保留「README 待拍板 N」。
+    done = lambda m, tail='': (f'README 決定 {m.group(1)}（Tai 2026-11-25 照建議）' if int(m.group(1)) <= 17 else f'README 待拍板 {m.group(1)}') + tail
+    t = re.sub(r'待拍板 (\d+)\*?\*?：', lambda m: done(m, '：'), t)
+    t = re.sub(r'(?<!README )待拍板 (\d+)', done, t)
     return t.replace('**', '')
 
 
@@ -216,6 +221,24 @@ emit('01-source-7-src_cn_mfa_1917.json', {
     "note": "1918 年中國政府出版品（書目年 1918；美國 1929 年前出版屬公有領域），著作權已屆滿。2026-11-25 在 archive.org 全文（美國國會圖書館藏本）核對：No. 12（pp. 13–15）大總統宣戰布告，民國六年八月十四日，段祺瑞等副署；No. 13（p. 15）大總統令。《政府公報》1917-08-14 原件：網路上沒有找到可讀的掃描（國家圖書館政府公報網沒有北洋時期全文；HathiTrust 有 Cloudflare 驗證，沒有繞過）。"
   }})
 
+emit('01-source-8-src_trattati_it_23.json', {
+  "_placeholder": "SRC_TRATTATI_IT_23", "_post": "/api/v1/sources",
+  "body": {
+    "sourceKind": "official_record",
+    "title": "Trattati e convenzioni fra il Regno d'Italia e gli altri Stati, Volume 23: Atti conclusi dal 1° gennaio 1914 al 31 dicembre 1918",
+    "authors": "Italia. R. Ministero degli Affari Esteri",
+    "publisher": "Tipografia del R. Ministero degli Affari Esteri, Roma",
+    "publishedText": "1930",
+    "licenseCode": "pd_expired",
+    "licenseEvidenceUrl": "https://archive.org/details/trattatieconvenz23ital",
+    "url": "https://archive.org/details/trattatieconvenz23ital",
+    "catalogId": "Trattati e convenzioni, vol. 23（MAE Roma 1930）",
+    "grade": "A",
+    "gradeBasis": "義大利外交部自己編印的官方條約集（書名頁：R. Ministero degli Affari Esteri；外交部印刷廠印行）。引用的兩件義大利都是締約方：No. XV 1915-11-30 倫敦五國宣言（英法義日俄五國大使簽署，含日本大使 Inouye）、No. XI 1916-08-17 布加勒斯特同盟條約（法英義俄與羅馬尼亞簽署）——當事政府自己公布的條約本文。",
+    "family": "it-mae-trattati",
+    "note": "1930 年義大利政府出版品。依義大利著作權法（1941 年第 633 號法）第 5 條，國家的官方文書本文不受保護；第 11 條國家出版品的權利自首次出版起 20 年，1950 年屆滿。archive.org 標 NOT_IN_COPYRIGHT。2026-11-26 在 archive.org 全文（UCLA 藏本，ABBYY OCR）核對：No. XV（p. 320）五國宣言前言記日本政府於 1915-10-19 加入 1914 年倫敦宣言；No. XI（pp. 412–414）羅馬尼亞同盟條約全文。OCR 有錯字（dii、eonclure、originai、séparóe、aoùt 等），引文照 OCR 逐字抄錄。同書把 1914 年倫敦宣言記為 9 月 4 日，與法國黃皮書相同（README 決定 1，說法衝突並列）。"
+  }})
+
 # ───────── 02 entente ─────────
 LONDON_5 = cite('SRC_CMD671', 'primary', 'p. 7（Declaration II：義大利加入 1914-09-05 倫敦宣言）',
                 f"英國敕令文書所刊 1915-04-26 宣言：義大利政府決定「{q('cmd671', 'accede to the Declaration made at London, the 5th September, 1914')}」，即英法俄三國政府的宣言。")
@@ -256,20 +279,22 @@ slice_('02-entente-5-kingdom-of-italy.json', 'AL1_IT_ENTENTE',
        "Start = Declaration II of the Treaty of London (Italy accedes to the 1914 Declaration, secret), signed 1915-04-26; the public five-power declaration of 1915-11-30 is supplementary (pending decision 3). End left open.")
 slice_('02-entente-6-empire-of-japan.json', 'AL1_JP_ENTENTE',
        'empire-of-japan', 'entente', '1915-10-19', None,
-       [cite('SRC_MARTENS_NRG3_X', 'primary', 'No. 107, pp. 326–327（日本加入 1914-09-05 宣言的換文，1915-10-19）',
-             f"日本大使覆文「{q('m_no106', 'Japanese Embassy, London, October 19, 1915.')}」，表示日本政府「{q('m_no106', 'full and complète adhérence to the terms of this Déclaration')}」（complète、Déclaration 為 OCR 原樣）。Martens 註原刊為英國 Treaty Series 1915。"),
-        cite('SRC_MARTENS_NRG3_X', 'date_check', 'No. 108, p. 328',
-             f"五國宣言重述：「{q('m_no106', 'a adhéré également le gouvernement japonais en date du 19 octobre 1915')}」。")],
-       "起日取日本加入 1914 年倫敦宣言的換文日 1915-10-19。此前 1914-08-23 起的對德作戰另列共同交戰切片（待拍板 4）。迄日未定。Primary 只有 Martens（待拍板 10）。",
-       "Start = Japan's accession to the 1914 Declaration of London by exchange of notes, 1915-10-19. The earlier period from 1914-08-23 is a separate co-belligerent slice (pending decision 4). End left open.")
+       [cite('SRC_TRATTATI_IT_23', 'primary', 'No. XV, p. 320（1915-11-30 倫敦五國宣言，英法義日俄大使簽署）',
+             f"義大利外交部條約集所刊五國宣言前言：1914 年倫敦宣言「{q('tc23', 'a adhéré également le gouvernement japonais en date dii 19 octobre 1915')}」（dii 為 OCR 原樣，原文 du）；本文「{q('tc23', "japonais et russe s'engagent à ne pas eonclure de paix séparée")}」；文末「{q('tc23', 'Fait à Londres, en quintuple originai, le 30 novembre 1915.')}」，簽署人含日本大使「{q('tc23', 'Signé : Inouye')}」。日本是本宣言的簽署方，宣言本身記載日本的加入日；義大利是締約方，條約集是義大利外交部自己出版（A）。"),
+        cite('SRC_MARTENS_NRG3_X', 'date_check', 'No. 107, pp. 326–327（日本加入 1914-09-05 宣言的換文，1915-10-19）',
+             f"換文本身：日本大使覆文「{q('m_no106', 'Japanese Embassy, London, October 19, 1915.')}」，表示日本政府「{q('m_no106', 'full and complète adhérence to the terms of this Déclaration')}」（OCR 原樣）。Martens 是學者編的轉錄彙編（B），只作日期核對。")],
+       "起日取日本加入 1914 年倫敦宣言的日期 1915-10-19。Primary 是 1915-11-30 五國宣言（日本大使簽署）前言所記的加入日，見義大利外交部條約集；10-19 換文本身只有 Martens 轉錄（B）作日期核對（README 待拍板 18）。此前 1914-08-23 起的對德作戰另列共同交戰切片（待拍板 4）。迄日未定。",
+       "Start = Japan's accession to the 1914 Declaration of London, 1915-10-19, as recited in the five-power declaration of 30 Nov 1915 (signed by the Japanese ambassador), printed in the Italian Foreign Ministry's official treaty collection (A); the 19 Oct exchange of notes itself is only in Martens (B, date check). The earlier period from 1914-08-23 is a separate co-belligerent slice (pending decision 4). End left open.")
 slice_('02-entente-7-kingdom-of-romania.json', 'AL1_RO_ENTENTE',
        'kingdom-of-romania', 'entente', '1916-08-17', '1918-03-05',
-       [cite('SRC_MARTENS_NRG3_X', 'primary', 'No. 112, pp. 342–343（羅馬尼亞與英法義俄同盟條約，布加勒斯特 1916-08-04/17）',
-             f"第 1 條英法義俄「{q('m_no112', "garantissent l'intégrité territoriale du royaume de Roumanie")}」；第 5 條雙方「{q('m_no112', "s'engagent à ne pas conclure de paix")}」；同日軍事協定「{q('m_no112', "Pour faire suite au traité d'alliance conclu le 4/17 août 1916")}」。Martens 記原刊為「{q('m_no112', 'Le Temps du 4 féviier 1919')}」（報紙；féviier 為 OCR 原樣）。"),
-        cite('SRC_MARTENS_NRG3_X', 'primary', 'No. 228, p. 855（布夫泰和平預備條約，1918-03-05）',
-             f"迄日依據：「{q('m_no228', 'Ausgefertigt in fûnf fâcher Urschrift in Buftea am 5. Mârz 1918')}」，第 9 條「{q('m_no228', 'Dieser Yertrag tritt sofort in Kraft')}」（OCR 原樣）。條約前言另記 Focșani 停戰協定「{q('m_no228', 'der zu Focsani am 9. Dezember 1917 unterzeichnete')}」已於 1918-03-02 廢止、03-05 中午失效。")],
-       "**待拍板 6、10**：起日取 1916-08-17 同盟條約簽署日。迄日草稿取 1918-03-05 布夫泰預備和約（簽署即生效）；選項另有 1917-12-09 Focșani 停戰（後被廢止）、1918-05-07 布加勒斯特和約（Martens 註「Non ratifié」，未批准）。1918-11-10 重新參戰沒有找到 A 級宣戰文件，未建切片。",
-       "Pending decisions 6, 10: start = treaty of alliance 1916-08-17. Draft end = Preliminary Peace of Buftea 1918-03-05 (in force on signature); alternatives: Focșani armistice 1917-12-09 (later denounced) or Treaty of Bucharest 1918-05-07 (never ratified). No A source found for re-entry on 1918-11-10.")
+       [cite('SRC_TRATTATI_IT_23', 'primary', 'No. XI, pp. 412–414（羅馬尼亞與法英義俄同盟條約，布加勒斯特 1916-08-04/17）',
+             f"條目標題「{q('tc23', '17 agosto 1916. BUCAREST.')}」；第 1 條法英義俄「{q('tc23', "garantissent l'intégrité territoriale")}」羅馬尼亞；第 2 條「{q('tc23', "La Roumanie s'engage à déclarer la guerre et à attaquer l'Autriche-Hongrie")}」；第 5 條雙方「{q('tc23', "s'engagent à ne pas conclure de paix séparóe ou")}」（OCR 原樣）；文末「{q('tc23', 'Fait en cinq exemplaires à Bucarest le 4-17 aoùt 1916.')}」，羅馬尼亞首相「{q('tc23', 'Iwan Bratianu')}」簽署。義大利是締約方，條約集是義大利外交部自己出版（A）。"),
+        cite('SRC_TRATTATI_IT_23', 'date_check', 'No. XII, p. 415（同日軍事協定第 1 條）',
+             f"「{q('tc23', "Pour faire suite au traité d'alliance conclu le 4-17 aoùt 1916")}」（aoùt 為 OCR 原樣）。"),
+        cite('SRC_MARTENS_NRG3_X', 'date_check', 'No. 228, p. 855（布夫泰和平預備條約，1918-03-05）',
+             f"迄日依據（只有 B）：「{q('m_no228', 'Ausgefertigt in fûnf fâcher Urschrift in Buftea am 5. Mârz 1918')}」，第 9 條「{q('m_no228', 'Dieser Yertrag tritt sofort in Kraft')}」（OCR 原樣）。Martens 是學者編的轉錄彙編（B）；迄日待查證（README 待拍板 19）。")],
+       "起日取 1916-08-17 布加勒斯特同盟條約簽署日（義大利外交部條約集，A）。迄日取 1918-03-05 布夫泰預備和約（簽署即生效；README 決定 6），但這個日期目前只有 Martens 轉錄（B），**待查證**（待拍板 19）。1918-11-10 重新參戰沒有找到 A 級文件，未建切片。",
+       "Start = treaty of alliance signed at Bucharest 1916-08-17 (Italian Foreign Ministry treaty collection, A). End = Preliminary Peace of Buftea 1918-03-05 (decision 6), but the end date is supported only by Martens (B) — unverified (pending decision 19). No A source found for re-entry on 1918-11-10.")
 
 # ───────── 03 central ─────────
 DUAL_GP = cite('SRC_GROSSE_POLITIK_3', 'primary', 'Nr. 485, pp. 101–103（德奧同盟條約本文）；Nr. 501, p. 118（1879-10-07 電報與編者註）',

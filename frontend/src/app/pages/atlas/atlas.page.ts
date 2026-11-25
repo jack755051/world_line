@@ -33,6 +33,7 @@ import { geometryBounds, nearestSnap, sheetLayout, type FocusInset, type LngLatB
 import { CAMP_SYSTEMS, defaultCampSystem, factionCards, factionFills, factionLegend, factionMembers, type CampSystem, type CampView, type FactionMember } from '../../shared/map/faction-view';
 import { CAMP_FILL, campOf, campTonesFrom, controlLabels, darken, decorateFeatures, gapFeatures } from '../../shared/map/map-style';
 import { Timeline } from '../../shared/timeline/timeline';
+import { WlSelect } from '../../shared/select/select';
 import { COMPLETE_FROM, nearestDate } from '../../shared/timeline/timeline-scale';
 import { ScanRevealComponent, type ScanPhase, type ScanSnapshot } from '../../shared/map/scan-reveal';
 
@@ -74,7 +75,7 @@ battlePageMode(); // 開頁當下就記住（之後網址會被改寫）
 @Component({
   selector: 'wl-atlas-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgTemplateOutlet, TopBar, AtlasMap, ScanRevealComponent, Legend, Timeline, GapCard, SovereigntyCard, ConflictCard, RegimeSheet, PersonDialog, CampaignCard, SkeletonDirective, SpinnerComponent, LucideCircleAlert, LucideRotateCw, LucideCloudOff],
+  imports: [NgTemplateOutlet, TopBar, AtlasMap, ScanRevealComponent, Legend, Timeline, GapCard, SovereigntyCard, ConflictCard, RegimeSheet, PersonDialog, CampaignCard, WlSelect, SkeletonDirective, SpinnerComponent, LucideCircleAlert, LucideRotateCw, LucideCloudOff],
   host: { class: 'block h-full' },
   template: `
     <main data-testid="atlas-page" class="relative h-full" [attr.lang]="lang()" aria-label="主地圖">
@@ -158,15 +159,8 @@ battlePageMode(); // 開頁當下就記住（之後網址會被改寫）
                 <section data-testid="camp-panel" class="wl-paper absolute z-30 flex wl-text2" [attr.aria-label]="tr('camp.panel')"
                   [class]="mobile() ? 'inset-x-2 top-2 flex-wrap items-center gap-x-2 gap-y-1 px-2 py-1.5' : 'left-4 top-4 w-[248px] flex-col gap-2 px-3 py-2.5'">
                   @if (!mobile()) { <h2 class="wl-label">{{ tr('camp.panel') }}</h2> }
-                  <label class="flex min-w-0 items-center gap-2" [class.flex-1]="mobile()">
-                    <span class="sr-only">{{ tr('camp.system') }}</span>
-                    <select data-testid="camp-system-select" class="wl-outlined h-8 min-w-0 flex-1 rounded-wl-md bg-wl-surface px-2 wl-text2 text-wl-on-surface"
-                      [value]="campSystem()" (change)="setCampSystem($any($event.target).value)">
-                      @for (sys of campSystems; track sys.id) {
-                        <option [value]="sys.id" [attr.data-testid]="'camp-system-' + sys.id" [selected]="sys.id === campSystem()">{{ lang() === 'en' ? sys.en : sys.zh }}</option>
-                      }
-                    </select>
-                  </label>
+                  <wl-select [class.flex-1]="mobile()" testId="camp-system-select" optionPrefix="camp-system-" [ariaLabel]="tr('camp.system')"
+                    [options]="campSystemOptions()" [value]="campSystem()" (valueChange)="setCampSystem($event)" />
                   <div class="wl-seg flex-none" role="group" data-testid="camp-view-toggle" [attr.data-view]="campView()" [attr.aria-label]="tr('camp.view')">
                     @for (v of campViews; track v) {
                       <button type="button" class="whitespace-nowrap" [class.flex-1]="!mobile()" [attr.data-testid]="'camp-view-' + v" [attr.aria-pressed]="campView() === v" (click)="campView.set(v)">{{ tr(campViewKey(v)) }}</button>
@@ -371,7 +365,7 @@ export class AtlasPage {
   protected readonly showCamps = signal(false);
   /** 陣營視角的體系（陣營面板下拉）：進入陣營視角時依日期預設，之後可自己切換。 */
   protected readonly campSystem = signal<CampSystem>('ww2');
-  protected readonly campSystems = CAMP_SYSTEMS;
+  protected readonly campSystemOptions = computed(() => CAMP_SYSTEMS.map((s) => ({ id: s.id, label: this.lang() === 'en' ? s.en : s.zh })));
   /** 陣營視角的取景預設（陣營面板「歐洲｜太平洋｜全球」）：進入陣營視角時一律從歐洲開始。 */
   protected readonly campView = signal<CampView>('europe');
   protected readonly campViews: readonly CampView[] = ['europe', 'pacific', 'global'];

@@ -80,7 +80,8 @@ export const REGIME_OBSTACLE_ICON_SIZE = 24;
 const OBSTACLE_GRID_STEP = REGIME_OBSTACLE_ICON_SIZE;
 /** 陣營視角的傾角與轉場（Decision 6）。 */
 const FACTION_PITCH = 50;
-const FACTION_EASE_MS = 700;
+/** 進出陣營視角／換取景的鏡頭轉場：400ms（原 700ms；Tai 2026-11-25「切換很慢」） */
+const FACTION_EASE_MS = 400;
 /**
  * 陣營視角的地圖底（Tai 2026-11-24：陣營是主角、地圖退為背景）：進入時插在國名層之下的自有圖層，
  * 蓋住所有政權填色、佔領色、斜線、控制類型紋理；離開時整組移除，原本的圖層與樣式完全不動，所以還原是精確的。
@@ -96,6 +97,15 @@ const FACTION_COAST = 'faction-coast';
 const FACTION_LAYERS = [FACTION_LAND, FACTION_LAND_DETAIL, FACTION_LAND_EDGE, FACTION_MASK, FACTION_BORDERS, FACTION_COAST] as const;
 /** 陣營視角時隱藏的文字層（國名、首都）：只改 visibility，離開時還原成進入前的值。 */
 const FACTION_HIDDEN = ['regime-label', 'regime-label-obstacles', TILE_LABEL, 'capital-dot', 'capital-label'] as const;
+/**
+ * 陣營視角時被紙灰底整片蓋住的圖層（政權填色、斜線、國界、爭議區、控制區紋理…）不必再畫（Tai 2026-11-25「切換很慢」）：
+ * - 疆界圖磚（boundary-tiles）上的圖層改 visibility none：worker 解析圖磚時直接略過（大圖磚的填色三角化是切換時最貴的工作）。
+ *   進入時本來就因為加陣營圖層而重新解析一次、離開時也因為還原國名層而重新解析一次，所以不會多出解析。
+ * - 其他來源（控制區圖磚、主權 geojson、爭議區）改 fill-／line-layer-opacity 0：常數 paint 屬性，不觸發重新解析，只跳過繪製；
+ *   它們的 visibility 另有主人（檢視軸、陣營外框），不去動。
+ * 離開時都照進入前的值還原。海陸底（land／coast）照畫：紙灰底的反鋸齒邊緣下面仍是原本的海岸。
+ */
+const FACTION_KEEP_UNDER = new Set(['land', 'coast']);
 /** 陣營視角的陸地底色：安靜的紙灰。 */
 const FACTION_LAND_COLOR = '#e3e0d8';
 const FACTION_MASK_OPACITY = 0.7;
@@ -1074,7 +1084,9 @@ export class AtlasMap {
         }
         const rec = map.queryRenderedFeatures(e.point, { layers: ['sov-fill', 'sov-hatch-base'] })[0]?.properties?.['recordId'] as string | undefined;
         // tiles 模式：國界在圖磚（tiles-fill），圖磚帶 regime_id
-        const tile = !rec && map.getLayer(TILE_FILL) ? map.queryRenderedFeatures(e.point, { layers: [TILE_FILL, TILE_HATCH_BASE] })[0]?.properties : undefined;
+        // 陣營視角時 tiles-fill 暫停（見 FACTION_KEEP_UNDER），改查同一批圖磚多邊形的陣營紙灰底（faction-land-detail）
+        const tileLayers = [TILE_FILL, TILE_HATCH_BASE, FACTION_LAND_DETAIL].filter((id) => map.getLayer(id));
+        const tile = !rec && map.getLayer(TILE_FILL) ? map.queryRenderedFeatures(e.point, { layers: tileLayers })[0]?.properties : undefined;
         if (rec) this.sovereigntyClick.emit({ recordId: rec, x: e.point.x, y: e.point.y });
         else if (tile?.['regime_id']) this.sovereigntyClick.emit({ recordId: '', regimeId: String(tile['regime_id']), x: e.point.x, y: e.point.y });
         else this.emptyClick.emit();
@@ -1222,6 +1234,7 @@ export class AtlasMap {
     const map = this.map;
     if (!map) return;
     if (!on) {
+      this.setFactionCovered(map, false);
       for (const id of FACTION_LAYERS) if (map.getLayer(id)) map.removeLayer(id);
       const saved = this.factionSavedVisibility;
       this.factionSavedVisibility = null;
@@ -1255,12 +1268,48 @@ export class AtlasMap {
         { id: FACTION_COAST, type: 'line', source: 'land', paint: { 'line-color': MAP_COLORS.coast, 'line-width': 0.7, 'line-opacity': 0.9 } },
       ];
       for (const l of layers) map.addLayer(l, before);
+      this.setFactionCovered(map, true);
       return;
     }
+    this.setFactionCovered(map, true);
     map.setFilter(FACTION_MASK, factionMaskFilter(fills, day));
     map.setPaintProperty(FACTION_MASK, 'fill-color', factionMaskColor(fills, day, FACTION_LAND_COLOR));
     if (tiles) for (const id of [FACTION_LAND_DETAIL, FACTION_LAND_EDGE]) map.setFilter(id, tileDateFilter(day!));
     if (tiles) map.setFilter(FACTION_BORDERS, ['all', tileDateFilter(day!), ['!=', ['get', 'control_type'], 'not_sovereign']] as FilterSpecification);
+  }
+
+  /** 目前被陣營底蓋住、暫停的圖層：id → 原本的值（visibility 或 layer-opacity，見 FACTION_KEEP_UNDER）。 */
+  private factionCovered = new Map<string, { kind: 'visibility'; v: string } | { kind: 'opacity'; v: number }>();
+  /** 陣營視角時暫停被紙灰底蓋住的圖層；off 時照原值還原。 */
+  private setFactionCovered(map: MlMap, on: boolean): void {
+    const setPaint = map.setPaintProperty.bind(map) as (layer: string, name: string, value: unknown) => void;
+    const setOpacity = (id: string, type: string, v: number) => {
+      setPaint(id, `${type}-layer-opacity-transition`, { duration: 0, delay: 0 });
+      setPaint(id, `${type}-layer-opacity`, v);
+    };
+    if (!on) {
+      for (const [id, saved] of this.factionCovered) {
+        const layer = map.getLayer(id);
+        if (!layer) continue;
+        if (saved.kind === 'visibility') map.setLayoutProperty(id, 'visibility', saved.v as 'visible' | 'none');
+        else setOpacity(id, layer.type, saved.v);
+      }
+      this.factionCovered.clear();
+      return;
+    }
+    // 每次都重算：陣營視角中途才加進來的圖層（例：控制區圖磚晚到）也一併暫停
+    for (const id of map.getLayersOrder()) {
+      if (id === FACTION_LAND) break;
+      const layer = map.getLayer(id);
+      if (!layer || (layer.type !== 'fill' && layer.type !== 'line') || FACTION_KEEP_UNDER.has(id) || this.factionCovered.has(id)) continue;
+      if (layer.source === TILE_SOURCE && id !== TILE_CAMP_LINE) {
+        this.factionCovered.set(id, { kind: 'visibility', v: (map.getLayoutProperty(id, 'visibility') as string | undefined) ?? 'visible' });
+        map.setLayoutProperty(id, 'visibility', 'none');
+      } else {
+        this.factionCovered.set(id, { kind: 'opacity', v: (map.getPaintProperty(id, `${layer.type}-layer-opacity`) as number | undefined) ?? 1 });
+        setOpacity(id, layer.type, 0);
+      }
+    }
   }
 
   /** 卡片元素，依避讓優先序（正式成員在前，各自依加入日）。 */

@@ -1,6 +1,6 @@
 # 補引用：1939-09-03 英國對德宣戰（研究稿）
 
-> **狀態：未寫庫，待送。** 2026-11-25 準備。待拍板 1 Tai 2026-11-25 拍板 (a)：新增 `POST /api/v1/events/{id}/citations`（AppendEventCitation）；02 號請求已補必填的 `note`（追加理由，zh-Hant／en）。端點需等 5051 重啟並套用 migration `EventCitationAppend`（`event_citations` 加 `added_at`、`addition_note`）後才存在；`send_seed.py --send` 在端點不存在時會直接拒絕，連 01 號來源也不送。
+> **狀態：已寫入 5442**（2026-11-25 套用 migration `EventCitationAppend`（備份 `.dev/backup/pre-event-citation-append-20261125.dump`）、重啟 5051 後由 Tai 執行 `send_seed.py --send`：來源 1＋追加引用 1，無錯誤；英國自 1939-09-03 起出現在 `/alignments/supplements`）。原狀態：未寫庫，待送。 2026-11-25 準備。待拍板 1 Tai 2026-11-25 拍板 (a)：新增 `POST /api/v1/events/{id}/citations`（AppendEventCitation）；02 號請求已補必填的 `note`（追加理由，zh-Hant／en）。端點需等 5051 重啟並套用 migration `EventCitationAppend`（`event_citations` 加 `added_at`、`addition_note`）後才存在；`send_seed.py --send` 在端點不存在時會直接拒絕，連 01 號來源也不送。
 
 ## 為什麼要補
 

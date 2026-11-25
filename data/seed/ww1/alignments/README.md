@@ -137,4 +137,4 @@
 
 - 16：Reichsanzeiger 1888 的引文是依掃描人工轉寫，不算存檔原文——**不送**（`HOLD` 含 `01-source-6`，德奧切片拿掉 DUAL_RA）；primary 不受影響。
 - 17：《Die Große Politik》Nr. 485 擬稿加編者註「簽署本逐字相同」，**接受**當條約本文，評 A。
-- 本輪可送：來源 2（SRC_GROSSE_POLITIK_3、SRC_CN_MFA_1917）＋切片 3（奧匈、德意志帝國 central；中國北洋 co_belligerent/entente）。dry-run 無錯誤。
+- **已寫入 5442**（2026-11-25 Tai 執行，無錯誤）：來源 2（SRC_GROSSE_POLITIK_3、SRC_CN_MFA_1917）＋切片 3（奧匈、德意志帝國 central；中國北洋 co_belligerent/entente）。dry-run 無錯誤。

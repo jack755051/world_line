@@ -244,8 +244,9 @@ function prep() {
   // 補洞：某個關鍵日沒有紀錄點、但前後 fill_days 天內（theatre.json，預設 3）各有一個有出處的紀錄點時，用時間內插補上（推估）。
   // 不補的話，只有少數單位有紀錄的日子（例如 5/31 只有文字位置）其他單位會整批消失再出現。
   D.units.forEach(u => { const kp = u.kpos; for (let k = 1; k < kp.length - 1; k++) { if (kp[k]) continue; let a = k - 1, b = k + 1; while (a >= 0 && !kp[a]) a--; while (b < kp.length && !kp[b]) b++;
-    if (a < 0 || b >= kp.length || kp[a].fill || !kp[a].src || !kp[b].src || kp[a].inf || kp[b].inf || KD[b] - KD[a] > (TH.fill_days || 3)) continue; /* 非正式點不當內插端點（憲法 §10 未決前，推導只用 A／B） */ const t = (KD[k] - KD[a]) / (KD[b] - KD[a]);
-    kp[k] = { x: lerp(kp[a].x, kp[b].x, t), y: lerp(kp[a].y, kp[b].y, t), st: kp[a].st, src: true, fill: true }; } });
+    if (a < 0 || b >= kp.length || kp[a].fill || !kp[a].src || !kp[b].src || KD[b] - KD[a] > (TH.fill_days || 3)) continue; const t = (KD[k] - KD[a]) / (KD[b] - KD[a]);
+    /* 非正式點可以當內插端點（憲法 Decision 5「推導圖形」，Tai 2026-11-25）：有一端是非正式，補出來的點也算非正式（inf），控制區照樣不用它 */
+    kp[k] = { x: lerp(kp[a].x, kp[b].x, t), y: lerp(kp[a].y, kp[b].y, t), st: kp[a].st, src: true, fill: true, inf: kp[a].inf || kp[b].inf }; } });
   if (TH.control && TH.control.mode === 'units') UPOS = D.keyframes.map((k, ki) => D.units.filter(u => u.kpos[ki] && u.kpos[ki].src && !u.kpos[ki].coarse && !u.kpos[ki].inf).map(u => [u.kpos[ki].x, u.kpos[ki].y, u.side]));
   D.units.forEach(u => { u.children = D.units.filter(c => c.parent_id === u.id).map(c => c.id); u.tier = u.tier ?? TIER[u.echelon] ?? 1; u.replace = (TH.replace_units || []).includes(u.id) || u.replace === true; u._st = 0; u._sa = 0; });
   D.keyframes.forEach(k => { const f = new Set(k.focus_units || []);
@@ -521,8 +522,7 @@ function unitScreens(S, lam) {
   for (const u of D.units) {
     const a = u.kpos[S.i], b = u.kpos[S.j]; u._vis = 0; if (!u._present) { u._sa = 0; continue; }
     let x, y, al = 1, st; u._spd = 0;
-    if (a && b && (a.inf || b.inf) && S.i !== S.j) { const c = S.u < 0.5 ? a : b; x = c.x; y = c.y; st = c.st; }   // 非正式點不內插：直接跳到位（憲法 §10 未決）
-    else if (a && b) { x = lerp(a.x, b.x, S.e); y = lerp(a.y, b.y, S.e); st = S.u < 0.5 ? a.st : b.st;
+    if (a && b) {   // 有一端是非正式時照樣內插，中間的位置算非正式（憲法 Decision 5，2026-11-25） x = lerp(a.x, b.x, S.e); y = lerp(a.y, b.y, S.e); st = S.u < 0.5 ? a.st : b.st;
       if (S.i !== S.j) { const km = haversine(ilon(a.x), ilat(a.y), ilon(b.x), ilat(b.y)); u._spd = km / (KD[S.j] - KD[S.i]); u._brg = Math.atan2(b.x - a.x, b.y - a.y); } }
     else if (a) { x = a.x; y = a.y; al = 1 - S.e; st = a.st; if (S.i === S.j) al = 1; }
     else { x = b.x; y = b.y; al = S.e; st = b.st; }
@@ -531,7 +531,7 @@ function unitScreens(S, lam) {
     if (al < 0.03) continue;
     const fw = TOUR ? lerp(D.keyframes[S.i].fset.has(u.id) ? 1 : 0, D.keyframes[S.j].fset.has(u.id) ? 1 : 0, S.e) : 1;
     const cur = a && b ? (S.u < 0.5 ? a : b) : (a || b);
-    const o = { u, X: PX(x), Y: PY(y), al, st, fw, members: [], inf: !!cur.inf }; if (a && b && S.i !== S.j && !a.inf && !b.inf) { o.tx = PX(b.x); o.ty = PY(b.y); }
+    const o = { u, X: PX(x), Y: PY(y), al, st, fw, members: [], inf: !!(a && b && S.i !== S.j ? a.inf || b.inf : cur.inf) }; if (a && b && S.i !== S.j && !a.inf && !b.inf) {   /* 行進箭頭只畫正式端點之間 */ o.tx = PX(b.x); o.ty = PY(b.y); }
     out.push(o);
   }
   // 堆疊：同陣營、距離小於 r 的符號併成一格（焦點／高梯隊當代表），右上角顯示 +n
@@ -922,7 +922,7 @@ function unitLive(h) { const u = unitIdx[h.id], S = state(day); if (noCounter(u)
   const lat = ilat(u._my), lng = ilon(u._mx); const pr = (posBy[u.id][D.keyframes[S.i].date] || posBy[u.id][D.keyframes[S.j].date] || {}).precision_m;
   const mv = u._spd > 1 ? `約 ${Math.round(u._spd)} 公里／日，往${DIRS[((Math.round(u._brg / (Math.PI / 4)) % 8) + 8) % 8]}` : '';
   const act = !u._stNow || u._stNow === 'move' ? (mv ? `移動（${mv}）` : '停留') : ST[u._stNow] + (mv ? `，同時移動（${mv}）` : '');   // 狀態與移動合成一列，不再出現「移動／停留」互相矛盾
-  return `<dl><dt>行動</dt><dd>${act}</dd><dt>位置</dt><dd>${lat.toFixed(2)}°N　${Math.abs(lng).toFixed(2)}°${lng < 0 ? 'W' : 'E'}${pr ? `（±${Math.round(pr / 1000)} 公里）` : ''}</dd><dt>依據</dt><dd>${(() => { const pk = posBy[u.id][D.keyframes[S.i].date] || {}, dg = pk.status === 'map' && (D.meta.digitized || []).find(x => 'map:' + x.file.slice(0, -5) === pk.source); if (S.atKey && dg) return `${cfBadge('estimate', '位置')} 讀自態勢圖：${esc(dg.short_zh || dg.citation)}（圖上標「${esc(pk.map_label)}」，${esc(pk.map_date)}）${pk.informal ? '。圖上只有標號，「這是哪一支部隊」是推定的，屬非正式資料（不入庫）' : ''}${pk.coarse ? '。這是全戰區的小比例尺圖，只表示大致的配置區' : ''}`; if (S.atKey && u.kpos[S.i] && u.kpos[S.i].fill) return '這一天沒有紀錄點：由前後兩個有出處的紀錄點內插（推估）'; if (S.atKey && pk.status === 'text') return `${cfBadge(pk.level || (pk.opposing ? 'needs-check' : 'verified'), '位置')}${pk.opposing ? ' 只有對手方的出處；' : ' '}${pk.informal ? '只有 C 級出處，是非正式資料（不入庫；同日有正式資料時以正式為準，這筆就不會畫出來）；' : ''}${pk.region ? `出處寫明以「${esc(pk.place_zh || '')}」為基地，只到這個地區的範圍，沒有寫是哪幾座機場；圖上畫在地區的中心` : `出處文字寫到在「${esc(pk.place_zh || '')}」；圖上畫在該地名的中心，不是精確位置`}`; return (S.atKey ? '關鍵日的紀錄點' : '兩個紀錄點之間內插（推估）') + (cfLevel('unit:' + u.id, 'position') === 'estimate' ? '；紀錄點是依敘述手擺的推估' : ''); })()}</dd></dl>${SRC && u.domain === 'air' ? onMapOf(u) : ''}`; }
+  return `<dl><dt>行動</dt><dd>${act}</dd><dt>位置</dt><dd>${lat.toFixed(2)}°N　${Math.abs(lng).toFixed(2)}°${lng < 0 ? 'W' : 'E'}${pr ? `（±${Math.round(pr / 1000)} 公里）` : ''}</dd><dt>依據</dt><dd>${(() => { const pk = posBy[u.id][D.keyframes[S.i].date] || {}, dg = pk.status === 'map' && (D.meta.digitized || []).find(x => 'map:' + x.file.slice(0, -5) === pk.source); if (S.atKey && dg) return `${cfBadge('estimate', '位置')} 讀自態勢圖：${esc(dg.short_zh || dg.citation)}（圖上標「${esc(pk.map_label)}」，${esc(pk.map_date)}）${pk.informal ? '。圖上只有標號，「這是哪一支部隊」是推定的，屬非正式資料（不入庫）' : ''}${pk.coarse ? '。這是全戰區的小比例尺圖，只表示大致的配置區' : ''}`; if (S.atKey && u.kpos[S.i] && u.kpos[S.i].fill) return u.kpos[S.i].inf ? `${cfBadge('estimate', '位置')} ${cfBadge('informal')} 這一天沒有紀錄點：由前後兩個紀錄點內插推論，其中至少一端是非正式資料，所以這個位置也算非正式（不入庫）` : `${cfBadge('estimate', '位置')} 這一天沒有紀錄點：由前後兩個有出處的紀錄點內插推論`; if (!S.atKey) { const a = u.kpos[S.i], b = u.kpos[S.j]; if (a && b && (a.inf || b.inf)) return `${cfBadge('estimate', '位置')} ${cfBadge('informal')} 兩個紀錄點之間內插推論；其中至少一端是非正式資料，所以這段移動也算非正式`; } if (S.atKey && pk.status === 'text') return `${cfBadge(pk.level || (pk.opposing ? 'needs-check' : 'verified'), '位置')}${pk.opposing ? ' 只有對手方的出處；' : ' '}${pk.informal ? '只有 C 級出處，是非正式資料（不入庫；同日有正式資料時以正式為準，這筆就不會畫出來）；' : ''}${pk.region ? `出處寫明以「${esc(pk.place_zh || '')}」為基地，只到這個地區的範圍，沒有寫是哪幾座機場；圖上畫在地區的中心` : `出處文字寫到在「${esc(pk.place_zh || '')}」；圖上畫在該地名的中心，不是精確位置`}`; return (S.atKey ? '關鍵日的紀錄點' : '兩個紀錄點之間內插（推估）') + (cfLevel('unit:' + u.id, 'position') === 'estimate' ? '；紀錄點是依敘述手擺的推估' : ''); })()}</dd></dl>${SRC && u.domain === 'air' ? onMapOf(u) : ''}`; }
 function engStatic(h) { const e = D.engagements.find(x => x.id === h.id);
   const side = r => e.units.filter(x => x.role === r).map(x => `<div class="pr">${ulink(x.unit_id)}${cmdHTML(x.unit_id, true)}</div>`).join('') || '<span class="none">—</span>';
   return `<div class="ih"><div class="ic eng i${e.imp}">${e.kind === 'air' ? '✈' : '⚔'}</div><div><h3>${esc(e.label)}</h3><div class="orig">${e.date}｜${esc(e.interaction_zh)}</div></div></div>

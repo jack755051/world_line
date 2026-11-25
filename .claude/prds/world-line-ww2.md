@@ -4,7 +4,7 @@ feature_id: world-line-ww2
 feature_name: World Line — 第一階段（1908–1945）
 status: draft
 owner: jack755051@gmail.com
-last_updated: 2026-11-03
+last_updated: 2026-11-25
 related_constitution: .claude/constitutions/world-line.md
 related_adrs: []
 ---
@@ -82,6 +82,8 @@ related_adrs: []
 - [ ] **verified／待查證**（I6、I1）：只有具正式出處的資料標 verified，其餘標待查證，只有 verified 寫入資料庫；只能部分核實時依時期拆段。
 - [ ] **條約日期**（§9）：條約造成的變化以生效日為準，簽署日寫在備註。
 - [ ] **開發者寫入**：開發者以 API Key 寫入與修正資料，一般使用者唯讀（§2）。第一階段只有開發者一個使用者，資料建置工具的形式見 §8.10（待拍板）。
+- [ ] **戰役專屬頁**（憲法 §6「戰役」、§7 Decision 4、Decision 5）：符合三項條件的短期戰役有獨立頁面，依階段播放大比例尺簡報圖；長期戰區拆成多個短期戰役。可畫的內容、出處等級、推估、示意與非正式資料的規矩一律照 Decision 5，本檔不重寫。部隊符號與圖形只出現在戰役專屬頁，主地圖不放。
+- [ ] **戰役資料同步正式站**（憲法 §7 Decision 4）：資料補好、驗收後才同步；同步前先備份正式庫並 dry-run。戰役能不能作為正式入口，看 Decision 5「戰役頁的最低上線標準」。
 
 ### ❌ 非範圍（明確不做，避免 scope creep）
 
@@ -91,7 +93,7 @@ related_adrs: []
 
 **階段性延後，非永久排除**
 - ❌ 史前歷史（§1、§6「史前歷史」判準）。
-- ❌ 戰線層級（獨立描繪的週級戰線、軍團／集團軍級進軍箭頭）與部隊層級（師級軌跡、日級精度），屬二戰深化階段（R1）。
+- ❌ 主地圖的戰線層級（獨立描繪的週級戰線、軍團／集團軍級進軍箭頭）與部隊層級（師級軌跡、日級精度），屬二戰深化階段（R1）。戰役專屬頁例外：可畫部隊符號（最細到師）、前線、進退箭頭與交戰標記，見憲法 §7 Decision 5、Story 11。
 - ❌ 「點線佔領」的點、線建模（城市 Point＋鐵路 LineString）。第一階段只在有合格來源時以「不完全控制」多邊形概括，屬二戰深化階段。
 - ❌ 政治／軍事以外的第二個歷史維度，以及維度切換器（R5）。資料表也不預留 `dimension` 欄位，避免為未來預留能力。
 - ❌ 城市層級的發展（R1）。
@@ -109,7 +111,7 @@ related_adrs: []
 
 ## 4. 使用者故事 (User Stories)
 
-> 第一階段的使用者都是開發者本人（§2）。Story 1–8 是以瀏覽者身分操作，Story 9 是以資料建置者身分操作。
+> 第一階段的使用者都是開發者本人（§2）。Story 1–8、11 是以瀏覽者身分操作，Story 9 是以資料建置者身分操作。
 
 ### Story 1：全球政權同時並存（R2、§1）
 
@@ -233,6 +235,25 @@ related_adrs: []
 - 排在全球國家補全之後。使用者故事與 Acceptance Criteria：待定。
 - 範圍界線：只做一級行政區（省、州、邦）；二級以下、城市層級不在第一階段（R1）。
 
+### Story 11：戰役專屬頁（憲法 §6「戰役」、§7 Decision 4、Decision 5）
+
+- **As a** 使用者
+- **I want to** 從事件分頁點進敦克爾克 1940，看各部隊依日期移動、前線推進與交戰
+- **So that** 我能看懂一場戰役怎麼發展，而且分得出哪些是有出處的、哪些是推估、示意或非正式
+
+**Acceptance Criteria**：
+- [ ] Given 主地圖任一日期，when 顯示，then 不出現部隊符號、進退箭頭或交戰標記；這些只在戰役專屬頁出現（Decision 5 末條）。
+- [ ] Given 戰役頁上的部隊位置、據點易手或戰線（史實主張），when 顯示為正式樣式，then 每一筆都能點開看到 A／B 出處（Decision 5 第 1 條）。
+- [ ] Given 內插位置或自動生成、尚未校正的前線，when 顯示，then 標「推估」，樣式和史實主張不同（Decision 5 第 2、3 條、「推導圖形」）。
+- [ ] Given 示意圖形（箭頭、包圍圈、航線、示意前線與領地），when 顯示，then 預設顯示；圖例標「示意，非實際路線」；每一個都能指出它對應的 A／B 敘述與出處；示意領地的樣式和推導的控制區不同（Decision 5「示意圖形」、「示意前線與示意領地」）。
+- [ ] Given 只有 C 級出處，或身分「依圖上標號推定」的部隊位置，when 顯示，then 標「非正式」，樣式和史實主張、推導、示意都不同，圖例有一列（Decision 5「非正式資料」）。
+- [ ] Given 同一部隊同一天同時有非正式位置和 A／B 位置，when 顯示，then 只顯示 A／B 那筆；非正式那筆留在資料檔並標「已被正式資料裁示」（Decision 5「非正式資料」、§8）。
+- [ ] Given 內插位置有一端是非正式位置，when 顯示，then 照樣畫出，但算非正式，同時標「推估」與「非正式」，並能看出是哪幾筆推論出來的；控制區與前線不拿非正式位置計算（Decision 5「推導圖形」，2026-11-25；§12 Q0c）。
+- [ ] Given 師以下的單位，或指揮官、人物，when 顯示，then 不在地圖上出現位置（Decision 5「顆粒度」「指揮官」兩條）。
+- [ ] Given 某場戰役的集團軍／軍層級部隊，全程位置還沒用 A／B 補齊，when 主地圖列出戰役入口，then 這場戰役不作為正式入口；非正式資料不算進這個標準（Decision 5「最低上線標準」）。
+- [ ] Given 戰役頁的敘事與卡片文字，when 審查，then 沒有把「參與」寫成「造成結果」的句子（Decision 5「不變」）。
+- [ ] 畫面細則（同時出現的部隊數、名稱、前線條數、關鍵時刻）以 `demos/battle-v2.5/design.md`「戰役頁規則」R1–R9 為驗收依據（Decision 5 指向設計文件）。
+
 ## 5. 技術選型 (Tech Stack)
 
 > 使用者明示：「沿用Angular，如果sanring-*系列的專案技術站可以用就直接參考」。版本取自 `/Users/jack755051/Project/sanring/sanring-middle-platform`（2026-10-27 實際讀取）。
@@ -325,6 +346,13 @@ world_line/
 | R9 控制資料缺 | `control_type` CHECK 不含「缺」 | 缺口幾何由查詢推導（見 6.4） | — |
 | §4 狀態機合法轉換 | — | `RegimeTransitionValidator`（Domain） | — |
 | §4 被取代 ≠ 被滅亡 ≠ 被併吞 | `kind` CHECK 分成不同值 | — | — |
+| D5 戰役史實主張須 A／B | 戰役各表 `status IN ('verified','pending')`；I5 trigger 禁止 DELETE、撤回後不可改回（migration `BattleC1`） | 只匯入原始等級 A／B、且引文通過逐字核對的資料（`demos/battle-v2.5/DATA-WORKFLOW.md`「能不能寫進資料庫」）；寫入檢查 `event_kind='battle'`、交戰方 ≥ 2、階段期間落在 `occurred` 內 | 出處是否真的支撐該筆 |
+| D5 推估須標示 | `battle_map_features`：`geom_basis <> 'derived' OR status <> 'verified'` | 前端依 `geom_basis`／`verified` 用推估樣式 | 自動生成前線的人工校正 |
+| D5 推導、示意只屬於戰役頁 | `battle_map_features.geom_basis='derived'` 標推導；示意的標法見 §12 Q22 | 可存進戰役專屬表，只由 `GET /api/v1/campaigns/{slug}` 讀出；主地圖與國家、控制區、事件查詢不讀 | — |
+| D5 非正式不入庫（含非正式端點內插出的位置） | — | 只存在戰役資料檔（`data/seed/battles/<battleId>/`）與戰役頁；匯入資料庫時排除 | 非正式資料核實後改按史實主張寫入 |
+| D5 非正式和 A／B 衝突時以 A／B 為準 | — | 匯入程式（`demos/battle-v2.5/tools/import_battle_data.py`）：同一部隊同一天已有正式位置時，非正式那筆不上圖，考證檔標 `confidence.overruledBy`，不刪 | — |
+| D5 部隊最細到師 | — | 名冊與匯入不收師以下單位的位置 | 層級判定 |
+| D5 最低上線標準 | — | `TODO`：程式檢查方式未定（目前由入口白名單人工控管） | 集團軍／軍全程位置是否補齊（只算 A／B） |
 
 ### 6.3 Schema（全新建立）
 
@@ -647,9 +675,9 @@ CREATE TABLE control_coverage_notes (
 CREATE TABLE historical_events (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   event_kind VARCHAR(16) NOT NULL CHECK (event_kind IN (
-    'war', 'campaign', 'battle', 'treaty', 'armistice', 'surrender', 'political', 'atrocity'
+    'war', 'campaign', 'battle', 'treaty', 'armistice', 'surrender', 'political', 'atrocity', 'operation'   -- operation 由 migration BattleEventKindOperation 加入，定義待拍板（§12 Q21）
   )),                                                       -- AI 提案・待拍板
-  parent_event_id UUID REFERENCES historical_events(id),   -- 例：會戰屬於某戰役
+  parent_event_id UUID REFERENCES historical_events(id),   -- A′（憲法 §10 已決）：battle（短期戰役）以此掛到 campaign（長期戰區）下，見 6.10
   summary JSONB,                                            -- 事件敘事（R4 雙語）
   occurred DATERANGE NOT NULL,                              -- 允許區間（§9）；記事件發生地的「當地日期」（使用者 2026-10-28 拍板）
   date_precision VARCHAR(8) NOT NULL CHECK (date_precision IN ('day', 'month', 'year')),
@@ -856,6 +884,23 @@ erDiagram
 - 資料表、欄位、與政權／主權主張的關係、引用方式、資料來源（憲法 §10 TODO）：待定。
 - 必須遵守的既有約束：I1（時間區間）、I5（撤回後重寫）、I6（引用；只有 verified 寫入資料庫）。
 
+### 6.10 戰役資料（憲法 §7 Decision 4、Decision 5、§10 A′）
+
+- **資料欄位**（憲法 §10 已決 A′，詳見 ARCHITECTURE §19.1）：沿用 `historical_events.event_kind`（`battle`＝短期戰役、`campaign`＝長期戰區，以 `parent_event_id` 把多個 `battle` 掛到 `campaign` 下）。戰役專屬屬性放在 1:1 子表。
+- **已建表**（migration `20261111053803_BattleC1`、`20261111065550_BattleEventKindOperation`，新增式）：
+  - `battle_profiles`（PK＝`event_id`；`slug`、`name`、`objective`、`objective_kind IN ('place','line','regime')`、`theater_area`、`conflict_record_id`、`outcome_kind`、`control_change`、`status`）＋`battle_profile_citations`
+  - `battle_phases`（`seq`、`name`、`period` 兩端有界、`start_precision`／`end_precision`、`summary`、`status`）＋`battle_phase_citations`
+  - `battle_map_features`（`feature_kind IN ('front','arrow','site')`、`side_regime_id`、`side_camp`、`geom`、`geom_basis IN ('source_map','source_text','derived')`、`status`）＋`battle_map_feature_citations`
+  - `battle_units`（`side_regime_id`、`parent_unit_id`、`unit_name`、`unit_echelon`、`status`）＋`battle_unit_citations`
+  - 參戰政權沿用 `event_participants`（`role='belligerent'`）。
+  - 上述八張表都受 I5 trigger 保護（不可 DELETE、撤回後不可改回）。
+- **還沒有表的**：部隊逐日位置（`r3`）的落表方式還沒決定（ARCHITECTURE §19.1.6），目前只存在戰役資料檔。`battle_figures`、`event_gaps`、`person_event_participations` 排在 ARCHITECTURE §19.5 的 C3／C4。`TODO`
+- **戰役資料檔**（`data/seed/battles/<battleId>/`，欄位見 `demos/battle-v2.5/DATA-WORKFLOW.md`「交付格式」）：`sources.json`、`r1-units`（名冊）、`r3-unit-positions`（部隊位置）、`r4-fronts`（前線）、`r5-engagements`（交戰）、`r6-site-control`（據點易手）、`r7-commanders`（指揮官）、`r8-borders`（疆界）、`digitized/`（讀圖結果）。
+- **推導與示意圖形**（憲法 §7 Decision 5，2026-11-25 修訂）：只屬於戰役頁。可以存進戰役專屬表（`battle_map_features` 的 `geom_basis='derived'`、`feature_kind='arrow'`），必須標明性質，只由戰役 API 讀出；主地圖與一般查詢不讀。波蘭 1939 已入庫的 4 條推導前線因此保留。
+- **不入庫**：非正式資料（C 級出處的史實主張、依圖上標號推定身分的部隊），以及有一端是非正式的內插位置。只存在戰役資料檔與戰役頁；日後找到 A／B 出處核實後，才改按史實主張寫入。
+- **行動與行動代號**（憲法 §10 A′，2026-11-25）：`event_kind='operation'` 給戰役裡有自己起訖日期的具名行動（例：發電機行動），以 `parent_event_id` 掛在所屬戰役下。戰役本身的行動代號（例：波蘭戰役的德方代號）是戰役屬性，`TODO`：`battle_profiles` 加代號欄位（含語言），需要新 migration，資料庫由另一工作負責，未實作。
+- **開發庫現況**：波蘭 1939 已寫入開發庫。敦克爾克、上海 1937 目前只有資料檔（見 §10「戰役頁」列）。
+
 ## 7. API 契約 (API Contract)
 
 **共通慣例**（照 middle-platform）：
@@ -897,6 +942,7 @@ erDiagram
 | GET | `/api/v1/regimes/{id}/status?date=` | 該日狀態（存續、流亡、被併吞，或已終止及終止方式） | §4、Story 5 | 公開 |
 | GET | `/api/v1/events?from=&to=&bbox=&regimeId=` | 事件清單（地圖標記與時間軸用） | R8、Story 7 | 公開 |
 | GET | `/api/v1/events/{id}` | 事件詳情：各視角命名、參與方、敘事、爭議點與觀點（含引用） | R8、§9、Story 7 | 公開 |
+| GET | `/api/v1/campaigns/{slug}` | 一場戰役的資料，格式 `wl-campaign-web/0.1`：基本資料、交戰方（依戰役起日當天的二戰陣營分組）、階段（含出處）、`layers.fronts`／`arrows`／`sites` 三個 FeatureCollection（每個 feature 帶 `phase`、`verified`、`geom_basis`、`sources`）。只回未撤回的列。`totals`、`fronts_note` 屬 C3，目前回 null（2026-11-11 實作，AI 提案・待拍板）。部隊位置、非正式資料不在此端點（6.10） | 憲法 §7 Decision 4、5；Story 11 | 公開 |
 | GET | `/api/v1/controversies?regimeId=` | 政權層級爭議（例：是否終止） | §4、Story 5 | 公開 |
 | GET | `/api/v1/places?date=&bbox=` | 地名標籤：當時名稱＋現代名稱 | §6「地名」、Story 8 | 公開 |
 | GET | `/api/v1/eras?date=` | 該日各紀年（政權、紀年名、年數） | §9、Story 8 | 公開 |
@@ -940,7 +986,7 @@ erDiagram
 
 > 本節是後續 DESIGN.md 與 Google Stitch prompt 的輸入，只定**畫面元素、互動與四態**，不定色碼與字體。視覺方向見 §5「視覺方向」。
 > 版面：第一階段以桌機與平板橫向（≥ 1024px）為目標（AI 提案・待拍板 §12 Q14）。
-> 路由：`/`（主地圖頁，狀態同步到 query string：`?date=1940-07-15&axis=control&focus=<slug>&event=<id>&lang=zh-Hant`，可分享、可重新整理還原，AI 提案）；`**` 為 not-found。
+> 路由：`/`（主地圖頁，狀態同步到 query string：`?date=1940-07-15&axis=control&focus=<slug>&event=<id>&lang=zh-Hant`，可分享、可重新整理還原，AI 提案）；`/campaign/:slug` 為戰役專屬頁（8.13）；`**` 為 not-found。
 
 ### 8.0 整體版面
 
@@ -1013,7 +1059,7 @@ erDiagram
   - **日期按鈕**：顯示目前日期（YYYY-MM-DD），點開可直接輸入日期。旁邊有 **ⓘ**：資料不完整的期間 hover／點擊說明「本時段資料不保證完整」；首次造訪另出現一次性 toast（之後不再自動出現）。
   - **全寬滑桿**：範圍 1908-01-01 ～ 1945-09-30（憲法 §1）；每 5 年一個文字刻度，每年一個小點；拖拉桿可停在任意一天（憲法 §9「拖拉桿」）。
   - **「⋯」選單**：播放速度（預設每秒 1 週；可選每秒 1 月）。
-- **拿掉**：依戰區分的多條軌道、事件色帶與事件刻度。事件與戰役的起訖日期只存在資料中，不畫在時間軸上；戰役由右側面板「事件」分頁的「戰役」標籤進入彈窗（不自動彈出）。
+- **拿掉**：依戰區分的多條軌道、事件色帶與事件刻度。事件與戰役的起訖日期只存在資料中，不畫在時間軸上；戰役由右側面板「事件」分頁的「戰役」標籤進入戰役專屬頁（不自動彈出；8.13，憲法 §7 Decision 5）。
 - **快照標記**：方案 A 不在時間軸上畫快照標記；「史料快照／推估過渡」的區分仍由推估 chip（8.5）與地圖樣式呈現（憲法 §9）。快照標記之後是否以其他形式回到時間軸：待定。
 - **鍵盤**：空白鍵播放／暫停；←／→ ±1 週；Shift＋←／→ ±1 年（用 `@angular/aria`／`@angular/cdk` 處理焦點與無障礙）。
 - **規則**：§9（連續變化）、§1；Story 1、3。
@@ -1155,6 +1201,22 @@ erDiagram
 
 **對應 Figma／design assets**：`design_output_mode: assets_only`（使用者未提 Figma；後續以 DESIGN.md＋Google Stitch prompt 產出）。
 
+### 8.13 戰役專屬頁（憲法 §7 Decision 4、Decision 5；Story 11）
+
+- **定位**：獨立頁，主地圖不放部隊符號（Decision 5 末條）。
+- **畫面細則以設計文件為準**，本檔不重寫：`demos/battle-v2.5/design.md`「戰役頁規則」。
+  - R1–R7：部隊牌數量、名冊對應、全程位置、中文名稱、單一前線、關鍵時刻、上線條件。
+  - R8：海空軍與指揮部的畫法。
+  - R9：非正式位置的樣式。
+  - 資料流程見 `demos/battle-v2.5/DATA-WORKFLOW.md`。
+- **四種性質必須在圖例與樣式上分得開**（Decision 5）：史實主張、推導（標「推估」）、示意（標「示意，非實際路線」，預設顯示）、非正式（標「非正式」）。
+- **現況（2026-11-25）**：
+  - Angular `/campaign/:slug`：讀 `GET /api/v1/campaigns/{slug}`，畫階段、前線、箭頭、據點，沒有部隊牌；正式版由 `CAMPAIGNS_ENABLED` 關閉。
+  - 部隊追蹤版：還是靜態 demo（`demos/battle-v2.5/`），用 `tools/import_battle_data.py` 從戰役資料檔轉出，只在開發環境預覽（敦克爾克）。
+  - 部隊追蹤版併入 Angular 的方式與路由：`TODO`（AI 提案・待拍板）。
+- **入口**：右側面板「事件」分頁的「戰役」標籤（8.3）。沒達到最低上線標準的戰役不作為正式入口（Decision 5）。
+- **四態、data-testid**：`TODO`，併入 Angular 時依 design.md 補齊。
+
 ## 9. 風險與相依 (Risks & Dependencies)
 
 ### 風險
@@ -1175,6 +1237,8 @@ erDiagram
 | **PostGIS image 版本**：middle-platform 用 PG18，PostGIS 對應 tag 未驗證 | low | M0 第一步驗證；不行就退到有官方 PostGIS image 的 PG 版本 |
 | **sanring UI 沒有 slider**：時間軸需自建 | low | 時間軸在 `shared/timeline` 自建，用 `@angular/aria`／`@angular/cdk` 處理無障礙 |
 | **憲法未涵蓋的轉換類型**（例：第三共和 → 法蘭西國的制度性更替） | med | 已解（§12 Q18）：憲法 §4 新增「政體更替」，`regime_transitions.kind='regime_change'` |
+| **戰役頁的非正式、示意、推估被誤讀為史實** | med | 照憲法 §7 Decision 5：四種性質樣式、圖例分開；非正式不入庫、和 A／B 衝突時以 A／B 為準；上線標準只算 A／B |
+| **戰役大部隊全程位置找不到 A／B 出處**（敦克爾克德軍軍、師逐日位置沒有公開全文） | med | 先補集團軍／軍全程位置再補細節（DATA-WORKFLOW「先後順序」）；非正式資料先補畫面，所有戰役完成後做第二輪搜索（憲法修訂紀錄 2026-11-23） |
 
 ### 相依
 
@@ -1207,6 +1271,7 @@ erDiagram
 | **一戰與戰間期（1908–1937）** | TODO | 待定 | 待定 |
 | **全球國家與殖民地補全（1908–1945）** | TODO | 依區域順序：美洲 → 非洲 → 大洋洲 → 其他（使用者 2026-11-03 決定）；各區內容：待定 | 待定 |
 | **一級行政區**（排在全球國家補全之後） | TODO | 待定 | 待定 |
+| **戰役頁**（ARCHITECTURE §19.5 C1–C5） | TODO | 現況（2026-11-25）：敦克爾克 1940「暫時完成」（未達最低上線標準；德軍師級為非正式，11 場交戰列第二輪待補）；波蘭 1939 已寫入開發庫；上海 1937 有部分資料。部隊追蹤版還是靜態 demo，沒有任何一場是正式入口 | 每場：design.md R1–R7 全過＋憲法 Decision 5 最低上線標準（集團軍／軍全程位置有 A／B）；同步正式站前備份並 dry-run（Decision 4） |
 | **第一階段完成** | TODO | M0–M6＋S 軌＋一戰與戰間期＋全球國家補全＋一級行政區 | Story 1–9 AC 全過；I1–I6 測試全綠；E2E 涵蓋主流程（拖時間、切軸、聚焦、事件、語言）；§12 待拍板項全部關閉或明確延後 |
 
 ## 11. 後續追蹤 (Follow-ups)
@@ -1215,7 +1280,7 @@ erDiagram
 - **Redis**：觸發條件是推導查詢（缺口、戰線）在預先計算後仍超出延遲目標，或日後公開部署出現多使用者併發讀取。
 - **pgvector**：觸發條件是需要事件與敘事的語意搜尋（第一階段不做）。
 - **資料建置表單 UI**（§8.12 選項 B）：觸發條件是手寫雙語 JSON 成為瓶頸。
-- **二戰深化階段**（R1）：戰線層級、部隊層級（屆時評估 Deck.gl）、點線佔領建模。
+- **二戰深化階段**（R1）：主地圖的戰線層級、部隊層級（屆時評估 Deck.gl）、點線佔領建模。戰役專屬頁的部隊符號、前線與箭頭已依憲法 §7 Decision 5 開放（8.13），不在此項。
 - **第二個歷史維度與維度切換器**（R5）。
 - **史觀主線表**（§6「正式朝代」）：若 §12 Q10 決定第一階段不建，則在古代階段建立。
 - **教育階段**（§2）：唯讀使用者、公開部署、行動裝置版面。
@@ -1233,6 +1298,7 @@ erDiagram
 **來自憲法 §10（不由 AI 拍板）**
 - [ ] **Q0** TODO（使用者自行判斷）：R7 主權軸採用哪一份開放資料集。史料調查建議以 OHM（CC0）為骨架、CShapes 2.0 只核對日期、historical-basemaps 不採用，但未拍板。影響 S 軌開工時間。
 - [x] **Q0b** 一級行政區（R1）採用哪一份資料來源（憲法 §10）。初步調查：OpenHistoricalMap（CC0）可大量取得；CHGIS、NHGIS、MPIDR 多限非商業或禁止轉散布，只能對照考證。 → **2026-11-03 使用者拍板：OpenHistoricalMap（CC0），其餘只對照考證；已回寫憲法 §10**
+- [x] **Q0c**：推導圖形能不能用非正式資料當端點——兩筆非正式位置之間、或一筆正式一筆非正式之間，要不要內插、要不要拿來算控制區（憲法 §10，2026-11-23 提出）。 → **2026-11-25 使用者拍板：內插可以，結果算非正式並標推估；控制區與前線仍只用 A／B。已回寫憲法 Decision 5。** design.md R9 與戰役頁要跟著改。
 
 **資料模型**
 - [x] **Q1** 控制資料缺的表達（6.4）：A 沒有紀錄即缺／B 明確 coverage 紀錄／C A＋選填備註。**AI 建議 C**，待拍板。 → **2026-10-27 使用者拍板：選 C**
@@ -1248,6 +1314,8 @@ erDiagram
 - [x] **Q11** 政權配色存在 DB（`regimes.display_color`），還是由前端規則產生？兩者都要確保相鄰政權可區分。待拍板，由 DESIGN.md 階段一起決定。 → **2026-10-28 使用者拍板：依陣營色系（憲法 §6「陣營」）由前端規則產生：色系由 `regime_alignments` 決定，同色系內由圖著色確保相鄰政權可區分；不存 `display_color`。具體色值見 DESIGN.md**
 - [ ] **Q12** 同一地點同一時間出現兩筆「實際生效」主權主張時，寫入要拒絕還是只警告？憲法 R6 說「實際生效」有爭議時逐案記錄爭議點，AI 提案：要求同時建立爭議點才允許。待拍板。
 - [ ] **Q13** 主權與控制以外的資料（政權名稱、狀態轉換、持續關係、事件）是否也強制附引用？憲法 I6 只規定主權主張與控制紀錄。AI 提案：持續關係與狀態轉換強制（它們會影響戰線與狀態呈現），其餘選填。待拍板。
+- [x] **Q21** `historical_events.event_kind` 已由 migration `BattleEventKindOperation` 加入 `'operation'`，憲法 §10 A′ 原本只寫了 `battle`／`campaign`。 → **2026-11-25 使用者拍板：`operation` 給有自己起訖的子行動；戰役本身的行動代號是戰役屬性（見 6.10）。已回寫憲法 §10。**
+- [x] **Q22** `battle_map_features` 允許 `geom_basis='derived'` 和 `feature_kind='arrow'`，和憲法 2026-11-15「推導、示意不入庫」衝突。 → **2026-11-25 使用者拍板：推導與示意只屬於戰役頁，可存戰役專屬表、只由戰役頁讀出、主地圖不讀。已回寫憲法 Decision 5。** 示意圖形除了箭頭以外（包圍圈、航線、示意前線與領地）在表裡怎麼標，`TODO`。
 - [x] **Q19** 事件的時區：只記一個日期，還是同時保留各方日期（例：珍珠港 夏威夷 12/7、東京 12/8）？ → **2026-10-28 使用者拍板（同日修正）：只加選填多語 `time_note`**——`occurred` 記發生地當地日期，其他時區的日期寫在 `time_note`；不設時區欄位（先前轉述的「兩種都保留」指的是 Q7 扶植記法，非時區）
 - [x] **Q20** API 回應格式：統一 `{ statusCode, message, data }`，或 RFC 9457 ProblemDetails？ → **2026-10-28 使用者拍板：統一 `{ statusCode, message, data }`**，錯誤另帶 `code`
 
@@ -1256,6 +1324,7 @@ erDiagram
 - [x] **Q15** 時間軸起點下限：1931-09-18，或依資料的最早日期決定。待拍板。 → **2026-10-28 使用者拍板：依資料最早日期** → **2026-11-03 由憲法 §1 取代：時間軸範圍 1908-01-01～1945-09-30**
 - [x] **Q16** 資料建置是否需要 UI（8.12）。**AI 建議 A：只用 API＋QGIS 匯入腳本**，待拍板。 → **2026-10-27 使用者拍板：選 A**
 - [ ] TODO：推估過渡、控制類型、控制資料缺的具體視覺樣式（色、虛線、不透明度數值），由 DESIGN.md 定。
+- [x] **Q23** 戰役頁配色：ARCHITECTURE §19.7（2026-11-11）寫「正式戰役頁一律採用深色 Stitch 色票」，但 `demos/battle-v2.5/design.md` §0 改成淺色「編輯地圖」，並明寫「不沿用 v2.2 的深色戰情室」。兩者不一致。 → **2026-11-25 使用者拍板：保持淺色，ARCHITECTURE 同步改成淺色**（配色屬頁面層級，不寫入憲法）。
 
 **可能需回寫憲法的業務問題**（AI 發現，不代為決定）
 - [x] **Q17** 非戰區（中立國、殖民地、未捲入戰事的地區）的實際控制：要建立「直接統治」控制紀錄（引用主權來源，等於以主權推定控制），還是依 R9 顯示「控制資料缺」？前者在南美、瑞典等地合理，但屬於推定；後者會讓大半個世界顯示資料缺。這涉及 R9「合格來源可判斷實際控制」的解讀，**需要使用者在憲法層拍板**。 → **2026-10-27 使用者拍板：選 A（依主權推定，限戰區範圍外），已回寫憲法 R9、§6**
@@ -1274,6 +1343,21 @@ erDiagram
 ---
 
 ## 修訂紀錄
+
+### 2026-11-25（二）：Q0c、Q21、Q22、Q23 拍板
+
+- Tai 回覆：Q0c「B，先畫，並且標記哪幾筆是推論的 -> 內差推論的就算入非正式」；Q21「依據建議」；Q22「B」；Q23「保持淺色，文件也同步成淺色」。
+- 憲法同日修訂（Decision 5、§6 術語、§10），本檔跟著改：Story 11 內插那條驗收條件；§6.2「推導、示意、非正式不入庫」拆成兩列；§6.10 不入庫段落改寫、新增「行動與行動代號」；§12 四題改為已決。
+- 待實作：`battle_profiles` 行動代號欄位（migration）；示意圖形在表裡的標法；戰役頁非正式端點內插（design.md R9）。
+
+### 2026-11-25：同步憲法 Decision 4、5（戰役頁）與 §10 推導端點問題
+
+- 依憲法「維護方式」第 2 條做 delta review，同步的條文：§7 Decision 4（2026-11-03）；§7 Decision 5（2026-11-11）及其子條：三種圖形、示意前線與示意領地、最低上線標準（皆 11-15）、非正式資料（11-23）、依圖上標號推定身分（11-24）、顆粒度到師、指揮官不上圖、只在專屬頁；§6「戰役」「史實主張／推導圖形／示意圖形」；§10 新增的「推導圖形能不能用非正式資料當端點」。
+- 新增：§3 兩條範圍、Story 11、§6.2 六列、§6.10、§7.1 `GET /api/v1/campaigns/{slug}`、§8.13、§9 兩列風險、§10「戰役頁」里程碑、§12 Q0c、Q21–Q23。
+- 改句：frontmatter `last_updated`；§3 非範圍「戰線層級…部隊層級」限主地圖、戰役頁例外；§4 前言；§6.3 `event_kind` CHECK 補 `operation`、`parent_event_id` 註解改依 A′；§8 路由；§8.3「進入彈窗」改為「進入戰役專屬頁」；§11「二戰深化階段」。
+- 原文：§3「❌ 戰線層級（獨立描繪的週級戰線、軍團／集團軍級進軍箭頭）與部隊層級（師級軌跡、日級精度），屬二戰深化階段（R1）。」；§8.3「戰役由右側面板「事件」分頁的「戰役」標籤進入彈窗（不自動彈出）。」
+- 實作現況照程式寫入（migration `BattleC1`、`BattleEventKindOperation`；`CampaignsEndpoints`；Angular `/campaign/:slug`；靜態 demo `demos/battle-v2.5/`），未定處標 AI 提案・待拍板或 TODO。
+- 不在本次範圍：憲法 §7 Decision 6（陣營視角）待另行同步；`docs/source-rules.md` §6 與 `data/source-policy.json` 的非正式資料例外，依憲法 2026-11-23 修訂紀錄另行同步。
 
 ### 2026-11-03：時間軸改方案 A、一級行政區資料來源
 

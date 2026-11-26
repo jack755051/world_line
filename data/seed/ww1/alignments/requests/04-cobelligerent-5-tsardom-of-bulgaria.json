@@ -1,0 +1,31 @@
+{
+  "_placeholder": "AL1_BG_COBELL",
+  "_post": "/api/v1/regimes/{{REGIME_TSARDOM_OF_BULGARIA}}/alignments",
+  "body": {
+    "system": "ww1",
+    "camp": "co_belligerent",
+    "side": "central",
+    "validPeriod": {
+      "start": "1915-10-11",
+      "end": "1918-09-29"
+    },
+    "citations": [
+      {
+        "sourceId": "{{SRC_NEUILLY_CA_1920}}",
+        "role": "primary",
+        "locator": "前言（英文欄，書名頁後）；Art. 62–63；Art. 121",
+        "evidenceNote": "保加利亞簽署的和約前言：戰爭起於「hostilities opened by Bulgaria against (Serbia on October 11, 1915,」（(Serbia 為 OCR 原樣），並「by Germany in alliance with Austria」「with Turkey and with Bulgaria,」進行；Art. 62、63 把保加利亞與摩洛哥、埃及的條約「regarded as abrogated as from October 11, 1915.」；Art. 121「Bulgaria recognises that, by joining in the war of aggression which Germany and」奧匈。迄日：「an Armistice was granted to Bulgaria on September 29,」1918。簽署「AL. STAMBOLIISKI.」；加拿大國會印行「PRINTED BY ORDER OF PARLIAMENT」（A）。"
+      },
+      {
+        "sourceId": "{{SRC_FRUS_1919P2}}",
+        "role": "date_check",
+        "locator": "Doc. 162, pp. 241–242（薩洛尼卡停戰協定本文，1918-09-29）",
+        "evidenceNote": "迄日核對：「The Bulgarian Armistice Convention, Signed September 29, 1918」；條款要求「cessation of every relation between Bulgaria and her former allies」。停戰協定本文（本件 A；整冊評 B，見決定 11）；停火令於簽署時下達，依決定 7 取 09-29。"
+      }
+    ],
+    "note": {
+      "zh-Hant": "README 待拍板 20：1915-09-06 德保同盟條約與軍事協定找不到 A 級本文（README 缺口），不能建同盟國（central）切片。改依保加利亞自己簽署的 Neuilly 和約（加拿大國會印行，A）：前言記保加利亞 1915-10-11 對塞爾維亞開啟敵對行動、與德奧土結盟作戰，歸共同交戰／合作，站同盟國一方。起日 1915-10-11 是和約記的開戰日；常見的 10-14 宣戰日只有 B（README 待拍板 21）。迄日＝薩洛尼卡停戰 1918-09-29（簽署即停火，決定 7）。開發庫事件「保加利亞進攻塞爾維亞，保加利亞參戰」記為 10-14，與起日不同，basisEventId 留空。",
+      "en": "Pending decision 20: no A text found for the German–Bulgarian alliance of 1915-09-06, so no Central Powers slice. Instead, per the Treaty of Neuilly signed by Bulgaria (printed by order of the Canadian Parliament, A): hostilities opened by Bulgaria against Serbia on 1915-10-11, war conducted by Germany in alliance with Austria-Hungary, Turkey and Bulgaria → co-belligerent, Central side. End = Salonika armistice 1918-09-29 (decision 7). The 10-14 declaration date has only B sources (pending decision 21); the DB event dated 10-14 is not linked."
+    }
+  }
+}

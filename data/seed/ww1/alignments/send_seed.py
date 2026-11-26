@@ -45,7 +45,8 @@ SIDES = {'entente', 'central'}
 ROLES = {'primary', 'auxiliary_geometry', 'date_check'}
 LICENSES = {'us_federal_pd', 'pd_expired', 'cc0', 'cc_by', 'cc_by_sa'}
 EXISTING_LICENSE = {'SRC_FRUS_1914S': 'us_federal_pd', 'SRC_FRUS_1917S1': 'us_federal_pd', 'SRC_FRUS_1917S2V1': 'us_federal_pd',
-                    'SRC_FRUS_1918S1V1': 'us_federal_pd', 'SRC_FRUS_1919P2': 'us_federal_pd'}  # 開發庫 sources.license_code（2026-11-25）
+                    'SRC_FRUS_1918S1V1': 'us_federal_pd', 'SRC_FRUS_1919P2': 'us_federal_pd',
+                    'SRC_FRUS_1916S': 'us_federal_pd'}  # 開發庫 sources.license_code（2026-11-25）
 UUID = re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
 
 

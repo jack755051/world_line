@@ -6,6 +6,8 @@
 
 > **2026-11-26 補研究（未寫庫，待 Tai 送出）：** 替仍暫緩的日本、羅馬尼亞與沒有準備的保加利亞找 A 級原件。新找到 **義大利外交部《Trattati e convenzioni fra il Regno d'Italia e gli altri Stati》vol. 23（Roma 1930，A）**：義大利是 1915-11-30 五國宣言與 1916-08-17 羅馬尼亞同盟條約的締約方。**解除暫緩 2 筆**：日本協約國（1915-10-19 起，primary 改為同書 No. XV 五國宣言前言所記的日本加入日，日本大使簽署；Martens 換文改為 date_check）與日本共同交戰（[1914-08-23, 1915-10-19)，起日原本就有 A，迄日依附的加入日現在有 A）。**仍暫緩 1 筆**：羅馬尼亞——起日 1916-08-17 已有 A（同書 No. XI 條約全文），但迄日 1918-03-05 布夫泰預備和約仍只有 B（待拍板 19）。**保加利亞**：起日 1915-09-06 仍沒有 A，沒有建切片。**準備好可送**：新來源 1（SRC_TRATTATI_IT_23）＋切片 2（AL1_JP_ENTENTE、AL1_JP_COBELL）；需 Tai 先決定待拍板 18。
 
+> **2026-11-26 第 4 批（未寫庫，待 Tai 拍板待拍板 20–27 後送出）：** 保加利亞與只宣戰／被宣戰的國家。**準備好可送**：新來源 5（SRC_NEUILLY_CA_1920、SRC_CD7627、SRC_PLAIN_SPEAKING_PT_1917、SRC_MRE_BR_1918、SRC_RECOPILACION_GT_1918）＋共同交戰切片 7：保加利亞（**站同盟國一方**，[1915-10-11, 1918-09-29)，待拍板 20、21）、比利時 [1914-08-04, )（待拍板 22）、葡萄牙 [1916-03-09, )（待拍板 23）、巴西 [1917-10-26, )、古巴 [1917-04-07, )、巴拿馬 [1917-04-07, )（古巴、巴拿馬待拍板 24）、瓜地馬拉 [1918-04-20, )（待拍板 25）。**備好但暫緩**（`HOLD`）：蒙特內哥羅（來源 2＋切片 1，待拍板 26）、海地（切片 1，決定 13）。**仍只有 B 或查不到**：保加利亞 1915-09-06 同盟條約、希臘、暹羅、利比瑞亞、尼加拉瓜（待拍板 27）、哥斯大黎加、宏都拉斯（見「缺口」）。寫入後 bothCampsFrom 不變（1914-09-05）。
+
 ## 依據
 
 - 憲法 §6「陣營」（2026-11-24 分體系）：一戰體系分協約國（entente）、同盟國（central）、共同交戰／合作（co_belligerent）、中立（neutral）。只依有紀錄、最嚴謹的正式加入文件判定（憲法舉例：1914 年《倫敦宣言》、1915 年《倫敦條約》、德鄂同盟條約）。只對同盟國宣戰、沒有簽同盟或加入文件的國家（憲法舉例：美國、中國、巴西、暹羅）歸共同交戰／合作，記站哪一邊（side = entente），宣戰日作補充註記。退出：比照二戰細則取停戰協定或和約的簽署／生效日；一戰特有的問題列在待拍板。
@@ -25,6 +27,14 @@
 | SRC_REICHSANZEIGER_1888_30 | *Deutscher Reichs-Anzeiger und Königlich Preußischer Staats-Anzeiger* Nr. 30, 1888-02-03 Abends, S. 1 | A：帝國官報 amtlicher Teil（「Deutsches Reich.」欄，在 Nichtamtliches 之前），德奧兩國政府決定公布的同盟條約全文 | pd_expired | **新增（2026-11-25 補）**；曼海姆大學圖書館掃描。OCR 只剩片段，extract 是 Claude 對照掃描影像逐字轉寫（**非 OCR**，檔頭附可重看影像的網址；待拍板 16） |
 | SRC_CN_MFA_1917 | *Official Documents Relating to the War (For the Year 1917)*，Ministry of Foreign Affairs, Peking（1918） | A：中國（北洋）外交部自己出版；No. 12 大總統宣戰布告、No. 13 大總統令，外交部自己的英譯 | pd_expired（1918 年政府出版品；美國 1929 年前出版） | **新增（2026-11-25 補）**；archive.org `officialdocument00chin`（美國國會圖書館藏本）全文核對 |
 | SRC_TRATTATI_IT_23 | *Trattati e convenzioni fra il Regno d'Italia e gli altri Stati*, vol. 23（atti 1914–1918），R. Ministero degli Affari Esteri, Roma 1930 | A：義大利外交部自己編印的官方條約集；所引兩件義大利都是締約方：No. XV 1915-11-30 倫敦五國宣言（含日本大使 Inouye 簽署）、No. XI 1916-08-17 布加勒斯特同盟條約全文 | pd_expired（義大利著作權法第 5 條官方文書本文不受保護；第 11 條國家出版品 20 年，1950 年屆滿；archive.org 標 NOT_IN_COPYRIGHT） | **新增（2026-11-26 補）**；archive.org `trattatieconvenz23ital`（UCLA 藏本）ABBYY OCR 全文核對；摘錄 `build/extracts/trattati23_xv_xi.txt` |
+| SRC_NEUILLY_CA_1920 | *Treaty of Peace between the Allied and Associated Powers and Bulgaria, and Protocol, Signed at Neuilly-sur-Seine, November 27, 1919*，Canada Sessional Paper No. 42（Ottawa 1920，Printed by Order of Parliament） | A：和約本文，保加利亞首相簽署，締約方加拿大國會印行（同敕令文書性質） | pd_expired（加拿大皇家著作權 50 年，1970 年底屆滿） | **新增（第 4 批）**；archive.org `treatyofpeacebet00alliuoft`；摘錄 `bg_neuilly_ottawa1920.txt` |
+| SRC_CD7627 | *Diplomatic Correspondence respecting the War, published by the Belgian Government*，Miscellaneous No. 12 (1914), Cd. 7627（HMSO 1914） | A：英國敕令文書全文翻印比利時外交部灰皮書（法文原文＋英譯）；所引 No. 40 是比利時外長自己的照會（待拍板 22） | pd_expired（1914 年皇家著作權，1964 年底屆滿） | **新增（第 4 批）**；archive.org `diplomaticcorres00grea`；摘錄 `eu_cd7627_belgian_grey_book.txt` |
+| SRC_PLAIN_SPEAKING_PT_1917 | *Republic of Portugal. Plain Speaking: Reasons for the Military Intervention of Portugal in the European War*（節譯自《Diário do Governo》1917-01-17 第 9 號，London 1917） | A：葡萄牙內閣署名的政府文告；英文節本、只有印刷商（待拍板 23） | pd_expired（1917 年政府出版品，美國 1929 年前出版） | **新增（第 4 批）**；archive.org `plainspeakingrea00port`；摘錄 `eu_plainspeaking_portugal_1917.txt` |
+| SRC_MRE_BR_1918 | 巴西外交部《Relatorio … 1 de Maio de 1917 a 3 de Maio de 1918》vol. I、vol. II Annexo especial（Imprensa Nacional 1920） | A：巴西外交部自己出版；vol. I 刊巴西 Decreto n. 3.361；vol. II 逐字刊古巴、巴拿馬政府主動致巴西的照會（待拍板 24） | pd_expired（1920 年巴西政府出版品；Public Domain Mark） | **新增（第 4 批）**；archive.org `RelatoriosdoItamaraty`；摘錄 `am_mre_br_relatorio1918v1.txt`、`am_mre_br_relatorio1918v2_annexo.txt` |
+| SRC_RECOPILACION_GT_1918 | *Recopilación de las Leyes de la República de Guatemala, 1918–1919*, t. XXXVII（Tipografía Nacional 1925） | A：國家印刷局印行的國家法令彙編，刊 Decreto número 976 全文 | pd_expired（1925 年政府出版品；NOT_IN_COPYRIGHT） | **新增（第 4 批）**；archive.org `recopilacinde37unseguat`；摘錄 `gt_recopilacion1918-19_dec976.txt` |
+| SRC_OEU_DOKUMENTE_1923 | *Diplomatische Aktenstücke zur Vorgeschichte des Krieges 1914 / Die Österreichisch-Ungarischen Dokumente zum Kriegsausbruch*, Teil III（Staatsamt für Äußeres, Wien；Berlin 1923） | A，但對蒙特內哥羅是對手方出處（單獨只能待查證） | pd_expired（美國 1929 年前出版） | **新增・暫緩（待拍板 26）**；archive.org `diplomatischeakt1914aust`；摘錄 `eu_oeu_dokumente_1914_nr158.txt` |
+| SRC_MONTENEGRO_MAE_1921 | *Le rôle de la France dans l'annexion forcée du Monténégro*（蒙特內哥羅外交部，Rome 1921） | A：當事政府（流亡）外交部出版，但為事後說帖、宣戰日自相矛盾 | pd_expired（1921；NOT_IN_COPYRIGHT） | **新增・暫緩（待拍板 26）**；archive.org `leroledelafranc00mont`；摘錄 `eu_montenegro_mae_1921.txt` |
+| SRC_FRUS_1916S | FRUS 1916, Supplement, The World War | 整冊未評；所引 Doc. 12 是美國公使電（B），只作葡萄牙 date_check | us_federal_pd | **沿用** `01a19333-4d25-…` |
 | SRC_FRUS_1914S | FRUS 1914, Supplement, The World War | 整冊未評；所引 Doc. 314、315 是日本政府的電報與詔書，評 A | us_federal_pd | **沿用** `01a19333-4d17-…` |
 | SRC_FRUS_1917S1 | FRUS 1917, Supplement 1, The World War | 整冊 A；Doc. 240（美國總統宣告）A；Doc. 653（美國公使轉發的中國外交部照會）依 Tai 2026-11-25 記第三方 B，中國那筆改為 date_check | us_federal_pd | **沿用** `01a19333-9b57-…` |
 | SRC_FRUS_1917S2V1 | FRUS 1917, Supplement 2, The World War, Vol. I | 整冊 B；所引 Doc. 75 是俄國代辦照會，評 A | us_federal_pd | **沿用** `01a19333-9b60-…` |
@@ -81,6 +91,23 @@
 - 塞爾維亞在 1915-11-28 到 1918-09-29 之間，開發庫裡沒有領土紀錄（被佔領），地圖上不會顯色。
 - 美國 1917-12-07 對奧匈宣戰（事件 `01a19333-9c25-…`）只作補充。
 
+### 第 4 批：共同交戰／合作（2026-11-26，未寫庫）
+
+| 政權 | 期間 | 依據 | primary（等級） | 引文（摘） | basisEventId |
+|---|---|---|---|---|---|
+| tsardom-of-bulgaria（**站同盟國**，待拍板 20、21） | 1915-10-11 – 1918-09-29 | 1915-09-06 同盟條約沒有 A；改依保加利亞簽署的 Neuilly 和約：對塞爾維亞開戰、與德奧土結盟 | Neuilly 和約加拿大國會本，前言、Art. 62–63、121（A）；date_check：FRUS Paris 1919 II Doc. 162（停戰本文，A） | "hostilities opened by Bulgaria against (Serbia on October 11, 1915,"；"by Germany in alliance with Austria"；"an Armistice was granted to Bulgaria on September 29," | 留空（既有事件 `01a19333-4f3a-…` 記 10-14） |
+| kingdom-of-belgium（待拍板 22） | 1914-08-04 – 未定 | 被德軍入侵而參戰（比照塞爾維亞，決定 12） | Cd. 7627 No. 40, p. 38（比利時外長照會，A） | "regret to have to announce to your Excellency that this morning"；"the armed forces of Germany entered Belgian territory in." | `01a19333-4e79-…`（德軍入侵比利時） |
+| portuguese-republic（待拍板 23） | 1916-03-09 – 未定 | 被德國宣戰 | Plain Speaking pp. 20–23（葡萄牙政府文告，A）；date_check：FRUS 1916 S Doc. 12（B） | "communication took the form of a Note declaring war, bearing date 9th March 1916" | `01a19333-9ba7-…`（德國對葡萄牙宣戰） |
+| brazil | 1917-10-26 – 未定 | 憲法 §6 明列；Decreto n. 3.361 承認並宣告戰爭狀態 | 巴西外交部年報 vol. I pp. 90–92、Annexo C p. 4（A）；date_check：FRUS 1917 S1 Doc. 516（B） | "Decreto n. 3.361 — de 26 de Outubro de 1917"；"Fica reconhecido e proclamado o estado de" | 留空（庫裡沒有） |
+| cuba（待拍板 24） | 1917-04-07 – 未定 | 國會決議、總統宣告與德國處於戰爭狀態 | 巴西外交部年報 vol. II N. 180, p. 204：古巴國務院照會 N. 219（A）；date_check：同書 N. 178 | "ITabana, Abril 7 de 1917."；"Senor Presidente ha proclamado, que existe un estado de guerra" | 留空 |
+| panama（待拍板 24） | 1917-04-07 – 未定 | 國民議會 1917-11-07 決議與 Ley 61 回溯承認自 4 月 7 日起戰爭狀態 | 巴西外交部年報 vol. II N. 176 pp. 197–201：巴拿馬外交部照會 No. 3313 與附件（A） | "el Império Alemán desde el 7 de abril, fecha de la Proclama" | 留空 |
+| guatemala（待拍板 25） | 1918-04-20 – 未定 | Decreto 976：「asume la misma actitud beligerante de los Estados Unidos」 | 瓜地馬拉法令彙編 t. XXXVII（A）；date_check：FRUS 1918 S1 v. I Doc. 637（瓜地馬拉公使轉發總統電，A） | "Guatemala, el veinte de abril de mil novecientos diez y ocho."；"By a decree of this day of the National Legislative Assembly, Guatemala" | 留空 |
+| kingdom-of-montenegro（**暫緩**，待拍板 26） | 1914-08-05 – 1918-11-26 | 對奧匈開戰；迄日為政權存續迄日（截斷） | 奧地利外交部出版 Teil III Nr. 158（對手方 A）；date_check：蒙特內哥羅外交部 1921（A，記 8 月 7 日／8 日，說法衝突） | "mir am 5. 1. M. um 5*/2 Uhr nachmittags zugestellte"；"8 Août 1914 et quelques jours après à l'Allemagne." | 留空（既有事件 `01a19333-4e9a-…` 記 08-09） |
+| haiti（**暫緩**，決定 13） | 1918-07-12 – 未定 | 海地公使照會 | FRUS 1918 S1 v. I Doc. 672（A）；date_check：Doc. 673（B） | "between the Republic of Haiti and the Empire of Germany as from July 12 instant." | 留空 |
+
+- 政權對照（2026-11-26 唯讀查詢 `regimes`＋`sovereignty_records`）：比利時 `kingdom-of-belgium`（1914-08-20 後仍有領土紀錄）；葡萄牙 `portuguese-republic`（1910-10-05 起）；保加利亞 `tsardom-of-bulgaria`；巴西、古巴（1909-02-06 起）、巴拿馬、瓜地馬拉同名政權；蒙特內哥羅 `kingdom-of-montenegro`（1916-01-13 至 1918-11-03 沒有領土紀錄，地圖不顯色）；海地 `haiti` 在 1915-07-28 至 1934-08-01 沒有領土紀錄（`us-occupation-of-haiti`）。希臘 `kingdom-of-greece`、暹羅 `kingdom-of-thailand`、利比瑞亞 `liberia`、尼加拉瓜 `nicaragua`、哥斯大黎加 `costa-rica`、宏都拉斯 `honduras` 都有政權，缺的是 A 級出處。
+- 自治領與殖民地（比屬剛果、葡屬各殖民地、英國自治領等）依決定 15 不建切片。
+
 ## 沒有準備的（缺口與試過的來源）
 
 2026-11-26 補研究的結果在本表最後三列；更早的嘗試保留在原列。
@@ -88,9 +115,9 @@
 | 政權／情況 | 原因與試過的來源 |
 |---|---|
 | tsardom-of-bulgaria 同盟國（1915-09-06 德保同盟條約與軍事協定） | 沒有找到 A 級原文。FRUS 1915–1918 各冊（全文 TEI 逐冊檢索）只有美國外交官轉述，Martens 3e série t. IX、X 沒有收這份條約，Kautsky 文件集只到 1914 年 8 月。可補：保加利亞外交部 *Diplomaticheski dokumenti po namesata na Balgariya v evropeyskata voyna*（1920–21），archive.org 檢索沒有找到。迄日的停戰本文已有（見上）。 |
-| 巴西（1917-10-26）、暹羅（1917-07-22）——憲法 §6 明列 | 巴西：FRUS 1917 S1、S2 v. I–II、1918 S1、S2 都沒有 10 月宣戰的照會或宣告（只有 6 月撤銷中立的照會，不是宣戰）。暹羅：只有美國代辦電報 FRUS 1917 S1 Doc. 644, p. 453（「Siam declared war against Germany and Austria about 6 o'clock a.m. to-day」），屬第三方紀錄 B，不到陣營門檻；泰國《政府公報》（ราชกิจจานุเบกษา）的網站搜尋沒有找到該期 PDF。 |
-| 比利時、蒙特內哥羅、葡萄牙、希臘 | 都沒有簽倫敦宣言，應歸共同交戰（協約國方），但只找到 B：比利時 FRUS 1914 S Doc. 157（比利時公使照會，沒寫德軍入境日期）、Doc. 172（奧匈對比宣戰，8 月 28 日）；蒙特內哥羅 Doc. 120（美國大使電，B）；葡萄牙 FRUS 1916 S Doc. 12（B）；希臘 FRUS 1917 S2 v. I Doc. 159、165（美國公使電，B）。 |
-| 古巴、巴拿馬、利比瑞亞、瓜地馬拉、尼加拉瓜、哥斯大黎加、宏都拉斯 | FRUS 1917 S1、1918 S1 v. I 大多是美國外交官電報（B）。有當事方照會的只有：古巴代辦 1917-12-21 照會（對奧匈宣戰，S1 Doc. 583, p. 393），對德宣戰（1917-04-07）只有美國公使電報（Doc. 316）。都沒有準備，留待下一批找各國公報或照會。 |
+| 巴西（1917-10-26）、暹羅（1917-07-22）——憲法 §6 明列（2026-11-26 第 4 批：巴西已找到 A；暹羅仍缺） | 巴西：FRUS 1917 S1、S2 v. I–II、1918 S1、S2 都沒有 10 月宣戰的照會或宣告（只有 6 月撤銷中立的照會，不是宣戰）。暹羅：只有美國代辦電報 FRUS 1917 S1 Doc. 644, p. 453（「Siam declared war against Germany and Austria about 6 o'clock a.m. to-day」），屬第三方紀錄 B，不到陣營門檻；泰國《政府公報》（ราชกิจจานุเบกษา）的網站搜尋沒有找到該期 PDF。 |
+| 比利時、蒙特內哥羅、葡萄牙、希臘（2026-11-26 第 4 批：比利時、葡萄牙已找到 A；蒙特內哥羅暫緩；希臘仍缺） | 都沒有簽倫敦宣言，應歸共同交戰（協約國方），但只找到 B：比利時 FRUS 1914 S Doc. 157（比利時公使照會，沒寫德軍入境日期）、Doc. 172（奧匈對比宣戰，8 月 28 日）；蒙特內哥羅 Doc. 120（美國大使電，B）；葡萄牙 FRUS 1916 S Doc. 12（B）；希臘 FRUS 1917 S2 v. I Doc. 159、165（美國公使電，B）。 |
+| 古巴、巴拿馬、利比瑞亞、瓜地馬拉、尼加拉瓜、哥斯大黎加、宏都拉斯（2026-11-26 第 4 批：古巴、巴拿馬、瓜地馬拉已找到 A；其餘見下方第 4 批各列） | FRUS 1917 S1、1918 S1 v. I 大多是美國外交官電報（B）。有當事方照會的只有：古巴代辦 1917-12-21 照會（對奧匈宣戰，S1 Doc. 583, p. 393），對德宣戰（1917-04-07）只有美國公使電報（Doc. 316）。都沒有準備，留待下一批找各國公報或照會。 |
 | 海地（1918-07-12） | 有當事方照會（FRUS 1918 S1 v. I Doc. 672, p. 708，海地公使：「a state of war exists between the Republic of Haiti and the Empire of Germany as from July 12 instant」，A），但開發庫裡的 haiti 政權在 1915-07-28 結束，當時的政權是 us-occupation-of-haiti，要先決定掛在哪個政權（待拍板 13）。 |
 | 羅馬尼亞 1918-11-10 重新參戰 | FRUS Paris 1919 II Doc. 313 是羅馬尼亞代辦轉發的最後通牒與動員令，沒有宣戰；沒有找到 A 級宣戰文件（待拍板 6）。 |
 | russian-sfsr-1917 | 沒有加入或確認文件（蘇俄以和平法令、停戰退出），沒有建切片；布列斯特—立陶夫斯克和約（1918-03-03，Martens No. 220 收有 *Reichsgesetzblatt* 1918 No. 77 本文；既有事件 `01a19333-9c31-…`）只作補充（待拍板 5）。 |
@@ -101,6 +128,15 @@
 | **2026-11-26 補研究：日本加入（已解決，待拍板 18）** | 找到 A：義大利外交部 *Trattati* vol. 23 No. XV（五國宣言，日本大使簽署，前言記日本 1915-10-19 加入）。10-19 換文本身仍沒有 A：FCDO 條約庫 `TS0009.1915.pdf`（兩種網址）仍回 504；UK Hansard（api.parliament.uk/historic-hansard）逐日掃 1915-10 到 1916-02 的議程，只有 1915-10-19「JAPAN AND BRITISH ALLIES」（Cecil 拒絕提交文件）、1916-02-29「ALLIES (NO SEPARATE PEACE)」（Lloyd George 拒絕說明），都沒有提到加入或日期；1915-12-01、12-23、1916-01-06、02-21 的「Declaration of London」是 1909 年海戰法宣言，不相關。archive.org 全文檢索 Treaty Series 1915 沒有掃描本，換文文字只出現在 Martens、AJIL 1916 Supplement（B）與報紙（Daily Racing Form、St. Louis Post-Dispatch 1915-10，C）。Gallica（Journal officiel）SRU 回 Cloudflare 403，沒有繞過；Fauchille *La Guerre de 1914* t. 2（私人彙編）所載五國宣言沒有註 Journal officiel 出處（同頁其他件有），推測 JO 沒有刊。NDL Search OpenSearch 先回 429、重試回 200 但沒有取得可用結果；`dl.ndl.go.jp/api/item/search` 回 405，沒有查到大正 4 年《官報》外務省告示。 |
 | **2026-11-26 補研究：羅馬尼亞（起日已解決，迄日仍缺，待拍板 19）** | 起日找到 A：義大利外交部 *Trattati* vol. 23 No. XI（同盟條約全文）、No. XII（軍事協定）。archive.org 另找到 *Les documents secrets des archives du Ministère des affaires étrangères de Russie*（`documentssecrets00lalo`，1919，蘇俄 НКИД 出版物的法譯本，第三方譯本，B）、*L'Action diplomatique de la Roumanie pendant la guerre*（1922，著者私人著作，B）；蘇俄原版《Сборник секретных документов》在 archive.org 只見於後世引用。**布夫泰迄日仍沒有 A**：de.wikisource 的 *Reichsgesetzblatt* 1918 全年目錄只有布列斯特、烏克蘭、芬蘭和約與批准公告，**沒有**布夫泰或布加勒斯特和約（更正上一輪「RGBl 只收布加勒斯特和約」的說法）；奧地利 RGBl（ALEX，alex.onb.ac.at）有 ÖNB「Sicherheitsüberprüfung」驗證頁，沒有繞過；德國國會紀錄（reichstagsprotokolle.de）與 BSB digitale-sammlungen 都有 Anubis 驗證，沒有繞過；archive.org 全文檢索「Buftea」只有後世史書、羅馬尼亞期刊與《Das Echo》等報紙轉載（B／C）；Martens No. 229 布加勒斯特和約前言也記 Buftea 3 月 5 日，但同屬 Martens（B）。可補：羅馬尼亞《Monitorul Oficial》1918-03（沒有找到可讀的數位版）、《Wiener Zeitung》1918-03-06 amtlicher Teil（ANNO 有 Turnstile）。 |
 | **2026-11-26 補研究：保加利亞同盟國（仍沒有 A）** | 保加利亞外交部《Дипломатически документи по намесата на България в европейската война》（1920–21）：archive.org 全文檢索只有後世書目與引用，沒有掃描本；保加利亞國家圖書館數位館 `digital.nationallibrary.bg` 連線被重設；Google Books API 回 429（當日配額用完）；HathiTrust 目錄回 403（Cloudflare），沒有繞過。德文、法文全文檢索「6. September 1915 Bulgarien Bündnisvertrag」只有後世史書（B／C）。義大利 *Trattati* 不含（義大利不是締約方）。迄日的薩洛尼卡停戰本文 FRUS Paris 1919 II Doc. 162 依決定 11 的規則同 Doc. 110 評 A（停戰協定本文），但沒有 A 級起日，不建切片。 |
+| **2026-11-26 第 4 批：保加利亞同盟條約（1915-09-06）** | 仍沒有 A，也沒有任何可讀原文：FRUS 1915 S 只有美國公使報告（B）；保加利亞外交部 1920–21 文件集 archive.org 沒有掃描；`digital.nationallibrary.bg` 連線失敗；《Държавен вестник》1915 archive.org 只有 1990 年代以後；德法英全文檢索只有後世史書。保加利亞自己的 1915-10-14 宣戰文件也沒有 A（US Naval War College *International Law Documents 1917* 轉引《Times》，B）。改用 Neuilly 和約（待拍板 20）。FRUS Paris 1919 vol. XIII 只有凡爾賽和約；英國 Treaty Series 1920 No. 5 沒有掃描。 |
+| **2026-11-26 第 4 批：希臘（1917-06-29／07-02）** | 只有 B：FRUS 1917 S2 v. I Doc. 165（美國公使：「Greece at war Germany」）、Doc. 212（美國公使轉述希臘政府：依前臨時政府在薩洛尼卡的宣戰處於戰爭狀態）。希臘白皮書（archive.org `greekwhitebookdi00gree` 美希學會英譯 B、`lelivreblancgrec00gree` 1918 法文本）只到 1917 年 6 月前；FRUS 希臘使館照會沒有日期；希臘政府公報 ΦΕΚ（search.et.gr）有 reCAPTCHA，沒有繞過。開發庫沒有薩洛尼卡臨時政府的政權。 |
+| **2026-11-26 第 4 批：暹羅（1917-07-22）** | ratchakitcha.soc.go.th 回 Cloudflare 403，沒有繞過；Wikimedia Commons 找不到該期《政府公報》；FRUS 只有美國代辦 Doc. 644（B）；美國國務院 1919 年宣戰文件彙編也只轉述（B）；巴西外交部年報沒有暹羅照會。可補：2460 年第 34 卷《政府公報》宣戰布告。 |
+| **2026-11-26 第 4 批：利比瑞亞（1917-08-04）** | 美國國務院 1919 年彙編 pp. 50–51 刊兩院聯合決議全文（「Approved August 4th, 1917.」，標出處 *Acts passed by the Legislature of the Republic of Liberia, 1917*），屬第三方轉錄（B，摘錄 `am_us_declarationsofwar1919.txt`）；原書 archive.org 沒有掃描；FRUS 只有美國公使電（B）。 |
+| **2026-11-26 第 4 批：尼加拉瓜（1918-05-06／08）** | 候選：Biblioteca Enrique Bolaños 的「CLAD - 1917-1919」doc. 194 掃描（法令全文，註「Publicado en la página 849 del número 106 de La Gaceta」，摘錄 `am_ni_clad1917-1919_194.txt`），但網站沒有說明 CLAD 是哪部印本、誰出版，暫評 B（待拍板 27）。眾議院 05-06 通過、參議院與總統 05-08。FRUS Doc. 641（B）；Justia 轉錄（B）；國會 Normaweb 查不到。 |
+| **2026-11-26 第 4 批：哥斯大黎加（1918-05-23）** | 只有 B：FRUS 1918 S1 v. I Doc. 650、美國國務院彙編 pp. 21–22（Tinoco 行政令英譯）；法規系統 SCIJ（pgrweb.go.cr）回 403，沒有繞過。另注意 Tinoco 政權當時沒有得到美國承認，日後找到 A 時要先確認掛在 `costa-rica`。 |
+| **2026-11-26 第 4 批：宏都拉斯（1918-07-19）** | Decree No. 58 全文只見於 FRUS 1918 S1 v. I Doc. 675（美國代辦轉發，B）；宏都拉斯致美照會「not printed」（Doc. 676）；巴西外交部年報只收 1917 年斷交法令；瓜地馬拉雜誌《La Actualidad》（C）。 |
+| **2026-11-26 第 4 批：葡萄牙、比利時、巴拿馬的原件** | 葡萄牙《Diário do Governo》（diariodarepublica.pt 單頁應用取不到內容）、外交部 1920 年《Livro Branco》（archive.org 沒有）；Reichsanzeiger 1916-03-10 的德國宣戰只在 Nichtamtliches（B）。比利時原版灰皮書 archive.org 沒有。巴拿馬《Gaceta Oficial》（gacetaoficial.gob.pa）有 Incapsula 驗證，沒有繞過。 |
+| **2026-11-26 第 4 批：瓜地馬拉 FRUS** | FRUS 1918 S1 v. I Doc. 637 是瓜地馬拉公使轉發總統電（A），但只寫「a decree of this day」；法令號與日期改由國家法令彙編確定（已解決）。 |
 | 倫敦宣言、日本加入、五國宣言的英國官方原件 | 英國 Treaty Series 1915（FCDO 條約庫 `treaties.fcdo.gov.uk` 的 PDF）回應 504／403，Wayback 沒有存檔；日本外務省《日本外交文書》大正 3–5 年（mofa.go.jp）回應 403。都沒有繞過，改用 Martens 所載文本與 Cmd. 671。 |
 | 自治領、殖民地；只斷交未宣戰的國家（祕魯、烏拉圭、玻利維亞、厄瓜多等）；中立國 | 本稿不處理（待拍板 14、15）。 |
 
@@ -126,13 +162,29 @@
 18. **（2026-11-26 新增）日本加入日的 A 出處是後一份文件的前言。** 1915-10-19 換文本身只有 Martens（B）；義大利外交部條約集刊載的 1915-11-30 五國宣言由日本大使 Inouye 簽署，前言寫明日本政府「en date du 19 octobre 1915」加入 1914 年宣言。這是日本自己簽署的文件記載自己的加入日，刊在締約方義大利的官方條約集。（建議：接受當日本協約國切片與日本共同交戰迄日的 primary，評 A；Martens 換文作 date_check。若不接受，日本兩筆繼續暫緩。）同書把 1914 年宣言記為 9 月 4 日，與法國黃皮書相同，已在決定 1 並列。
 19. **（2026-11-26 新增）羅馬尼亞起日有 A、迄日只有 B。** 選項：(a) 照草稿送出 [1916-08-17, 1918-03-05)，起日 primary 用義大利條約集（A），迄日以 Martens No. 228（B）作 date_check，註記標「迄日待查證」；(b) 繼續暫緩，等找到布夫泰的 A 級本文（《Monitorul Oficial》、《Wiener Zeitung》amtlicher Teil 等）；(c) 迄日留空——不建議，會讓羅馬尼亞在 1918-03 以後仍顯示為協約國。（建議：(a)。陣營歸類本身（加入協約國）有 A，只有迄日的精確日期支持較弱，依 source-rules「一件事和它的精確日期分開判定」處理；API 只要求 primary 是 A。）
 
+20. **（2026-11-26 新增）保加利亞記共同交戰、站同盟國一方。** 1915-09-06 德保同盟條約與軍事協定找不到 A 級本文，不能建同盟國（central）切片。找到的 A 是保加利亞自己簽署的 Neuilly 和約（加拿大國會印行）：前言記保加利亞 1915-10-11 對塞爾維亞開啟敵對行動，戰爭由「Germany in alliance with Austria-Hungary, with Turkey and with Bulgaria」進行；Art. 121 保加利亞承認「joining in the war of aggression」。這不是加入文件。選項：(a) 記 co_belligerent，side = central，[1915-10-11, 1918-09-29)；(b) 繼續不建，等條約本文。（建議：(a)。憲法 §6 的共同交戰可以站同盟國一方（二戰的泰國、維琪法國站軸心是先例）；這會是第一筆站同盟國的一戰共同交戰切片。日後找到條約 A 本文，改以「撤回＋重寫」換成 central [1915-09-06, 1918-09-29)。）
+21. **（2026-11-26 新增）保加利亞起日 10-11 還是 10-14。** 10-11 是保加利亞簽署的和約記的開戰日，和約也拿它當條約失效起點（Art. 62、63）；10-14 是一般所記的宣戰日，目前只有 B（Naval War College 彙編轉引《Times》）。開發庫事件「保加利亞進攻塞爾維亞，保加利亞參戰」記 10-14。（建議：取 10-11；basisEventId 留空，註記寫明事件日期不同。若 Tai 偏好掛事件，可補 basisEventId 並在註記說明。）
+22. **（2026-11-26 新增）比利時灰皮書用英國敕令文書翻印本。** Cd. 7627 是英國政府向國會提出的文書，全文刊比利時外交部出版的灰皮書（法文原文＋英譯）；比利時原版 archive.org 沒有掃描。（建議：評 A——比照 Cmd. 671，敕令文書屬任務規則明列的 A，且所引是比利時政府自己的照會。若 Tai 認為應是比利時自己的出版品，比利時這筆暫緩。）
+23. **（2026-11-26 新增）葡萄牙的依據是政府文告的英文節本。** 內閣署名、節譯自《Diário do Governo》，但只有印刷商、沒有出版機關。（建議：評 A，屬當事政府自己的出版品；若不接受，葡萄牙暫緩，等《Diário do Governo》1916-03-10 或 1920 年《Livro Branco》。）
+24. **（2026-11-26 新增）第三國官方出版品逐字刊出的當事方照會。** 古巴、巴拿馬的照會是兩國政府主動寄給巴西政府的，刊在巴西外交部年報（巴西國家印刷局）。這和 FRUS 刊當事方致美照會評 A 是同一邏輯。巴拿馬另有一點：4 月 7 日的總統宣告本身只說與美國合作，「自 4 月 7 日起處於戰爭狀態」是國民議會 1917-11-07 決議與 Ley 61 的回溯認定，由巴拿馬照會附送。（建議：接受評 A；巴拿馬起日照巴拿馬政府自己的認定取 1917-04-07，註記已寫明是回溯認定。）
+25. **（2026-11-26 新增）瓜地馬拉取議會通過日還是公布日。** Decreto 976 由立法議會 1918-04-20 通過（宣戰權屬議會），總統 04-23「Publíquese y cúmplase」；瓜地馬拉總統電報說「a decree of this day」，公使 04-21 收到，與 04-20 相符。（建議：取 04-20，與巴西取國會決議／法令日、美國取國會決議日一致；04-23 寫在引文裡作補充。若 Tai 偏好公布生效日，改 04-23。）
+26. **（2026-11-26 新增）蒙特內哥羅起日說法衝突。** 奧方當時電報（奧地利外交部出版，對手方 A）：蒙方照會 1914-08-05 下午送達；蒙方自己的 1921 年說帖（A）記 8 月 7 日（p. 12）或 8 月 8 日（p. 120），書中自相矛盾；開發庫事件記 08-09（奧匈宣戰）。陣營歸類本身（站協約國一方作戰）有蒙方自己的 A。選項：(a) 送 [1914-08-05, 1918-11-26)，primary 奧方電報，蒙方說帖作 date_check 並列說法衝突，註記待查證；(b) 繼續暫緩，等蒙特內哥羅當時的公報或照會。請求已備好（`HOLD`）。（建議：(a)，依 source-rules「一件事和它的精確日期分開判定」；迄日依政權存續截斷，比照帝俄。）
+27. **（2026-11-26 新增）尼加拉瓜 CLAD 掃描算不算 A。** 掃描是印本法令頁，有原刊《La Gaceta》第 106 號頁碼，但網站沒有說明 CLAD 是哪部印本、由誰出版。（建議：查明出版者前不算 A，尼加拉瓜維持缺口；若能確認是政府出版的法令彙編，再評 A，起日取 05-08 參議院與總統批准日。）
+
 ## 檔案
 
-- `requests/`：依檔名順序送出。01＝新來源，02＝協約國，03＝同盟國，04＝共同交戰。
+- `requests/`：依檔名順序送出。01＝新來源，02＝協約國，03＝同盟國，04＝共同交戰（第 4 批接續編號：01-source-9～15、04-cobelligerent-5～13）。
 - `prior-ids.json`：既有政權、既有來源、既有事件的 id（2026-11-25 從開發庫唯讀 SELECT 查出）。
 - `send_seed.py`：預設 dry-run；做與 API 相同的檢查；`--check-api` 另以 GET 確認既有 ww1 切片不重疊、既有來源與事件存在；要加 `--send` 才寫入，每成功一筆寫入 `sent-ids.json`，補送時跳過已送的。
 - `build/make_requests.py`：產生 requests，並把每段引文對 `build/extracts/` 逐字比對；改日期後重跑：`python3 -I build/make_requests.py . build/extracts`。
 - `build/extracts/`：公有領域原文摘錄。FRUS 取自 HistoryAtState 的 TEI 全文（`[p.N]` 為頁碼標記），其他是 archive.org 的 OCR 全文。
+
+## 2026-11-26 第 4 批 dry-run
+
+`python3 -I build/make_requests.py . build/extracts`：33 files written; all quotes verified; held: 01-source-6（Reichsanzeiger，決定 16）、01-source-14、01-source-15、04-cobelligerent-12（蒙特內哥羅，待拍板 26）、04-cobelligerent-13（海地，決定 13）。
+`python3 -I send_seed.py --check-api`（只發 GET，API 正常）：SKIP 已寫入的 7 來源＋14 切片；POST 新來源 5（SRC_CD7627、SRC_PLAIN_SPEAKING_PT_1917、SRC_MRE_BR_1918、SRC_RECOPILACION_GT_1918、SRC_NEUILLY_CA_1920）、切片 7（AL1_BG_COBELL co_belligerent/central [1915-10-11, 1918-09-29)、AL1_BE_COBELL [1914-08-04, )、AL1_PT_COBELL [1916-03-09, )、AL1_BR_COBELL [1917-10-26, )、AL1_CU_COBELL [1917-04-07, )、AL1_PA_COBELL [1917-04-07, )、AL1_GT_COBELL [1918-04-20, )，後六筆 co_belligerent/entente）；與既有切片無重疊，引用的既有來源與事件都存在；無錯誤。
+`python3 -I tools/source_audit.py`：回傳 0，沒有違規；「來源登記：落差：沒有等級」144→149、「陣營：有引文（沒有等級欄位）」73→80（結構上沒有欄位，與前幾批相同）。
+`prior-ids.json` 補上 9 個政權、FRUS 1916 S 與 2 個事件的 id（2026-11-26 唯讀 SELECT）；`send_seed.py` 的既有來源授權表補 SRC_FRUS_1916S。
 
 ## 2026-11-26 補研究 dry-run
 

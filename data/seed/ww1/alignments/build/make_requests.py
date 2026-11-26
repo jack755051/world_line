@@ -38,6 +38,19 @@ TEXT = {k: norm(open(os.path.join(DL, f), encoding='utf-8').read()) for k, f in 
     'ra1888': 'reichsanzeiger_1888-02-03_nr30.txt',     # 2026-11-25 補 A：帝國官報（Claude 依掃描轉寫，非 OCR）
     'cnmfa': 'cn_mfa1917_no12-13.txt',                  # 2026-11-25 補 A：中國外交部自己出版
     'tc23': 'trattati23_xv_xi.txt',                     # 2026-11-26 補 A：義大利外交部自己出版的條約集
+    # ── 2026-11-26 第 4 批（只宣戰／被宣戰的國家、保加利亞）──
+    'f18_637': 'frus1918s1v1_d637.txt',                 # 瓜地馬拉公使轉發總統電（當事方照會，A）
+    'bg_neuilly': 'bg_neuilly_ottawa1920.txt',          # Neuilly 和約，加拿大國會印行（締約方政府文書，A）
+    'be_cd7627': 'eu_cd7627_belgian_grey_book.txt',     # 比利時灰皮書，英國敕令文書 Cd. 7627 翻印（A，待拍板 22）
+    'pt_plain': 'eu_plainspeaking_portugal_1917.txt',   # 葡萄牙內閣英文節本（A，待拍板 23）
+    'f16_12': 'eu_frus1916s_d12.txt',
+    'f17_516': 'frus1917s1_d516.txt',                   # 美國大使電（B）                   # 美國公使電（B）
+    'br1918a': 'am_mre_br_relatorio1918v1.txt',         # 巴西外交部年報 1918 vol. I（A）
+    'br1918b': 'am_mre_br_relatorio1918v2_annexo.txt',  # 同 vol. II Annexo especial：古巴、巴拿馬照會（A，待拍板 24）
+    'gt_rec': 'gt_recopilacion1918-19_dec976.txt',      # 瓜地馬拉法令彙編 Tomo XXXVII（A）
+    'me_oeu': 'eu_oeu_dokumente_1914_nr158.txt',        # 奧地利外交部出版（對手方 A，待拍板 26）
+    'me_mae': 'eu_montenegro_mae_1921.txt',             # 蒙特內哥羅外交部出版（A，待拍板 26）
+    'f18_672': 'frus1918s1v1_d672.txt', 'f18_673': 'frus1918s1v1_d673.txt',  # 海地公使照會（A）、國務院覆文（B）
 }.items()}
 
 
@@ -58,7 +71,10 @@ files = []
 # 2026-11-26 補研究：日本加入改以義大利外交部《Trattati e convenzioni》vol. 23 No. XV（1915-11-30 五國宣言，日本大使簽署，
 # 記日本 1915-10-19 加入；A）為 primary，日本兩筆解除暫緩。羅馬尼亞起日找到同書 No. XI（1916 年同盟條約本文，A），
 # 但迄日（布夫泰預備和約 1918-03-05）仍只有 B，繼續暫緩，待 Tai 決定（README 待拍板 19）。
-HOLD = ('01-source-6-src_reichsanzeiger',)  # 羅馬尼亞依待拍板 19 (a) 解除暫緩（Tai 2026-11-26 照建議），迄日標待查證
+HOLD = ('01-source-6-src_reichsanzeiger',
+        # 2026-11-26 第 4 批：蒙特內哥羅待 Tai 決定待拍板 26；海地依決定 13 先不建（請求已備好，解除時從這裡拿掉）
+        '01-source-14-src_oeu_dokumente', '01-source-15-src_montenegro_mae',
+        '04-cobelligerent-12-kingdom-of-montenegro', '04-cobelligerent-13-haiti')  # 羅馬尼亞依待拍板 19 (a) 解除暫緩（Tai 2026-11-26 照建議），迄日標待查證
 # Reichsanzeiger：官報引文為人工轉寫，不送（待拍板 16，Tai 2026-11-25 照建議）
 held = []
 
@@ -367,6 +383,207 @@ slice_('04-cobelligerent-4-kingdom-of-serbia.json', 'AL1_RS_COBELL',
        "**待拍板 12**：塞爾維亞沒有簽倫敦宣言或其他加入文件，被奧匈宣戰而參戰，歸共同交戰／合作，站協約國一方。起日＝奧匈對塞爾維亞宣戰日 1914-07-28（basisEventId 指向既有事件，也是一戰陣營體系起日）。本政權 1915-11-28 至 1918-09-29 在庫裡沒有領土（被佔領），地圖上不顯色。迄日未定。",
        "Pending decision 12: Serbia signed no accession document; at war from Austria-Hungary's declaration on 1914-07-28 → co-belligerent, Entente side (basisEventId = existing event). No territory in the DB 1915-11-28 – 1918-09-29. End left open.",
        side='entente', basis='EV_AH_RS_WAR_1914')
+
+# ═════════ 2026-11-26 第 4 批：保加利亞、只宣戰／被宣戰的國家（README 待拍板 20 起） ═════════
+emit('01-source-9-src_neuilly_ca_1920.json', {
+  "_placeholder": "SRC_NEUILLY_CA_1920", "_post": "/api/v1/sources",
+  "body": {
+    "sourceKind": "treaty",
+    "title": "Treaty of Peace between the Allied and Associated Powers and Bulgaria, and Protocol. Signed at Neuilly-sur-Seine, November 27, 1919（Canada, Sessional Paper No. 42, 1920）",
+    "publisher": "J. de Labroquerie Taché, Printer to the King's Most Excellent Majesty, Ottawa（Printed by Order of Parliament）",
+    "publishedText": "1920",
+    "licenseCode": "pd_expired",
+    "licenseEvidenceUrl": "https://archive.org/details/treatyofpeacebet00alliuoft",
+    "url": "https://archive.org/details/treatyofpeacebet00alliuoft",
+    "catalogId": "Canada Sessional Paper No. 42 (1920), Treaty of Neuilly",
+    "grade": "A",
+    "gradeBasis": "和約本文，由締約方加拿大的國會下令印行（Printed by Order of Parliament，加拿大全權代表 Perley 簽署），性質同英國敕令文書；保加利亞是當事方，由首相 Stamboliiski 簽署——當事方簽署、締約方政府公布的條約本文。",
+    "family": "ca-sessional-papers",
+    "note": "1920 年加拿大政府出版品，皇家著作權出版後 50 年，1970 年底屆滿；美國 1929 年前出版亦屬公有領域。2026-11-26 在 archive.org 全文（多倫多大學藏本，_djvu.txt 機器 OCR）核對：前言記保加利亞 1915-10-11 對塞爾維亞開啟敵對行動、戰爭由德國與奧匈、土耳其、保加利亞結盟進行、1918-09-29 應保加利亞政府請求給予停戰；Art. 62、63 以 1915-10-11 為條約失效起點；Art. 121。英國 Treaty Series 1920 No. 5 本 archive.org 沒有掃描。OCR 有錯字（(Serbia、tbe、Austria-iruiitfary 等），引文照 OCR 逐字抄錄。"
+  }})
+
+slice_('04-cobelligerent-5-tsardom-of-bulgaria.json', 'AL1_BG_COBELL',
+       'tsardom-of-bulgaria', 'co_belligerent', '1915-10-11', '1918-09-29',
+       [cite('SRC_NEUILLY_CA_1920', 'primary', '前言（英文欄，書名頁後）；Art. 62–63；Art. 121',
+             f"保加利亞簽署的和約前言：戰爭起於「{q('bg_neuilly', 'hostilities opened by Bulgaria against (Serbia on October 11, 1915,')}」（(Serbia 為 OCR 原樣），並「{q('bg_neuilly', 'by Germany in alliance with Austria')}」「{q('bg_neuilly', 'with Turkey and with Bulgaria,')}」進行；Art. 62、63 把保加利亞與摩洛哥、埃及的條約「{q('bg_neuilly', 'regarded as abrogated as from October 11, 1915.')}」；Art. 121「{q('bg_neuilly', 'Bulgaria recognises that, by joining in the war of aggression which Germany and')}」奧匈。迄日：「{q('bg_neuilly', 'an Armistice was granted to Bulgaria on September 29,')}」1918。簽署「{q('bg_neuilly', 'AL. STAMBOLIISKI.')}」；加拿大國會印行「{q('bg_neuilly', 'PRINTED BY ORDER OF PARLIAMENT')}」（A）。"),
+        cite('SRC_FRUS_1919P2', 'date_check', 'Doc. 162, pp. 241–242（薩洛尼卡停戰協定本文，1918-09-29）',
+             f"迄日核對：「{q('p2_162', 'The Bulgarian Armistice Convention, Signed September 29, 1918')}」；條款要求「{q('p2_162', 'cessation of every relation between Bulgaria and her former allies')}」。停戰協定本文（本件 A；整冊評 B，見決定 11）；停火令於簽署時下達，依決定 7 取 09-29。")],
+       "**README 待拍板 20**：1915-09-06 德保同盟條約與軍事協定找不到 A 級本文（README 缺口），不能建同盟國（central）切片。改依保加利亞自己簽署的 Neuilly 和約（加拿大國會印行，A）：前言記保加利亞 1915-10-11 對塞爾維亞開啟敵對行動、與德奧土結盟作戰，歸共同交戰／合作，站同盟國一方。起日 1915-10-11 是和約記的開戰日；常見的 10-14 宣戰日只有 B（README 待拍板 21）。迄日＝薩洛尼卡停戰 1918-09-29（簽署即停火，決定 7）。開發庫事件「保加利亞進攻塞爾維亞，保加利亞參戰」記為 10-14，與起日不同，basisEventId 留空。",
+       "Pending decision 20: no A text found for the German–Bulgarian alliance of 1915-09-06, so no Central Powers slice. Instead, per the Treaty of Neuilly signed by Bulgaria (printed by order of the Canadian Parliament, A): hostilities opened by Bulgaria against Serbia on 1915-10-11, war conducted by Germany in alliance with Austria-Hungary, Turkey and Bulgaria → co-belligerent, Central side. End = Salonika armistice 1918-09-29 (decision 7). The 10-14 declaration date has only B sources (pending decision 21); the DB event dated 10-14 is not linked.",
+       side='central')
+
+emit('01-source-10-src_cd7627.json', {
+  "_placeholder": "SRC_CD7627", "_post": "/api/v1/sources",
+  "body": {
+    "sourceKind": "official_record",
+    "title": "Diplomatic Correspondence respecting the War, published by the Belgian Government（Miscellaneous No. 12 (1914), Cd. 7627）",
+    "publisher": "His Majesty's Stationery Office, London（Harrison and Sons；Presented to both Houses of Parliament by Command of His Majesty）",
+    "publishedText": "1914",
+    "licenseCode": "pd_expired",
+    "licenseEvidenceUrl": "https://archive.org/details/diplomaticcorres00grea",
+    "url": "https://archive.org/details/diplomaticcorres00grea",
+    "catalogId": "Cd. 7627（Miscellaneous No. 12, 1914）",
+    "grade": "A",
+    "gradeBasis": "英國政府向國會提出的敕令文書，以法文原文與英譯對照全文翻印比利時外交部自己出版的灰皮書；所引 No. 40 是比利時外長 Davignon 自己發出的照會——當事政府的原始文件，經同盟國政府官方刊行（比照 Cmd. 671；README 待拍板 22）。",
+    "family": "uk-command-papers",
+    "note": "1914 年皇家著作權出版品，保護期 50 年，1964 年底屆滿；美國 1929 年前出版亦屬公有領域。2026-11-26 在 archive.org 全文（State Library of Pennsylvania 藏本，_djvu.txt 機器 OCR）核對：p. 38 No. 40（1914-08-04，德軍今晨入境）、p. 28 No. 31（同日比利時不再承認德國公使）、p. 39 No. 43（1914-08-05）。比利時原版《Correspondance diplomatique relative à la guerre de 1914》archive.org 沒有掃描。OCR 有錯字，引文照 OCR 逐字抄錄。"
+  }})
+emit('01-source-11-src_plain_speaking_pt_1917.json', {
+  "_placeholder": "SRC_PLAIN_SPEAKING_PT_1917", "_post": "/api/v1/sources",
+  "body": {
+    "sourceKind": "official_record",
+    "title": "Republic of Portugal. Plain Speaking: Reasons for the Military Intervention of Portugal in the European War（Abridged from a report published in the Diario do Governo, No. 9, Series I, of 17th January, 1917）",
+    "authors": "Portugal. Conselho de Ministros（Presidency of the Ministry, 17 January 1917）",
+    "publisher": "Eyre & Spottiswoode, London（printer）",
+    "publishedText": "1917",
+    "licenseCode": "pd_expired",
+    "licenseEvidenceUrl": "https://archive.org/details/plainspeakingrea00port",
+    "url": "https://archive.org/details/plainspeakingrea00port",
+    "catalogId": "Plain Speaking（Portugal, Conselho de Ministros, 1917）",
+    "grade": "A",
+    "gradeBasis": "葡萄牙政府自己的文告（A MESSAGE FROM THE GOVERNMENT），由內閣署名，節譯自 1917-01-17《Diário do Governo》第 9 號刊出的政府報告——當事政府自己的出版品；但為英文節本，只有印刷商、沒有出版機關（README 待拍板 23）。",
+    "family": "pt-governo",
+    "note": "1917 年政府出版品，美國 1929 年前出版屬公有領域，著作權已屆滿。2026-11-26 在 archive.org 全文（UNC Greensboro 一戰小冊藏本，_djvu.txt 機器 OCR）核對：p. 20 德國照會「bearing date 9th March 1916」、pp. 22–23、開頭一節。《Diário do Governo》原件：diariodarepublica.pt 是單頁應用，取不到 1916、1917 年的內容；葡萄牙外交部 1920 年《Livro Branco》archive.org 沒有掃描。OCR 有錯字（gth、19 16、17tli），引文照 OCR 逐字抄錄。"
+  }})
+emit('01-source-12-src_mre_br_1918.json', {
+  "_placeholder": "SRC_MRE_BR_1918", "_post": "/api/v1/sources",
+  "body": {
+    "sourceKind": "official_record",
+    "title": "Relatorio apresentado ao Presidente da Republica dos Estados Unidos do Brasil pelo Ministro de Estado das Relações Exteriores, comprehendendo o periodo de 1 de Maio de 1917 a 3 de Maio de 1918（Vol. I Exposição e Annexos；Vol. II Annexo especial）",
+    "authors": "Brasil. Ministerio das Relações Exteriores",
+    "publisher": "Imprensa Nacional, Rio de Janeiro",
+    "publishedText": "1920",
+    "licenseCode": "pd_expired",
+    "licenseEvidenceUrl": "https://archive.org/details/RelatoriosdoItamaraty",
+    "url": "https://archive.org/details/RelatoriosdoItamaraty",
+    "catalogId": "MRE Relatório 1918, vol. I／vol. II Annexo especial",
+    "grade": "A",
+    "gradeBasis": "巴西外交部向總統提出、國家印刷局印行的年度報告：vol. I 刊巴西自己的 Decreto n. 3.361（當事政府的法令，A）；vol. II 逐字刊出古巴國務院、巴拿馬外交部主動致巴西政府的照會原文（當事方自己發出的照會，比照 FRUS 刊當事方致美照會＝A；README 待拍板 24）。",
+    "family": "br-mre-relatorio",
+    "note": "1920 年巴西政府出版品，美國 1929 年前出版屬公有領域；archive.org 由 FUNAG／CHDD 上傳，標 Public Domain Mark。2026-11-26 在 archive.org 全文（_djvu.txt 機器 OCR）核對：vol. I Exposição pp. 90–92 與 Annexo C p. 4 Decreto n. 3.361（1917-10-26）；vol. II N. 176 pp. 197–199 巴拿馬照會 No. 3313（1917-11-26）及附件 Ley 61；N. 178、N. 180 pp. 203–204 古巴照會。OCR 有錯字（ITabana、Garat 等），引文照 OCR 逐字抄錄。"
+  }})
+emit('01-source-13-src_recopilacion_gt_1918.json', {
+  "_placeholder": "SRC_RECOPILACION_GT_1918", "_post": "/api/v1/sources",
+  "body": {
+    "sourceKind": "official_record",
+    "title": "Recopilación de las Leyes de la República de Guatemala, 1918–1919, Tomo XXXVII",
+    "authors": "Coleccionadas por Rosendo P. Méndez",
+    "publisher": "Tipografía Nacional, Guatemala",
+    "publishedText": "1925",
+    "licenseCode": "pd_expired",
+    "licenseEvidenceUrl": "https://archive.org/details/recopilacinde37unseguat",
+    "url": "https://archive.org/details/recopilacinde37unseguat",
+    "catalogId": "Recopilación de las Leyes de Guatemala, t. XXXVII（1918–1919）",
+    "grade": "A",
+    "gradeBasis": "瓜地馬拉國家印刷局（Tipografía Nacional）逐年印行的國家法令彙編，刊出立法議會 Decreto número 976 全文與行政機關的公布令——當事政府的法令本文（國家級官方法令集）。",
+    "family": "gt-recopilacion-leyes",
+    "note": "1925 年瓜地馬拉政府出版品，美國 1929 年前出版屬公有領域；archive.org 標 NOT_IN_COPYRIGHT。2026-11-26 在 archive.org 全文（_djvu.txt 機器 OCR）核對：Decreto número 976，立法議會 1918-04-20 通過（「el veinte de abril」），總統 1918-04-23 公布（「veintitrés de abril」）。OCR 沒有頁碼，以法令號定位。"
+  }})
+emit('01-source-14-src_oeu_dokumente_1923.json', {
+  "_placeholder": "SRC_OEU_DOKUMENTE_1923", "_post": "/api/v1/sources",
+  "body": {
+    "sourceKind": "official_record",
+    "title": "Diplomatische Aktenstücke zur Vorgeschichte des Krieges 1914. Die Österreichisch-Ungarischen Dokumente zum Kriegsausbruch, Teil III",
+    "authors": "Herausgegeben vom Staatsamt für Äußeres in Wien",
+    "publisher": "National-Verlag, Berlin（1919 年版之再版）",
+    "publishedText": "1923",
+    "licenseCode": "pd_expired",
+    "licenseEvidenceUrl": "https://archive.org/details/diplomatischeakt1914aust",
+    "url": "https://archive.org/details/diplomatischeakt1914aust",
+    "catalogId": "Österr.-ung. Dokumente zum Kriegsausbruch, Teil III（1923）",
+    "grade": "A",
+    "gradeBasis": "奧地利外交部（Staatsamt für Äußeres）自己公開的奧匈外交部檔案；所引 Nr. 158 是奧匈駐采蒂涅公使的電報。對蒙特內哥羅而言是對手方出處，單獨只能待查證（source-rules §5；README 待拍板 26）。",
+    "family": "at-staatsamt-aeusseres",
+    "note": "美國 1929 年前出版屬公有領域。2026-11-26 在 archive.org 全文（BYU 藏本，_djvu.txt 機器 OCR）核對 Teil III p. 128 Nr. 158；OCR 漏掉文件標題列，標題依頁面影像只記在摘錄檔頭，不作引文。"
+  }})
+emit('01-source-15-src_montenegro_mae_1921.json', {
+  "_placeholder": "SRC_MONTENEGRO_MAE_1921", "_post": "/api/v1/sources",
+  "body": {
+    "sourceKind": "official_record",
+    "title": "Le rôle de la France dans l'annexion forcée du Monténégro（Documents officiels publiés par le Ministère des Affaires Etrangères du Monténégro）",
+    "authors": "Monténégro. Ministère des Affaires Etrangères",
+    "publisher": "Imprimerie A. Manuce, Rome",
+    "publishedText": "1921",
+    "licenseCode": "pd_expired",
+    "licenseEvidenceUrl": "https://archive.org/details/leroledelafranc00mont",
+    "url": "https://archive.org/details/leroledelafranc00mont",
+    "catalogId": "Monténégro MAE, Le rôle de la France…（1921）",
+    "grade": "A",
+    "gradeBasis": "蒙特內哥羅王國（流亡政府）外交部自己出版的文件集與說帖——當事政府的出版品；但是事後的政治說帖，書中對宣戰日自相矛盾（p. 12 記 8 月 7 日、p. 120 記 8 月 8 日）。",
+    "family": "me-mae",
+    "note": "1921 年出版，美國 1929 年前出版屬公有領域；archive.org 標 NOT_IN_COPYRIGHT。2026-11-26 在 archive.org 全文（UC 藏本，_djvu.txt 機器 OCR）核對 pp. 12、48–49、120。"
+  }})
+
+slice_('04-cobelligerent-6-kingdom-of-belgium.json', 'AL1_BE_COBELL',
+       'kingdom-of-belgium', 'co_belligerent', '1914-08-04', None,
+       [cite('SRC_CD7627', 'primary', 'No. 40, p. 38（比利時外長 Davignon 致英法俄駐布魯塞爾公使，1914-08-04）',
+             f"致「{q('be_cd7627', 'French, and Russian Ministers at Brussels.')}」，「{q('be_cd7627', 'Brussels, August 4, 1914.')}」：「{q('be_cd7627', 'regret to have to announce to your Excellency that this morning')}」「{q('be_cd7627', 'the armed forces of Germany entered Belgian territory in.')}」「{q('be_cd7627', 'violation of treaty engagements.')}」（in. 為 OCR 原樣）。比利時政府自己的照會，英國敕令文書全文翻印（README 待拍板 22）。"),
+        cite('SRC_CD7627', 'date_check', 'No. 31, p. 28（1914-08-04，比利時外長致德國公使）；No. 43, p. 39（1914-08-05）',
+             f"同日比利時對德國公使：「{q('be_cd7627', 'the Belgian Government are. unable to recognise your diplomatic status')}」；次日通電：「{q('be_cd7627', 'Belgium, whose territory had been invaded since the morning, should')}」。")],
+       "比利時沒有簽 1914 年倫敦宣言或其他加入文件，因德軍入侵而參戰，比照塞爾維亞（決定 12）歸共同交戰／合作，站協約國一方。起日＝德軍入境日 1914-08-04（比利時外長當日照會）；basisEventId 指向既有事件「德軍入侵比利時」。依據是比利時灰皮書的英國敕令文書翻印本（README 待拍板 22）。迄日未定（決定 9）。",
+       "Belgium signed no accession document; at war from the German invasion on 1914-08-04 (Belgian Foreign Minister's note of that day, Belgian Grey Book as reprinted in UK Cd. 7627; pending decision 22) → co-belligerent, Entente side, as Serbia (decision 12). End left open.",
+       side='entente', basis='EV_DE_BE_INVASION_1914')
+slice_('04-cobelligerent-7-portuguese-republic.json', 'AL1_PT_COBELL',
+       'portuguese-republic', 'co_belligerent', '1916-03-09', None,
+       [cite('SRC_PLAIN_SPEAKING_PT_1917', 'primary', 'p. 20；pp. 22–23；開頭一節（頁碼未印出）',
+             f"葡萄牙內閣文告：「{q('pt_plain', 'On the gth of March 19 16 Germany declared war upon Portugal.')}」（gth、19 16 為 OCR 原樣）；德國的「{q('pt_plain', 'communication took the form of a Note declaring war, bearing date 9th March 1916')}」；「{q('pt_plain', 'War with Germany was thus declared.')}」節譯自「{q('pt_plain', 'No. 9, Series I, of 17tli January, 1917.')}」《Diário do Governo》（README 待拍板 23）。"),
+        cite('SRC_FRUS_1916S', 'date_check', 'Doc. 12, p. 18（美國駐葡萄牙公使電，1916-03-09）',
+             f"「{q('f16_12', 'itself at war with Portugal.')}」美國公使電報，第三方紀錄（B），只作日期核對。")],
+       "葡萄牙沒有簽倫敦宣言或其他加入文件，被德國宣戰而參戰，比照塞爾維亞（決定 12）歸共同交戰／合作，站協約國一方。起日＝德國宣戰照會日 1916-03-09（葡萄牙政府文告）；basisEventId 指向既有事件「德國對葡萄牙宣戰」。依據是葡萄牙政府文告的英文節本（README 待拍板 23）。迄日未定（決定 9）。",
+       "Portugal signed no accession document; at war from Germany's declaration of 1916-03-09 (Portuguese government's message, English abridgement; pending decision 23) → co-belligerent, Entente side (decision 12). End left open.",
+       side='entente', basis='EV_DE_PT_WAR_1916')
+slice_('04-cobelligerent-8-brazil.json', 'AL1_BR_COBELL',
+       'brazil', 'co_belligerent', '1917-10-26', None,
+       [cite('SRC_MRE_BR_1918', 'primary', 'vol. I, Exposição pp. 90–92；Annexo C「Leis, decretos e circulares」p. 4（Decreto n. 3.361）',
+             f"「{q('br1918a', 'Decreto n. 3.361 — de 26 de Outubro de 1917')}」：「{q('br1918a', 'Fica reconhecido e proclamado o estado de')}」「{q('br1918a', 'guerra iniciado pelo Império Allemão contra o Brasil e autori')}」zado…；署「{q('br1918a', 'Rio de Janeiro, 26 de Outubro de 1917, 96° da Indepen')}」dência。總統咨文日期「{q('br1918a', 'Palacio da Presidência, Rio de Janeiro, 25 de Outubro de')}」1917。巴西外交部自己出版，刊巴西自己的法令（A）。"),
+        cite('SRC_FRUS_1917S1', 'date_check', 'Doc. 516, p. 352（美國大使電，1917-10-26）',
+             f"「{q('f17_516', 'Rio de Janeiro, October 26, 1917, 6 p.m.')}」：「{q('f17_516', 'A state of war between Brazil and the German Empire, provoked by the latter,')}」國會決議當日通過。美國大使電報，第三方紀錄（B），只作日期核對。")],
+       "憲法 §6 明列：巴西只宣戰、未簽加入文件，歸共同交戰／合作，站協約國一方。起日＝Decreto n. 3.361（1917-10-26，國會決議、總統批准）承認並宣告與德國的戰爭狀態；巴西外交部 1918 年年報（A）。開發庫沒有這場宣戰的事件，basisEventId 留空。迄日未定（決定 9）。",
+       "Constitution §6 names Brazil: Decree No. 3,361 of 1917-10-26 recognised and proclaimed the state of war begun by Germany (Brazilian Foreign Ministry annual report, A) → co-belligerent, Entente side. No matching DB event. End left open.",
+       side='entente')
+slice_('04-cobelligerent-9-cuba.json', 'AL1_CU_COBELL',
+       'cuba', 'co_belligerent', '1917-04-07', None,
+       [cite('SRC_MRE_BR_1918', 'primary', 'vol. II Annexo especial, N. 180, p. 204（古巴國務院致巴西公使照會 N. 219，1917-04-07）',
+             f"「{q('br1918b', 'Republica de Cuba — Secretaria de Estado — N. 219 —')}」「{q('br1918b', 'ITabana, Abril 7 de 1917.')}」（OCR 原樣）：「{q('br1918b', 'Congreso de la República con esta fecha ha acordado y el')}」「{q('br1918b', 'Senor Presidente ha proclamado, que existe un estado de guerra')}」與德國之間。古巴政府自己發出的照會，刊在巴西外交部年報（README 待拍板 24）。"),
+        cite('SRC_MRE_BR_1918', 'date_check', 'vol. II Annexo especial, N. 178, p. 203（古巴駐巴西使館照會 n. 12，1917-04-09）',
+             f"「{q('br1918b', 'Legación de Cuba — • Rio de Janeiro — Nota n. 12 — 9 de')}」：「{q('br1918b', 'dente de la República proclamo que un estado de guerra existo')}」「{q('br1918b', 'entre la República de Cuba y el Gobierno Imperial Alcmán.')}」（OCR 原樣）。")],
+       "古巴沒有簽加入文件，只宣戰，依憲法 §6 歸共同交戰／合作，站協約國一方。起日＝1917-04-07，國會當日決議、總統當日宣告與德國處於戰爭狀態（古巴國務院致巴西照會，刊巴西外交部年報；README 待拍板 24）。1917-12-16 對奧匈宣戰只作補充（FRUS 1917 S1 Doc. 583）。開發庫沒有這場宣戰的事件，basisEventId 留空。迄日未定（決定 9）。",
+       "Cuba declared a state of war with Germany on 1917-04-07 (Cuban State Secretariat's note to the Brazilian Legation, printed in the Brazilian Foreign Ministry's report; pending decision 24) → co-belligerent, Entente side. End left open.",
+       side='entente')
+slice_('04-cobelligerent-10-panama.json', 'AL1_PA_COBELL',
+       'panama', 'co_belligerent', '1917-04-07', None,
+       [cite('SRC_MRE_BR_1918', 'primary', 'vol. II Annexo especial, N. 176, pp. 197–199（巴拿馬外交部長致巴西外長照會 No. 3313，1917-11-26）；附件 Ley 61 de 1917, pp. 199–201',
+             f"「{q('br1918b', 'N°. 3313 — Panamá, noviemhro 2(i de 1917.')}」（OCR 原樣）：國民議會 11 月 7 日決議承認「{q('br1918b', 'el estado de guerra existente entre la República de Panama y')}」「{q('br1918b', 'el Império Alemán desde el 7 de abril, fecha de la Proclama')}」presidencial；署名「{q('br1918b', 'Narciso Garat.')}」（OCR 原樣，原文 Garay）。附件 Ley 61：「{q('br1918b', 'Considerando que desde el día 7 de abril último la nación')}」「{q('br1918b', 'se halla on estado do guerra con el Império alcmán')}」。巴拿馬政府自己發出的照會（README 待拍板 24）。")],
+       "巴拿馬沒有簽加入文件，依憲法 §6 歸共同交戰／合作，站協約國一方。起日 1917-04-07：總統當日宣告與美國合作防衛運河；巴拿馬國民議會 1917-11-07 決議與 Ley 61 回溯承認自 4 月 7 日起與德國處於戰爭狀態（巴拿馬外交部致巴西照會；README 待拍板 24）。開發庫沒有這場宣戰的事件，basisEventId 留空。迄日未定（決定 9）。",
+       "Panama: the National Assembly's resolution of 1917-11-07 and Law 61 recognised a state of war with Germany from 1917-04-07, the date of the presidential proclamation (Panamanian Foreign Minister's note to Brazil; pending decision 24) → co-belligerent, Entente side. End left open.",
+       side='entente')
+slice_('04-cobelligerent-11-guatemala.json', 'AL1_GT_COBELL',
+       'guatemala', 'co_belligerent', '1918-04-20', None,
+       [cite('SRC_RECOPILACION_GT_1918', 'primary', 'Decreto número 976（立法議會 1918-04-20，總統 1918-04-23 公布）',
+             f"「{q('gt_rec', 'Decreto número 976')}」，「{q('gt_rec', 'La Asamblea Legislativa de la República de Guatemala')}」：第 1 條「{q('gt_rec', 'Guatemala asume la misma actitud beligerante de los Estados Unidos con')}」「{q('gt_rec', 'el Imperio Alemán.')}」；「{q('gt_rec', 'Guatemala, el veinte de abril de mil novecientos diez y ocho.')}」；行政機關「{q('gt_rec', 'Palacio del Poder Ejecutivo: Guatemala, veintitrés de')}」「{q('gt_rec', 'abril de mil novecientos diez y ocho.')}」「{q('gt_rec', 'Publíquese y cúmplase.')}」（README 待拍板 25）。"),
+        cite('SRC_FRUS_1918S1V1', 'date_check', 'Doc. 637, p. 685（瓜地馬拉公使致國務卿，轉發總統電，1918-04-21）',
+             f"「{q('f18_637', 'On the date of this day I received from the President of Guatemala a cablegram')}」：「{q('f18_637', 'By a decree of this day of the National Legislative Assembly, Guatemala')}」「{q('f18_637', 'assumes the same attitude of belligerency as the United States toward')}」德國。當事政府的照會（本件 A；整冊評 B，見決定 11）。")],
+       "瓜地馬拉沒有簽加入文件，依憲法 §6 歸共同交戰／合作，站協約國一方。起日取立法議會通過 Decreto 976 的 1918-04-20（宣戰權屬立法議會；總統電報「a decree of this day」，公使 4 月 21 日收到，與之相符）；總統 04-23 公布只作補充（README 待拍板 25）。開發庫沒有這場宣戰的事件，basisEventId 留空。迄日未定（決定 9）。",
+       "Guatemala: Legislative Decree No. 976 (passed 1918-04-20, promulgated 04-23; official law collection, A) assumed the same belligerent attitude as the US toward Germany → co-belligerent, Entente side. Start 04-20 (pending decision 25). End left open.",
+       side='entente')
+slice_('04-cobelligerent-12-kingdom-of-montenegro.json', 'AL1_ME_COBELL',
+       'kingdom-of-montenegro', 'co_belligerent', '1914-08-05', '1918-11-26',
+       [cite('SRC_OEU_DOKUMENTE_1923', 'primary', 'Teil III, p. 128, Nr. 158（奧匈駐采蒂涅公使 Otto 致 Berchtold，Gravosa 1914-08-06）',
+             f"「{q('me_oeu', 'mir am 5. 1. M. um 5*/2 Uhr nachmittags zugestellte')}」「{q('me_oeu', 'montenegrinische Note besagt in Kürze')}」：蒙特內哥羅「{q('me_oeu', 'der serbischen Sache zu den Waffen zu greifen.')}」，並「{q('me_oeu', 'Erklärung namens des Königs, daß meine Mission in Cetinje beendet.')}」（OCR 原樣）。對手方出處，單獨只能待查證（README 待拍板 26）。"),
+        cite('SRC_MONTENEGRO_MAE_1921', 'date_check', 'p. 12；p. 120',
+             f"蒙特內哥羅外交部自己的說帖：p. 12「{q('me_mae', "il s'est rangé spontanément, dès le 7 Août 1914,")}」「{q('me_mae', 'la guerre aux Puissances Centrales.')}」；p. 120「{q('me_mae', "Il déclarait officiellement la guerre à l' Autriche-Hongrie le")}」「{q('me_mae', "8 Août 1914 et quelques jours après à l'Allemagne.")}」——與奧方的 8 月 5 日**說法衝突**，書中自身也不一致。")],
+       "**README 待拍板 26**：蒙特內哥羅沒有簽加入文件，對奧匈開戰，歸共同交戰／合作，站協約國一方。起日 1914-08-05 依奧方當時電報（蒙方照會 8 月 5 日下午送達）；蒙方 1921 年說帖記 8 月 7 日或 8 日，說法衝突並列，待查證。迄日 1918-11-26 是本政權在資料庫的存續迄日（波德戈里察議會），依政權期間截斷。開發庫事件「奧匈帝國與蒙特內哥羅開戰」記 1914-08-09（奧匈宣戰日），與起日不同，basisEventId 留空。",
+       "Pending decision 26: Montenegro at war with Austria-Hungary; start 1914-08-05 per the Austro-Hungarian minister's contemporary telegram (adversary source → unverified); Montenegro's own 1921 memorandum gives 7 or 8 August (conflicting). End = end of this regime in the DB (truncation).",
+       side='entente')
+slice_('04-cobelligerent-13-haiti.json', 'AL1_HT_COBELL',
+       'haiti', 'co_belligerent', '1918-07-12', None,
+       [cite('SRC_FRUS_1918S1V1', 'primary', 'Doc. 672, pp. 708–709（海地公使 Ménos 致國務卿照會，1918-07-15）',
+             f"「{q('f18_672', 'has declared, on the report of the Executive branch, that a state of war exists')}」「{q('f18_672', 'between the Republic of Haiti and the Empire of Germany as from July 12 instant.')}」當事政府的照會（本件 A；整冊評 B，見決定 11）。"),
+        cite('SRC_FRUS_1918S1V1', 'date_check', 'Doc. 673, p. 709（代理國務卿覆文，1918-07-17）',
+             f"「{q('f18_673', 'of Haiti and the German Empire, commencing July 12 current')}」（美方覆文，B）。")],
+       "依決定 13 暫不送出：海地宣戰照會有 A，但開發庫的 haiti 政權在 1915-07-28 至 1934-08-01 沒有領土紀錄，當時是 us-occupation-of-haiti。請求先備好，政權問題決定後再解除暫緩。",
+       "Held per decision 13 (regime question under US occupation).",
+       side='entente')
 
 phs = [json.load(open(os.path.join(REQ, f)))['_placeholder'] for f in files]
 assert len(phs) == len(set(phs)), 'duplicate placeholder'

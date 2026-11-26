@@ -1,0 +1,31 @@
+{
+  "_placeholder": "AL1_BR_COBELL",
+  "_post": "/api/v1/regimes/{{REGIME_BRAZIL}}/alignments",
+  "body": {
+    "system": "ww1",
+    "camp": "co_belligerent",
+    "side": "entente",
+    "validPeriod": {
+      "start": "1917-10-26",
+      "end": null
+    },
+    "citations": [
+      {
+        "sourceId": "{{SRC_MRE_BR_1918}}",
+        "role": "primary",
+        "locator": "vol. I, Exposição pp. 90–92；Annexo C「Leis, decretos e circulares」p. 4（Decreto n. 3.361）",
+        "evidenceNote": "「Decreto n. 3.361 — de 26 de Outubro de 1917」：「Fica reconhecido e proclamado o estado de」「guerra iniciado pelo Império Allemão contra o Brasil e autori」zado…；署「Rio de Janeiro, 26 de Outubro de 1917, 96° da Indepen」dência。總統咨文日期「Palacio da Presidência, Rio de Janeiro, 25 de Outubro de」1917。巴西外交部自己出版，刊巴西自己的法令（A）。"
+      },
+      {
+        "sourceId": "{{SRC_FRUS_1917S1}}",
+        "role": "date_check",
+        "locator": "Doc. 516, p. 352（美國大使電，1917-10-26）",
+        "evidenceNote": "「Rio de Janeiro, October 26, 1917, 6 p.m.」：「A state of war between Brazil and the German Empire, provoked by the latter,」國會決議當日通過。美國大使電報，第三方紀錄（B），只作日期核對。"
+      }
+    ],
+    "note": {
+      "zh-Hant": "憲法 §6 明列：巴西只宣戰、未簽加入文件，歸共同交戰／合作，站協約國一方。起日＝Decreto n. 3.361（1917-10-26，國會決議、總統批准）承認並宣告與德國的戰爭狀態；巴西外交部 1918 年年報（A）。開發庫沒有這場宣戰的事件，basisEventId 留空。迄日未定（決定 9）。",
+      "en": "Constitution §6 names Brazil: Decree No. 3,361 of 1917-10-26 recognised and proclaimed the state of war begun by Germany (Brazilian Foreign Ministry annual report, A) → co-belligerent, Entente side. No matching DB event. End left open."
+    }
+  }
+}

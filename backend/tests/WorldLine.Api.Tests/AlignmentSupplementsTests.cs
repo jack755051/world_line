@@ -122,6 +122,20 @@ public sealed class AlignmentSupplementsTests(PostGisFixture fx)
         var on1110 = await Get(k, "1918-11-10", "ww1");
         Assert.Equal("entente", on1110[ro].GetProperty("side").GetString()); // 切片結束後重新參戰：照常列補充
         Assert.Equal("1918-11-10", on1110[ro].GetProperty("events").EnumerateArray().Single().GetProperty("occurred").GetProperty("start").GetString());
+
+        // 內戰（civil_war）不算：與大陣營成員的內戰不會讓另一方被畫成對立陣營
+        var rebels = await k.Regime("ah-rebels");
+        var civil = new
+        {
+            eventKind = "civil_war",
+            occurred = new { start = "1918-07-01", end = "1918-07-02" },
+            datePrecision = "day",
+            summary = new Dictionary<string, string> { ["zh-Hant"] = "內戰", ["en"] = "Civil war" },
+            participants = new[] { new { regimeId = ah, role = "belligerent" }, new { regimeId = rebels, role = "belligerent" } },
+            citations = new[] { Cite(src, "p. 12") },
+        };
+        await ApiTestKit.Expect(await k.W.PostAsJsonAsync("/api/v1/events", civil), HttpStatusCode.Created);
+        Assert.False((await Get(k, "1918-08-01", "ww1")).ContainsKey(rebels));
     }
 
     [Fact]

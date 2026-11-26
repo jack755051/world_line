@@ -64,7 +64,12 @@ public static class RelationTypes
 /// <summary>事件類型（PRD §6.3 AI 提案・待拍板）。</summary>
 public static class EventKinds
 {
-    public static readonly string[] All = ["war", "campaign", "battle", "treaty", "armistice", "surrender", "political", "atrocity", "operation"];
+    /// <summary>
+    /// 內戰（同一國家內政權之間的戰爭，如國共內戰、俄國內戰）。與 war 分開：陣營補充只看 war，
+    /// 內戰不會讓一方被畫成某大陣營的對立陣營（憲法 §6「陣營」，Tai 2026-11-26「照建議」）。
+    /// </summary>
+    public const string CivilWar = "civil_war";
+    public static readonly string[] All = ["war", "campaign", "battle", "treaty", "armistice", "surrender", "political", "atrocity", "operation", CivilWar];
 }
 
 public static class DatePrecisions

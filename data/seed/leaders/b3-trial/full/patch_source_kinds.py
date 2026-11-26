@@ -152,6 +152,8 @@ POLICY += [
     ('www.mfa.bg', 'official_website', 'A', '保加利亞外交部官方出版物', "B3 v3 第二層補查第 2 組（batch183–229）寫庫前未歸類網域，§16 T1 同一原則（Tai 2026-11-26「寫」）"),
     ('ru.dgb.unam.mx', 'peer_reviewed', 'B', '墨西哥國立自治大學學位論文', "B3 v3 第二層補查第 2 組（batch183–229）寫庫前未歸類網域，§16 T1 同一原則（Tai 2026-11-26「寫」）"),
     ('mhdb.mh.sinica.edu.tw', 'encyclopedia', 'A', '中央研究院近代史研究所「近現代人物資訊整合系統」（國家級學術機構人物資料庫；T1 國家級傳記辭典）', "B3 v3 第二層補查第 2 組（batch183–229）寫庫前未歸類網域，§16 T1 同一原則（Tai 2026-11-26「寫」）"),
+    ('www.mfa.gov.tr', 'official_website', 'A', '土耳其外交部官方網站（歷任外交部長名單）', "B3 v3 只查卸任日（部長職位）寫庫前未歸類網域，§16 T1 同一原則（Tai 2026-11-26「寫」）"),
+    ('wnus.usz.edu.pl', 'peer_reviewed', 'B', '什切青大學學術期刊（Studia Maritima）具名論文', "B3 v3 只查卸任日（部長職位）寫庫前未歸類網域，§16 T1 同一原則（Tai 2026-11-26「寫」）"),
     ('docta.ucm.es', 'peer_reviewed', 'B', '馬德里康普頓斯大學機構典藏之具名博士論文', "B3 v3 第二層補查第 3 組（batch229–267）寫庫前未歸類網域，§16 T1 同一原則（Tai 2026-11-26「寫」）"),
     ('revista.spdi.org.pe', 'peer_reviewed', 'B', 'Revista Peruana de Derecho Internacional（秘魯國際法學會期刊）具名論文', "B3 v3 第二層補查第 3 組（batch229–267）寫庫前未歸類網域，§16 T1 同一原則（Tai 2026-11-26「寫」）"),
     ('publications.hse.ru', 'peer_reviewed', 'B', '俄羅斯高等經濟學院（HSE）學術期刊具名論文', "B3 v3 第二層補查第 3 組（batch229–267）寫庫前未歸類網域，§16 T1 同一原則（Tai 2026-11-26「寫」）"),

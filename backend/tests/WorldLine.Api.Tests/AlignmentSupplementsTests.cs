@@ -94,6 +94,37 @@ public sealed class AlignmentSupplementsTests(PostGisFixture fx)
     }
 
     [Fact]
+    public async Task Events_before_an_ended_slice_ended_are_not_supplements_but_later_events_are()
+    {
+        var k = new ApiTestKit(fx);
+        var ah = await k.Regime("ah"); var ro = await k.Regime("ro"); var de = await k.Regime("de");
+        var src = await k.Source(kind: "official_record", license: "us_federal_pd", title: "Treaties");
+
+        await using (var c = new NpgsqlConnection(fx.ConnectionString))
+        {
+            await c.OpenAsync();
+            async Task<object?> Exec(string sql) { await using var cmd = new NpgsqlCommand(sql, c); return await cmd.ExecuteScalarAsync(); }
+            var s = (Guid)(await Exec("INSERT INTO historical_events (event_kind, occurred, date_precision) VALUES ('war', daterange('1914-07-28','1914-07-29'), 'day') RETURNING id"))!;
+            var e = (Guid)(await Exec("INSERT INTO historical_events (event_kind, occurred, date_precision) VALUES ('armistice', daterange('1918-11-11','1918-11-12'), 'day') RETURNING id"))!;
+            await Exec($"INSERT INTO camp_system_periods (system, start_event_id, end_event_id) VALUES ('ww1', '{s}', '{e}') ON CONFLICT (system) DO UPDATE SET start_event_id = EXCLUDED.start_event_id, end_event_id = EXCLUDED.end_event_id");
+        }
+
+        // 奧匈、德國同盟國；羅馬尼亞協約國 [1916-08-17, 1918-03-05)
+        foreach (var (r, start, loc) in new[] { (ah, "1914-07-28", "p. 1"), (de, "1914-07-28", "p. 2") })
+            await ApiTestKit.Expect(await k.W.PostAsJsonAsync($"/api/v1/regimes/{r}/alignments", new { system = "ww1", camp = "central", validPeriod = new { start, end = (string?)null }, citations = new[] { new { sourceId = src, role = "primary", locator = loc, evidenceNote = "條約" } } }), HttpStatusCode.Created);
+        await ApiTestKit.Expect(await k.W.PostAsJsonAsync($"/api/v1/regimes/{ro}/alignments", new { system = "ww1", camp = "entente", validPeriod = new { start = "1916-08-17", end = "1918-03-05" }, citations = new[] { new { sourceId = src, role = "primary", locator = "p. 3", evidenceNote = "同盟條約" } } }), HttpStatusCode.Created);
+
+        await ApiTestKit.Expect(await k.W.PostAsJsonAsync("/api/v1/events", War("1916-08-27", [ro, ah], Cite(src, "p. 10"))), HttpStatusCode.Created);
+        var on1918 = await Get(k, "1918-06-01", "ww1");
+        Assert.False(on1918.ContainsKey(ro)); // 1916 宣戰在切片結束以前：退出後不再顯示補充
+
+        await ApiTestKit.Expect(await k.W.PostAsJsonAsync("/api/v1/events", War("1918-11-10", [ro, de], Cite(src, "p. 11"))), HttpStatusCode.Created);
+        var on1110 = await Get(k, "1918-11-10", "ww1");
+        Assert.Equal("entente", on1110[ro].GetProperty("side").GetString()); // 切片結束後重新參戰：照常列補充
+        Assert.Equal("1918-11-10", on1110[ro].GetProperty("events").EnumerateArray().Single().GetProperty("occurred").GetProperty("start").GetString());
+    }
+
+    [Fact]
     public async Task Supplements_require_date_and_known_system()
     {
         var k = new ApiTestKit(fx);

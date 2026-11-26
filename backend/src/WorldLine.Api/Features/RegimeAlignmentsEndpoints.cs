@@ -100,6 +100,9 @@ public static class RegimeAlignmentsEndpoints
     /// 該事件恰好兩個交戰方（多方事件分不出誰打誰，不採用），另一方在事件當日（沒有就看 d）是該體系兩大陣營之一的有效成員。
     /// side＝另一方陣營的對立陣營（例：英法 1939-09 對德國 → allies）。事件須附引用（同 GET /control 的 controllerSupplements）。
     /// 同一政權若打過兩邊，取最近一場事件那一邊，只列支持那一邊的事件。不寫入、不暗示任何陣營切片。
+    /// 政權在該體系曾有、但 d 當日已結束的切片時，切片結束日以前發生的事件不採用——那段參戰已由切片表達，
+    /// 切片結束（退出、停戰）後不再以舊宣戰顯示補充（例：羅馬尼亞 1918-03-05 布夫泰預備和約後）；切片結束後的新事件照常採用
+    /// （例：義大利 1943-09 退出軸心後對德宣戰）（Tai 2026-11-26「好」）。
     /// </summary>
     public static async Task<IResult> Supplements(DateOnly? date, string? system, WorldLineDbContext db, CancellationToken ct)
     {
@@ -146,6 +149,11 @@ public static class RegimeAlignmentsEndpoints
             (r.LowerBoundInfinite || (r.LowerBoundIsInclusive ? r.LowerBound <= x : r.LowerBound < x))
             && (r.UpperBoundInfinite || (r.UpperBoundIsInclusive ? x <= r.UpperBound : x < r.UpperBound));
         bool HasSliceOn(Guid regime, DateOnly x) => slices.Any(a => a.RegimeId == regime && Covers(a.ValidPeriod, x));
+        // d 以前開始、d 當日已結束的切片，在事件日仍未結束（事件發生在切片結束以前）
+        bool EndedSliceCovers(Guid regime, DateOnly on) => slices.Any(a => a.RegimeId == regime
+            && !a.ValidPeriod.UpperBoundInfinite && !Covers(a.ValidPeriod, d)
+            && (a.ValidPeriod.LowerBoundInfinite || a.ValidPeriod.LowerBound <= d)
+            && (a.ValidPeriod.UpperBoundIsInclusive ? on <= a.ValidPeriod.UpperBound : on < a.ValidPeriod.UpperBound));
         string? MainCampOn(Guid regime, DateOnly x) =>
             slices.FirstOrDefault(a => a.RegimeId == regime && mains.Contains(a.Camp) && Covers(a.ValidPeriod, x))?.Camp;
 
@@ -159,7 +167,7 @@ public static class RegimeAlignmentsEndpoints
             {
                 var self = two[i];
                 var other = two[1 - i];
-                if (self == other || HasSliceOn(self, d)) continue;
+                if (self == other || HasSliceOn(self, d) || EndedSliceCovers(self, on)) continue;
                 var otherCamp = MainCampOn(other, on) ?? MainCampOn(other, d);
                 if (otherCamp is null) continue;
                 var side = mains.First(c => c != otherCamp);

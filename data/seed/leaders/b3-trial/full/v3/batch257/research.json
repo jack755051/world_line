@@ -368,6 +368,63 @@
      "url": "https://www.vle.lt/straipsnis/ivan-orachelasvili/",
      "result": "unrated",
      "note": "頁面未見具名作者，只能C"
+    },
+    {
+     "step": 12,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Mamia (Ivan) Orakhelashvili",
+     "url": null,
+     "result": "no_result",
+     "note": "索引沒有可確認的同名人物",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "Mamia (Ivan) Orakhelashvili（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Mamia%20%28Ivan%29%20Orakhelashvili&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "Mamia (Ivan) Orakhelashvili（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Mamia%20%28Ivan%29%20Orakhelashvili&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1099920515.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "query": "მამია ორახელაშვილი რევკომის თავმჯდომარე 1921",
+     "mode": "standard",
+     "result": "只有 Wikipedia、archontology（X）、vle（C）；無 A/B",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "query": "Mamia Orakhelashvili biography Georgian Revolutionary Committee chairman 1921 Transcaucasian",
+     "mode": "standard",
+     "result": "只有 Wikipedia、archontology（X）；無 A/B",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "query": "Орахелашвили Иван Дмитриевич биография председатель Ревкома Грузии",
+     "mode": "standard",
+     "result": "booksite.ru（無具名作者，C）、vle；無 A/B",
+     "round": "stage2"
     }
    ]
   },
@@ -915,38 +972,6 @@
    "roleCandidates": [],
    "gaps": [
     {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：0 段／0 字；預查三來源皆非 A／B，另補查 WebSearch 2 次（西文傳記、英文 Junta 1903）僅得維基鏡像、EcuRed、archontology 等非 A／B 來源。",
-     "candidateCitations": [
-      {
-       "sourceKey": "laestrella-lopez-5370",
-       "locator": "正文（正規化後字元位置 5950）",
-       "quote": "durante una misión diplomática, el 25 de mayo de 1924.",
-       "quoteLang": null,
-       "evidenceNote": null,
-       "accessedOn": "2026-11-24",
-       "grade": "C",
-       "datePrecision": null,
-       "claimSpan": null,
-       "policyVersion": "bio-2026-11-v0"
-      },
-      {
-       "sourceKey": "prensa-lopez-e302",
-       "locator": "正文（正規化後字元位置 560）",
-       "quote": "Don Federico también como segundo designado a la primera magistratura",
-       "quoteLang": null,
-       "evidenceNote": null,
-       "accessedOn": "2026-11-24",
-       "grade": "C",
-       "datePrecision": null,
-       "claimSpan": null,
-       "policyVersion": "bio-2026-11-v0"
-      }
-     ],
-     "checkedOn": "2026-11-24"
-    },
-    {
      "target": "identity",
      "gapKind": "not_found",
      "note": "不重建：panama head_of_government／head_of_state 1910-10-01～1910-10-05 已在 5442；來源僅 C，無 A／B。",
@@ -965,6 +990,13 @@
       }
      ],
      "checkedOn": "2026-11-24"
+    },
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：0 段／0 字；預查無 A／B 來源，另以中英文 WebSearch 2 次僅得維基鏡像、EcuRed、La Estrella、Georgetown PDBA（皆非 A／B 可用），無法寫段落。",
+     "checkedOn": "2026-11-26",
+     "candidateCitations": []
     }
    ],
    "searchLog": [
@@ -1031,8 +1063,151 @@
      "url": null,
      "result": "not_relevant",
      "note": "同上，無 A／B"
+    },
+    {
+     "step": 9,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Federico Augusto Boyd López",
+     "url": null,
+     "result": "no_result",
+     "note": "取得 0 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 10,
+     "sourceType": "authority",
+     "query": "Federico Augusto Boyd López（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Federico%20Augusto%20Boyd%20L%C3%B3pez&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 11,
+     "sourceType": "authority",
+     "query": "Federico Augusto Boyd López（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Federico%20Augusto%20Boyd%20L%C3%B3pez&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 12,
+     "query": "费德里科·博伊德 巴拿马 总统 1910",
+     "result": "僅維基鏡像、EcuRed，無 A／B",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "query": "Federico Boyd Panama Second Designate 1910 acting president biography",
+     "result": "僅維基鏡像、EcuRed、La Estrella、PDBA，無 A／B",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "query": "Federico Boyd López 1851 1924 Panamá biografía designado Junta Provisional",
+     "result": "僅維基鏡像、EcuRed、La Estrella、Prensa，無 A／B",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-26",
+    "sources": {
+     "c-wp-en-96cf56": {
+      "url": "https://en.wikipedia.org/wiki/Federico_Boyd",
+      "title": "Federico Boyd – Wikipedia（en）",
+      "publisher": "Wikipedia",
+      "lang": "en",
+      "grade": "C",
+      "accessedOn": "2026-11-26"
+     },
+     "c-wp-ru-b05a69": {
+      "url": "https://ru.wikipedia.org/wiki/%D0%91%D0%BE%D0%B9%D0%B4%2C_%D0%A4%D0%B5%D0%B4%D0%B5%D1%80%D0%B8%D0%BA%D0%BE",
+      "title": "Бойд, Федерико – Wikipedia（ru）",
+      "publisher": "Wikipedia",
+      "lang": "ru",
+      "grade": "C",
+      "accessedOn": "2026-11-26"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-96cf56",
+      "url": "https://en.wikipedia.org/wiki/Federico_Boyd",
+      "quote": "Boyd was born in Panama City on 24 September 1851",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1923）",
+      "text": {
+       "zh-Hant": "博伊德於1851年9月24日生於巴拿馬城。",
+       "en": "Boyd was born in Panama City on 24 September 1851."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-96cf56",
+      "url": "https://en.wikipedia.org/wiki/Federico_Boyd",
+      "quote": "a businessman who became an active member of the Patriotic Revolutionary Junta",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2027）",
+      "text": {
+       "zh-Hant": "他是商人，後來成為愛國革命軍政委員會的活躍成員。",
+       "en": "He was a businessman who became an active member of the Patriotic Revolutionary Junta."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-96cf56",
+      "url": "https://en.wikipedia.org/wiki/Federico_Boyd",
+      "quote": "He belonged to the Liberal Party",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1888）",
+      "text": {
+       "zh-Hant": "他隸屬自由黨。",
+       "en": "He belonged to the Liberal Party."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ru-b05a69",
+      "url": "https://ru.wikipedia.org/wiki/%D0%91%D0%BE%D0%B9%D0%B4%2C_%D0%A4%D0%B5%D0%B4%D0%B5%D1%80%D0%B8%D0%BA%D0%BE",
+      "quote": "В 1910—1911 годах — посол в Германии",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 4025）",
+      "text": {
+       "zh-Hant": "1910至1911年，他出任駐德國大使。",
+       "en": "From 1910 to 1911 he served as ambassador to Germany."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ru-b05a69",
+      "url": "https://ru.wikipedia.org/wiki/%D0%91%D0%BE%D0%B9%D0%B4%2C_%D0%A4%D0%B5%D0%B4%D0%B5%D1%80%D0%B8%D0%BA%D0%BE",
+      "quote": "В 1911—1912 годах — министр иностранных дел",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 4110）",
+      "text": {
+       "zh-Hant": "1911至1912年，他擔任外交部長。",
+       "en": "From 1911 to 1912 he served as foreign minister."
+      }
+     }
+    ],
+    "dates": []
+   }
   }
  ]
 }

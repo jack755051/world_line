@@ -45,6 +45,28 @@
    "license_code": null,
    "grade": "B",
    "gradeBasis": "Treccani 線上百科條目，義大利百科全書研究院出版"
+  },
+  "treccani-baden-8bb4": {
+   "title": "BADEN, Maximilian, principe di - Enciclopedia Italiana (1930)",
+   "authors": [
+    "Nicola De Gregorio"
+   ],
+   "publisher": "Istituto della Enciclopedia Italiana (Treccani)",
+   "published_text": "Treccani 百科條目",
+   "url": "https://www.treccani.it/enciclopedia/baden-maximilian-principe-di_(Enciclopedia-Italiana)",
+   "grade": "B",
+   "gradeBasis": "具名作者的機構百科條目"
+  },
+  "encyclopedia-flores-luis": {
+   "title": "Flores, Luis A. (1899–1969)",
+   "authors": [
+    "Alfonso W. Quiroz"
+   ],
+   "publisher": "Encyclopedia of Latin American History and Culture",
+   "published_text": null,
+   "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/flores-luis-1899-1969",
+   "grade": "B",
+   "gradeBasis": "具名作者（Alfonso W. Quiroz）的學術參考百科條目"
   }
  },
  "people": [
@@ -140,8 +162,161 @@
      "url": "https://www.infopedia.pt/$carlos-maia-pinto",
      "result": "blocked_403",
      "note": "放棄"
+    },
+    {
+     "step": 9,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Carlos Henrique da Silva Maia Pinto",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 2 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 10,
+     "sourceType": "authority",
+     "query": "Carlos Henrique da Silva Maia Pinto（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Carlos%20Henrique%20da%20Silva%20Maia%20Pinto&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 11,
+     "sourceType": "authority",
+     "query": "Carlos Henrique da Silva Maia Pinto（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Carlos%20Henrique%20da%20Silva%20Maia%20Pinto&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 12,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/99814794",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000070126638",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "query": "Carlos Henrique da Silva Maia Pinto 1921 Presidente do Ministério",
+     "result": "只有 Infopédia（未評等）與維基鏡像，無 A／B",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "query": "Carlos Maia Pinto governo 1921 Presidente do Ministério biografia",
+     "result": "同上，無 A／B 來源",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "query": "\"Maia Pinto\" coronel 1921 governo Assembleia da República biografia deputado",
+     "result": "仍只有 Infopédia 與維基鏡像，無 A／B",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-26",
+    "sources": {
+     "c-wp-en-d2a141": {
+      "url": "https://en.wikipedia.org/wiki/Carlos_Maia_Pinto",
+      "title": "Carlos Maia Pinto – Wikipedia（en）",
+      "publisher": "Wikipedia",
+      "lang": "en",
+      "grade": "C",
+      "accessedOn": "2026-11-26"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-d2a141",
+      "url": "https://en.wikipedia.org/wiki/Carlos_Maia_Pinto",
+      "quote": "Carlos Henriques da Silva Maia Pinto (5 June 1866 in Porto – 2 November 1932)",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 4968）",
+      "text": {
+       "zh-Hant": "Carlos Henriques da Silva Maia Pinto 1866年6月5日生於Porto。",
+       "en": "Carlos Henriques da Silva Maia Pinto was born on 5 June 1866 in Porto."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-d2a141",
+      "url": "https://en.wikipedia.org/wiki/Carlos_Maia_Pinto",
+      "quote": "military officer and republican politician during the Portuguese First Republic",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 5107）",
+      "text": {
+       "zh-Hant": "他是葡萄牙軍官與共和派政治人物，活躍於葡萄牙第一共和時期。",
+       "en": "He was a military officer and republican politician during the Portuguese First Republic."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-d2a141",
+      "url": "https://en.wikipedia.org/wiki/Carlos_Maia_Pinto",
+      "quote": "Years of service 1886–1925 Rank Colonel",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 4928）",
+      "text": {
+       "zh-Hant": "他的軍旅生涯由1886年至1925年，軍階為上校。",
+       "en": "His service ran 1886–1925, with the rank of Colonel."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-d2a141",
+      "url": "https://en.wikipedia.org/wiki/Carlos_Maia_Pinto",
+      "quote": "Minister of the Interior of Portugal In office 5 November – 16 December 1921",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 4150）",
+      "text": {
+       "zh-Hant": "1921年他同時兼任內政部長。",
+       "en": "In 1921 he also served as Minister of the Interior."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-d2a141",
+      "url": "https://en.wikipedia.org/wiki/Carlos_Maia_Pinto",
+      "quote": "Died 2 November 1932 (1932-11-02) (aged 66)",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 4588）",
+      "text": {
+       "zh-Hant": "他於1932年11月2日在波爾圖去世，享壽66歲。",
+       "en": "He died on 2 November 1932 in Porto, aged 66."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "luis-alberto-flores-medina",
@@ -236,7 +411,7 @@
        "grade": "B",
        "datePrecision": null,
        "claimSpan": [
-        2
+        3
        ],
        "policyVersion": "bio-2026-11-v0"
       }
@@ -380,18 +555,219 @@
       }
      ],
      "relatedRecordIds": []
+    },
+    {
+     "ord": 4,
+     "period": {
+      "start": "1931-01-01",
+      "end": "1937-01-01"
+     },
+     "periodStartPrecision": "year",
+     "periodEndPrecision": "year",
+     "heading": {
+      "zh-Hant": "出身與早年政治",
+      "en": "Origins and early politics"
+     },
+     "body": {
+      "zh-Hant": "弗洛雷斯出生於皮烏拉省的阿亞瓦卡，是秘魯的政治人物、律師與外交官。他在萊吉亞政權期間曾被囚禁，後來在制憲議會任期（1931–1936）擔任利馬代表。",
+      "en": "Flores, a Peruvian politician, lawyer and diplomat, was born in Ayabaca, Piura. He had been imprisoned under the Leguía regime, and later served as deputy for Lima during the Constituent Assembly (1931–1936)."
+     },
+     "citations": [
+      {
+       "sourceKey": "encyclopedia-flores-luis",
+       "locator": "正文（正規化後字元位置 554）",
+       "quote": "Born in Ayabaca, Piura",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "encyclopedia-flores-luis",
+       "locator": "正文（正規化後字元位置 511）",
+       "quote": "Peruvian politician, lawyer, and diplomat.",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "encyclopedia-flores-luis",
+       "locator": "正文（正規化後字元位置 735）",
+       "quote": "Flores had been imprisoned during the Leguía regime",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "encyclopedia-flores-luis",
+       "locator": "正文（正規化後字元位置 791）",
+       "quote": "became deputy for Lima during the term of the Constituent Assembly (1931–1936)",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "B",
+       "datePrecision": "year",
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    },
+    {
+     "ord": 5,
+     "period": {
+      "start": "1936-01-01",
+      "end": "1963-01-01"
+     },
+     "periodStartPrecision": "year",
+     "periodEndPrecision": "year",
+     "heading": {
+      "zh-Hant": "1936年選舉、流亡與晚年外交職務",
+      "en": "The 1936 election, exile and later diplomatic posts"
+     },
+     "body": {
+      "zh-Hant": "1936年總統選舉被貝納維德斯總統宣告無效，弗洛雷斯在該次選舉中名列第二，居阿普拉黨所支持候選人之後。他隨後被貝納維德斯流放，之後返國出任皮烏拉參議員（1947–1948）。他後來出任駐義大利大使（1948–1950），以及駐尼加拉瓜與巴拉圭大使（1956–1962），逝於利馬。",
+      "en": "The 1936 presidential election was annulled by President Benavides; Flores had finished second behind the Aprista-backed candidate. Benavides then exiled him, and he returned to serve as senator for Piura (1947–1948). He was later ambassador to Italy (1948–1950) and to Nicaragua and Paraguay (1956–1962), and died in Lima."
+     },
+     "citations": [
+      {
+       "sourceKey": "encyclopedia-flores-luis",
+       "locator": "正文（正規化後字元位置 1160）",
+       "quote": "In the 1936 presidential elections",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "B",
+       "datePrecision": "year",
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "encyclopedia-flores-luis",
+       "locator": "正文（正規化後字元位置 1196）",
+       "quote": "which were annulled by President Oscar Benavides",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "encyclopedia-flores-luis",
+       "locator": "正文（正規化後字元位置 1246）",
+       "quote": "Flores finished second behind the candidate supported by the Aprista Party",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "encyclopedia-flores-luis",
+       "locator": "正文（正規化後字元位置 1322）",
+       "quote": "Flores was subsequently exiled by Benavides",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "encyclopedia-flores-luis",
+       "locator": "正文（正規化後字元位置 1370）",
+       "quote": "returned to become senator for Piura (1947–1948)",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "B",
+       "datePrecision": "year",
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "encyclopedia-flores-luis",
+       "locator": "正文（正規化後字元位置 1423）",
+       "quote": "ambassador to Italy (1948–1950)",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "B",
+       "datePrecision": "year",
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "encyclopedia-flores-luis",
+       "locator": "正文（正規化後字元位置 1459）",
+       "quote": "Nicaragua and Paraguay (1956–1962)",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "B",
+       "datePrecision": "year",
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "encyclopedia-flores-luis",
+       "locator": "正文（正規化後字元位置 1495）",
+       "quote": "He died in Lima.",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
     }
    ],
    "positions": [],
    "roleCandidates": [],
    "gaps": [
-    {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：僅 3 段／約 200 字；A/B 來源僅一篇學術期刊（Rosa 2025）；補查 WebSearch 1 次僅得維基系頁面（不可用），官方／傳記辭典類未找到。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-24"
-    },
     {
      "target": "position:pcm_1932",
      "gapKind": "not_found",
@@ -487,6 +863,39 @@
      "url": null,
      "result": "not_relevant",
      "note": "結果多為維基系頁面與無關 BOE 文件，未取用"
+    },
+    {
+     "step": 11,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Luis Alberto Flores Medina",
+     "url": null,
+     "result": "no_result",
+     "note": "取得 0 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 12,
+     "sourceType": "authority",
+     "query": "Luis Alberto Flores Medina（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Luis%20Alberto%20Flores%20Medina&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "Luis Alberto Flores Medina（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Luis%20Alberto%20Flores%20Medina&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "query": "Luis Alberto Flores Medina Unión Revolucionaria ministro de Gobierno 1932",
+     "result": "找到 Encyclopedia.com（Quiroz，B）；國會 PDF 404；內政部長起日仍無 A/B 來源",
+     "round": "stage2"
     }
    ]
   },
@@ -769,6 +1178,138 @@
       }
      ],
      "relatedRecordIds": []
+    },
+    {
+     "ord": 4,
+     "period": {
+      "start": "1911-01-01",
+      "end": "1929-11-06"
+     },
+     "periodStartPrecision": "year",
+     "periodEndPrecision": "day",
+     "heading": {
+      "zh-Hant": "學業、家庭與晚年",
+      "en": "Education, family and later years"
+     },
+     "body": {
+      "zh-Hant": "他在弗萊堡大學完成法學學業後投身軍職，直到1911年。第一次世界大戰爆發時他重新服役，後因健康因素被迫退役。他於1900年與不倫瑞克的瑪麗亞·路易莎成婚，育有瑪麗亞·亞歷山德拉與貝特霍爾德·腓特烈。他著有《回憶與文件》，1927年於斯圖加特出版。他於1929年11月6日死於康斯坦茨。",
+      "en": "After completing legal studies at the University of Freiburg, he pursued a military career until 1911. When the First World War broke out he resumed service, but health reasons forced him to retire. He married Maria Louise of Brunswick in 1900 and had two children. He wrote the memoir Erinnerungen und Dokumente, published in Stuttgart in 1927. He died in Konstanz on 6 November 1929."
+     },
+     "citations": [
+      {
+       "sourceKey": "treccani-baden-8bb4",
+       "locator": "正文（正規化後字元位置 621）",
+       "quote": "Compiti gli studi giuridici nell'università di Friburgo",
+       "quoteLang": "it",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "treccani-baden-8bb4",
+       "locator": "正文（正規化後字元位置 678）",
+       "quote": "abbracciò la carriera militare e vi rimase sino al 1911",
+       "quoteLang": "it",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "B",
+       "datePrecision": "year",
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "treccani-baden-8bb4",
+       "locator": "正文（正規化後字元位置 735）",
+       "quote": "Allo scoppiare della guerra mondiale riprese servizio",
+       "quoteLang": "it",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "treccani-baden-8bb4",
+       "locator": "正文（正規化後字元位置 794）",
+       "quote": "costretto a ritirarsi per ragioni di salute",
+       "quoteLang": "it",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "treccani-baden-8bb4",
+       "locator": "正文（正規化後字元位置 2349）",
+       "quote": "Il B. aveva sposato nel 1900 Maria Luisa di Brunswick",
+       "quoteLang": "it",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "B",
+       "datePrecision": "year",
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "treccani-baden-8bb4",
+       "locator": "正文（正規化後字元位置 2404）",
+       "quote": "dalla quale ebbe due figli, Maria Alessandra e Bertoldo Federico",
+       "quoteLang": "it",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "treccani-baden-8bb4",
+       "locator": "正文（正規化後字元位置 2584）",
+       "quote": "id., Erinnerungen und Dokumente , Stoccarda 1927",
+       "quoteLang": "it",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "B",
+       "datePrecision": "year",
+       "claimSpan": [
+        4
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "treccani-baden-8bb4",
+       "locator": "正文（正規化後字元位置 584）",
+       "quote": "morto a Costanza il 6 novembre 1929",
+       "quoteLang": "it",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "B",
+       "datePrecision": "day",
+       "claimSpan": [
+        5
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
     }
    ],
    "positions": [],
@@ -785,13 +1326,6 @@
      "target": "identity",
      "gapKind": "conflict",
      "note": "死亡地：BnF 權威檔記 Salem，NDB 索引頁記 Konstanz；正文未寫死亡地。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-24"
-    },
-    {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：3 段、字數約 300；預查來源為權威檔與 Treccani 短條目，未補查。",
      "candidateCitations": [],
      "checkedOn": "2026-11-24"
     }
@@ -932,6 +1466,150 @@
      "url": "https://lobid.org/gnd/118732137.json",
      "result": "found_A",
      "note": "fetched；11719 字；有人名命中段落"
+    },
+    {
+     "step": 18,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Max von Baden",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 12 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "sourceType": "authority",
+     "query": "Max von Baden（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Max%20von%20Baden&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "sourceType": "authority",
+     "query": "Max von Baden（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Max%20von%20Baden&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "3 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/no2008047536",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/10640895",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/118732137",
+     "result": "challenge_page",
+     "note": "challenge_page；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 24,
+     "sourceType": "named_encyclopedia",
+     "query": "直接開啟候選頁（Britannica（須具名作者））",
+     "url": "https://www.britannica.com/biography/Maximilian-Prince-of-Baden",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 25,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000110381861",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 26,
+     "sourceType": "named_encyclopedia",
+     "query": "直接開啟候選頁（Treccani 百科條目）",
+     "url": "https://www.treccani.it/enciclopedia/max-von-baden_(Dizionario-di-Storia)",
+     "result": "found_B",
+     "note": "cached；1361 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 27,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd118732137.html",
+     "result": "found_A",
+     "note": "cached；16589 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 28,
+     "sourceType": "named_encyclopedia",
+     "query": "直接開啟候選頁（1914-1918-online）",
+     "url": "https://encyclopedia.1914-1918-online.net/article/maximilian_prince_of_baden",
+     "result": "challenge_page",
+     "note": "challenge_page；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 29,
+     "sourceType": "named_encyclopedia",
+     "query": "直接開啟候選頁（Большая российская энциклопедия）",
+     "url": "https://bigenc.ru/c/maks-badenskii-14107d",
+     "result": "blocked_403",
+     "note": "blocked_401；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 30,
+     "sourceType": "named_encyclopedia",
+     "query": "直接開啟候選頁（Treccani 百科條目）",
+     "url": "https://www.treccani.it/enciclopedia/baden-maximilian-principe-di_(Enciclopedia-Italiana)",
+     "result": "found_B",
+     "note": "fetched；2856 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 31,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1017791872.json",
+     "result": "found_A",
+     "note": "cached；8441 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 32,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1017791872.html",
+     "result": "found_A",
+     "note": "cached；2811 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 33,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/118732137.json",
+     "result": "found_A",
+     "note": "cached；11719 字；有人名命中段落",
+     "round": "stage2"
     }
    ]
   }

@@ -757,8 +757,136 @@
      "url": null,
      "result": "no_result",
      "note": "結果多為維基系網站與無具名作者頁面，無可用 A／B 來源；生卒年有 1871／1932 異說。"
+    },
+    {
+     "step": 11,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Sulejman Pashë Delvina",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 3 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 12,
+     "sourceType": "authority",
+     "query": "Sulejman Pashë Delvina（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Sulejman%20Pash%C3%AB%20Delvina&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "Sulejman Pashë Delvina（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Sulejman%20Pash%C3%AB%20Delvina&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/1104406322",
+     "result": "challenge_page",
+     "note": "challenge_page；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/123146708098800841039",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1104406322.json",
+     "result": "found_A",
+     "note": "cached；5517 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "query": "Sulejman Delvina 1920 Albanian government prime minister",
+     "result": "只有維基鏡像，無 A/B",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "query": "Sulejman Pashë Delvina kryeministër 1920 biografi",
+     "result": "只有維基鏡像與新聞；ih-revista.edu.al 抓取 526 失敗",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-26",
+    "sources": {
+     "c-wp-ru-bd7064": {
+      "url": "https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D0%BB%D1%8C%D0%B2%D0%B8%D0%BD%D0%B0%2C_%D0%A1%D1%83%D0%BB%D0%B5%D0%B9%D0%BC%D0%B0%D0%BD-%D0%B1%D0%B5%D0%B9",
+      "title": "Дельвина, Сулейман-бей – Wikipedia（ru）",
+      "publisher": "Wikipedia",
+      "lang": "ru",
+      "grade": "C",
+      "accessedOn": "2026-11-26"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ru-bd7064",
+      "url": "https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D0%BB%D1%8C%D0%B2%D0%B8%D0%BD%D0%B0%2C_%D0%A1%D1%83%D0%BB%D0%B5%D0%B9%D0%BC%D0%B0%D0%BD-%D0%B1%D0%B5%D0%B9",
+      "quote": "Родился в богатой помещичьей семье.",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2309）",
+      "text": {
+       "zh-Hant": "他出身於富裕的地主家庭。",
+       "en": "He was born into a wealthy landowning family."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ru-bd7064",
+      "url": "https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D0%BB%D1%8C%D0%B2%D0%B8%D0%BD%D0%B0%2C_%D0%A1%D1%83%D0%BB%D0%B5%D0%B9%D0%BC%D0%B0%D0%BD-%D0%B1%D0%B5%D0%B9",
+      "quote": "премьер-министр Албании в 1920 году",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2192）",
+      "text": {
+       "zh-Hant": "他於1920年出任總理。",
+       "en": "He served as prime minister in 1920."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ru-bd7064",
+      "url": "https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D0%BB%D1%8C%D0%B2%D0%B8%D0%BD%D0%B0%2C_%D0%A1%D1%83%D0%BB%D0%B5%D0%B9%D0%BC%D0%B0%D0%BD-%D0%B1%D0%B5%D0%B9",
+      "quote": "После поражения правительства Фана Ноли Дельвина покинул страну",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 4375）",
+      "text": {
+       "zh-Hant": "政府失敗後，他離開了國家。",
+       "en": "After the government's defeat, he left the country."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "gabriel-narutowicz",

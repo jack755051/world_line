@@ -139,18 +139,18 @@
    "roleCandidates": [],
    "gaps": [
     {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：僅1段約150字；查過國會圖書館官方名錄頁、兩次網路搜尋，其餘多為維基或私人彙編不可用，國會1931年3月2日公報PDF抓取404。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-24"
-    },
-    {
      "target": "role:head_of_state",
      "gapKind": "not_found",
      "note": "不重建：名單5442已有 peru 元首 Presidente de la Junta Provisoria 1931-03-01～1931-03-05。",
      "candidateCitations": [],
      "checkedOn": "2026-11-24"
+    },
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：僅1段約124字；查過國會圖書館官方名錄頁、國會1931年公報PDF（兩個網址皆404）、多次網路搜尋，其餘為維基或私人彙編不可用。",
+     "checkedOn": "2026-11-26",
+     "candidateCitations": []
     }
    ],
    "searchLog": [
@@ -225,8 +225,123 @@
      "url": "https://www.congreso.gob.pe:443/Docs/participacion/museo/congreso/files/mensajes/1921-1940/files/mensaje-1931-mar-02.pdf",
      "result": "no_result",
      "note": "http 404"
+    },
+    {
+     "step": 10,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Ricardo Leoncio Elías Arias",
+     "url": null,
+     "result": "no_result",
+     "note": "取得 0 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 11,
+     "sourceType": "authority",
+     "query": "Ricardo Leoncio Elías Arias（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Ricardo%20Leoncio%20El%C3%ADas%20Arias&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 12,
+     "sourceType": "authority",
+     "query": "Ricardo Leoncio Elías Arias（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Ricardo%20Leoncio%20El%C3%ADas%20Arias&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "query": "Ricardo Leoncio Elías Arias presidente Junta de Gobierno 1931 Perú",
+     "result": "僅維基與私人傳記站；國會PDF 404",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "query": "Ricardo Elías Arias presidente Corte Suprema Junta Provisoria 1931 biografía",
+     "result": "無A/B新來源",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "query": "\"Elías Arias\" Ricardo Leoncio Pisco 1874 vocal Corte Suprema Junta de Gobierno marzo 1931",
+     "result": "僅維基、私人彙編；國會PDF 404",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-26",
+    "sources": {
+     "c-wp-ru-323e38": {
+      "url": "https://ru.wikipedia.org/wiki/%D0%AD%D0%BB%D0%B8%D0%B0%D1%81%2C_%D0%A0%D0%B8%D0%BA%D0%B0%D1%80%D0%B4%D0%BE_%D0%9B%D0%B5%D0%BE%D0%BD%D1%81%D0%B8%D0%BE",
+      "title": "Элиас, Рикардо Леонсио – Wikipedia（ru）",
+      "publisher": "Wikipedia",
+      "lang": "ru",
+      "grade": "C",
+      "accessedOn": "2026-11-26"
+     },
+     "c-wp-de-318605": {
+      "url": "https://de.wikipedia.org/wiki/Ricardo_Leoncio_El%C3%ADas",
+      "title": "Ricardo Leoncio Elías – Wikipedia（de）",
+      "publisher": "Wikipedia",
+      "lang": "de",
+      "grade": "C",
+      "accessedOn": "2026-11-26"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ru-323e38",
+      "url": "https://ru.wikipedia.org/wiki/%D0%AD%D0%BB%D0%B8%D0%B0%D1%81%2C_%D0%A0%D0%B8%D0%BA%D0%B0%D1%80%D0%B4%D0%BE_%D0%9B%D0%B5%D0%BE%D0%BD%D1%81%D0%B8%D0%BE",
+      "quote": "организовал одно из нескольких движений против президента Легии",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2084）",
+      "text": {
+       "zh-Hant": "他曾組織數個反對總統萊吉亞的運動之一。",
+       "en": "He organized one of several movements against President Leguía."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ru-323e38",
+      "url": "https://ru.wikipedia.org/wiki/%D0%AD%D0%BB%D0%B8%D0%B0%D1%81%2C_%D0%A0%D0%B8%D0%BA%D0%B0%D1%80%D0%B4%D0%BE_%D0%9B%D0%B5%D0%BE%D0%BD%D1%81%D0%B8%D0%BE",
+      "quote": "12 сентября 1874 — 20 марта 1951 ) — перуанский военный и политический деятель",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1927）",
+      "text": {
+       "zh-Hant": "他生於1874年，卒於1951年，是秘魯軍人與政治人物。",
+       "en": "Born in 1874 and died in 1951, he was a Peruvian military man and politician."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-de-318605",
+      "url": "https://de.wikipedia.org/wiki/Ricardo_Leoncio_El%C3%ADas",
+      "quote": "Diskussion mit Jiménez entgegen dessen Drängen den Präsidentenpalast in",
+      "quoteLang": "de",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2018）",
+      "text": {
+       "zh-Hant": "據記載，他與希門尼斯爭論後，乘計程車離開總統府。",
+       "en": "By one account, after arguing with Jiménez he left the presidential palace in a taxi."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "alexandros-othonaios",
@@ -242,18 +357,18 @@
    "roleCandidates": [],
    "gaps": [
     {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：0段／0字；查過新聞機構頁（無人名）、2次網路搜尋（僅維基鏡像與被擋的 ejournals 403），無 A/B 來源。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-24"
-    },
-    {
      "target": "identity",
      "gapKind": "not_found",
      "note": "不重建：1933-03-06～03-10 head_of_government 任期 5442 已有（recordId 01a1aa4a-65c7-7b73-af62-fb06c43653bd）；無 A/B 引文。",
      "candidateCitations": [],
      "checkedOn": "2026-11-24"
+    },
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：0段／0字；查過新聞機構頁（orthodoxianewsagency，無具名作者）、3次網路搜尋（希臘文與英文，僅維基鏡像、ejournals 403、Cambridge 摘要），無 A/B 來源。",
+     "checkedOn": "2026-11-26",
+     "candidateCitations": []
     }
    ],
    "searchLog": [
@@ -312,6 +427,51 @@
      "url": null,
      "result": "no_result",
      "note": "僅維基鏡像；ejournals 已知 403"
+    },
+    {
+     "step": 8,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Alexandros Othonaios (Αλέξανδρος Οθωναίος)",
+     "url": null,
+     "result": "no_result",
+     "note": "索引沒有可確認的同名人物",
+     "round": "stage2"
+    },
+    {
+     "step": 9,
+     "sourceType": "authority",
+     "query": "Alexandros Othonaios (Αλέξανδρος Οθωναίος)（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Alexandros%20Othonaios%20%28%CE%91%CE%BB%CE%AD%CE%BE%CE%B1%CE%BD%CE%B4%CF%81%CE%BF%CF%82%20%CE%9F%CE%B8%CF%89%CE%BD%CE%B1%CE%AF%CE%BF%CF%82%29&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 10,
+     "sourceType": "authority",
+     "query": "Alexandros Othonaios (Αλέξανδρος Οθωναίος)（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Alexandros%20Othonaios%20%28%CE%91%CE%BB%CE%AD%CE%BE%CE%B1%CE%BD%CE%B4%CF%81%CE%BF%CF%82%20%CE%9F%CE%B8%CF%89%CE%BD%CE%B1%CE%AF%CE%BF%CF%82%29&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 11,
+     "query": "Αλέξανδρος Οθωναίος στρατηγός πρωθυπουργός 1933",
+     "result": "僅維基鏡像與新聞機構頁",
+     "round": "stage2"
+    },
+    {
+     "step": 12,
+     "query": "Alexandros Othonaios general Prime Minister Greece March 1933",
+     "result": "僅維基鏡像、ejournals 403",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "query": "Οθωναίος Αλέξανδρος Γύθειο 1879 αντιστράτηγος",
+     "result": "僅維基鏡像與新聞機構頁",
+     "round": "stage2"
     }
    ]
   },

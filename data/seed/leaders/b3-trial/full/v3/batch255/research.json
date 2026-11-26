@@ -49,18 +49,18 @@
    "roleCandidates": [],
    "gaps": [
     {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：0段／0字；預查無含人名來源，補查 WebSearch 2 次、fetch 2 次（hcnl.gob.mx 逾時、constitucion1917.gob.mx 無法解析）皆未取得 A／B 原文。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-24"
-    },
-    {
      "target": "position:head_of_state",
      "gapKind": "not_found",
      "note": "不重建：5442 已有 1914-10-31～1914-11-06 對立政府任期；無可引 A／B 來源。",
      "candidateCitations": [],
      "checkedOn": "2026-11-24"
+    },
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：0段／0字；WebSearch 2 次，fetch hcnl.gob.mx 逾時、constitucion1917.gob.mx 無法解析，無可引 A／B 來源。",
+     "checkedOn": "2026-11-26",
+     "candidateCitations": []
     }
    ],
    "searchLog": [
@@ -183,8 +183,136 @@
      "url": "https://constitucion1917.gob.mx/recursos/Expos/2025_expo_soberana_convencion_revolucionaria.pdf",
      "result": "no_result",
      "note": "無法解析主機"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Antonio I. Villarreal",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 3 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "authority",
+     "query": "Antonio I. Villarreal（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Antonio%20I.%20Villarreal&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "sourceType": "authority",
+     "query": "Antonio I. Villarreal（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Antonio%20I.%20Villarreal&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/53087453",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n84088033",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000023313430",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "query": "Antonio I. Villarreal Convención de Aguascalientes gobernador Nuevo León biografía",
+     "result": "only wiki/aggregates; hcnl fetch timeout",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "query": "Antonio I. Villarreal biography Mexican Revolution Convention of Aguascalientes",
+     "result": "constitucion1917 unresolved",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-26",
+    "sources": {
+     "c-wp-en-2865c6": {
+      "url": "https://en.wikipedia.org/wiki/Antonio_Villarreal",
+      "title": "Antonio Villarreal – Wikipedia（en）",
+      "publisher": "Wikipedia",
+      "lang": "en",
+      "grade": "C",
+      "accessedOn": "2026-11-26"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-2865c6",
+      "url": "https://en.wikipedia.org/wiki/Antonio_Villarreal",
+      "quote": "was a Mexican journalist, politician and revolutionary",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 6304）",
+      "text": {
+       "zh-Hant": "比利亞雷亞爾是墨西哥記者、政治人物與革命者。",
+       "en": "Villarreal was a Mexican journalist, politician and revolutionary."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-2865c6",
+      "url": "https://en.wikipedia.org/wiki/Antonio_Villarreal",
+      "quote": "member of the Mexican Liberal Party",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 6372）",
+      "text": {
+       "zh-Hant": "他是 Mexican Liberal Party 成員。",
+       "en": "He was a member of the Mexican Liberal Party."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-2865c6",
+      "url": "https://en.wikipedia.org/wiki/Antonio_Villarreal",
+      "quote": "Secretary of Agriculture",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1767）",
+      "text": {
+       "zh-Hant": "他曾任 Secretary of Agriculture。",
+       "en": "He served as Secretary of Agriculture."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "jose-dolores-estrada-morales",
@@ -438,18 +566,84 @@
       }
      ],
      "relatedRecordIds": []
+    },
+    {
+     "ord": 4,
+     "period": {},
+     "periodStartPrecision": null,
+     "periodEndPrecision": null,
+     "heading": {
+      "zh-Hant": "法令內容：和平委員會與選舉",
+      "en": "The decree: peace commission and elections"
+     },
+     "body": {
+      "zh-Hant": "該法令並任命一個和平委員會，前往革命軍營地通知軍事首領，並與他們議定足夠的休戰。法令又規定，胡安·何塞·埃斯特拉達將軍須事先承諾下令舉行完全自由的總統選舉，期限無論如何不得超過六個月。",
+      "en": "The decree also appointed a peace commission to go to the revolutionary camp, notify the military chiefs and agree a sufficient armistice with them. It further required Gen. Juan José Estrada to promise beforehand to order entirely free presidential elections, within no more than six months."
+     },
+     "citations": [
+      {
+       "sourceKey": "frus1910_d811",
+       "locator": "正文（正規化後字元位置 2506）",
+       "quote": "To appoint a peace commission",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "frus1910_d811",
+       "locator": "正文（正規化後字元位置 2802）",
+       "quote": "covenanting with them a sufficient armistice",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "frus1910_d811",
+       "locator": "正文（正規化後字元位置 3783）",
+       "quote": "will previously promise to order the holding of entirely free elections",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "frus1910_d811",
+       "locator": "正文（正規化後字元位置 3991）",
+       "quote": "provided such time shall in no case exceed six months",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
     }
    ],
    "positions": [],
    "roleCandidates": [],
    "gaps": [
-    {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：3段／約300字以下；查過 FRUS 官方文件與一般網搜，無國家級傳記辭典或 B 級傳記；生平（出生、卒年等）僅見 Wikipedia 類來源，不可用。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-24"
-    },
     {
      "target": "identity",
      "gapKind": "not_found",
@@ -498,6 +692,38 @@
      "url": "https://history.state.gov/historicaldocuments/frus1910/d810",
      "result": "found_A",
      "note": "d810、d811 已抓"
+    },
+    {
+     "step": 6,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：José Dolores Estrada Morales",
+     "url": null,
+     "result": "no_result",
+     "note": "取得 0 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 7,
+     "sourceType": "authority",
+     "query": "José Dolores Estrada Morales（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Jos%C3%A9%20Dolores%20Estrada%20Morales&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 8,
+     "sourceType": "authority",
+     "query": "José Dolores Estrada Morales（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Jos%C3%A9%20Dolores%20Estrada%20Morales&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 9,
+     "note": "FRUS d811 lookup only; no A/B biography found",
+     "round": "stage2"
     }
    ]
   },
@@ -515,13 +741,6 @@
    "roleCandidates": [],
    "gaps": [
     {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：0段／0字；預查兩來源無人名，另以WebSearch 2次（總理名單、閣員查詢）皆無A/B來源提及此人，僅見無作者百科類結果。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-24"
-    },
-    {
      "target": "identity",
      "gapKind": "identity_uncertain",
      "note": "搜尋只見一份無作者列表把『Ricardo L. Flores Gaviño』列於1917–1918司法部長，無法確認為同一人。",
@@ -534,6 +753,13 @@
      "note": "不重建：5442已有首腦任期 ffa9cf19-b81c-473a-9d2d-c5c0fce89415（1918-12-06～1918-12-18）。",
      "candidateCitations": [],
      "checkedOn": "2026-11-24"
+    },
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：0段／0字；預查無含人名來源，WebSearch 2次（西文全名、含Pardo）無A/B來源；僅見無作者列表把Ricardo L. Flores Gaviño列於1917–1918司法部長，無法確認同一人。",
+     "checkedOn": "2026-11-26",
+     "candidateCitations": []
     }
    ],
    "searchLog": [
@@ -608,6 +834,51 @@
      "url": null,
      "result": "not_relevant",
      "note": "僅見無作者列表，不可用"
+    },
+    {
+     "step": 10,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Ricardo L. Flórez Gaviño",
+     "url": null,
+     "result": "no_result",
+     "note": "索引沒有可確認的同名人物",
+     "round": "stage2"
+    },
+    {
+     "step": 11,
+     "sourceType": "authority",
+     "query": "Ricardo L. Flórez Gaviño（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Ricardo%20L.%20Fl%C3%B3rez%20Gavi%C3%B1o&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 12,
+     "sourceType": "authority",
+     "query": "Ricardo L. Flórez Gaviño（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Ricardo%20L.%20Fl%C3%B3rez%20Gavi%C3%B1o&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "query": "Ricardo Flórez Gaviño presidente del Consejo de Ministros 1918",
+     "result": "no A/B source",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "query": "Ricardo L. Flórez Gaviño Perú ministro 1918 Pardo",
+     "result": "only unsigned list",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "query": "\"Flórez Gaviño\" Ricardo ministro Perú",
+     "result": "only unsigned list, no A/B",
+     "round": "stage2"
     }
    ]
   }

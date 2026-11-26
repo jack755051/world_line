@@ -430,18 +430,18 @@
    "roleCandidates": [],
    "gaps": [
     {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：0段／0字；查過 GND 權威檔（無人名段落）、兩次網路搜尋（僅見無作者百科與報紙 paperspast 屬 C／未評等，不可引用；VIAF 403、DNB 錯誤、Deutsche Biographie 404）。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-24"
-    },
-    {
      "target": "position:head_of_state",
      "gapKind": "not_found",
      "note": "不重建：5442 已有 1931-06-13～1931-07-13 元首／首腦任期。",
      "candidateCitations": [],
      "checkedOn": "2026-11-24"
+    },
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：0段／0字；查過 GND 權威檔（無人名段落）、兩輪網路搜尋（西／英文姓名），僅得無作者百科、報紙與鏡像頁（未評等／C，不可引用），無 A／B 來源。",
+     "checkedOn": "2026-11-26",
+     "candidateCitations": []
     }
    ],
    "searchLog": [
@@ -516,8 +516,151 @@
      "url": null,
      "result": "no_result",
      "note": "未找到該條目"
+    },
+    {
+     "step": 10,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Pedro Itriago Chacín",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 2 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 11,
+     "sourceType": "authority",
+     "query": "Pedro Itriago Chacín（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Pedro%20Itriago%20Chac%C3%ADn&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 12,
+     "sourceType": "authority",
+     "query": "Pedro Itriago Chacín（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Pedro%20Itriago%20Chac%C3%ADn&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/5386154501911439210006",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/1173373349",
+     "result": "challenge_page",
+     "note": "challenge_page；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1173373349.json",
+     "result": "not_relevant",
+     "note": "cached；4327 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1173373349.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "query": "Pedro Itriago Chacín 1931 presidente provisional Venezuela biografía",
+     "result": "無A/B來源",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "query": "Pedro Itriago Chacín Venezuela acting president 1931 biography",
+     "result": "無A/B來源",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "query": "\"Itriago Chacín\" Pedro canciller Venezuela Gómez 1931 biografía Fundación Polar diccionario",
+     "result": "僅百科鏡像與報導，無A/B來源",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-26",
+    "sources": {
+     "c-wp-en-33bbee": {
+      "url": "https://en.wikipedia.org/wiki/Pedro_Itriago_Chac%C3%ADn",
+      "title": "Pedro Itriago Chacín – Wikipedia（en）",
+      "publisher": "Wikipedia",
+      "lang": "en",
+      "grade": "C",
+      "accessedOn": "2026-11-26"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-33bbee",
+      "url": "https://en.wikipedia.org/wiki/Pedro_Itriago_Chac%C3%ADn",
+      "quote": "was a Venezuelan lawyer, professor, politician and diplomat",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1518）",
+      "text": {
+       "zh-Hant": "佩德羅·伊特里亞戈·查辛是委內瑞拉的律師、教授、政治人物與外交官。",
+       "en": "Pedro Itriago Chacín was a Venezuelan lawyer, professor, politician and diplomat."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-33bbee",
+      "url": "https://en.wikipedia.org/wiki/Pedro_Itriago_Chac%C3%ADn",
+      "quote": "Minister of Foreign Affairs of Venezuela from 1921 to 1936",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1590）",
+      "text": {
+       "zh-Hant": "他在 1921 年至 1936 年擔任委內瑞拉外交部長。",
+       "en": "He was Minister of Foreign Affairs of Venezuela from 1921 to 1936."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-33bbee",
+      "url": "https://en.wikipedia.org/wiki/Pedro_Itriago_Chac%C3%ADn",
+      "quote": "9 September 1875 Zaraza, Guárico",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1336）",
+      "text": {
+       "zh-Hant": "他於 1875 年 9 月 9 日生於瓜里科的 Zaraza。",
+       "en": "He was born on 9 September 1875 in Zaraza, Guárico."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "jedrzej-moraczewski",

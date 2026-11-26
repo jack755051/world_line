@@ -916,8 +916,175 @@
      "url": null,
      "result": "not_relevant",
      "note": "同上，無 A／B 來源"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Zhou Ziqi",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 2 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "Zhou Ziqi（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Zhou%20Ziqi&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "authority",
+     "query": "Zhou Ziqi（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Zhou%20Ziqi&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "3 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "sourceType": "official",
+     "query": "直接開啟候選頁（中央研究院）",
+     "url": "http://db1.ihp.sinica.edu.tw/cbdbc/cbdbkmeng?~~AAA0083383",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "sourceType": "official",
+     "query": "直接開啟候選頁（中央研究院）",
+     "url": "https://mhdb.mh.sinica.edu.tw/mhpeople/result.php?peopleId=ayfzncnwnizimfj",
+     "result": "found_A",
+     "note": "cached；1593 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1292258160.json",
+     "result": "found_A",
+     "note": "cached；2671 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1292258160.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/126674388X.json",
+     "result": "found_A",
+     "note": "cached；2474 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd126674388X.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 24,
+     "query": "周自齊 代理國務總理 1922 傳記",
+     "result": "只得 Wikipedia 及鏡像，無 A／B",
+     "round": "stage2"
+    },
+    {
+     "step": 25,
+     "query": "Zhou Ziqi 1871 1923 Beiyang acting premier biography",
+     "result": "只得 Wikipedia 及鏡像，無 A／B",
+     "round": "stage2"
+    },
+    {
+     "step": 26,
+     "query": "周自齊 山東單縣 交通總長 財政總長 署理國務總理 國史館 人物",
+     "result": "CBDB 頁為動態載入，fetch 無內容（cbdb-ziqi-8338）",
+     "round": "stage2"
+    },
+    {
+     "step": 27,
+     "query": "Chow Tzu-chi Minister of Communications Finance Peking Who's Who",
+     "result": "無 Who's Who 全文，僅 Wikipedia 鏡像",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-26",
+    "sources": {
+     "c-wp-zh-7e7b1d": {
+      "url": "https://zh.wikipedia.org/wiki/%E5%91%A8%E8%87%AA%E9%BD%8A",
+      "title": "周自齊 – Wikipedia（zh）",
+      "publisher": "Wikipedia",
+      "lang": "zh",
+      "grade": "C",
+      "accessedOn": "2026-11-26"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-7e7b1d",
+      "url": "https://zh.wikipedia.org/wiki/%E5%91%A8%E8%87%AA%E9%BD%8A",
+      "quote": "1889年6月广州同文馆毕业，1890年被张之洞推荐入",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 950）",
+      "text": {
+       "zh-Hant": "周自齊於1889年6月自廣州同文館畢業，1890年獲張之洞推薦深造。",
+       "en": "Zhou Ziqi graduated from the Guangzhou Tongwen Guan in June 1889 and in 1890 was recommended by Zhang Zhidong for further study."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-7e7b1d",
+      "url": "https://zh.wikipedia.org/wiki/%E5%91%A8%E8%87%AA%E9%BD%8A",
+      "quote": "1914年5月任财政总长兼盐务署督办。1915年4月任农商总长",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1532）",
+      "text": {
+       "zh-Hant": "他於1914年5月任財政總長兼鹽務署督辦，1915年4月任農商總長。",
+       "en": "He became finance minister and head of the Salt Administration in May 1914, and agriculture and commerce minister in April 1915."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-7e7b1d",
+      "url": "https://zh.wikipedia.org/wiki/%E5%91%A8%E8%87%AA%E9%BD%8A",
+      "quote": "6月2日至6月11日发布大总统令一百一十余道",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2042）",
+      "text": {
+       "zh-Hant": "6月2日至6月11日，國務院發布大總統令一百一十餘道。",
+       "en": "From June 2 to June 11, the State Council issued over one hundred presidential orders."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "ion-gigurtu",
@@ -1092,8 +1259,166 @@
      "url": "https://pm20.zbw.eu/folder/pe/006102",
      "result": "challenge_page",
      "note": "挑戰頁，放棄"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Ion Gigurtu",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 5 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "Ion Gigurtu（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Ion%20Gigurtu&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "Ion Gigurtu（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Ion%20Gigurtu&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/71180213",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/no2007117207",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/143446983",
+     "result": "challenge_page",
+     "note": "challenge_page；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000114475208",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/143446983.json",
+     "result": "found_A",
+     "note": "cached；5217 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "query": "Ion Gigurtu 1886 1959 Romanian prime minister 1940 biography",
+     "result": "只得維基類來源，無 A／B 新頁",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "query": "扬·吉格图 罗马尼亚 首相 1940",
+     "result": "只得維基類來源，無 A／B 新頁",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "query": "揚·吉格圖 Ion Gigurtu 羅馬尼亞 傳記",
+     "result": "只得維基類來源，無 A／B 新頁",
+     "round": "stage2"
+    },
+    {
+     "step": 24,
+     "query": "Gigurtu Ion Deutsche Biographie OR Britannica OR Dicționar 1886 1959 industrialist",
+     "result": "僅 ZBW PM20 檔案夾頁（先前遇挑戰）與維基類，無可用 A／B 新頁",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-26",
+    "sources": {
+     "c-wp-pl-c2d8ed": {
+      "url": "https://pl.wikipedia.org/wiki/Ion_Gigurtu",
+      "title": "Ion Gigurtu – Wikipedia（pl）",
+      "publisher": "Wikipedia",
+      "lang": "pl",
+      "grade": "C",
+      "accessedOn": "2026-11-26"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-pl-c2d8ed",
+      "url": "https://pl.wikipedia.org/wiki/Ion_Gigurtu",
+      "quote": "ur. 24 czerwca 1886 w Turnu Severin , zm. 24 listopada 1959 w Rymniku",
+      "quoteLang": "pl",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1695）",
+      "text": {
+       "zh-Hant": "他於1886年生於 Turnu Severin，1959年卒於 Rymniku。",
+       "en": "He was born in 1886 in Turnu Severin and died in 1959 in Rymniku."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-pl-c2d8ed",
+      "url": "https://pl.wikipedia.org/wiki/Ion_Gigurtu",
+      "quote": "Syn gen. Petre Gigurtu i Olgi.",
+      "quoteLang": "pl",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1894）",
+      "text": {
+       "zh-Hant": "他是將軍 Petre Gigurtu 之子。",
+       "en": "He was the son of General Petre Gigurtu."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-pl-c2d8ed",
+      "url": "https://pl.wikipedia.org/wiki/Ion_Gigurtu",
+      "quote": "Kształcił się w Technische Universität Bergakademie we Freibergu",
+      "quoteLang": "pl",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1998）",
+      "text": {
+       "zh-Hant": "他就讀於 Bergakademie，取得採礦工程師文憑，後來在工商業部門擔任督察。",
+       "en": "He studied at the Bergakademie, earned a mining engineering diploma, and later worked as an inspector in the industry ministry."
+      }
+     }
+    ],
+    "dates": []
+   }
   }
  ]
 }

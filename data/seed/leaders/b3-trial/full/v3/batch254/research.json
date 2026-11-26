@@ -673,7 +673,83 @@
      "result": "unrated",
      "note": "同上；fetch 因 Bash 被拒未執行"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-26",
+    "sources": {
+     "c-wp-en-40297b": {
+      "url": "https://en.wikipedia.org/wiki/Manuel_Maria_Coelho",
+      "title": "Manuel Maria Coelho – Wikipedia（en）",
+      "publisher": "Wikipedia",
+      "lang": "en",
+      "grade": "C",
+      "accessedOn": "2026-11-26"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-40297b",
+      "url": "https://en.wikipedia.org/wiki/Manuel_Maria_Coelho",
+      "quote": "(6 March 1857 – 9 January 1943) was a Portuguese military officer",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 6611）",
+      "text": {
+       "zh-Hant": "曼努埃爾·馬里亞·科埃略（1857年3月6日—1943年1月9日）是葡萄牙軍官。",
+       "en": "Manuel Maria Coelho (6 March 1857 – 9 January 1943) was a Portuguese military officer."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-40297b",
+      "url": "https://en.wikipedia.org/wiki/Manuel_Maria_Coelho",
+      "quote": "In January 1891, he was one of the leading revolutionaries",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 6774）",
+      "text": {
+       "zh-Hant": "1891年1月，他是波爾圖共和派起義中的主要革命者之一。",
+       "en": "In January 1891, he was one of the leading revolutionaries of the Porto republican revolt."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-40297b",
+      "url": "https://en.wikipedia.org/wiki/Manuel_Maria_Coelho",
+      "quote": "he served as governor of Portuguese Angola and governor of Portuguese Guinea",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 6888）",
+      "text": {
+       "zh-Hant": "他曾出任 Portuguese Angola 與 Portuguese Guinea 的總督。",
+       "en": "He served as governor of Portuguese Angola and governor of Portuguese Guinea."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-40297b",
+      "url": "https://en.wikipedia.org/wiki/Manuel_Maria_Coelho",
+      "quote": "co-author, along with João Chagas , of the work História da Revolta do Porto",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 7204）",
+      "text": {
+       "zh-Hant": "他與 João Chagas 合著《História da Revolta do Porto》（波爾圖起義史）。",
+       "en": "He co-authored História da Revolta do Porto with João Chagas."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "magnus-gu-mundsson",
@@ -689,13 +765,6 @@
    "roleCandidates": [],
    "gaps": [
     {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：0段／0字；已查 GND 權威檔（兩筆皆為同名他人）、VIAF／LoC／Althingi（403）、Deutsche Biographie（404）及兩次網路搜尋，僅得無具名作者百科類頁面，無可用 A／B 來源。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-24"
-    },
-    {
      "target": "identity",
      "gapKind": "identity_uncertain",
      "note": "預查 GND 兩筆（1952、1960年生）非1879–1937年的本人。",
@@ -708,6 +777,13 @@
      "note": "不重建：forsætisráðherra（代行）1926-06-23～1926-07-08 已在 5442。",
      "candidateCitations": [],
      "checkedOn": "2026-11-24"
+    },
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：0段／0字；已查 GND 權威檔（兩筆皆為同名他人）、Althingi 議員頁（403）、VIAF／LoC（403）、Deutsche Biographie（404）；網搜僅得維基類來源（不可用）。",
+     "checkedOn": "2026-11-26",
+     "candidateCitations": []
     }
    ],
    "searchLog": [
@@ -822,8 +898,178 @@
      "url": null,
      "result": "not_relevant",
      "note": "僅得 Wikipedia 類頁面與 Althingi（403）"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Magnús Guðmundsson",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 1 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "Magnús Guðmundsson（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Magn%C3%BAs%20Gu%C3%B0mundsson&count=5",
+     "result": "found_A",
+     "note": "5 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "authority",
+     "query": "Magnús Guðmundsson（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Magn%C3%BAs%20Gu%C3%B0mundsson&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "3 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/1440152139974111100001",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/names/n00085850.html",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "sourceType": "authority",
+     "query": "候選網址",
+     "url": "https://id.loc.gov/authorities/names/n93072084.html",
+     "result": "not_relevant",
+     "note": "同網域本輪已被擋，不再試",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/173321895.json",
+     "result": "found_A",
+     "note": "cached；3140 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd173321895.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1023340968.json",
+     "result": "found_A",
+     "note": "cached；2791 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 24,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1023340968.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 25,
+     "query": "Magnús Guðmundsson forsætisráðherra 1926",
+     "result": "僅維基類來源",
+     "round": "stage2"
+    },
+    {
+     "step": 26,
+     "query": "Magnús Guðmundsson Prime Minister of Iceland 1926 biography",
+     "result": "僅維基類來源",
+     "round": "stage2"
+    },
+    {
+     "step": 27,
+     "query": "althingi.is Magnús Guðmundsson alþingismaður æviágrip",
+     "result": "althingi.is 403",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-26",
+    "sources": {
+     "c-wp-en-24b5e9": {
+      "url": "https://en.wikipedia.org/wiki/Magn%C3%BAs_Gu%C3%B0mundsson",
+      "title": "Magnús Guðmundsson – Wikipedia（en）",
+      "publisher": "Wikipedia",
+      "lang": "en",
+      "grade": "C",
+      "accessedOn": "2026-11-26"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-24b5e9",
+      "url": "https://en.wikipedia.org/wiki/Magn%C3%BAs_Gu%C3%B0mundsson",
+      "quote": "6 February 1879 Svínadalur , Iceland",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1477）",
+      "text": {
+       "zh-Hant": "馬格努斯·古德蒙德松於1879年2月6日生於 Svínadalur。",
+       "en": "Magnús Guðmundsson was born on 6 February 1879 in Svínadalur."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-24b5e9",
+      "url": "https://en.wikipedia.org/wiki/Magn%C3%BAs_Gu%C3%B0mundsson",
+      "quote": "He graduated in laws from the University of Copenhagen in 1907.",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1724）",
+      "text": {
+       "zh-Hant": "他於1907年在 University of Copenhagen 取得法學學位。",
+       "en": "He graduated in laws from the University of Copenhagen in 1907."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-24b5e9",
+      "url": "https://en.wikipedia.org/wiki/Magn%C3%BAs_Gu%C3%B0mundsson",
+      "quote": "from 1916 till the day of his death in 1937",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1863）",
+      "text": {
+       "zh-Hant": "自1916年起至1937年去世，他擔任議員。",
+       "en": "He served as a member from 1916 until his death in 1937."
+      }
+     }
+    ],
+    "dates": []
+   }
   }
  ]
 }

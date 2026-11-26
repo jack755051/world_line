@@ -302,8 +302,168 @@
      "url": "https://foundation.parliament.gr/sites/default/files/2025-06/%CE%A0%CE%A1%CE%9F%CE%93%CE%A1%CE%91%CE%9C%CE%9C%CE%91_1.pdf",
      "result": "found_A",
      "note": "僅議程，無生平細節"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Georgios Kafantaris",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 5 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "Georgios Kafantaris（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Georgios%20Kafantaris&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "Georgios Kafantaris（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Georgios%20Kafantaris&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/121937105",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/134057783",
+     "result": "challenge_page",
+     "note": "challenge_page；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n84020358",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000117020727",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/134057783.json",
+     "result": "found_A",
+     "note": "cached；5937 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "query": "Γεώργιος Καφαντάρης πολιτικός βιογραφία 1873 1946",
+     "result": "僅維基系，無A/B",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "query": "Georgios Kafantaris Greek politician 1873 1946 biography Prime Minister 1924",
+     "result": "僅維基系，無A/B",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "query": "Καφαντάρης Γεώργιος Ευρυτανία υπουργός Γεωργίας Οικονομικών Κόμμα Προοδευτικών",
+     "result": "僅維基系，無A/B",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-26",
+    "sources": {
+     "c-wp-pl-f8e8a7": {
+      "url": "https://pl.wikipedia.org/wiki/Jeorjos_Kafandaris",
+      "title": "Jeorjos Kafandaris – Wikipedia（pl）",
+      "publisher": "Wikipedia",
+      "lang": "pl",
+      "grade": "C",
+      "accessedOn": "2026-11-26"
+     },
+     "c-wp-ru-7c42b7": {
+      "url": "https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%84%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D0%B8%D1%81%2C_%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D0%B8%D0%BE%D1%81",
+      "title": "Кафандарис, Георгиос – Wikipedia（ru）",
+      "publisher": "Wikipedia",
+      "lang": "ru",
+      "grade": "C",
+      "accessedOn": "2026-11-26"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-pl-f8e8a7",
+      "url": "https://pl.wikipedia.org/wiki/Jeorjos_Kafandaris",
+      "quote": "Był synem urzędnika Konstaninosa Kafandarisa",
+      "quoteLang": "pl",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2429）",
+      "text": {
+       "zh-Hant": "他是官員Konstaninosa Kafandarisa之子。",
+       "en": "He was the son of an official, Konstaninosa Kafandarisa."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ru-7c42b7",
+      "url": "https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%84%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D0%B8%D1%81%2C_%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D0%B8%D0%BE%D1%81",
+      "quote": "Учился юриспруденции в Афинах",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2331）",
+      "text": {
+       "zh-Hant": "他在雅典學習法律，後來成為律師出身的希臘政治人物。",
+       "en": "He studied law in Athens and became a Greek politician with a legal background."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-pl-f8e8a7",
+      "url": "https://pl.wikipedia.org/wiki/Jeorjos_Kafandaris",
+      "quote": "minister finansów (1926-1928)",
+      "quoteLang": "pl",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2365）",
+      "text": {
+       "zh-Hant": "他在1926-1928年間出任財政部長。",
+       "en": "He served as finance minister in 1926-1928."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "jesus-ramon-ayala",
@@ -389,6 +549,51 @@
      "url": null,
      "result": "not_relevant",
      "note": "無此人條目"
+    },
+    {
+     "step": 8,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Jesús Ramón Ayala",
+     "url": null,
+     "result": "no_result",
+     "note": "索引沒有可確認的同名人物",
+     "round": "stage2"
+    },
+    {
+     "step": 9,
+     "sourceType": "authority",
+     "query": "Jesús Ramón Ayala（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Jes%C3%BAs%20Ram%C3%B3n%20Ayala&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 10,
+     "sourceType": "authority",
+     "query": "Jesús Ramón Ayala（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Jes%C3%BAs%20Ram%C3%B3n%20Ayala&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 11,
+     "query": "Jesús Ramón Ayala 1910 presidente encargado Venezuela",
+     "result": "無A/B來源；僅同名不同人與維基類頁",
+     "round": "stage2"
+    },
+    {
+     "step": 12,
+     "query": "Jesús Ramón Ayala Venezuela 1910 acting president Gómez",
+     "result": "僅部落格提及1910-04-29至06-03代行，屬未評等",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "query": "\"Jesús Ramón Ayala\" biografía vicepresidente Castro Diccionario de Historia de Venezuela",
+     "result": "無A/B傳記條目；僅維基類頁與同名不明者",
+     "round": "stage2"
     }
    ]
   },

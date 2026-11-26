@@ -69,6 +69,24 @@
    "license_code": null,
    "grade": "A",
    "gradeBasis": "德國國家圖書館 GND 人名權威檔（經 lobid 提供）"
+  },
+  "frus-pena-1708": {
+   "title": "FRUS 1912, Document 1708 (Grevstad, Montevideo, March 25, 1912)",
+   "authors": [],
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "published_text": null,
+   "url": "https://history.state.gov/historicaldocuments/frus1912/d1708",
+   "grade": "B",
+   "gradeBasis": "第三方轉錄官方外交文件（FRUS）"
+  },
+  "frus-pena-1709": {
+   "title": "FRUS 1912, Document 1709 (Grevstad, Montevideo, April 2, 1912)",
+   "authors": [],
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "published_text": null,
+   "url": "https://history.state.gov/historicaldocuments/frus1912/d1709",
+   "grade": "B",
+   "gradeBasis": "第三方轉錄官方外交文件（FRUS）"
   }
  },
  "people": [
@@ -96,8 +114,8 @@
       "en": "The predecessor forced to resign"
      },
      "body": {
-      "zh-Hant": "1912年2月28日夜間，巴拉圭臨時總統利韋拉托·羅哈斯被兩名科羅拉多黨軍官加拉伊與戈伊武魯俘虜，並被迫辭職。2月29日，國會接受其辭呈，並選出佩德羅·佩尼亞博士接任臨時總統。",
-      "en": "On the night of 28 February 1912, Paraguay's Provisional President Liberato M. Rojas was taken prisoner by two Colorado army officers, Garay and Goiburú, and forced to resign. On 29 February Congress accepted the resignation and elected Dr. Pedro Peña to succeed him as Provisional President."
+      "zh-Hant": "1912年2月28日夜間，羅哈斯被迫辭職；佩德羅·佩尼亞博士被選出接任羅哈斯為臨時總統。",
+      "en": "On the night of 28 February 1912, Rojas was forced to resign, and Dr. Pedro Peña was elected to succeed Rojas as Provisional President."
      },
      "citations": [
       {
@@ -184,18 +202,18 @@
    "roleCandidates": [],
    "gaps": [
     {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：2段／約150字；查過 FRUS 官方文件、GND 權威檔（無生平）、Deutsche Biographie（404）與兩次網路搜尋（僅維基類與無作者條目，不可用）。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-24"
-    },
-    {
      "target": "position:head_of_state",
      "gapKind": "not_found",
      "note": "不重建：5442 已有 1912-02-29～1912-03-22 元首與首腦任期（recordId 36a149fd…、b5eee341…）。",
      "candidateCitations": [],
      "checkedOn": "2026-11-24"
+    },
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：3段／約280字；查過 FRUS 官方文件（1706、1708、1709）、GND 權威檔、Deutsche Biographie 與網路搜尋（僅維基類、無作者百科與新聞）",
+     "checkedOn": "2026-11-26",
+     "candidateCitations": []
     }
    ],
    "searchLog": [
@@ -286,8 +304,145 @@
      "url": null,
      "result": "not_relevant",
      "note": "同上，僅重複 FRUS"
+    },
+    {
+     "step": 12,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Pedro Pablo Peña",
+     "url": null,
+     "result": "no_result",
+     "note": "取得 0 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "Pedro Pablo Peña（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Pedro%20Pablo%20Pe%C3%B1a&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "Pedro Pablo Peña（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Pedro%20Pablo%20Pe%C3%B1a&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "2 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/135181313.json",
+     "result": "found_A",
+     "note": "cached；3133 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd135181313.html",
+     "result": "not_relevant",
+     "note": "cached；880 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/13253052X.json",
+     "result": "found_A",
+     "note": "cached；2675 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd13253052X.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "query": "\"Pedro P. Peña\" Paraguay 1912 presidente provisorio",
+     "result": "僅維基類、新聞、大學資料庫無作者；無可用 A／B",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "query": "Pedro Peña Presidente Provisorio 1912 Paraguay biografía Congreso Nacional",
+     "result": "僅維基類、無作者百科、新聞",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "query": "Pedro Peña presidente provisorio Paraguay 1912",
+     "result": "僅維基類、無作者百科、新聞；補 FRUS 1708／1709",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-26",
+    "sources": {
+     "c-wp-pl-32f9c2": {
+      "url": "https://pl.wikipedia.org/wiki/Pedro_Pablo_Pe%C3%B1a",
+      "title": "Pedro Pablo Peña – Wikipedia（pl）",
+      "publisher": "Wikipedia",
+      "lang": "pl",
+      "grade": "C",
+      "accessedOn": "2026-11-26"
+     },
+     "c-wp-ru-af01c3": {
+      "url": "https://ru.wikipedia.org/wiki/%D0%9F%D0%B5%D0%BD%D1%8C%D1%8F%2C_%D0%9F%D0%B5%D0%B4%D1%80%D0%BE",
+      "title": "Пенья, Педро – Wikipedia（ru）",
+      "publisher": "Wikipedia",
+      "lang": "ru",
+      "grade": "C",
+      "accessedOn": "2026-11-26"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-pl-32f9c2",
+      "url": "https://pl.wikipedia.org/wiki/Pedro_Pablo_Pe%C3%B1a",
+      "quote": "29 czerwca 1864 w Asunción , zm. 29 lipca 1943 w Asunción",
+      "quoteLang": "pl",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1540）",
+      "text": {
+       "zh-Hant": "佩尼亞1864年生於亞松森，1943年卒於同地。",
+       "en": "Peña was born in Asunción in 1864 and died there in 1943."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ru-af01c3",
+      "url": "https://ru.wikipedia.org/wiki/%D0%9F%D0%B5%D0%BD%D1%8C%D1%8F%2C_%D0%9F%D0%B5%D0%B4%D1%80%D0%BE",
+      "quote": "Национальный университет Асунсьона Профессия врач, дипломат, политик",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1967）",
+      "text": {
+       "zh-Hant": "他畢業於亞松森國立大學，是醫生、外交官與政治人物。",
+       "en": "He studied at the National University of Asunción and was a physician, diplomat and politician."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "joseph-paul-boncour",

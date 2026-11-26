@@ -679,18 +679,18 @@
    "roleCandidates": [],
    "gaps": [
     {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：0段／0字；預查無含人名來源，WebSearch 2次僅得維基系與 archontology（X/未評等，不可引用），海軍博物館頁抓取逾時；查過官方館藏、私人名簿類。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-24"
-    },
-    {
      "target": "identity",
      "gapKind": "not_found",
      "note": "不重建：head_of_government 與 head_of_state 任期 5442 已有。",
      "candidateCitations": [],
      "checkedOn": "2026-11-24"
+    },
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：0段／0字；查過 WebSearch 3次（僅維基系、archontology、infopedia 無署名），海軍博物館頁抓取逾時，ualg／ucp 學術庫為挑戰頁；無可用 A／B 來源。",
+     "checkedOn": "2026-11-26",
+     "candidateCitations": []
     }
    ],
    "searchLog": [
@@ -765,8 +765,142 @@
      "url": "https://cultura.marinha.pt/pt/museumarinha_web/multimedia_web/Paginas/efemeride-nascimento-almirante-mendes-cabecadas-junior-19ago20.aspx",
      "result": "no_result",
      "note": "連線逾時"
+    },
+    {
+     "step": 10,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：José Mendes Cabeçadas Júnior",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 3 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 11,
+     "sourceType": "authority",
+     "query": "José Mendes Cabeçadas Júnior（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Jos%C3%A9%20Mendes%20Cabe%C3%A7adas%20J%C3%BAnior&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 12,
+     "sourceType": "authority",
+     "query": "José Mendes Cabeçadas Júnior（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Jos%C3%A9%20Mendes%20Cabe%C3%A7adas%20J%C3%BAnior&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/21462603",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000037700052",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n98103147",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "query": "José Mendes Cabeçadas Júnior biografia 1926",
+     "result": "no A/B",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "query": "Mendes Cabeçadas 28 de Maio 1926 biography",
+     "result": "no A/B",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "query": "Mendes Cabeçadas Júnior Museu de Marinha biografia",
+     "result": "fetch timeout/challenge",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-26",
+    "sources": {
+     "c-wp-zh-f94bad": {
+      "url": "https://zh.wikipedia.org/wiki/%E8%8B%A5%E6%B3%BD%C2%B7%E9%97%A8%E5%BE%B7%E6%96%AF%C2%B7%E5%8D%A1%E8%B4%9D%E8%90%A8%E8%BE%BE%E6%96%AF",
+      "title": "若泽·门德斯·卡贝萨达斯 – Wikipedia（zh）",
+      "publisher": "Wikipedia",
+      "lang": "zh",
+      "grade": "C",
+      "accessedOn": "2026-11-26"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-f94bad",
+      "url": "https://zh.wikipedia.org/wiki/%E8%8B%A5%E6%B3%BD%C2%B7%E9%97%A8%E5%BE%B7%E6%96%AF%C2%B7%E5%8D%A1%E8%B4%9D%E8%90%A8%E8%BE%BE%E6%96%AF",
+      "quote": "希望构建一个将 葡萄牙民主党 排除在外但又不损害当前宪政体制的新政府",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2310）",
+      "text": {
+       "zh-Hant": "他是參與政變者中的溫和派，希望組成排除葡萄牙民主黨、又不損害現行憲政體制的新政府。",
+       "en": "He was a moderate among the coup participants and wanted a new government excluding the 葡萄牙民主党 without harming the constitutional system."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-f94bad",
+      "url": "https://zh.wikipedia.org/wiki/%E8%8B%A5%E6%B3%BD%C2%B7%E9%97%A8%E5%BE%B7%E6%96%AF%C2%B7%E5%8D%A1%E8%B4%9D%E8%90%A8%E8%BE%BE%E6%96%AF",
+      "quote": "卡贝萨达斯于1911年3月在 里斯本 与妻子玛丽亚·达斯多雷斯·维埃拉结婚，这对夫妇共育有四个女儿",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2552）",
+      "text": {
+       "zh-Hant": "他於1911年3月在里斯本結婚，夫婦育有四個女兒。",
+       "en": "He married in Lisbon in March 1911, and the couple had four daughters."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-f94bad",
+      "url": "https://zh.wikipedia.org/wiki/%E8%8B%A5%E6%B3%BD%C2%B7%E9%97%A8%E5%BE%B7%E6%96%AF%C2%B7%E5%8D%A1%E8%B4%9D%E8%90%A8%E8%BE%BE%E6%96%AF",
+      "quote": "直到他于1965年在 萨拉查 统治下的 新国家 时期逝世",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2504）",
+      "text": {
+       "zh-Hant": "他其後多次參與反對獨裁的行動，直到1965年在新國家時期逝世。",
+       "en": "He later joined repeated anti-dictatorship efforts until his death in 1965 under the Estado Novo."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "aloys-van-de-vyvere",
@@ -897,8 +1031,153 @@
      "url": null,
      "result": "not_relevant",
      "note": "僅 Wikipedia 鏡像與 tekst.devb.be，無 A/B"
+    },
+    {
+     "step": 12,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Aloys Van de Vyvere",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 3 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "Aloys Van de Vyvere（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Aloys%20Van%20de%20Vyvere&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "Aloys Van de Vyvere（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Aloys%20Van%20de%20Vyvere&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/309840376",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "academic",
+     "query": "直接開啟候選頁（ODIS）",
+     "url": "https://www.odis.be/lnk/PS_4210",
+     "result": "not_relevant",
+     "note": "cached；260 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/no2014082496",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "query": "Aloys Van de Vyvere eerste minister 1925 biografie",
+     "result": "only Wikipedia mirrors and tekst.devb.be (C)",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "query": "Aloys Van de Vyvere Premier ministre 1925 biographie",
+     "result": "only Wikipedia mirrors and tekst.devb.be (C)",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "query": "Van de Vyvere Aloys 1871 Tielt 1961 NBW Biographie nationale",
+     "result": "no A/B; encyclopedievlaamsebeweging.be unrated",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-26",
+    "sources": {
+     "c-wp-ja-d6cfca": {
+      "url": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%AD%E3%82%A4%E3%82%B9%E3%83%BB%E3%83%95%E3%82%A1%E3%83%B3%E3%83%BB%E3%83%87%E3%83%BB%E3%83%95%E3%82%A3%E3%83%95%E3%82%A7%E3%83%AC",
+      "title": "アロイス・ファン・デ・フィフェレ – Wikipedia（ja）",
+      "publisher": "Wikipedia",
+      "lang": "ja",
+      "grade": "C",
+      "accessedOn": "2026-11-26"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ja-d6cfca",
+      "url": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%AD%E3%82%A4%E3%82%B9%E3%83%BB%E3%83%95%E3%82%A1%E3%83%B3%E3%83%BB%E3%83%87%E3%83%BB%E3%83%95%E3%82%A3%E3%83%95%E3%82%A7%E3%83%AC",
+      "quote": "1871年 6月8日 - 1961年 10月22日",
+      "quoteLang": "ja",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 788）",
+      "text": {
+       "zh-Hant": "維基百科（ja）原文：「1871年 6月8日 - 1961年 10月22日」",
+       "en": "Wikipedia (ja) says: \"1871年 6月8日 - 1961年 10月22日\""
+      },
+      "quoteOnly": true
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ja-d6cfca",
+      "url": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%AD%E3%82%A4%E3%82%B9%E3%83%BB%E3%83%95%E3%82%A1%E3%83%B3%E3%83%BB%E3%83%87%E3%83%BB%E3%83%95%E3%82%A3%E3%83%95%E3%82%A7%E3%83%AC",
+      "quote": "1909年 から 1911年 までヘントの市議会議員を務め、1911年にはカトリック党の 代議院議員 となった。",
+      "quoteLang": "ja",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 920）",
+      "text": {
+       "zh-Hant": "1909年至1911年，他擔任根特市議員；1911年起成為天主教黨的眾議員。",
+       "en": "From 1909 to 1911 he sat on the Ghent city council, and in 1911 he became a Catholic Party member of the Chamber of Representatives."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ja-d6cfca",
+      "url": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%AD%E3%82%A4%E3%82%B9%E3%83%BB%E3%83%95%E3%82%A1%E3%83%B3%E3%83%BB%E3%83%87%E3%83%BB%E3%83%95%E3%82%A3%E3%83%95%E3%82%A7%E3%83%AC",
+      "quote": "アロイスは1911年から 1926年 までいくつもの大臣職を歴任した。",
+      "quoteLang": "ja",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 977）",
+      "text": {
+       "zh-Hant": "1911年至1926年間，他曾歷任多項部長職務。",
+       "en": "Between 1911 and 1926 he held a number of ministerial posts."
+      }
+     }
+    ],
+    "dates": [],
+    "auditLog": [
+     {
+      "action": "quote-only",
+      "target": "paragraph:length",
+      "gaps": [
+       "字數 35>32"
+      ],
+      "text": "范德維弗生於1871年6月8日，卒於1961年10月22日，是比利時政治家。"
+     }
+    ]
+   }
   }
  ]
 }

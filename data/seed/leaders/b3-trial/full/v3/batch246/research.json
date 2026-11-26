@@ -1252,8 +1252,169 @@
      "url": null,
      "result": "no_result",
      "note": "同上，無A/B來源"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Olga Konstantinovna of Russia",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 6 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "Olga Konstantinovna of Russia（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Olga%20Konstantinovna%20of%20Russia&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "authority",
+     "query": "Olga Konstantinovna of Russia（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Olga%20Konstantinovna%20of%20Russia&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n91000202",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/73025724",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/101219373X",
+     "result": "challenge_page",
+     "note": "challenge_page；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000119305435",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（BnF 權威檔）",
+     "url": "https://catalogue.bnf.fr/ark:/12148/cb14977808c",
+     "result": "not_relevant",
+     "note": "cached；1310 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd101219373X.html",
+     "result": "found_A",
+     "note": "cached；2780 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 24,
+     "query": "奧爾嘉·康斯坦丁諾芙娜 希臘王后 攝政 1920",
+     "result": "僅 Wikipedia 與私人網站，無 A／B",
+     "round": "stage2"
+    },
+    {
+     "step": 25,
+     "query": "Olga Konstantinovna of Russia Queen of Greece regent 1920 biography",
+     "result": "僅 Wikipedia、unofficialroyalty、encyclopedia.com（無具名作者），無 A／B",
+     "round": "stage2"
+    },
+    {
+     "step": 26,
+     "query": "Olga Konstantinovna queen of the Hellenes 1851–1926 biography encyclopedia",
+     "result": "同上，無新 A／B 來源",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-26",
+    "sources": {
+     "c-wp-zh-98ffec": {
+      "url": "https://zh.wikipedia.org/wiki/%E4%BF%84%E7%BE%85%E6%96%AF%E7%9A%84%E5%A5%A7%E7%88%BE%E5%98%89%C2%B7%E5%BA%B7%E6%96%AF%E5%9D%A6%E4%B8%81%E8%AB%BE%E8%8A%99%E5%A8%9C",
+      "title": "俄羅斯的奧爾嘉·康斯坦丁諾芙娜 – Wikipedia（zh）",
+      "publisher": "Wikipedia",
+      "lang": "zh",
+      "grade": "C",
+      "accessedOn": "2026-11-26"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-98ffec",
+      "url": "https://zh.wikipedia.org/wiki/%E4%BF%84%E7%BE%85%E6%96%AF%E7%9A%84%E5%A5%A7%E7%88%BE%E5%98%89%C2%B7%E5%BA%B7%E6%96%AF%E5%9D%A6%E4%B8%81%E8%AB%BE%E8%8A%99%E5%A8%9C",
+      "quote": "她的童年在 聖彼得堡 、 波蘭 以及 克里米亞 度過，並在西元1867年，与表兄",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2214）",
+      "text": {
+       "zh-Hant": "奧爾加的童年在聖彼得堡、波蘭以及克里米亞度過，並在1867年與表兄成婚，之後成為希臘王后。",
+       "en": "Olga spent her childhood in Saint Petersburg, Poland and Crimea, and in 1867 married her cousin, later becoming Queen of Greece."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-98ffec",
+      "url": "https://zh.wikipedia.org/wiki/%E4%BF%84%E7%BE%85%E6%96%AF%E7%9A%84%E5%A5%A7%E7%88%BE%E5%98%89%C2%B7%E5%BA%B7%E6%96%AF%E5%9D%A6%E4%B8%81%E8%AB%BE%E8%8A%99%E5%A8%9C",
+      "quote": "起初，她對於在希臘的生活有點不適應，但她迅速地在一年內學習希臘語並參與社交及慈善事業。",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2290）",
+      "text": {
+       "zh-Hant": "她起初對希臘的生活有點不適應，但迅速地在一年內學習希臘語，並參與社交及慈善事業。",
+       "en": "She was at first somewhat unaccustomed to life in Greece, but within a year she quickly learned Greek and took part in social and charitable work."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-98ffec",
+      "url": "https://zh.wikipedia.org/wiki/%E4%BF%84%E7%BE%85%E6%96%AF%E7%9A%84%E5%A5%A7%E7%88%BE%E5%98%89%C2%B7%E5%BA%B7%E6%96%AF%E5%9D%A6%E4%B8%81%E8%AB%BE%E8%8A%99%E5%A8%9C",
+      "quote": "1920年10月，她為了參與孫子 希臘國王亞歷山大一世 的葬禮而返回雅典，並攝政至其子康斯坦丁一世於一個月後 再度即位",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2589）",
+      "text": {
+       "zh-Hant": "1920年10月，她為了參與孫子亞歷山大一世的葬禮而返回雅典，並攝政至康斯坦丁一世於一個月後再度即位。",
+       "en": "In October 1920 she returned to Athens for the funeral of her grandson Alexander I, and acted as regent until Constantine I resumed the throne a month later."
+      }
+     }
+    ],
+    "dates": []
+   }
   }
  ]
 }

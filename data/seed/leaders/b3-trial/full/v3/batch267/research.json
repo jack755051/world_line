@@ -48,18 +48,18 @@
    "roleCandidates": [],
    "gaps": [
     {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：0段／0字；預查無含人名來源，補查2次WebSearch（英文、蒙文）僅得Wikipedia及其鏡像，無A／B來源可引用。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-24"
-    },
-    {
      "target": "identity",
      "gapKind": "not_found",
      "note": "待查證：缺A/B來源；首任元首任期1924-11-28～29已在5442，不重建。",
      "candidateCitations": [],
      "checkedOn": "2026-11-24"
+    },
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：0段／0字；已查英文、蒙文、中文WebSearch與Nordby博士論文（Leeds 1988）全文，皆無A／B來源含其人名，僅Wikipedia鏡像。",
+     "checkedOn": "2026-11-26",
+     "candidateCitations": []
     }
    ],
    "searchLog": [
@@ -134,8 +134,168 @@
      "url": null,
      "result": "not_relevant",
      "note": "僅Wikipedia及鏡像，未使用"
+    },
+    {
+     "step": 10,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Navaandorjiin Jadambaa",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 4 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 11,
+     "sourceType": "authority",
+     "query": "Navaandorjiin Jadambaa（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Navaandorjiin%20Jadambaa&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 12,
+     "sourceType": "authority",
+     "query": "Navaandorjiin Jadambaa（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Navaandorjiin%20Jadambaa&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/108013448",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/1115681419",
+     "result": "challenge_page",
+     "note": "challenge_page；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000077627603",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/no2010034324",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "query": "Navaandorjiin Jadambaa Mongolia 1924 biography",
+     "result": "only Wikipedia mirrors",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "query": "Навааньдоржийн Жадамбаа 1924 Бүгд Найрамдах Улсын тэргүүн",
+     "result": "only Wikipedia mirrors",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "query": "那班道爾吉·扎丹巴 蒙古人民共和國 1924",
+     "result": "no A/B source with name",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "query": "那班道尔吉·扎丹巴 蒙古 国家大呼拉尔 主席",
+     "result": "no relevant hits",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-26",
+    "sources": {
+     "c-wp-zh-a73cc8": {
+      "url": "https://zh.wikipedia.org/wiki/%E9%82%A3%E7%8F%AD%E9%81%93%E5%B0%94%E5%90%89%C2%B7%E6%89%8E%E4%B8%B9%E5%B7%B4",
+      "title": "那班道尔吉·扎丹巴 – Wikipedia（zh）",
+      "publisher": "Wikipedia",
+      "lang": "zh",
+      "grade": "C",
+      "accessedOn": "2026-11-26"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-a73cc8",
+      "url": "https://zh.wikipedia.org/wiki/%E9%82%A3%E7%8F%AD%E9%81%93%E5%B0%94%E5%90%89%C2%B7%E6%89%8E%E4%B8%B9%E5%B7%B4",
+      "quote": "1900年—1939年）",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 580）",
+      "text": {
+       "zh-Hant": "維基百科（zh）原文：「1900年—1939年）」",
+       "en": "Wikipedia (zh) says: \"1900年—1939年）\""
+      },
+      "quoteOnly": true
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-a73cc8",
+      "url": "https://zh.wikipedia.org/wiki/%E9%82%A3%E7%8F%AD%E9%81%93%E5%B0%94%E5%90%89%C2%B7%E6%89%8E%E4%B8%B9%E5%B7%B4",
+      "quote": "后来，他接受电报员培训。",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 823）",
+      "text": {
+       "zh-Hant": "早年他接受電報員培訓。",
+       "en": "In his early years he trained as a telegraph operator."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-a73cc8",
+      "url": "https://zh.wikipedia.org/wiki/%E9%82%A3%E7%8F%AD%E9%81%93%E5%B0%94%E5%90%89%C2%B7%E6%89%8E%E4%B8%B9%E5%B7%B4",
+      "quote": "1921年至1928年，扎丹巴先后在蒙古外务部任文书和翻译",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 835）",
+      "text": {
+       "zh-Hant": "1921年至1928年，他先後在蒙古外務部任文書和翻譯。",
+       "en": "From 1921 to 1928 he served in turn as a clerk and translator in the Mongolian foreign ministry."
+      }
+     }
+    ],
+    "dates": [],
+    "auditLog": [
+     {
+      "action": "quote-only",
+      "target": "paragraph:length",
+      "gaps": [
+       "字數 28>21"
+      ],
+      "text": "據中文維基百科，他生於1900年，卒於1939年，為蒙古政治家。"
+     }
+    ]
+   }
   },
   {
    "key": "walter-breisky",
@@ -691,6 +851,51 @@
      "url": "https://history.state.gov/historicaldocuments/frus1930v03/d645",
      "result": "not_relevant",
      "note": "無人名命中"
+    },
+    {
+     "step": 9,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Fernando Sarmiento Ramírez",
+     "url": null,
+     "result": "no_result",
+     "note": "取得 0 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 10,
+     "sourceType": "authority",
+     "query": "Fernando Sarmiento Ramírez（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Fernando%20Sarmiento%20Ram%C3%ADrez&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 11,
+     "sourceType": "authority",
+     "query": "Fernando Sarmiento Ramírez（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Fernando%20Sarmiento%20Ram%C3%ADrez&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 12,
+     "query": "Fernando Sarmiento Ramírez presidente del Consejo de Ministros Perú 1930",
+     "result": "無 A/B 頁",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "query": "Fernando Sarmiento Ramírez Peru prime minister August 1930",
+     "result": "僅無作者百科",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "query": "\"Fernando Sarmiento\" Presidente del Consejo de Ministros 1930",
+     "result": "僅無作者百科與未抓取之國會 PDF",
+     "round": "stage2"
     }
    ]
   }

@@ -43,6 +43,17 @@
    "license_code": null,
    "grade": "C",
    "gradeBasis": "VLE條目作者未能確認，視為未評等，僅作gap候選"
+  },
+  "catalogue-franco-05ee": {
+   "title": "Notice de personne Franco, João (1855-1929) | BnF",
+   "authors": [
+    "Bibliothèque nationale de France"
+   ],
+   "publisher": "Bibliothèque nationale de France",
+   "published_text": "BnF 權威檔",
+   "url": "https://catalogue.bnf.fr/ark:/12148/cb128831056",
+   "grade": "A",
+   "gradeBasis": "國家圖書館人名權威檔"
   }
  },
  "people": [
@@ -228,6 +239,79 @@
       }
      ],
      "relatedRecordIds": []
+    },
+    {
+     "ord": 4,
+     "period": {},
+     "periodStartPrecision": null,
+     "periodEndPrecision": null,
+     "heading": {
+      "zh-Hant": "權威檔所載生卒與官職",
+      "en": "Life dates and offices in the authority record"
+     },
+     "body": {
+      "zh-Hant": "法國國家圖書館權威檔記載，他於1855年2月14日生於葡萄牙豐當。他於1929年4月4日去世。該權威檔載明，他曾任內政部長。他在1906至1908年間出任首相。",
+      "en": "The BnF authority record states that he was born in Fundão, Portugal, on 14 February 1855. He died on 4 April 1929. The record notes that he was Minister of the Interior. He was prime minister in 1906–08."
+     },
+     "citations": [
+      {
+       "sourceKey": "catalogue-franco-05ee",
+       "locator": "正文（正規化後字元位置 1332）",
+       "quote": "Naissance : 1855-02-14, Fundão (Portugal)",
+       "quoteLang": "fr",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "catalogue-franco-05ee",
+       "locator": "正文（正規化後字元位置 1374）",
+       "quote": "Mort : 1929-04-04, Anadia (Portugal)",
+       "quoteLang": "fr",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "catalogue-franco-05ee",
+       "locator": "正文（正規化後字元位置 1411）",
+       "quote": "Ministre de l'Intérieur (1893-97 et 1906-08).",
+       "quoteLang": "fr",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "catalogue-franco-05ee",
+       "locator": "正文（正規化後字元位置 1459）",
+       "quote": "Premier ministre (1906-1908).",
+       "quoteLang": "fr",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "A",
+       "datePrecision": "year",
+       "claimSpan": [
+        4
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
     }
    ],
    "positions": [
@@ -315,13 +399,6 @@
    "roleCandidates": [],
    "gaps": [
     {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：3段／約190字；查過 GND 權威檔、Treccani、Análise Social（未評等）及 2 次搜尋，A/B 來源僅 Treccani 短條。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-24"
-    },
-    {
      "target": "position:finance-minister-1890",
      "gapKind": "not_found",
      "note": "待查證：缺迄日；Treccani 僅年份，Britannica/Infopedia 403。",
@@ -341,6 +418,13 @@
      "note": "不重建：1908-01-01～1908-02-04 首腦任期 5442 已有（recordId c2132df7-2b14-4077-a3fb-6bf8ff206675）。",
      "candidateCitations": [],
      "checkedOn": "2026-11-24"
+    },
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：4段／約230字；查過 BnF、GND 權威檔、Treccani、Office of the Historian，Britannica 403，無其他 A/B 傳記全文",
+     "checkedOn": "2026-11-26",
+     "candidateCitations": []
     }
    ],
    "searchLog": [
@@ -495,8 +579,218 @@
      "url": null,
      "result": "not_relevant",
      "note": "同上，未抓新頁"
+    },
+    {
+     "step": 20,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：João Franco",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 8 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "sourceType": "authority",
+     "query": "João Franco（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Jo%C3%A3o%20Franco&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "sourceType": "authority",
+     "query": "João Franco（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Jo%C3%A3o%20Franco&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "3 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/9976364",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 24,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000107770655",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 25,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/119280884",
+     "result": "challenge_page",
+     "note": "challenge_page；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 26,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（Biblioteca Nacional de España）",
+     "url": "https://datos.bne.es/resource/XX5163639",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 27,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n85078083",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 28,
+     "sourceType": "named_encyclopedia",
+     "query": "直接開啟候選頁（Britannica（須具名作者））",
+     "url": "https://www.britannica.com/biography/Joao-Franco",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 29,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（BnF 權威檔）",
+     "url": "https://catalogue.bnf.fr/ark:/12148/cb128831056",
+     "result": "found_A",
+     "note": "fetched；3416 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 30,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/119280884.json",
+     "result": "found_A",
+     "note": "cached；5711 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 31,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd119280884.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 32,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/142460124X.json",
+     "result": "found_A",
+     "note": "cached；3517 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 33,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd142460124X.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 34,
+     "query": "João Ferreira Franco Pinto Castelo Branco ministro da Fazenda 1890 ministro do Reino 1893 1897",
+     "result": "no A/B end date",
+     "round": "stage2"
+    },
+    {
+     "step": 35,
+     "query": "João Franco Portuguese prime minister 1906 1908 finance minister 1890",
+     "result": "no A/B end date",
+     "round": "stage2"
+    },
+    {
+     "step": 36,
+     "query": "若昂·費雷拉·佛朗哥·平托·卡斯特洛-布蘭科 葡萄牙 首相 內政部長",
+     "result": "no relevant",
+     "round": "stage2"
+    },
+    {
+     "step": 37,
+     "query": "João Ferreira Franco Pinto Castelo Branco ministro do Reino 1893 1897 demissão",
+     "result": "only wiki/unopened",
+     "round": "stage2"
+    },
+    {
+     "step": 38,
+     "url": "https://www.britannica.com/biography/Joao-Franco",
+     "result": "skipped:blocked_403",
+     "round": "stage2"
+    },
+    {
+     "step": 39,
+     "url": "https://history.state.gov/historicaldocuments/frus1906p2/d342",
+     "result": "fetched",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-26",
+    "sources": {
+     "c-wp-zh-ddd8df": {
+      "url": "https://zh.wikipedia.org/wiki/%E8%8B%A5%E6%98%82%C2%B7%E4%BD%9B%E6%9C%97%E5%93%A5",
+      "title": "若昂·佛朗哥 – Wikipedia（zh）",
+      "publisher": "Wikipedia",
+      "lang": "zh",
+      "grade": "C",
+      "accessedOn": "2026-11-26"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-ddd8df",
+      "url": "https://zh.wikipedia.org/wiki/%E8%8B%A5%E6%98%82%C2%B7%E4%BD%9B%E6%9C%97%E5%93%A5",
+      "quote": "并于1875年获得学士学位",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1094）",
+      "text": {
+       "zh-Hant": "他於1875年自科英布拉大學取得學士學位。",
+       "en": "He received a bachelor's degree from the University of Coimbra in 1875."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-ddd8df",
+      "url": "https://zh.wikipedia.org/wiki/%E8%8B%A5%E6%98%82%C2%B7%E4%BD%9B%E6%9C%97%E5%93%A5",
+      "quote": "第47任首相(1906年5月19日- 1908年2月4日)",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 964）",
+      "text": {
+       "zh-Hant": "他自1906年5月19日至1908年2月4日擔任第47任首相。",
+       "en": "He served as the 47th Prime Minister from 19 May 1906 to 4 February 1908."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "justas-paleckis",
@@ -780,8 +1074,196 @@
      "url": null,
      "result": "no_result",
      "note": "無官方lrp.lt頁面"
+    },
+    {
+     "step": 19,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Justas Paleckis",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 7 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "sourceType": "authority",
+     "query": "Justas Paleckis（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Justas%20Paleckis&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "sourceType": "authority",
+     "query": "Justas Paleckis（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Justas%20Paleckis&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "3 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/20472902",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000108773858",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 24,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n82082747",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 25,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/118591312",
+     "result": "challenge_page",
+     "note": "challenge_page；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 26,
+     "sourceType": "named_encyclopedia",
+     "query": "直接開啟候選頁（Britannica（須具名作者））",
+     "url": "https://www.britannica.com/biography/Justas-Paleckis",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 27,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd118591312.html",
+     "result": "found_A",
+     "note": "cached；2226 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 28,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/118591312.json",
+     "result": "found_A",
+     "note": "cached；7613 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 29,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/13248241X.json",
+     "result": "found_A",
+     "note": "cached；6814 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 30,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd13248241X.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 31,
+     "query": "Justas Paleckis 1899 Telšiai žurnalistas Liaudies Seimas",
+     "result": "only Wikipedia/Britannica(403)/VLE(C)/dodis(challenge)/iupress(no text); no A/B text",
+     "round": "stage2"
+    },
+    {
+     "step": 32,
+     "query": "Justas Paleckis biography acting president 1940",
+     "result": "same; nothing A/B usable",
+     "round": "stage2"
+    },
+    {
+     "step": 33,
+     "query": "Paleckis Justas 1899 Telšiai poetas žurnalistas Prezidiumo pirmininkas",
+     "result": "VLE only (C)",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-26",
+    "sources": {
+     "c-wp-zh-d9ad0b": {
+      "url": "https://zh.wikipedia.org/wiki/%E5%B0%A4%E6%96%AF%E5%A1%94%E6%96%AF%C2%B7%E5%B8%95%E5%88%97%E8%8C%A8%E5%9F%BA%E6%96%AF",
+      "title": "尤斯塔斯·帕列茨基斯 – Wikipedia（zh）",
+      "publisher": "Wikipedia",
+      "lang": "zh",
+      "grade": "C",
+      "accessedOn": "2026-11-26"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-d9ad0b",
+      "url": "https://zh.wikipedia.org/wiki/%E5%B0%A4%E6%96%AF%E5%A1%94%E6%96%AF%C2%B7%E5%B8%95%E5%88%97%E8%8C%A8%E5%9F%BA%E6%96%AF",
+      "quote": "俄罗斯帝国 科夫诺省 特尔希艾 的一户铁匠家庭",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1243）",
+      "text": {
+       "zh-Hant": "中文維基百科稱他出生於鐵匠家庭。",
+       "en": "Chinese Wikipedia says he was born into a blacksmith's family."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-d9ad0b",
+      "url": "https://zh.wikipedia.org/wiki/%E5%B0%A4%E6%96%AF%E5%A1%94%E6%96%AF%C2%B7%E5%B8%95%E5%88%97%E8%8C%A8%E5%9F%BA%E6%96%AF",
+      "quote": "1919年-1922年，拉脱维亚 里加 《Darbininku Kova报》编辑部翻译",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1289）",
+      "text": {
+       "zh-Hant": "1919年至1922年，他在《Darbininku Kova》報編輯部擔任翻譯。",
+       "en": "From 1919 to 1922 he worked as a translator at the editorial office of Darbininku Kova."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-d9ad0b",
+      "url": "https://zh.wikipedia.org/wiki/%E5%B0%A4%E6%96%AF%E5%A1%94%E6%96%AF%C2%B7%E5%B8%95%E5%88%97%E8%8C%A8%E5%9F%BA%E6%96%AF",
+      "quote": "最高苏维埃主席团主席 任期 1940年8月25日—1967年4月14日",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 783）",
+      "text": {
+       "zh-Hant": "1940年8月25日至1967年4月14日，他擔任立陶宛蘇維埃社會主義共和國最高蘇維埃主席團主席。",
+       "en": "From 25 August 1940 to 14 April 1967 he chaired the Presidium of the Supreme Soviet of the Lithuanian SSR."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "athanasios-eftaxias",
@@ -797,18 +1279,18 @@
    "roleCandidates": [],
    "gaps": [
     {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：0段／0字；已查 Deutsche Biographie 人名權威檔（無人名內容）、兩次 WebSearch 僅得 Wikipedia 類與無作者館藏頁（不可用）；VIAF／DNB／LoC／ISNI／ASCSA 無法取得。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-24"
-    },
-    {
      "target": "role:head_of_government",
      "gapKind": "not_found",
      "note": "不重建：5442 已有首相任期 1926-07-19～1926-08-22（recordId 01a1aa4a-65c5-7f38-9ac7-6804fbaebb12）；亦無 A／B 來源可引。",
      "candidateCitations": [],
      "checkedOn": "2026-11-24"
+    },
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：0段／0字；已查 Deutsche Biographie 人名權威檔（無人名內容）、四次 WebSearch（希臘文、英文）僅得 Wikipedia 鏡像與無作者館藏，無 A／B 來源",
+     "checkedOn": "2026-11-26",
+     "candidateCitations": []
     }
    ],
    "searchLog": [
@@ -899,8 +1381,174 @@
      "url": null,
      "result": "unrated",
      "note": "ASCSA 館藏圖說無作者，未評等；其餘為 Wikipedia 鏡像"
+    },
+    {
+     "step": 12,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Athanasios Eftaxias",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 5 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "Athanasios Eftaxias（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Athanasios%20Eftaxias&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "Athanasios Eftaxias（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Athanasios%20Eftaxias&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/306129808",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/1104716127",
+     "result": "challenge_page",
+     "note": "challenge_page；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/no2013138566",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000425689959",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1104716127.html",
+     "result": "not_relevant",
+     "note": "cached；1408 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "query": "Αθανάσιος Ευταξίας πρωθυπουργός 1926 βιογραφία",
+     "result": "僅 Wikipedia 鏡像與 ASCSA 無作者館藏",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "query": "Athanasios Eftaxias Greek prime minister 1926 biography",
+     "result": "僅 Wikipedia 鏡像、globalsecurity 名單",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "query": "Ευταξίας Αθανάσιος 1849 Αμφίκλεια υπουργός Παιδείας πολιτικός",
+     "result": "僅 Wikipedia 鏡像與 searchculture 館藏條目，無 A／B",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "query": "Athanasios Eftaxias Amfikleia 1849 minister education Pangalos government",
+     "result": "僅 Wikipedia 鏡像，無 A／B",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-26",
+    "sources": {
+     "c-wp-de-d71331": {
+      "url": "https://de.wikipedia.org/wiki/Athanasios_Eftaxias",
+      "title": "Athanasios Eftaxias – Wikipedia（de）",
+      "publisher": "Wikipedia",
+      "lang": "de",
+      "grade": "C",
+      "accessedOn": "2026-11-26"
+     },
+     "c-wp-ru-6a484f": {
+      "url": "https://ru.wikipedia.org/wiki/%D0%AD%D1%84%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D0%B0%D1%81%2C_%D0%90%D1%84%D0%B0%D0%BD%D0%B0%D1%81%D0%B8%D0%BE%D1%81",
+      "title": "Эфтаксиас, Афанасиос – Wikipedia（ru）",
+      "publisher": "Wikipedia",
+      "lang": "ru",
+      "grade": "C",
+      "accessedOn": "2026-11-26"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-de-d71331",
+      "url": "https://de.wikipedia.org/wiki/Athanasios_Eftaxias",
+      "quote": "* 1849 in Amfikleia , Lokris ; † 1931",
+      "quoteLang": "de",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1403）",
+      "text": {
+       "zh-Hant": "1849 年生於 Amfikleia，1931 年卒。",
+       "en": "He was born in 1849 in Amfikleia, Lokris, and died in 1931."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-de-d71331",
+      "url": "https://de.wikipedia.org/wiki/Athanasios_Eftaxias",
+      "quote": "Der Sohn eines Priesters begann seine politische Laufbahn",
+      "quoteLang": "de",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1509）",
+      "text": {
+       "zh-Hant": "他是神職人員之子，學成後踏入政壇。",
+       "en": "The son of a priest, he began his political career after his studies."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ru-6a484f",
+      "url": "https://ru.wikipedia.org/wiki/%D0%AD%D1%84%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D0%B0%D1%81%2C_%D0%90%D1%84%D0%B0%D0%BD%D0%B0%D1%81%D0%B8%D0%BE%D1%81",
+      "quote": "Окончил Ризарийскую богословскую школу",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1993）",
+      "text": {
+       "zh-Hant": "他畢業於里扎里奧斯神學院。",
+       "en": "He graduated from the Rizarios ecclesiastical school."
+      }
+     }
+    ],
+    "dates": []
+   }
   }
  ]
 }

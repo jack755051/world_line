@@ -57,6 +57,15 @@
    "license_code": null,
    "grade": "B",
    "gradeBasis": "Store norske leksikon 機構百科具名條目（預查判定 B）"
+  },
+  "portugal-gov-chefes": {
+   "title": "Chefes do Governo desde 1821",
+   "authors": [],
+   "publisher": "Governo de Portugal (portugal.gov.pt)",
+   "published_text": null,
+   "url": "https://www.portugal.gov.pt/pt/gc25/governo/governos-anteriores/chefes-do-governo-desde-1821",
+   "grade": "A",
+   "gradeBasis": "政府官方頁"
   }
  },
  "people": [
@@ -117,24 +126,86 @@
       }
      ],
      "relatedRecordIds": []
+    },
+    {
+     "ord": 2,
+     "period": {
+      "start": "1920-06-06",
+      "end": "1920-06-26"
+     },
+     "periodStartPrecision": "day",
+     "periodEndPrecision": "day",
+     "heading": {
+      "zh-Hant": "出任部長會議主席",
+      "en": "Presidente do Conselho de Ministros"
+     },
+     "body": {
+      "zh-Hant": "葡萄牙政府官方頁列出，若澤·拉莫斯·普雷托任部長會議主席，任期為 1920 年 6 月 6 日至 26 日。他的前任是安東尼奧·馬里亞·巴蒂斯塔，後任為安東尼奧·馬里亞·達席爾瓦。",
+      "en": "The Portuguese government's official list gives José Ramos Preto as President of the Council of Ministers from 6 to 26 June 1920. His predecessor was António Maria Batista and his successor António Maria da Silva."
+     },
+     "citations": [
+      {
+       "sourceKey": "portugal-gov-chefes",
+       "locator": "正文（正規化後字元位置 13888）",
+       "quote": "Presidente do Conselho de Ministros, de 6 a 26 de junho de 1920",
+       "quoteLang": "pt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "portugal-gov-chefes",
+       "locator": "正文（正規化後字元位置 13826）",
+       "quote": "de 8 de março de 1920 a 6 de junho de 1920",
+       "quoteLang": "pt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "portugal-gov-chefes",
+       "locator": "正文（正規化後字元位置 14014）",
+       "quote": "de 26 de junho de 1920 a 19 de julho de 1920",
+       "quoteLang": "pt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
     }
    ],
    "positions": [],
    "roleCandidates": [],
    "gaps": [
     {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：僅 1 段、約 50 字；查過 GND 權威檔、2 次 WebSearch（僅見無署名百科與 infopedia 摘要）、DRE 公報頁（無文字）；infopedia 403、deutsche-biographie 404。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-24"
-    },
-    {
      "target": "role:head_of_government",
      "gapKind": "not_found",
      "note": "不重建：1920-06-06～1920-06-26 首腦任期 5442 已有（recordId 01a1aa4a-4847-7c4f-ba04-8f0348a8be98）；且無 A/B 來源可引。",
      "candidateCitations": [],
      "checkedOn": "2026-11-24"
+    },
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：僅 2 段、約 190 字；查過 GND、3 次 WebSearch（僅無署名百科與 infopedia）、葡萄牙政府官方頁（僅任期）",
+     "checkedOn": "2026-11-26",
+     "candidateCitations": []
     }
    ],
    "searchLog": [
@@ -225,8 +296,128 @@
      "url": "https://diariodarepublica.pt/dr/detalhe/diario-republica/108-1920-12727",
      "result": "not_relevant",
      "note": "抓到但無可解析文字"
+    },
+    {
+     "step": 12,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：José Ramos Preto",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 2 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "José Ramos Preto（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Jos%C3%A9%20Ramos%20Preto&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "José Ramos Preto（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Jos%C3%A9%20Ramos%20Preto&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/120193639X",
+     "result": "challenge_page",
+     "note": "challenge_page；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/382157771966248930004",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd120193639X.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "query": "José Ramos Preto 1871 1949 Presidente do Ministério 1920",
+     "result": "僅無署名百科與 infopedia",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "query": "\"Ramos Preto\" Louriçal do Campo jurista senador governador civil Castelo Branco biografia",
+     "result": "同上",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "query": "José Ramos Preto Prime Minister of Portugal 1920 Louriçal do Campo",
+     "result": "同上",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-26",
+    "sources": {
+     "c-wp-en-d247db": {
+      "url": "https://en.wikipedia.org/wiki/Jos%C3%A9_Ramos_Preto",
+      "title": "José Ramos Preto – Wikipedia（en）",
+      "publisher": "Wikipedia",
+      "lang": "en",
+      "grade": "C",
+      "accessedOn": "2026-11-26"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-d247db",
+      "url": "https://en.wikipedia.org/wiki/Jos%C3%A9_Ramos_Preto",
+      "quote": "sudden death of President of the Ministry António Maria Baptista on 3 June 1920",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1895）",
+      "text": {
+       "zh-Hant": "1920年6月3日，部長會議主席 António Maria Baptista 猝逝，普雷托被選為其接任者。",
+       "en": "After the sudden death of President of the Ministry António Maria Baptista on 3 June 1920, Preto was chosen to succeed him."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-d247db",
+      "url": "https://en.wikipedia.org/wiki/Jos%C3%A9_Ramos_Preto",
+      "quote": "on 18 June, Ramos Preto government was forced to resign by the parliament",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2021）",
+      "text": {
+       "zh-Hant": "6月18日，普雷托政府被議會迫使辭職。",
+       "en": "On 18 June, the Ramos Preto government was forced by parliament to resign."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "gennaro-granito-pignatelli-di-belmonte",

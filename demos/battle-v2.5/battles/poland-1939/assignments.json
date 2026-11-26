@@ -1,531 +1,1168 @@
 {
  "meta": {
   "is_example": false,
-  "note": "寬鬆門檻：指揮官取自英文維基百科條目（source 有網址）或通行說法（source 為空），一律低可信度、任期留空、需查證。戰役期間換過指揮官的只列一位。",
-  "note_engagements": "交戰重要度（1 一般、2 重要、3 關鍵）是編輯判斷，標準待定。摘要依維基百科條目改寫，需查證。"
+  "note": "指揮官取自 data/seed/battles/poland_1939/r7-commanders.json；任期只填出處有載的日期。"
  },
  "assignments": [
   {
-   "unit_id": "de-3a",
+   "unit_id": "de-okh",
    "role": "commander",
-   "name_zh": "格奧爾格・馮・屈希勒",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "瓦爾特·馮·布勞希奇",
+   "name_orig": "Walther von Brauchitsch",
+   "title_zh": "指揮官",
+   "from": null,
+   "to": null,
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": "walthervonbrauchitsch",
+   "bio_id": "334f739e-4cb9-4782-a01e-fcfb1698aee3",
+   "note": "引文為戰前任命／編組敘述，起日不在主期出處內（空）",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "a telephone conversation with Brauchitsch on 2 September",
+     "loc": "p. 93 (HyperWar Campaign-III.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "grade": "A",
+     "checked": true
+    },
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "General von Brauchitsch was still the Army's commander in chief",
+     "loc": "p. 31 (HyperWar Campaign-I.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-I.html",
+     "grade": "A",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "unit_id": "de-hgr-nord",
+   "role": "commander",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "費多爾·馮·博克",
+   "name_orig": "Fedor von Bock",
+   "title_zh": "指揮官",
+   "from": null,
+   "to": null,
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": "fedorvonbock",
+   "bio_id": "cab11a59-cda6-40d6-b410-ca45c52382b6",
+   "note": "引文為戰前任命／編組敘述，起日不在主期出處內（空）",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "Heeresgruppenkommomdo 1, under Generaloberst Fedor von Bock",
+     "loc": "p. 58 (HyperWar Campaign-II.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+     "grade": "A",
+     "checked": true
+    },
+    {
+     "src": "lemo-scriba-polen-1939",
+     "quote": "Heeresgruppe Nord unter Generaloberst Fedor von Bock",
+     "loc": "LeMO 線上專文（單頁，Stand 19. Mai 2015）",
+     "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ueberfall-auf-polen-1939",
+     "grade": "B",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "unit_id": "de-hgr-sued",
+   "role": "commander",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "格特·馮·倫德施泰特",
+   "name_orig": "Gerd von Rundstedt",
+   "title_zh": "指揮官",
+   "from": null,
+   "to": null,
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": "gerdvonrundstedt",
+   "bio_id": "072945ba-ccad-4469-ad78-6d390b20571c",
+   "note": "引文為戰前任命／編組敘述，起日不在主期出處內（空）",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "a provisional headquarters under Generaloberst Gerd von Rundstedt",
+     "loc": "p. 58 (HyperWar Campaign-II.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+     "grade": "A",
+     "checked": true
+    },
+    {
+     "src": "lemo-scriba-polen-1939",
+     "quote": "Heeresgruppe Süd unter Generaloberst Gerd von Rundstedt",
+     "loc": "LeMO 線上專文（單頁，Stand 19. Mai 2015）",
+     "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ueberfall-auf-polen-1939",
+     "grade": "B",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "unit_id": "de-3-armee",
+   "role": "commander",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "格奧爾格·馮·屈希勒",
    "name_orig": "Georg von Küchler",
-   "title_zh": "司令",
+   "title_zh": "指揮官",
    "from": null,
    "to": null,
-   "source": "https://en.wikipedia.org/wiki/German_order_of_battle_for_the_invasion_of_Poland",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": "georgvonkuchler",
+   "bio_id": "7812b32e-766a-46ad-a34e-60cb53442b85",
+   "note": "引文為戰前任命／編組敘述，起日不在主期出處內（空）",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "under command of General der Artillerie Georg von Kuechler",
+     "loc": "p. 61 (HyperWar Campaign-II.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+     "grade": "A",
+     "checked": true
+    }
+   ]
   },
   {
-   "unit_id": "de-i",
+   "unit_id": "de-4-armee",
    "role": "commander",
-   "name_zh": "瓦爾特・佩策爾",
-   "name_orig": "Walter Petzel",
-   "title_zh": "軍長",
-   "from": null,
-   "to": null,
-   "source": "https://en.wikipedia.org/wiki/German_order_of_battle_for_the_invasion_of_Poland",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
-  },
-  {
-   "unit_id": "de-wod",
-   "role": "commander",
-   "name_zh": "阿爾伯特・沃德里希",
-   "name_orig": "Albert Wodrig",
-   "title_zh": "軍長",
-   "from": null,
-   "to": null,
-   "source": "https://en.wikipedia.org/wiki/German_order_of_battle_for_the_invasion_of_Poland",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
-  },
-  {
-   "unit_id": "de-xxi",
-   "role": "commander",
-   "name_zh": "尼古拉斯・馮・法肯霍斯特",
-   "name_orig": "Nikolaus von Falkenhorst",
-   "title_zh": "軍長",
-   "from": null,
-   "to": null,
-   "source": "https://en.wikipedia.org/wiki/German_order_of_battle_for_the_invasion_of_Poland",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
-  },
-  {
-   "unit_id": "de-4a",
-   "role": "commander",
-   "name_zh": "君特・馮・克魯格",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "君特·馮·克魯格",
    "name_orig": "Günther von Kluge",
-   "title_zh": "司令",
+   "title_zh": "指揮官",
    "from": null,
    "to": null,
-   "source": "https://en.wikipedia.org/wiki/German_order_of_battle_for_the_invasion_of_Poland",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": "gunthervonkluge",
+   "bio_id": "e5f33211-e141-41eb-986b-8b99d48f5725",
+   "note": "引文為戰前任命／編組敘述，起日不在主期出處內（空）",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "General der Artillerie Guenther von Kluge",
+     "loc": "p. 61 (HyperWar Campaign-II.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+     "grade": "A",
+     "checked": true
+    }
+   ]
   },
   {
-   "unit_id": "de-xix",
+   "unit_id": "de-8-armee",
    "role": "commander",
-   "name_zh": "海因茨・古德林",
-   "name_orig": "Heinz Guderian",
-   "title_zh": "軍長",
-   "from": null,
-   "to": null,
-   "source": "https://en.wikipedia.org/wiki/German_order_of_battle_for_the_invasion_of_Poland",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
-  },
-  {
-   "unit_id": "de-8a",
-   "role": "commander",
-   "name_zh": "約翰內斯・布拉斯科維茨",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "約翰內斯·布拉斯科維茨",
    "name_orig": "Johannes Blaskowitz",
-   "title_zh": "司令",
+   "title_zh": "指揮官",
    "from": null,
    "to": null,
-   "source": "https://en.wikipedia.org/wiki/German_order_of_battle_for_the_invasion_of_Poland",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": null,
+   "bio_id": null,
+   "note": "",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "under General der Infanterie Johannes Blaskowitz",
+     "loc": "p. 61 (HyperWar Campaign-II.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+     "grade": "A",
+     "checked": true
+    },
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "The Eighth Army Commander, General Blaskowitz",
+     "loc": "p. 112 (HyperWar Campaign-III.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "grade": "A",
+     "checked": true
+    }
+   ]
   },
   {
-   "unit_id": "de-10a",
+   "unit_id": "de-10-armee",
    "role": "commander",
-   "name_zh": "瓦爾特・馮・賴歇瑙",
-   "name_orig": "Walter von Reichenau",
-   "title_zh": "司令",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "瓦爾特·馮·賴歇瑙",
+   "name_orig": "Walther von Reichenau",
+   "title_zh": "指揮官",
    "from": null,
    "to": null,
-   "source": "https://en.wikipedia.org/wiki/German_order_of_battle_for_the_invasion_of_Poland",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": null,
+   "bio_id": null,
+   "note": "引文為戰前任命／編組敘述，起日不在主期出處內（空）",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "General der Artillerie Walther von Reichenau",
+     "loc": "p. 61 (HyperWar Campaign-II.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+     "grade": "A",
+     "checked": true
+    }
+   ]
   },
   {
-   "unit_id": "de-xvi",
+   "unit_id": "de-14-armee",
    "role": "commander",
-   "name_zh": "埃里希・霍普納",
-   "name_orig": "Erich Höpner",
-   "title_zh": "軍長",
-   "from": null,
-   "to": null,
-   "source": "https://en.wikipedia.org/wiki/German_order_of_battle_for_the_invasion_of_Poland",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
-  },
-  {
-   "unit_id": "de-xv",
-   "role": "commander",
-   "name_zh": "赫爾曼・霍特",
-   "name_orig": "Hermann Hoth",
-   "title_zh": "軍長",
-   "from": null,
-   "to": null,
-   "source": "https://en.wikipedia.org/wiki/German_order_of_battle_for_the_invasion_of_Poland",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
-  },
-  {
-   "unit_id": "de-xiv",
-   "role": "commander",
-   "name_zh": "古斯塔夫・馮・維特斯海姆",
-   "name_orig": "Gustav von Wietersheim",
-   "title_zh": "軍長",
-   "from": null,
-   "to": null,
-   "source": "https://en.wikipedia.org/wiki/German_order_of_battle_for_the_invasion_of_Poland",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
-  },
-  {
-   "unit_id": "de-14a",
-   "role": "commander",
-   "name_zh": "威廉・李斯特",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "威廉·利斯特",
    "name_orig": "Wilhelm List",
-   "title_zh": "司令",
+   "title_zh": "指揮官",
    "from": null,
    "to": null,
-   "source": "https://en.wikipedia.org/wiki/German_order_of_battle_for_the_invasion_of_Poland",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": "wilhelmlist",
+   "bio_id": "dc668c6d-9805-4aa6-bb9a-807cb47141cc",
+   "note": "引文為戰前任命／編組敘述，起日不在主期出處內（空）",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "Generaloberst Wilhelm List, in that order",
+     "loc": "p. 61 (HyperWar Campaign-II.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+     "grade": "A",
+     "checked": true
+    }
+   ]
   },
   {
-   "unit_id": "de-xxii",
+   "unit_id": "de-luftflotte-1",
    "role": "commander",
-   "name_zh": "埃瓦爾德・馮・克萊斯特",
-   "name_orig": "Ewald von Kleist",
-   "title_zh": "軍長",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "阿爾貝特·凱塞林",
+   "name_orig": "Albert Kesselring",
+   "title_zh": "指揮官",
    "from": null,
    "to": null,
-   "source": "https://en.wikipedia.org/wiki/German_order_of_battle_for_the_invasion_of_Poland",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": "albertkesselring",
+   "bio_id": "62c645ba-0cae-4d4d-82cf-5a52fe0b8fdc",
+   "note": "引文為戰前任命／編組敘述，起日不在主期出處內（空）",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "commanded at that time by General der Flieger Albert Kesselring",
+     "loc": "p. 69 (HyperWar Campaign-II.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+     "grade": "A",
+     "checked": true
+    }
+   ]
   },
   {
-   "unit_id": "de-xviii",
+   "unit_id": "de-luftflotte-4",
    "role": "commander",
-   "name_zh": "歐根・拜爾",
-   "name_orig": "Eugen Beyer",
-   "title_zh": "軍長",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "亞歷山大·勒爾",
+   "name_orig": "Alexander Löhr",
+   "title_zh": "指揮官",
    "from": null,
    "to": null,
-   "source": "https://en.wikipedia.org/wiki/German_order_of_battle_for_the_invasion_of_Poland",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": null,
+   "bio_id": null,
+   "note": "引文為戰前任命／編組敘述，起日不在主期出處內（空）",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "General der Flieger Alexander Loehr, respectively",
+     "loc": "p. 69 (HyperWar Campaign-II.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+     "grade": "A",
+     "checked": true
+    }
+   ]
   },
   {
-   "unit_id": "pl-pom",
+   "unit_id": "de-xix-ak",
    "role": "commander",
-   "name_zh": "瓦迪斯瓦夫・博爾特諾夫斯基",
-   "name_orig": "Władysław Bortnowski",
-   "title_zh": "司令",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "海因茨·古德里安",
+   "name_orig": "Heinz Guderian",
+   "title_zh": "指揮官",
    "from": null,
    "to": null,
-   "source": "https://en.wikipedia.org/wiki/Polish_army_order_of_battle_in_1939",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": "heinzguderian",
+   "bio_id": "df670ec8-77fd-42c4-847e-1d5e6773b41e",
+   "note": "引文為戰前任命／編組敘述，起日不在主期出處內（空）",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "was under General der Panzertruppen Heinz Guderian",
+     "loc": "p. 74 (HyperWar Campaign-II.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+     "grade": "A",
+     "checked": true
+    },
+    {
+     "src": "ipn-suleja-wrzesien-1939",
+     "quote": "generał wojsk pancernych Heinz Guderian",
+     "loc": "Przystanek Historia 線上專文（單頁）",
+     "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+     "grade": "B",
+     "checked": true
+    }
+   ]
   },
   {
-   "unit_id": "pl-poz",
+   "unit_id": "de-korps-wodrig",
    "role": "commander",
-   "name_zh": "塔德烏什・庫特謝巴",
-   "name_orig": "Tadeusz Kutrzeba",
-   "title_zh": "司令",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "沃德里希",
+   "name_orig": "Wodrig",
+   "title_zh": "指揮官",
    "from": null,
    "to": null,
-   "source": "https://en.wikipedia.org/wiki/Polish_army_order_of_battle_in_1939",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": null,
+   "bio_id": null,
+   "note": "原文只有姓",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "A provisional corps, called Wodrig after its commander",
+     "loc": "p. 74 (HyperWar Campaign-II.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+     "grade": "A",
+     "checked": true
+    }
+   ]
   },
   {
-   "unit_id": "pl-lodz",
+   "unit_id": "de-korps-brand",
    "role": "commander",
-   "name_zh": "尤利烏什・羅梅爾",
-   "name_orig": "Juliusz Rómmel",
-   "title_zh": "司令",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "布蘭德",
+   "name_orig": "Brand",
+   "title_zh": "指揮官",
    "from": null,
    "to": null,
-   "source": "https://en.wikipedia.org/wiki/Polish_army_order_of_battle_in_1939",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": null,
+   "bio_id": null,
+   "note": "原文只稱部隊以 Brand 為名，未明言為指揮官姓名，待查證",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "This force, named Brand, had only two brigades",
+     "loc": "p. 75 (HyperWar Campaign-II.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+     "grade": "A",
+     "checked": true
+    }
+   ]
   },
   {
-   "unit_id": "pl-krk",
+   "unit_id": "de-gruppe-falkenhorst",
    "role": "commander",
-   "name_zh": "安東尼・希林",
-   "name_orig": "Antoni Szylling",
-   "title_zh": "司令",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "法爾肯霍斯特",
+   "name_orig": "Falkenhorst",
+   "title_zh": "指揮官",
    "from": null,
    "to": null,
-   "source": "https://en.wikipedia.org/wiki/Polish_army_order_of_battle_in_1939",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": null,
+   "bio_id": null,
+   "note": "原文只有姓",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "was redesignated Group Falkenhorst, after its commander",
+     "loc": "p. 94 (HyperWar Campaign-III.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "grade": "A",
+     "checked": true
+    }
+   ]
   },
   {
-   "unit_id": "pl-kar",
+   "unit_id": "de-gruppe-gienanth",
    "role": "commander",
-   "name_zh": "卡齊米日・法布里齊",
-   "name_orig": "Kazimierz Fabrycy",
-   "title_zh": "司令",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "吉南特",
+   "name_orig": "Gienanth",
+   "title_zh": "指揮官",
    "from": null,
    "to": null,
-   "source": "https://en.wikipedia.org/wiki/Polish_army_order_of_battle_in_1939",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": null,
+   "bio_id": null,
+   "note": "原文只稱部隊名，未明言指揮官，待查證",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "into a task force known as Group Gienanth",
+     "loc": "p. 86 (HyperWar Campaign-III.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "grade": "A",
+     "checked": true
+    }
+   ]
   },
   {
-   "unit_id": "pl-mod",
+   "unit_id": "de-pz-div-kempf",
    "role": "commander",
-   "name_zh": "埃米爾・克魯科維奇-普謝吉米爾斯基",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "肯普夫",
+   "name_orig": "Kempf",
+   "title_zh": "指揮官",
+   "from": null,
+   "to": null,
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": null,
+   "bio_id": null,
+   "note": "原文只稱部隊名，未明言指揮官，待查證",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "committed to operations as Panzer Division Kempf",
+     "loc": "p. 74 (HyperWar Campaign-II.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+     "grade": "A",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "unit_id": "pl-naczelny-wodz",
+   "role": "commander",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "愛德華·雷茲-希米格維",
+   "name_orig": "Edward Rydz-Śmigły",
+   "title_zh": "指揮官",
+   "from": null,
+   "to": null,
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ueberfall-auf-polen-1939",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": "edwardsmigły-rydz",
+   "bio_id": "71833a1d-63d0-413a-94df-8f1870359c37",
+   "note": "",
+   "refs": [
+    {
+     "src": "lemo-scriba-polen-1939",
+     "quote": "Die polnische Heeresleitung hatte unter Marschall Eduard Rydz-Śmigły",
+     "loc": "LeMO 線上專文（單頁，Stand 19. Mai 2015）",
+     "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ueberfall-auf-polen-1939",
+     "grade": "B",
+     "checked": true
+    },
+    {
+     "src": "ipn-suleja-wrzesien-1939",
+     "quote": "Rydz-Śmigły nie wydał rozkazu podjęcia walki z nowym agresorem",
+     "loc": "Przystanek Historia 線上專文（單頁）",
+     "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+     "grade": "B",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "unit_id": "pl-armia-modlin",
+   "role": "commander",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "埃米爾·克魯科維奇-普熱傑米爾斯基",
    "name_orig": "Emil Krukowicz-Przedrzymirski",
-   "title_zh": "司令",
+   "title_zh": "指揮官",
    "from": null,
    "to": null,
-   "source": "https://en.wikipedia.org/wiki/Polish_army_order_of_battle_in_1939",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": null,
+   "bio_id": null,
+   "note": "Kennedy 拼 Przedzymirski-Krukowicz；IPN 拼 Krukowicz-Przedżymirski；人名拼法待審",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "Brig. Gen. E. Przedzymirski-Krukowicz",
+     "loc": "p. 56 (HyperWar Campaign-II.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+     "grade": "A",
+     "checked": true
+    },
+    {
+     "src": "ipn-suleja-wrzesien-1939",
+     "quote": "Armia „Modlin” gen. Emila Krukowicza-Przedżymirskiego",
+     "loc": "Przystanek Historia 線上專文（單頁）",
+     "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+     "grade": "B",
+     "checked": true
+    }
+   ]
   },
   {
-   "unit_id": "pl-pru",
+   "unit_id": "pl-sgo-narew",
    "role": "commander",
-   "name_zh": "斯特凡・東布-別爾納茨基",
-   "name_orig": "Stefan Dąb-Biernacki",
-   "title_zh": "司令",
-   "from": null,
-   "to": null,
-   "source": "https://en.wikipedia.org/wiki/Polish_army_order_of_battle_in_1939",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
-  },
-  {
-   "unit_id": "pl-lub",
-   "role": "commander",
-   "name_zh": "塔德烏什・皮斯科爾",
-   "name_orig": "Tadeusz Piskor",
-   "title_zh": "司令",
-   "from": null,
-   "to": null,
-   "source": "https://en.wikipedia.org/wiki/Polish_army_order_of_battle_in_1939",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
-  },
-  {
-   "unit_id": "pl-waw",
-   "role": "commander",
-   "name_zh": "尤利烏什・羅梅爾",
-   "name_orig": "Juliusz Rómmel",
-   "title_zh": "司令",
-   "from": null,
-   "to": null,
-   "source": "https://en.wikipedia.org/wiki/Siege_of_Warsaw_(1939)",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
-  },
-  {
-   "unit_id": "pl-nar",
-   "role": "commander",
-   "name_zh": "切斯瓦夫・姆沃特-菲亞烏科夫斯基",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "切斯瓦夫·姆沃特-菲亞烏科夫斯基",
    "name_orig": "Czesław Młot-Fijałkowski",
    "title_zh": "指揮官",
    "from": null,
    "to": null,
-   "source": null,
-   "confidence": "low",
-   "status_zh": "未對到條目，需查證"
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": null,
+   "bio_id": null,
+   "note": "引文為戰前任命／編組敘述，起日不在主期出處內（空）",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "under Maj. Gen. C. Mlot-Fijalkowski",
+     "loc": "p. 56 (HyperWar Campaign-II.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+     "grade": "A",
+     "checked": true
+    }
+   ]
   },
   {
-   "unit_id": "pl-wys",
+   "unit_id": "pl-armia-pomorze",
    "role": "commander",
-   "name_zh": "溫岑蒂・科瓦爾斯基",
-   "name_orig": "Wincenty Kowalski",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "瓦迪斯瓦夫·博爾特諾夫斯基",
+   "name_orig": "Władysław Bortnowski",
    "title_zh": "指揮官",
    "from": null,
    "to": null,
-   "source": "https://en.wikipedia.org/wiki/Polish_army_order_of_battle_in_1939",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": null,
+   "bio_id": null,
+   "note": "",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "(Pomorze Army), under the command of Maj. Gen. W. Bortnowski",
+     "loc": "p. 56 (HyperWar Campaign-II.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+     "grade": "A",
+     "checked": true
+    },
+    {
+     "src": "ipn-suleja-wrzesien-1939",
+     "quote": "armię „Pomorze” gen. Władysława Bortnowskiego",
+     "loc": "Przystanek Historia 線上專文（單頁）",
+     "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+     "grade": "B",
+     "checked": true
+    }
+   ]
   },
   {
-   "unit_id": "pl-pol",
+   "unit_id": "pl-armia-poznan",
    "role": "commander",
-   "name_zh": "弗朗齊歇克・克萊貝格",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "塔德烏什·庫特熱巴",
+   "name_orig": "Tadeusz Kutrzeba",
+   "title_zh": "指揮官",
+   "from": null,
+   "to": null,
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": null,
+   "bio_id": null,
+   "note": "",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "the command of Maj. Gen. T. Kutrzeba",
+     "loc": "p. 56 (HyperWar Campaign-II.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+     "grade": "A",
+     "checked": true
+    },
+    {
+     "src": "ipn-suleja-wrzesien-1939",
+     "quote": "podlegające rozkazom gen. Kutrzeby siły Wielkopolskiej BK",
+     "loc": "Przystanek Historia 線上專文（單頁）",
+     "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+     "grade": "B",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "unit_id": "pl-armia-lodz",
+   "role": "commander",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "尤柳什·羅梅爾",
+   "name_orig": "Juliusz Rómmel",
+   "title_zh": "指揮官",
+   "from": null,
+   "to": null,
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": null,
+   "bio_id": null,
+   "note": "Kennedy 拼 Rommel；與主檔 Erwin Rommel（erwinrommel）不是同一人，不得連結",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "under command of Maj. Gen. J. Rommel",
+     "loc": "p. 56 (HyperWar Campaign-II.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+     "grade": "A",
+     "checked": true
+    },
+    {
+     "src": "ipn-suleja-wrzesien-1939",
+     "quote": "armii „Łódź” (gen. Juliusza Rómmla)",
+     "loc": "Przystanek Historia 線上專文（單頁）",
+     "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+     "grade": "B",
+     "checked": true
+    },
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "under General Rommel, former commander",
+     "loc": "p. 110 (HyperWar Campaign-III.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "grade": "A",
+     "checked": true
+    },
+    {
+     "src": "ipn-suleja-wrzesien-1939",
+     "quote": "dowództwo nad wojskiem przejął z rąk gen. Waleriana Czumy gen. Rómmel",
+     "loc": "Przystanek Historia 線上專文（單頁）",
+     "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+     "grade": "B",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "unit_id": "pl-obrona-warszawy",
+   "role": "commander",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "尤柳什·羅梅爾",
+   "name_orig": "Juliusz Rómmel",
+   "title_zh": "指揮官",
+   "from": "1939-09-08",
+   "to": null,
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": null,
+   "bio_id": null,
+   "note": "與主檔 Erwin Rommel 不是同一人；接替 Czuma 日期出處未載",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "under General Rommel, former commander",
+     "loc": "p. 110 (HyperWar Campaign-III.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "grade": "A",
+     "checked": true
+    },
+    {
+     "src": "ipn-suleja-wrzesien-1939",
+     "quote": "dowództwo nad wojskiem przejął z rąk gen. Waleriana Czumy gen. Rómmel",
+     "loc": "Przystanek Historia 線上專文（單頁）",
+     "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+     "grade": "B",
+     "checked": true
+    },
+    {
+     "src": "cbw-zbrojownia-inw-300429",
+     "quote": "Gen. Rómmel, objąwszy dnia 8.IX. z rąk szefa Sztabu N.W.",
+     "loc": "Kampania wrześniowa 1939 roku w Polsce，PDF 第 15 頁",
+     "url": "https://zbrojownia.cbw.wp.mil.pl/Content/1952/300429_INW_300429_H.pdf",
+     "grade": "B",
+     "checked": true
+    },
+    {
+     "src": "cbw-zbrojownia-inw-300429",
+     "quote": "przejął też i obronę Warszawy",
+     "loc": "Kampania wrześniowa 1939 roku w Polsce，PDF 第 15 頁",
+     "url": "https://zbrojownia.cbw.wp.mil.pl/Content/1952/300429_INW_300429_H.pdf",
+     "grade": "B",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "unit_id": "pl-armia-krakow",
+   "role": "commander",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "安東尼·希林",
+   "name_orig": "Antoni Szylling",
+   "title_zh": "指揮官",
+   "from": null,
+   "to": null,
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": null,
+   "bio_id": null,
+   "note": "",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "the force of Brig. Gen. A. Szylling",
+     "loc": "p. 56 (HyperWar Campaign-II.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+     "grade": "A",
+     "checked": true
+    },
+    {
+     "src": "ipn-suleja-wrzesien-1939",
+     "quote": "„Kraków” (gen. Antoniego Szyllinga)",
+     "loc": "Przystanek Historia 線上專文（單頁）",
+     "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+     "grade": "B",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "unit_id": "pl-armia-karpaty",
+   "role": "commander",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "卡齊米日·法布里齊",
+   "name_orig": "Kazimierz Fabrycy",
+   "title_zh": "指揮官",
+   "from": null,
+   "to": null,
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": null,
+   "bio_id": null,
+   "note": "引文為戰前任命／編組敘述，起日不在主期出處內（空）",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "The Carpathian Army was formed under Maj. Gen. K. Fabrycy",
+     "loc": "p. 57 (HyperWar Campaign-II.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+     "grade": "A",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "unit_id": "pl-armia-lublin",
+   "role": "commander",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "塔德烏什·皮斯科爾",
+   "name_orig": "Tadeusz Piskor",
+   "title_zh": "指揮官",
+   "from": "1939-09-04",
+   "to": null,
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": null,
+   "bio_id": null,
+   "note": "",
+   "refs": [
+    {
+     "src": "ipn-suleja-wrzesien-1939",
+     "quote": "nakazał utworzenie armii „Lublin” (gen. Tadeusz Piskor)",
+     "loc": "Przystanek Historia 線上專文（單頁）",
+     "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+     "grade": "B",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "unit_id": "pl-sgo-polesie",
+   "role": "commander",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "弗朗齊歇克·克萊貝格",
    "name_orig": "Franciszek Kleeberg",
    "title_zh": "指揮官",
    "from": null,
-   "to": null,
-   "source": "https://en.wikipedia.org/wiki/Battle_of_Kock_(1939)",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
+   "to": "1939-10-06",
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": null,
+   "bio_id": null,
+   "note": "止日依 Kennedy Kock 投降 10/6（部隊止日）",
+   "refs": [
+    {
+     "src": "ipn-suleja-wrzesien-1939",
+     "quote": "pod Kockiem siły SGO „Polesie” gen. Franciszka Kleeberga",
+     "loc": "Przystanek Historia 線上專文（單頁）",
+     "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+     "grade": "B",
+     "checked": true
+    }
+   ]
   },
   {
-   "unit_id": "pl-low",
+   "unit_id": "pl-front-poludniowy",
    "role": "commander",
-   "name_zh": "約瑟夫・翁魯格",
-   "name_orig": "Józef Unrug",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "卡齊米日·索斯恩科夫斯基",
+   "name_orig": "Kazimierz Sosnkowski",
    "title_zh": "指揮官",
    "from": null,
    "to": null,
-   "source": "https://en.wikipedia.org/wiki/Battle_of_Hel",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": null,
+   "bio_id": null,
+   "note": "",
+   "refs": [
+    {
+     "src": "ipn-suleja-wrzesien-1939",
+     "quote": "wojska frontu południowego na czele z gen. Kazimierzem Sosnkowskim",
+     "loc": "Przystanek Historia 線上專文（單頁）",
+     "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+     "grade": "B",
+     "checked": true
+    }
+   ]
   },
   {
-   "unit_id": "pl-kop",
+   "unit_id": "pl-obrona-lwowa",
    "role": "commander",
-   "name_zh": "威廉・奧爾利克-呂克曼",
-   "name_orig": "Wilhelm Orlik-Rückemann",
-   "title_zh": "指揮官",
-   "from": null,
-   "to": null,
-   "source": null,
-   "confidence": "low",
-   "status_zh": "未對到條目，需查證"
-  },
-  {
-   "unit_id": "pl-lwow",
-   "role": "commander",
-   "name_zh": "瓦迪斯瓦夫・朗格納",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "瓦迪斯瓦夫·朗格納",
    "name_orig": "Władysław Langner",
    "title_zh": "指揮官",
    "from": null,
    "to": null,
-   "source": "https://en.wikipedia.org/wiki/Battle_of_Lwów_(1939)",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": null,
+   "bio_id": null,
+   "note": "",
+   "refs": [
+    {
+     "src": "ipn-suleja-wrzesien-1939",
+     "quote": "dowódca obrony Lwowa, gen. Władysław Langner",
+     "loc": "Przystanek Historia 線上專文（單頁）",
+     "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+     "grade": "B",
+     "checked": true
+    }
+   ]
   },
   {
-   "unit_id": "su-bf",
+   "unit_id": "pl-obrona-modlina",
    "role": "commander",
-   "name_zh": "米哈伊爾・科瓦廖夫",
-   "name_orig": "Mikhail Kovalyov",
-   "title_zh": "司令",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "托梅",
+   "name_orig": "Thommée",
+   "title_zh": "指揮官",
+   "from": null,
+   "to": "1939-09-29",
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": null,
+   "bio_id": null,
+   "note": "原文只有姓（Kennedy 拼 Thommee）",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "General Thommee, commander of the Modlin force",
+     "loc": "p. 113 (HyperWar Campaign-III.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "grade": "A",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "unit_id": "pl-rejon-umocniony-hel",
+   "role": "commander",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "約瑟夫·翁魯格",
+   "name_orig": "Józef Unrug",
+   "title_zh": "指揮官",
    "from": null,
    "to": null,
-   "source": "https://en.wikipedia.org/wiki/Soviet_invasion_of_Poland",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": null,
+   "bio_id": null,
+   "note": "Kennedy 稱 Rear Admiral，IPN 稱 komandor；軍銜不一致待審",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "Rear Admiral J. Unrug, commander at Hela",
+     "loc": "p. 115 (HyperWar Campaign-III.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "grade": "A",
+     "checked": true
+    },
+    {
+     "src": "ipn-suleja-wrzesien-1939",
+     "quote": "siły komandora Józefa Unruga i płk Stanisława Dąbka",
+     "loc": "Przystanek Historia 線上專文（單頁）",
+     "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+     "grade": "B",
+     "checked": true
+    }
+   ]
   },
   {
-   "unit_id": "su-uf",
+   "unit_id": "pl-low",
    "role": "commander",
-   "name_zh": "謝苗・鐵木辛哥",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "斯坦尼斯瓦夫·東貝克",
+   "name_orig": "Stanisław Dąbek",
+   "title_zh": "指揮官",
+   "from": null,
+   "to": null,
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": null,
+   "bio_id": null,
+   "note": "",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "under the command of a Colonel Dabek",
+     "loc": "p. 114 (HyperWar Campaign-III.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "grade": "A",
+     "checked": true
+    },
+    {
+     "src": "ipn-suleja-wrzesien-1939",
+     "quote": "siły komandora Józefa Unruga i płk Stanisława Dąbka",
+     "loc": "Przystanek Historia 線上專文（單頁）",
+     "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+     "grade": "B",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "unit_id": "pl-westerplatte",
+   "role": "commander",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "亨里克·蘇哈爾斯基",
+   "name_orig": "Henryk Sucharski",
+   "title_zh": "指揮官",
+   "from": null,
+   "to": "1939-09-07",
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": null,
+   "bio_id": null,
+   "note": "",
+   "refs": [
+    {
+     "src": "ipn-suleja-wrzesien-1939",
+     "quote": "Dowodzący obroną mjr Henryk Sucharski",
+     "loc": "Przystanek Historia 線上專文（單頁）",
+     "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+     "grade": "B",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "unit_id": "su-belorussian-front",
+   "role": "commander",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "科瓦廖夫",
+   "name_orig": "Kovalev",
+   "title_zh": "指揮官",
+   "from": "1939-09-17",
+   "to": null,
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": null,
+   "bio_id": null,
+   "note": "原文只有姓（Mikhail Kovalyov，待審）",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "Kovalev, with headquarters in Minsk",
+     "loc": "p. 124 (HyperWar Campaign-III.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "grade": "A",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "unit_id": "su-ukrainian-front",
+   "role": "commander",
+   "post": "unit",
+   "post_note": null,
+   "name_zh": "謝苗·鐵木辛哥",
    "name_orig": "Semyon Timoshenko",
-   "title_zh": "司令",
-   "from": null,
+   "title_zh": "指揮官",
+   "from": "1939-09-17",
    "to": null,
-   "source": "https://en.wikipedia.org/wiki/Soviet_invasion_of_Poland",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
-  },
-  {
-   "unit_id": "su-3a",
-   "role": "commander",
-   "name_zh": "瓦西里・庫茲涅佐夫",
-   "name_orig": "Vasily Kuznetsov",
-   "title_zh": "司令",
-   "from": null,
-   "to": null,
-   "source": null,
-   "confidence": "low",
-   "status_zh": "未對到條目，需查證"
-  },
-  {
-   "unit_id": "su-11a",
-   "role": "commander",
-   "name_zh": "尼基弗爾・梅德韋傑夫",
-   "name_orig": "Nikifor Medvedev",
-   "title_zh": "司令",
-   "from": null,
-   "to": null,
-   "source": null,
-   "confidence": "low",
-   "status_zh": "未對到條目，需查證"
-  },
-  {
-   "unit_id": "su-10a",
-   "role": "commander",
-   "name_zh": "伊萬・扎哈爾金",
-   "name_orig": "Ivan Zakharkin",
-   "title_zh": "司令",
-   "from": null,
-   "to": null,
-   "source": null,
-   "confidence": "low",
-   "status_zh": "未對到條目，需查證"
-  },
-  {
-   "unit_id": "su-4a",
-   "role": "commander",
-   "name_zh": "瓦西里・崔可夫",
-   "name_orig": "Vasily Chuikov",
-   "title_zh": "司令",
-   "from": null,
-   "to": null,
-   "source": null,
-   "confidence": "low",
-   "status_zh": "未對到條目，需查證"
-  },
-  {
-   "unit_id": "su-5a",
-   "role": "commander",
-   "name_zh": "伊萬・索韋特尼科夫",
-   "name_orig": "Ivan Sovetnikov",
-   "title_zh": "司令",
-   "from": null,
-   "to": null,
-   "source": null,
-   "confidence": "low",
-   "status_zh": "未對到條目，需查證"
-  },
-  {
-   "unit_id": "su-6a",
-   "role": "commander",
-   "name_zh": "菲利普・戈利科夫",
-   "name_orig": "Filipp Golikov",
-   "title_zh": "司令",
-   "from": null,
-   "to": null,
-   "source": "https://en.wikipedia.org/wiki/Battle_of_Lwów_(1939)",
-   "confidence": "low",
-   "status_zh": "維基百科，需查證"
-  },
-  {
-   "unit_id": "su-12a",
-   "role": "commander",
-   "name_zh": "伊萬・秋列涅夫",
-   "name_orig": "Ivan Tyulenev",
-   "title_zh": "司令",
-   "from": null,
-   "to": null,
-   "source": null,
-   "confidence": "low",
-   "status_zh": "未對到條目，需查證"
+   "from_inferred": false,
+   "from_why": null,
+   "source": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "confidence": "high",
+   "status_zh": "官方戰史",
+   "person_key": "semyontimoshenko",
+   "bio_id": "137c1ea9-7293-4243-8346-148fcac81a8d",
+   "note": "",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "The Ukrainian Front, on the south, was commanded by Army Commander Timoshenko",
+     "loc": "p. 125 (HyperWar Campaign-III.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "grade": "A",
+     "checked": true
+    }
+   ]
   }
  ],
- "engagements": {
-  "e-westerplatte": {
-   "importance": 2,
-   "summary_zh": "但澤港外的波軍倉庫守了七天，戰爭的第一聲砲響。"
-  },
-  "e-mokra": {
-   "importance": 2,
-   "summary_zh": "沃倫騎兵旅擋下德軍裝甲部隊一天。"
-  },
-  "e-mlawa": {
-   "importance": 2,
-   "summary_zh": "莫德林軍團在邊境工事擋住自東普魯士南下的德軍，側翼被突破後撤往華沙、莫德林。"
-  },
-  "e-tuchola": {
-   "importance": 2,
-   "summary_zh": "德軍橫切波蘭走廊，波莫瑞軍團一部被壓在維斯瓦河邊。"
-  },
-  "e-wizna": {
-   "importance": 2,
-   "summary_zh": "納雷夫河畔的碉堡群擋住古德林的軍數日。"
-  },
-  "e-warsaw": {
-   "importance": 3,
-   "summary_zh": "9/8 德軍裝甲部隊抵達市郊被擊退；9/15 合圍，9/28 投降。"
-  },
-  "e-bzura": {
-   "importance": 3,
-   "summary_zh": "波茲南、波莫瑞兩個軍團向南反擊德軍側翼，是整場戰役最大的一仗；最後被合圍。"
-  },
-  "e-lwow": {
-   "importance": 2,
-   "summary_zh": "德軍先到、蘇軍後到；9/22 向蘇軍投降。"
-  },
-  "e-modlin": {
-   "importance": 2,
-   "summary_zh": "羅茲軍團餘部守要塞到 9/29。"
-  },
-  "e-brest": {
-   "importance": 2,
-   "summary_zh": "古德林的軍攻下要塞，數日後移交蘇軍。"
-  },
-  "e-tomaszow": {
-   "importance": 2,
-   "summary_zh": "克拉科夫、盧布林兩軍團想突圍往東南，失敗後投降；北方集群接著再試一次。"
-  },
-  "e-wilno": {
-   "importance": 1,
-   "summary_zh": "蘇軍兩天內攻下維爾諾。"
-  },
-  "e-grodno": {
-   "importance": 1,
-   "summary_zh": "守軍與居民抵抗蘇軍數日。"
-  },
-  "e-hel": {
-   "importance": 1,
-   "summary_zh": "海岸最後的據點，守到 10/2。"
-  },
-  "e-szack": {
-   "importance": 1,
-   "summary_zh": "邊防軍在撤退途中擊退蘇軍一部。"
-  },
-  "e-kock": {
-   "importance": 3,
-   "summary_zh": "波列西耶獨立作戰群打到彈藥用盡，10/6 投降——九月戰役結束。"
-  }
- }
+ "engagements": {}
 }

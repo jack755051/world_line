@@ -104,6 +104,13 @@ function layerTarget(k, S) {
   if (k === 'eng') { const kf = D.keyframes[S.u > 0.5 ? S.j : S.i]; return D.engagements.some(e => e.k === S.i || e.k === S.j) && (kf.focus || []).includes('engagements') ? 1 : 0; }
   return 1;
 }
+/* 底圖切片（theatre.json r8_base.slices，tools/r8_geo.py --slice 產生）：主權資料在戰役期間有變動時，從該日起換陸地分色與國界線 */
+let BASES = null, baseIdx = -1, BASEP = null;
+function loadBases() { if (BASEP) return BASEP; const sl = (TH.r8_base && TH.r8_base.slices) || []; if (!sl.length) return (BASEP = Promise.resolve()); const b = `battles/${BID}/geo/`;
+  return BASEP = Promise.all(sl.map(x => Promise.all([J(`${b}landc-${x.date}.geojson`), J(`${b}borders-${x.date}.geojson`)]).then(([l, r]) => ({ from: dayOf(x.date), landc: l, borders: r }))))
+    .then(a => { if (!dead) { BASES = a; baseIdx = -2; } }).catch(e => console.warn('底圖切片', e)); }
+function stepBase() { if (!BASES || !MAP || !MAP.getSource('landc')) return; let k = -1; BASES.forEach((x, i) => { if (day >= x.from - 1e-6) k = i; }); if (k === baseIdx) return; baseIdx = k;
+  MAP.getSource('landc').setData(k < 0 ? cfg.geo.landc : BASES[k].landc); MAP.getSource('borders').setData(k < 0 ? cfg.geo.borders : BASES[k].borders); }
 function stepLayers(S, dt) { for (const k in LAYERS) { const L = LAYERS[k], t = layerTarget(k, S); L.a = RM ? t : L.a + (t - L.a) * Math.min(1, dt * 5); if (Math.abs(L.a - t) < 0.01) L.a = t; } }
 const shocks = [];
 
@@ -148,13 +155,13 @@ function prepAreas() { const C = TH.control; if (!C || (C.mode !== 'areas' && C.
   if (C.mode === 'units') {   /* 推導的控制區（憲法 Decision 5 的推導圖形）：由當日態勢圖上雙方部隊的位置算出，只有有位置的日期才有 */
     const b = C.bbox, R = [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]]; BASE_RING = new Float64Array(8); R.forEach((p, i) => { BASE_RING[2 * i] = mx(p[0]); BASE_RING[2 * i + 1] = my(p[1]); });
     UPOS = D.keyframes.map(() => []);   // 真正的清單在 prep() 算完各單位的關鍵日位置（含補洞）之後填
-    AREAS = D.keyframes.map(() => ({})); setTimeout(() => buildFields(cfg.geo.landc), 0); return; }
+    AREAS = D.keyframes.map(() => ({})); loadBases().then(() => setTimeout(() => buildFields(cfg.geo.landc), 0)); return; }
   const B = C.border; BASE_RING = new Float64Array(B.length * 2); B.forEach((p, i) => { BASE_RING[2 * i] = mx(p[0]); BASE_RING[2 * i + 1] = my(p[1]); });
   AREAS = D.keyframes.map(k => { const o = {}; D.areas.filter(a => a.date === k.date).forEach(a => { o[a.id] = Object.assign(ringPrep(a.ring, NA), { id: a.id, side: a.side, name: a.name_zh || '' }); }); return o; });
   setTimeout(() => buildFields(cfg.geo.landc), 0); }
 function buildFields(landc) { if (dead) return; const C = TH.control, t0 = performance.now();
   // 示意領地用的防線：只在「這個關鍵日沒有任何部隊位置」時才用；取當天生效、出處是文字敘述的戰線。盟軍實際到達前（schematic_from 之前）不畫
-  SCHL = D.keyframes.map((k, ki) => C.mode === 'units' && !(UPOS[ki] || []).length);   // 這一天沒有部隊位置＝整張底色都是示意（斜線）
+  SCHL = D.keyframes.map((k, ki) => C.mode === 'units' && (C.all_schematic || !(UPOS[ki] || []).length));   /* all_schematic：位置來自全戰區圖（allow_coarse），整片都只是大致範圍，一律畫斜線 */   // 這一天沒有部隊位置＝整張底色都是示意（斜線）
   const FB = C.bbox || BBOX;   // 勢力場只算戰區那一塊（底圖範圍可以比它大）
   const x0 = mx(FB[0]), x1 = mx(FB[2]), y0 = my(FB[1]), y1 = my(FB[3]), GW = C.grid_w || (innerWidth <= 700 ? 448 : 640), GH = Math.round(GW * (y1 - y0) / (x1 - x0)), NP = GW * GH;
   const cv = document.createElement('canvas'); cv.width = GW; cv.height = GH; const g = cv.getContext('2d', { willReadFrequently: true });
@@ -173,18 +180,26 @@ function buildFields(landc) { if (dead) return; const C = TH.control, t0 = perfo
       const mask = feats => { g.fillStyle = '#000'; g.fillRect(0, 0, GW, GH); feats.forEach(f => polys(f).forEach(rs => poly(rs, '#fff'))); const d = g.getImageData(0, 0, GW, GH).data, mk = new Uint8Array(NP); for (let q = 0; q < NP; q++) mk[q] = d[4 * q] > 127 ? 1 : 0; return mk; };
       if (!ki) { const CT = (cfg.geo.countries || {}).features || [], byName = n => CT.filter(f => f.properties.name === n);
         const LM = mask(cfg.geo.land.features), onLand = mk => { for (let q = 0; q < NP; q++) if (!LM[q]) mk[q] = 0; return mk; }, AL = Object.entries(TH.land_classes || {}).filter(([k]) => k === 'allied' || k === 'uk').flatMap(([, v]) => Array.isArray(v) ? v : []);
-        UM = { land: LM, safe: mask((C.never_axis || ['United Kingdom']).flatMap(byName)), allied: onLand(mask(AL.flatMap(byName))), acc: onLand(mask((C.axis_countries || []).flatMap(byName))),
+        const byK = k => cfg.geo.landc.features.filter(f => f.properties.k === k);   /* base 'landc'：起點改用主權底圖（R8）的陣營分色，不用現代國名 */
+        const sk = (k, b) => onLand(mask(b.landc.features.filter(f => f.properties.k === k)));
+        UM = { slices: C.base === 'landc' ? (BASES || []).map(b => ({ from: b.from, allied: sk('allied', b), axis: sk('axis', b), third: sk('third', b) })) : [], land: LM, safe: mask((C.never_axis || ['United Kingdom']).flatMap(byName)), allied: onLand(mask(C.base === 'landc' ? byK('allied') : AL.flatMap(byName))), acc: onLand(mask(C.base === 'landc' ? byK('axis') : (C.axis_countries || []).flatMap(byName))),
           falls: (SRC && SRC.falls || []).map(f => ({ date: f.date, mk: mask(byName(f.country)) })) }; }
       const acc = UM.acc, segDist = (segs, lim, fn) => { for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) { const q = y * GW + x; if (acc[q] || !UM.land[q] || UM.safe[q]) continue; for (const sg of segs) { const L2 = sg[2] * sg[2] + sg[3] * sg[3] || 1, t = clamp(((x - sg[0]) * sg[2] + (y - sg[1]) * sg[3]) / L2, 0, 1), dx = x - sg[0] - t * sg[2], dy = y - sg[1] - t * sg[3]; if (dx * dx + dy * dy < lim && fn(sg, x, y)) { acc[q] = 1; break; } } } };
       const toSegs = (path, ref) => { const q = path.map(v => [gx(v[0]), gy(v[1])]), o = []; for (let k = 0; k + 1 < q.length; k++) { const ax = q[k][0], ay = q[k][1], bx = q[k + 1][0], by = q[k + 1][1]; o.push([ax, ay, bx - ax, by - ay, ref ? (Math.sign((bx - ax) * (ref[1] - ay) - (by - ay) * (ref[0] - ax)) || 1) : 0]); } return o; };
       const ref = C.allied_ref || [2.38, 51.03], rxy = [gx(ref[0]), gy(ref[1])];
+      const SK = UM.slices.filter(b => KD[ki] >= b.from - 1e-6).pop(), ALM = SK ? SK.allied : UM.allied;   /* 主權切片生效後：盟軍起點與軸心起點改用該切片；切片裡屬第三方（蘇聯）的地方不塗 */
+      if (SK) for (let q = 0; q < NP; q++) if (SK.axis[q]) acc[q] = 1;
       for (const f of UM.falls) if (f.date <= kf.date) for (let q = 0; q < NP; q++) if (f.mk[q]) acc[q] = 1;
-      if (SRC) { const ls = SRC.lines.filter(l => l.basis === 'text' && l.from <= kf.date && kf.date <= (l.to || l.from) && (l.path || []).length > 1), sc = ls.filter(l => l.schematic), use = sc.length ? sc : ls;
+      /* 據點易手（Tai 2026-11-26「好」）：有出處日期的易手紀錄，當天起據點 radius_km 內歸新控制方，和部隊同一個半徑；沒有日期的不用。蘇軍沒有部隊位置，只能靠這個 */
+      if (SRC && C.sites) { if (!UM.tacc) UM.tacc = new Uint8Array(NP); const rr = Math.sqrt(R2);
+        for (const t of SRC.sites) { const c = t.changes.filter(c => c.date && c.date <= kf.date).sort((p, r) => p.date < r.date ? -1 : 1).pop(), sd = c && SRC_SIDE[c.to]; if (!sd || sd === 'allied') continue; const cx = gx(t.lonlat[0]), cy = gy(t.lonlat[1]);
+          for (let y = Math.max(0, Math.floor(cy - rr)); y <= Math.min(GH - 1, Math.ceil(cy + rr)); y++) for (let x = Math.max(0, Math.floor(cx - rr)); x <= Math.min(GW - 1, Math.ceil(cx + rr)); x++) { const q = y * GW + x; if (!UM.land[q] || (x - cx) * (x - cx) + (y - cy) * (y - cy) >= R2) continue; if (sd === 'third') UM.tacc[q] = 1; else if (!UM.safe[q]) { acc[q] = 1; UM.tacc[q] = 0; } } } }
+      if (SRC && C.text_lines !== false) { const ls = SRC.lines.filter(l => l.basis === 'text' && l.from <= kf.date && kf.date <= (l.to || l.from) && (l.path || []).length > 1), sc = ls.filter(l => l.schematic), use = sc.length ? sc : ls;
         if (use.length) segDist(use.flatMap(l => toSegs(l.path, rxy)), RS, (sg, x, y) => (Math.sign(sg[2] * (y - sg[1]) - sg[3] * (x - sg[0])) || 1) !== sg[4]);
         const ar = SRC.arrows.filter(a => a.schematic && a.kind === 'arrow' && a.side === 'axis' && a.date_to && a.date_to <= kf.date); if (ar.length) segDist(ar.flatMap(a => toSegs(a.path, null)), RC, () => true); }
       const U = UPOS[ki].map(u => [(u[0] - x0) / (x1 - x0) * GW, (y1 - u[1]) / (y1 - y0) * GH, u[2] === 'axis' ? 0 : 1]), im = g.createImageData(GW, GH), dd = im.data;
       for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) { const q = y * GW + x; if (!UM.land[q]) continue; let bd = R2, bs = -1; for (let k = 0; k < U.length; k++) { const dx = U[k][0] - x, dy = U[k][1] - y, d2 = dx * dx + dy * dy; if (d2 < bd) { bd = d2; bs = U[k][2]; } }
-        if (bs === 0 && !UM.safe[q]) acc[q] = 1; const side = bs === 1 ? 1 : acc[q] ? 0 : UM.allied[q] ? 1 : -1; if (side >= 0) { dd[4 * q + side] = 255; dd[4 * q + 3] = 255; } }
+        if (SK && SK.third[q]) continue; if (bs === 0 && !UM.safe[q]) acc[q] = 1; const side = bs === 1 ? 1 : UM.tacc && UM.tacc[q] ? 2 : acc[q] ? 0 : ALM[q] ? 1 : -1; if (side >= 0) { dd[4 * q + side] = 255; dd[4 * q + 3] = 255; } }
       g.putImageData(im, 0, 0); g.globalCompositeOperation = 'destination-over'; g.fillStyle = '#000'; g.fillRect(0, 0, GW, GH); g.globalCompositeOperation = 'source-over';
     } else {
     for (const f of landc.features) { const col = CH[f.properties.k]; if (!col || !f.geometry) continue; (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates).forEach(rs => poly(rs, col)); }
@@ -234,8 +249,7 @@ function prep() {
     const a = new Float64Array(NPK * 2); for (let k = 0; k < NPK; k++) { const q = (best + k) % NPK; a[2 * k] = s[2 * q]; a[2 * k + 1] = s[2 * q + 1]; }
     o[p.id] = { id: p.id, side: p.side, name: p.name_zh, ring: a, cx, cy }; }); return o; });
   D.units.forEach(u => { unitIdx[u.id] = u; posBy[u.id] = {}; });
-  D.positions.forEach(p => { posBy[p.unit_id][p.date] = p; });
-  D.arrows.forEach(a => { a.k = D.keyframes.findIndex(k => k.date === a.date); a.sm = smoothPath(a.path); });
+  D.positions.forEach(p => { posBy[p.unit_id][p.date] = p; });  D.arrows.forEach(a => { a.k = D.keyframes.findIndex(k => k.date === a.date); a.sm = smoothPath(a.path); });
   D.engagements.forEach(e => { e.k = D.keyframes.findIndex(k => k.date === e.date); e.x = mx(e.lng); e.y = my(e.lat);
     const em = ENGM[e.id] || {}; e.imp = e.importance || em.importance || 1; e.sum = e.summary_zh || em.summary_zh || ''; e.label = e.name_zh.replace(/（示例）/, '');
     // v2.3：交戰是一段時間。資料有 from／to 就用；沒有就當作關鍵日前後各半天
@@ -243,11 +257,11 @@ function prep() {
   D.units.forEach(u => { u.kpos = D.keyframes.map(k => { const p = posBy[u.id][k.date]; return p ? { x: mx(p.lng), y: my(p.lat), st: p.state, src: p.status === 'map' || p.status === 'text', coarse: !!p.coarse, inf: !!p.informal } : null; }); });
   // 補洞：某個關鍵日沒有紀錄點、但前後 fill_days 天內（theatre.json，預設 3）各有一個有出處的紀錄點時，用時間內插補上（推估）。
   // 不補的話，只有少數單位有紀錄的日子（例如 5/31 只有文字位置）其他單位會整批消失再出現。
-  D.units.forEach(u => { const kp = u.kpos; for (let k = 1; k < kp.length - 1; k++) { if (kp[k]) continue; let a = k - 1, b = k + 1; while (a >= 0 && !kp[a]) a--; while (b < kp.length && !kp[b]) b++;
+  D.units.forEach(u => { const kp = u.kpos; for (let k = 1; k < kp.length - 1; k++) { if (kp[k]) continue; let a = k - 1, b = k + 1; while (a >= 0 && (!kp[a] || kp[a].fill)) a--; /* 往回找要跳過剛補的點，找到真正有出處的那一筆；原本遇到補點就放棄，連續缺幾天只補第一天（2026-11-26） */ while (b < kp.length && !kp[b]) b++;
     if (a < 0 || b >= kp.length || kp[a].fill || !kp[a].src || !kp[b].src || KD[b] - KD[a] > (TH.fill_days || 3)) continue; const t = (KD[k] - KD[a]) / (KD[b] - KD[a]);
     /* 非正式點可以當內插端點（憲法 Decision 5「推導圖形」，Tai 2026-11-25）：有一端是非正式，補出來的點也算非正式（inf），控制區照樣不用它 */
     kp[k] = { x: lerp(kp[a].x, kp[b].x, t), y: lerp(kp[a].y, kp[b].y, t), st: kp[a].st, src: true, fill: true, inf: kp[a].inf || kp[b].inf }; } });
-  if (TH.control && TH.control.mode === 'units') UPOS = D.keyframes.map((k, ki) => D.units.filter(u => u.kpos[ki] && u.kpos[ki].src && !u.kpos[ki].coarse && !u.kpos[ki].inf).map(u => [u.kpos[ki].x, u.kpos[ki].y, u.side]));
+  if (TH.control && TH.control.mode === 'units') UPOS = D.keyframes.map((k, ki) => D.units.filter(u => u.kpos[ki] && u.kpos[ki].src && (!u.kpos[ki].coarse || TH.control.allow_coarse) && !u.kpos[ki].inf).map(u => [u.kpos[ki].x, u.kpos[ki].y, u.side]));
   D.units.forEach(u => { u.children = D.units.filter(c => c.parent_id === u.id).map(c => c.id); u.tier = u.tier ?? TIER[u.echelon] ?? 1; u.replace = (TH.replace_units || []).includes(u.id) || u.replace === true; u._st = 0; u._sa = 0; });
   D.keyframes.forEach(k => { const f = new Set(k.focus_units || []);
     for (let r = 0; r < 3; r++) D.units.forEach(u => { if (u.parent_id && f.has(u.parent_id)) f.add(u.id); });
@@ -324,7 +338,7 @@ function initMap() {
   MAP.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
   MAP.addControl(new maplibregl.ScaleControl({ unit: 'metric', maxWidth: MOBILE ? 80 : 130 }), 'bottom-left');   // 比例尺（公里），隨縮放更新
   MAP.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: '底圖：Natural Earth（公有領域）｜MapLibre GL JS' }), 'bottom-right');
-  MAP.on('load', () => { if (TH.control && TH.control.border) { const B = TH.control.border, runs = []; let run = [];
+  MAP.on('load', () => { loadBases(); if (TH.control && TH.control.border) { const B = TH.control.border, runs = []; let run = [];
       for (let i = 0; i <= B.length; i++) { const p = B[i % B.length]; run.push([p[0], p[1]]); if (p[2] === 'sea' || i === B.length) { if (run.length > 1) runs.push(run); run = []; } }
       MAP.addSource('hist', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'MultiLineString', coordinates: runs } } });
       MAP.addLayer({ id: 'hist', type: 'line', source: 'hist', paint: { 'line-color': 'rgba(60,52,44,0.62)', 'line-width': 1.3, 'line-dasharray': [5, 2, 1, 2] } });
@@ -522,7 +536,7 @@ function unitScreens(S, lam) {
   for (const u of D.units) {
     const a = u.kpos[S.i], b = u.kpos[S.j]; u._vis = 0; if (!u._present) { u._sa = 0; continue; }
     let x, y, al = 1, st; u._spd = 0;
-    if (a && b) {   // 有一端是非正式時照樣內插，中間的位置算非正式（憲法 Decision 5，2026-11-25） x = lerp(a.x, b.x, S.e); y = lerp(a.y, b.y, S.e); st = S.u < 0.5 ? a.st : b.st;
+    if (a && b) {   /* 有一端是非正式時照樣內插，中間的位置算非正式（憲法 Decision 5，2026-11-25） */ x = lerp(a.x, b.x, S.e); y = lerp(a.y, b.y, S.e); st = S.u < 0.5 ? a.st : b.st;
       if (S.i !== S.j) { const km = haversine(ilon(a.x), ilat(a.y), ilon(b.x), ilat(b.y)); u._spd = km / (KD[S.j] - KD[S.i]); u._brg = Math.atan2(b.x - a.x, b.y - a.y); } }
     else if (a) { x = a.x; y = a.y; al = 1 - S.e; st = a.st; if (S.i === S.j) al = 1; }
     else { x = b.x; y = b.y; al = S.e; st = b.st; }
@@ -1049,7 +1063,7 @@ function loop(now) { if (dead) return;
   if (bench.on && lastFrame) { bench.dts.push(now - lastFrame); if (now - lastFrame > 20) bench.slow.push([+day.toFixed(2), +(now - lastFrame).toFixed(1), +MAP.getZoom().toFixed(2)]); } lastFrame = now;
   const dt = lastT ? Math.min((now - lastT) / 1000, 0.1) : 0; lastT = now; dtGlobal = dt || 0.016;
   if (playing) { if (RM) stepRM(dt); else setDay(day + dt * speed / (TOUR ? SEC_PER_DAY : 1)); if (day >= KD[KD.length - 1]) pause(); }
-  if (D) { stepLayers(state(day), dtGlobal); setRiverOpacity(); applyCamera(now); MAP.triggerRepaint(); refreshInfo(); }
+  if (D) { stepBase(); stepLayers(state(day), dtGlobal); setRiverOpacity(); applyCamera(now); MAP.triggerRepaint(); refreshInfo(); }
   raf = requestAnimationFrame(loop);
 }
 let rmAcc = 0; function stepRM(dt) { rmAcc += dt * speed; if (rmAcc > 2) { rmAcc = 0; const i = KD.findIndex(k => k > day + 1e-3); if (i < 0) pause(); else jumpTo(i); } }

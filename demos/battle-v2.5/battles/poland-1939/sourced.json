@@ -1,136 +1,130 @@
 {
  "meta": {
-  "from": "data/campaigns/poland_1939.json",
-  "schema": "wl-campaign/0.1-proposal",
+  "from": "data/seed/battles/poland_1939/",
+  "schema": "battle-data",
   "campaign_key": "poland_1939",
-  "name_zh": "閃擊波蘭（波蘭戰役）",
+  "name_zh": "波蘭戰役 1939",
   "date_start": "1939-09-01",
   "date_end": "1939-10-06",
-  "generated_by": "tools/import_campaign.py",
-  "note": "由主專案考證檔轉出，只搬運不補。verified＝該筆有正式出處；false＝來源檔自己標為待查證。"
+  "generated_by": "tools/import_battle_data.py",
+  "note": "由主線考證檔轉出，只搬運不補。Kennedy 圖 7、9、10 以全戰區圖門檻（留一 95 百分位 ≤ 15 公里，Tai 2026-11-25）讀集團軍群至軍與裝甲師；Kennedy 圖 8、USMA 圖集與 OKH 圖未過門檻，只作參考。前線全是文字推定（城鎮直線連線），屬推估。"
  },
  "phases": [
   {
    "seq": 1,
-   "key": "poland_1939_p1",
+   "key": "main-1",
    "name_zh": "進攻與突破",
    "from": "1939-09-01",
    "to": "1939-09-06",
    "dates_verified": true,
    "date_refs": [
     {
-     "src": "s1",
-     "quote": "1 Sep — Wehrmacht crosses Polish frontier"
+     "src": "kennedy-dapam-20-255",
+     "quote": "1 Sep — Wehrmacht crosses Polish frontier",
+     "loc": "Robert M. Kennedy, The German Campaign in Poland (1939), DA Pamphlet 20-255 (Department of the Army, 1956), Chronology",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
+     "grade": null,
+     "checked": false
     },
     {
-     "src": "s2",
-     "quote": "Chapter 6. Attack and Breakthrough ... Army Group South, 1-6 September"
+     "src": "kennedy-dapam-20-255",
+     "quote": "Chapter 6. Attack and Breakthrough ... Army Group South, 1-6 September",
+     "loc": "Kennedy, DA Pam 20-255 (1956), Contents",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/",
+     "grade": null,
+     "checked": false
     }
    ],
-   "summary_zh": "德軍9月1日越境，北方集團軍群3日切斷波蘭走廊，南方集團軍群渡過瓦爾塔河並攻佔琴斯托霍瓦。",
-   "summary_verified": true,
-   "summary_refs": [
-    {
-     "src": "s1",
-     "quote": "3 Sep — Army Group North cuts the Corridor and Army Group South crosses the Wartha."
-    },
-    {
-     "src": "s3",
-     "quote": "Czestochowa was taken on the morning of 3 September"
-    }
-   ],
-   "lines_note": "Kennedy 未給出本階段具體戰線走向，待查證"
+   "summary_zh": null,
+   "summary_verified": false,
+   "summary_refs": [],
+   "maps": null,
+   "part": "main"
   },
   {
    "seq": 2,
-   "key": "poland_1939_p2",
+   "key": "main-2",
    "name_zh": "殲滅波軍主力（布祖拉／拉多姆）",
    "from": "1939-09-07",
    "to": "1939-09-16",
    "dates_verified": true,
    "date_refs": [
     {
-     "src": "s2",
-     "quote": "7. The Destruction of the Polish Army ... Army Group South, 7-17 September"
+     "src": "kennedy-dapam-20-255",
+     "quote": "7. The Destruction of the Polish Army ... Army Group South, 7-17 September",
+     "loc": "Kennedy, DA Pam 20-255 (1956), Contents",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/",
+     "grade": null,
+     "checked": false
     }
    ],
-   "summary_zh": "德軍於拉多姆殲滅波軍一部，並將西部波軍殘部圍困於庫特諾與華沙之間，北翼第19軍渡納雷夫河直趨布列斯特。",
-   "summary_verified": true,
-   "summary_refs": [
-    {
-     "src": "s1",
-     "quote": "11 Sep — Major Polish force destroyed at Radom."
-    },
-    {
-     "src": "s3",
-     "quote": "The remnants of the Polish armies in the west were all but encircled about Kutno and in the area between that city and Warsaw."
-    }
-   ]
+   "summary_zh": null,
+   "summary_verified": false,
+   "summary_refs": [],
+   "maps": null,
+   "part": "main"
   },
   {
    "seq": 3,
-   "key": "poland_1939_p3",
+   "key": "main-3",
    "name_zh": "蘇聯入侵與華沙投降",
    "from": "1939-09-17",
    "to": "1939-09-27",
    "dates_verified": true,
    "date_refs": [
     {
-     "src": "s1",
-     "quote": "17 Sep — Red Army moves into eastern Poland."
+     "src": "kennedy-dapam-20-255",
+     "quote": "17 Sep — Red Army moves into eastern Poland.",
+     "loc": "Robert M. Kennedy, The German Campaign in Poland (1939), DA Pamphlet 20-255 (Department of the Army, 1956), Chronology",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
+     "grade": null,
+     "checked": false
     },
     {
-     "src": "s1",
-     "quote": "27 Sep — Surrender of Warsaw."
+     "src": "kennedy-dapam-20-255",
+     "quote": "27 Sep — Surrender of Warsaw.",
+     "loc": "Robert M. Kennedy, The German Campaign in Poland (1939), DA Pamphlet 20-255 (Department of the Army, 1956), Chronology",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
+     "grade": null,
+     "checked": false
     }
    ],
-   "summary_zh": "9月17日紅軍進入波蘭東部，德軍止步於布格河—布列斯特—比亞韋斯托克一線並於22日將布列斯特移交紅軍，華沙於27日投降。",
-   "summary_verified": true,
-   "summary_refs": [
-    {
-     "src": "s3",
-     "quote": "directed to remain west of the line along the Bug River-Brzesc-Bialystok."
-    },
-    {
-     "src": "s3",
-     "quote": "The XIX Corps turned Brzesc over to the Red Army on 22 September"
-    }
-   ]
+   "summary_zh": null,
+   "summary_verified": false,
+   "summary_refs": [],
+   "maps": null,
+   "part": "main"
   },
   {
    "seq": 4,
-   "key": "poland_1939_p4",
+   "key": "main-4",
    "name_zh": "最後抵抗：莫德林、海爾、科克",
    "from": "1939-09-28",
    "to": "1939-10-06",
    "dates_verified": true,
    "date_refs": [
     {
-     "src": "s1",
-     "quote": "29 Sep — Surrender of Modlin."
+     "src": "kennedy-dapam-20-255",
+     "quote": "29 Sep — Surrender of Modlin.",
+     "loc": "Robert M. Kennedy, The German Campaign in Poland (1939), DA Pamphlet 20-255 (Department of the Army, 1956), Chronology",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
+     "grade": null,
+     "checked": false
     },
     {
-     "src": "s3",
-     "quote": "the Kock force surrendered on 6 October"
+     "src": "kennedy-dapam-20-255",
+     "quote": "the Kock force surrendered on 6 October",
+     "loc": "Robert M. Kennedy, The German Campaign in Poland (1939), DA Pamphlet 20-255 (Department of the Army, 1956), Part Three",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "grade": null,
+     "checked": false
     }
    ],
-   "summary_zh": "莫德林於9月29日投降，海爾半島守軍10月1日請求談判，波軍最後一支主力於10月4至6日在科克作戰後投降。",
-   "summary_verified": true,
-   "summary_refs": [
-    {
-     "src": "s3",
-     "quote": "An armistice was arranged at 0730 on 28 September and the formal surrender to Third Army's II Corps took place the following day."
-    },
-    {
-     "src": "s3",
-     "quote": "On 1 October Rear Admiral J. Unrug, commander at Hela, requested a surrender parley."
-    },
-    {
-     "src": "s3",
-     "quote": "The last organized stand by the Polish Army was made at Kock, where heavy fighting raged from 4 to 6 October."
-    }
-   ],
-   "lines_note": "10月1日分界線再度變更（Kennedy p.118 文字被圖版截斷），新線走向待查證"
+   "summary_zh": null,
+   "summary_verified": false,
+   "summary_refs": [],
+   "maps": null,
+   "part": "main"
   }
  ],
  "arrows": [
@@ -151,19 +145,19 @@
    "unit": "德軍第3軍團（I Corps、Corps Wodrig）",
    "side": null,
    "verified": true,
+   "schematic": true,
+   "date": "1939-09-01",
+   "note": "起點取 Mława（首戰地）；終點為目標",
    "refs": [
     {
-     "src": "s3",
-     "quote": "Third Army debouched from East Prussia in a drive south on Warsaw with its I Corps and Corps Wodrig in line"
-    },
-    {
-     "src": "s4"
-    },
-    {
-     "src": "s5"
+     "src": "kennedy-dapam-20-255",
+     "quote": "Third Army debouched from East Prussia in a drive south on Warsaw with its I Corps and Corps Wodrig in line",
+     "loc": null,
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "grade": "A",
+     "checked": null
     }
-   ],
-   "note": "起點取 Mława（首戰地）；終點為目標"
+   ]
   },
   {
    "phase": 2,
@@ -182,16 +176,16 @@
    "unit": "德軍第19軍（第10裝甲師等）",
    "side": null,
    "verified": true,
+   "schematic": true,
+   "date": "1939-09-07",
    "refs": [
     {
-     "src": "s3",
-     "quote": "The XIX Corps' 10th Panzer Division crossed the Narew at Wizna ... On 14 September the 10th Panzer Division reported that its forward elements had reached Brzesc."
-    },
-    {
-     "src": "s9"
-    },
-    {
-     "src": "s10"
+     "src": "kennedy-dapam-20-255",
+     "quote": "The XIX Corps' 10th Panzer Division crossed the Narew at Wizna ... On 14 September the 10th Panzer Division reported that its forward elements had reached Brzesc.",
+     "loc": null,
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "grade": "A",
+     "checked": null
     }
    ]
   },
@@ -212,523 +206,1051 @@
    "unit": "德軍第10軍團",
    "side": null,
    "verified": true,
+   "schematic": true,
+   "date": "1939-09-07",
    "refs": [
     {
-     "src": "s3",
-     "quote": "Tenth Army was ordered to envelope the force at Radom from north and south"
-    },
-    {
-     "src": "s7"
-    },
-    {
-     "src": "s11"
+     "src": "kennedy-dapam-20-255",
+     "quote": "Tenth Army was ordered to envelope the force at Radom from north and south",
+     "loc": null,
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "grade": "A",
+     "checked": null
     }
    ]
-  },
-  {
-   "phase": 2,
-   "from": "Kraków",
-   "to": "Lwów",
-   "path": [
-    [
-     19.9972,
-     50.0469
-    ],
-    [
-     24.0316,
-     49.842
-    ]
-   ],
-   "unit": "德軍第14軍團 XVIII Corps",
-   "side": null,
-   "verified": false,
-   "refs": [
-    {
-     "src": "s3",
-     "quote": "Lwow was completely encircled by XVIII Corps units by 14 September."
-    },
-    {
-     "src": "s12"
-    },
-    {
-     "src": "s13"
-    }
-   ],
-   "note": "終點已核實；起點 Kraków 為推定"
   }
  ],
+ "falls": [],
  "lines": [
   {
-   "phase": 2,
-   "name": "german_planned_envelopment_line",
-   "vertices": [
-    "Brześć",
-    "Lwów"
-   ],
-   "path": [
-    [
-     23.6852,
-     52.0938
-    ],
-    [
-     24.0316,
-     49.842
-    ]
-   ],
-   "precision": "approx",
-   "verified": true,
-   "refs": [
-    {
-     "src": "s3",
-     "quote": "A natural line already existed, from Brzesc down the Bug River to Lwow, thence to the west, and south along the San River to the Polish frontier."
-    },
-    {
-     "src": "s10"
-    },
-    {
-     "src": "s13"
-    }
-   ],
-   "note": "德軍規劃之包圍線（非實際接觸線）；僅兩端點，Bug 河走向未描繪"
-  },
-  {
-   "phase": 3,
-   "name": "german_halt_line_17sep",
-   "vertices": [
-    "Białystok",
-    "Brześć"
-   ],
-   "path": [
-    [
-     23.1592,
-     53.1324
-    ],
-    [
-     23.6852,
-     52.0938
-    ]
-   ],
-   "precision": "approx",
-   "verified": true,
-   "refs": [
-    {
-     "src": "s3",
-     "quote": "Army Group North was informed of the Red Army's movement into eastern Poland by OKH early on 17 September, and was directed to remain west of the line along the Bug River-Brzesc-Bialystok."
-    },
-    {
-     "src": "s16"
-    },
-    {
-     "src": "s10"
-    }
-   ],
-   "note": "僅北段兩端點；Bug 河南段未描繪"
-  },
-  {
-   "phase": 3,
-   "name": "german_soviet_demarcation_20sep",
+   "phase": 4,
+   "from": "1939-10-01",
+   "to": "1939-10-01",
+   "name": "德蘇分界線（10/1 變更後）",
+   "side": "de|su",
+   "kind": "boundary",
    "vertices": [
     "Ostrołęka",
-    "Pułtusk",
-    "Modlin",
-    "Warszawa",
-    "Dęblin",
-    "Sandomierz",
+    "Ostrów Mazowiecka"
+   ],
+   "path": [
+    [
+     21.57484,
+     53.07796
+    ],
+    [
+     21.89764,
+     52.80004
+    ]
+   ],
+   "precision": "城鎮中心代替河線，誤差可達數公里；線段只覆蓋全線北端一小段",
+   "precision_m": null,
+   "verified": false,
+   "level": "estimate",
+   "basis": "text",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "Pisia and Narew Eivers to Ostroleka, thence past Ostrow Mazowiecka to the Bug",
+     "loc": "p. 119 (HyperWar Campaign-III.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "grade": "A",
+     "checked": true
+    },
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "south along the latter to a point east of Tomaszow, west to the San",
+     "loc": "p. 119 (HyperWar Campaign-III.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "grade": "A",
+     "checked": true
+    }
+   ],
+   "note": "Kennedy 原文 Eivers 為 Rivers 之掃描錯字，引文照錄"
+  },
+  {
+   "phase": 1,
+   "from": "1939-09-05",
+   "to": "1939-09-05",
+   "name": "德軍前鋒（9/5 前後，文字推定）",
+   "side": "axis",
+   "kind": "front",
+   "vertices": [
+    "Grudziądz",
+    "Kraków"
+   ],
+   "path": [
+    [
+     18.76189,
+     53.47251
+    ],
+    [
+     19.99715,
+     50.04694
+    ]
+   ],
+   "precision": "點與點之間為直線，不代表實際戰線走向；誤差可達數十公里。僅供示意，待查證",
+   "precision_m": null,
+   "verified": false,
+   "level": "estimate",
+   "basis": "text",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "Fourth Armies southeast of Grudziadz on 6 September,",
+     "loc": "p. 94 (HyperWar Campaign-III.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "grade": "A",
+     "checked": true
+    },
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "Cracow had been taken and remanants of the Cracow Army at Radom",
+     "loc": "p. 87 (HyperWar Campaign-III.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "grade": "A",
+     "checked": true
+    }
+   ],
+   "note": "另 Tenth Army units were across the Pilica by 5 September（只有河名，未取點）"
+  },
+  {
+   "phase": 2,
+   "from": "1939-09-10",
+   "to": "1939-09-10",
+   "name": "德軍前鋒（9/10，文字推定）",
+   "side": "axis",
+   "kind": "front",
+   "vertices": [
+    "Zambrów",
     "Przemyśl"
    ],
    "path": [
     [
-     21.5669,
-     53.0843
+     22.24117,
+     52.98552
     ],
     [
-     21.084,
-     52.7051
-    ],
-    [
-     20.6749,
-     52.4397
-    ],
-    [
-     21.0067,
-     52.232
-    ],
-    [
-     21.8562,
-     51.5672
-    ],
-    [
-     21.7495,
-     50.6793
-    ],
-    [
-     22.7885,
-     49.7835
+     22.77497,
+     49.78227
     ]
    ],
-   "precision": "approx",
+   "precision": "點與點之間為直線，不代表實際戰線走向；誤差可達數十公里。僅供示意，待查證",
+   "precision_m": null,
    "verified": false,
+   "level": "estimate",
+   "basis": "text",
    "refs": [
     {
-     "src": "s3",
-     "quote": "Hitler's order to withdraw to the demarcation line of the Narew-Vistula-San Rivers was communicated to the army groups on 20 September"
+     "src": "kennedy-dapam-20-255",
+     "quote": "of Zambrow on 10 September. Units of the 10th Panzer Division",
+     "loc": "p. 95 (HyperWar Campaign-III.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "grade": "A",
+     "checked": true
     },
     {
-     "src": "s17"
-    },
-    {
-     "src": "s18"
-    },
-    {
-     "src": "s19"
-    },
-    {
-     "src": "s5"
-    },
-    {
-     "src": "s20"
-    },
-    {
-     "src": "s21"
-    },
-    {
-     "src": "s22"
+     "src": "kennedy-dapam-20-255",
+     "quote": "Fourteenth Army right crossed the San north and south of Przemysl,",
+     "loc": "p. 106 (HyperWar Campaign-III.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "grade": "A",
+     "checked": true
     }
    ],
-   "note": "出處只列河名；頂點城鎮為沿河推定，未核實；自 9/20 起適用"
+   "note": "兩端點之間（Vistula 中段、華沙周邊）原文無 9/10 具名點；Corps Wodrig 渡 Bug 河只有河名"
+  },
+  {
+   "phase": 3,
+   "from": "1939-09-17",
+   "to": "1939-09-17",
+   "name": "德軍前鋒（9/17，文字推定）",
+   "side": "axis",
+   "kind": "front",
+   "vertices": [
+    "Białystok",
+    "Brześć",
+    "Lublin",
+    "Biłgoraj"
+   ],
+   "path": [
+    [
+     23.15917,
+     53.1324
+    ],
+    [
+     23.68519,
+     52.09375
+    ],
+    [
+     22.5701,
+     51.25056
+    ],
+    [
+     22.72093,
+     50.54248
+    ]
+   ],
+   "precision": "點與點之間為直線，不代表實際戰線走向；誤差可達數十公里。僅供示意，待查證",
+   "precision_m": null,
+   "verified": false,
+   "level": "estimate",
+   "basis": "text",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "Units of the XXI Corps in the Bialystok area and a motorized",
+     "loc": "p. 99 (HyperWar Campaign-III.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "grade": "A",
+     "checked": true
+    },
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "division of XIX Corps in the Brzesc region had already advanced",
+     "loc": "p. 99 (HyperWar Campaign-III.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "grade": "A",
+     "checked": true
+    },
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "though stiff fighting continued southeast of the city, and Lublin",
+     "loc": "p. 106 (HyperWar Campaign-III.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "grade": "A",
+     "checked": true
+    },
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "On Tenth Army's eastern front, meanwhile, Bilgoraj was taken",
+     "loc": "p. 106 (HyperWar Campaign-III.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "grade": "A",
+     "checked": true
+    }
+   ],
+   "note": "蘇軍 9/17 前鋒只有 IPN 圖說 Mołodeczno 一點，不成線；Kutno、Warsaw 為波軍被圍區，不列入前線"
+  },
+  {
+   "phase": 1,
+   "from": "1939-09-01",
+   "to": "1939-09-01",
+   "name": "德第4集團軍9月1日晚推進至 Konitz–Nakel 一線",
+   "side": "axis",
+   "kind": "front",
+   "vertices": [
+    "Chojnice",
+    "Nakło nad Notecią"
+   ],
+   "path": [
+    [
+     17.5615,
+     53.69529
+    ],
+    [
+     17.59989,
+     53.13869
+    ]
+   ],
+   "precision": "點與點之間為直線，不代表實際戰線走向；誤差可達數十公里。僅供示意，待查證",
+   "precision_m": null,
+   "verified": false,
+   "level": "estimate",
+   "basis": "text",
+   "refs": [
+    {
+     "src": "da-digests-poland-1942",
+     "quote": "Attacking at dawn on September 1",
+     "loc": "The German Campaign in Poland: September 1 to October 5, 1939 (Digests and Lessons of Recent Military Operations)",
+     "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+     "grade": "B",
+     "checked": true
+    },
+    {
+     "src": "da-digests-poland-1942",
+     "quote": "Army had reached the line Konitz-Nakel by evening",
+     "loc": "The German Campaign in Poland: September 1 to October 5, 1939 (Digests and Lessons of Recent Military Operations)",
+     "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+     "grade": "B",
+     "checked": true
+    }
+   ],
+   "note": "原文 September 1 晚間"
+  },
+  {
+   "phase": 2,
+   "from": "1939-09-14",
+   "to": "1939-09-14",
+   "name": "9月14日傍晚德第14集團軍中央群在倫貝格（Lemberg）周圍建立前哨線，右翼停在桑博爾（Sambor）",
+   "side": "axis",
+   "kind": "front",
+   "vertices": [
+    "Lwów",
+    "Sambor"
+   ],
+   "path": [
+    [
+     24.03159,
+     49.84195
+    ],
+    [
+     23.19704,
+     49.51822
+    ]
+   ],
+   "precision": "點與點之間為直線，不代表實際戰線走向；誤差可達數十公里。僅供示意，待查證",
+   "precision_m": null,
+   "verified": false,
+   "level": "estimate",
+   "basis": "text",
+   "refs": [
+    {
+     "src": "da-digests-poland-1942",
+     "quote": "On the evening of\nSeptember 14 the center group of the Fourteenth Army",
+     "loc": "The German Campaign in Poland: September 1 to October 5, 1939 (Digests and Lessons of Recent Military Operations)",
+     "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+     "grade": "B",
+     "checked": true
+    },
+    {
+     "src": "da-digests-poland-1942",
+     "quote": "line around three sides of the city of Lemberg-north, west, and south.",
+     "loc": "The German Campaign in Poland: September 1 to October 5, 1939 (Digests and Lessons of Recent Military Operations)",
+     "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+     "grade": "B",
+     "checked": true
+    },
+    {
+     "src": "da-digests-poland-1942",
+     "quote": "right wing of the army still stood motionless around Sambor",
+     "loc": "The German Campaign in Poland: September 1 to October 5, 1939 (Digests and Lessons of Recent Military Operations)",
+     "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+     "grade": "B",
+     "checked": true
+    }
+   ],
+   "note": "原文明寫 evening of September 14"
+  },
+  {
+   "phase": 1,
+   "from": "1939-09-03",
+   "to": "1939-09-03",
+   "name": "第十集團軍前沿：Czestochowa 與 Radomsko 一帶（9月3日）",
+   "side": "axis",
+   "kind": "front",
+   "vertices": [
+    "Częstochowa",
+    "Radomsko"
+   ],
+   "path": [
+    [
+     19.12441,
+     50.809
+    ],
+    [
+     19.44461,
+     51.06748
+    ]
+   ],
+   "precision": "點與點之間為直線，不代表實際戰線走向；誤差可達數十公里。僅供示意，待查證",
+   "precision_m": null,
+   "verified": false,
+   "level": "estimate",
+   "basis": "text",
+   "refs": [
+    {
+     "src": "kennedy-dapam-20-255",
+     "quote": "Czestochowa was taken on the morning of 3 September,",
+     "loc": "p. 85 (HyperWar Campaign-III.html)",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "grade": "A",
+     "checked": true
+    },
+    {
+     "src": "da-digests-poland-1942",
+     "quote": "By September 3 this armored corps had hushed on to Radomsko,",
+     "loc": "The German Campaign in Poland: September 1 to October 5, 1939 (Digests and Lessons of Recent Military Operations)",
+     "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+     "grade": "B",
+     "checked": true
+    }
+   ],
+   "note": "兩個城鎮皆明寫 9月3日"
+  },
+  {
+   "phase": 1,
+   "from": "1939-09-06",
+   "to": "1939-09-06",
+   "name": "第十集團軍裝甲軍前沿：Tomaszow Mazowieckie 至 Rawa Mazowiecka",
+   "side": "axis",
+   "kind": "front",
+   "vertices": [
+    "Tomaszów Mazowiecki",
+    "Rawa Mazowiecka"
+   ],
+   "path": [
+    [
+     20.00842,
+     51.53169
+    ],
+    [
+     20.25193,
+     51.76249
+    ]
+   ],
+   "precision": "點與點之間為直線，不代表實際戰線走向；誤差可達數十公里。僅供示意，待查證",
+   "precision_m": null,
+   "verified": false,
+   "level": "estimate",
+   "basis": "text",
+   "refs": [
+    {
+     "src": "da-digests-poland-1942",
+     "quote": "reached Tomaszow Mazowieckie on September 6.",
+     "loc": "The German Campaign in Poland: September 1 to October 5, 1939 (Digests and Lessons of Recent Military Operations)",
+     "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+     "grade": "B",
+     "checked": true
+    },
+    {
+     "src": "da-digests-poland-1942",
+     "quote": "captured Rawa Mazowiecka on the 7th",
+     "loc": "The German Campaign in Poland: September 1 to October 5, 1939 (Digests and Lessons of Recent Military Operations)",
+     "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+     "grade": "B",
+     "checked": true
+    }
+   ],
+   "note": "Tomaszow Mazowieckie 為 9月6日；Rawa Mazowiecka 為 9月7日（後 1 日）"
+  },
+  {
+   "phase": 2,
+   "from": "1939-09-08",
+   "to": "1939-09-08",
+   "name": "第八集團軍前沿：Ozorkow-Brzeziny-Lodz 一線（9月8日晚）",
+   "side": "axis",
+   "kind": "front",
+   "vertices": [
+    "Ozorków",
+    "Brzeziny",
+    "Łódź"
+   ],
+   "path": [
+    [
+     19.28931,
+     51.95877
+    ],
+    [
+     19.75177,
+     51.80049
+    ],
+    [
+     19.45699,
+     51.76873
+    ]
+   ],
+   "precision": "點與點之間為直線，不代表實際戰線走向；誤差可達數十公里。僅供示意，待查證",
+   "precision_m": null,
+   "verified": false,
+   "level": "estimate",
+   "basis": "text",
+   "refs": [
+    {
+     "src": "da-digests-poland-1942",
+     "quote": "evening of September 8 the Eighth Army had passed Lodz",
+     "loc": "The German Campaign in Poland: September 1 to October 5, 1939 (Digests and Lessons of Recent Military Operations)",
+     "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+     "grade": "B",
+     "checked": true
+    },
+    {
+     "src": "da-digests-poland-1942",
+     "quote": "had reached the line Ozorkow-Brzeziny-Lodz",
+     "loc": "The German Campaign in Poland: September 1 to October 5, 1939 (Digests and Lessons of Recent Military Operations)",
+     "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+     "grade": "B",
+     "checked": true
+    }
+   ],
+   "note": "9月8日晚第八集團軍抵達該線"
   }
  ],
  "sites": [
   {
-   "name": "Westerplatte",
+   "name": "Danzig",
    "lonlat": [
-    18.67,
-    54.4093
+    18.79833,
+    54.4288
    ],
-   "coord_ref": "s6",
+   "coord_ref": null,
    "changes": [
     {
      "phase": 1,
-     "date": null,
+     "date": "1939-09-01",
      "to": "axis",
-     "verified": false,
-     "refs": [],
-     "note": "投降日期 Kennedy 未載，待查證"
-    }
-   ]
-  },
-  {
-   "name": "Częstochowa",
-   "lonlat": [
-    19.1132,
-    50.812
-   ],
-   "coord_ref": "s7",
-   "changes": [
-    {
-     "phase": 1,
-     "date": "1939-09-03",
-     "to": "axis",
+     "event": "taken_without_fight",
      "verified": true,
      "refs": [
       {
-       "src": "s3",
-       "quote": "Czestochowa was taken on the morning of 3 September"
+       "src": "kennedy-dapam-20-255",
+       "quote": "Danzig was taken without a struggle by Brigade Eberhard",
+       "loc": "p. 79 (HyperWar Campaign-III.html)",
+       "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+       "grade": "A",
+       "checked": true
+      },
+      {
+       "src": "lemo-scriba-polen-1939",
+       "quote": "Noch am selben Tag erklärte die deutsche Führung den Anschluss Danzigs",
+       "loc": "LeMO 線上專文（單頁，Stand 19. Mai 2015）",
+       "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ueberfall-auf-polen-1939",
+       "grade": "B",
+       "checked": true
       }
      ]
     }
    ]
   },
   {
-   "name": "Grudziądz",
+   "name": "Westerplatte",
    "lonlat": [
-    18.7619,
-    53.4725
+    18.6699661,
+    54.4093117
    ],
-   "coord_ref": "s8",
+   "coord_ref": null,
    "changes": [
     {
-     "phase": 1,
-     "date": "1939-09-04",
+     "phase": 2,
+     "date": "1939-09-07",
      "to": "axis",
-     "verified": true,
+     "event": "surrendered",
+     "verified": false,
      "refs": [
       {
-       "src": "s3",
-       "quote": "Third Army reported its XXI Corps in firm control of Grudziadz on 4 September."
+       "src": "ipn-suleja-wrzesien-1939",
+       "quote": "Westerplatte, zamiast godzin 12, broniło się przez długich 7 dni",
+       "loc": "Przystanek Historia 線上專文（單頁）",
+       "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+       "grade": "B",
+       "checked": true
+      },
+      {
+       "src": "ipn-suleja-wrzesien-1939",
+       "quote": "7 września, oficerowie Wojska Polskiego z placówki na Westerplatte",
+       "loc": "Przystanek Historia 線上專文（單頁）",
+       "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+       "grade": "B",
+       "checked": true
       }
-     ],
-     "note": "『firm control』之報告日"
+     ]
     }
    ]
   },
   {
-   "name": "Mława",
+   "name": "Mlawa defenses",
    "lonlat": [
-    20.3832,
-    53.1116
+    20.3629,
+    53.1342
    ],
-   "coord_ref": "s4",
+   "coord_ref": null,
    "changes": [
     {
      "phase": 1,
-     "date": null,
+     "date": "1939-09-03",
      "to": "axis",
+     "event": "defenders_withdrew",
+     "verified": true,
+     "refs": [
+      {
+       "src": "kennedy-dapam-20-255",
+       "quote": "broke into the Mlawa defenses and forced the stubborn defenders to withdraw",
+       "loc": "p. 83 (HyperWar Campaign-III.html)",
+       "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+       "grade": "A",
+       "checked": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wejherowo",
+   "lonlat": [
+    18.2479,
+    54.6026
+   ],
+   "coord_ref": null,
+   "changes": [
+    {
+     "phase": 2,
+     "date": "1939-09-09",
+     "to": "axis",
+     "event": "captured",
+     "verified": true,
+     "refs": [
+      {
+       "src": "kennedy-dapam-20-255",
+       "quote": "Wejherowo fell on 9 September",
+       "loc": "p. 114 (HyperWar Campaign-III.html)",
+       "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+       "grade": "A",
+       "checked": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Puck (Putzig)",
+   "lonlat": [
+    18.4325781,
+    54.7307654
+   ],
+   "coord_ref": null,
+   "changes": [
+    {
+     "phase": 2,
+     "date": "1939-09-09",
+     "to": "axis",
+     "event": "captured",
+     "verified": true,
+     "refs": [
+      {
+       "src": "kennedy-dapam-20-255",
+       "quote": "Corps Kaupisch made another important gain on 9 September",
+       "loc": "p. 114 (HyperWar Campaign-III.html)",
+       "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+       "grade": "A",
+       "checked": true
+      },
+      {
+       "src": "kennedy-dapam-20-255",
+       "quote": "captured the port of Puck (Putzig)",
+       "loc": "p. 114 (HyperWar Campaign-III.html)",
+       "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+       "grade": "A",
+       "checked": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wyszków",
+   "lonlat": [
+    21.45846,
+    52.5928
+   ],
+   "coord_ref": null,
+   "changes": [
+    {
+     "phase": 2,
+     "date": "1939-09-09",
+     "to": "axis",
+     "event": "captured",
      "verified": false,
      "refs": [
       {
-       "src": "s3",
-       "quote": "broke into the Mlawa defenses and forced the stubborn defenders to withdraw"
+       "src": "ipn-suleja-wrzesien-1939",
+       "quote": "9 września Niemcy zajęli Wyszków",
+       "loc": "Przystanek Historia 線上專文（單頁）",
+       "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+       "grade": "B",
+       "checked": true
       }
-     ],
-     "note": "波軍撤出日期未明（約9月3日），待查證"
+     ]
     }
    ]
   },
   {
    "name": "Gdynia",
    "lonlat": [
-    18.5403,
-    54.5165
+    18.604,
+    54.5233
    ],
-   "coord_ref": "s14",
+   "coord_ref": null,
    "changes": [
     {
      "phase": 2,
      "date": "1939-09-14",
      "to": "axis",
+     "event": "captured",
      "verified": true,
      "refs": [
       {
-       "src": "s3",
-       "quote": "on 14 September Gdynia was taken"
+       "src": "kennedy-dapam-20-255",
+       "quote": "on 14 September Gdynia was taken",
+       "loc": "p. 115 (HyperWar Campaign-III.html)",
+       "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+       "grade": "A",
+       "checked": true
       }
      ]
     }
    ]
   },
   {
-   "name": "Radom",
+   "name": "Brzesc (Citadel)",
    "lonlat": [
-    21.1542,
-    51.4023
+    23.6851851,
+    52.093751
    ],
-   "coord_ref": "s11",
+   "coord_ref": null,
    "changes": [
     {
-     "phase": 2,
-     "date": "1939-09-11",
+     "phase": 3,
+     "date": "1939-09-17",
      "to": "axis",
-     "verified": false,
+     "event": "captured",
+     "verified": true,
      "refs": [
       {
-       "src": "s1",
-       "quote": "11 Sep — Major Polish force destroyed at Radom."
+       "src": "kennedy-dapam-20-255",
+       "quote": "The Citadel was finally taken on 17 September",
+       "loc": "p. 98 (HyperWar Campaign-III.html)",
+       "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+       "grade": "A",
+       "checked": true
+      },
+      {
+       "src": "kennedy-dapam-20-255",
+       "quote": "The German XIX Corps captures Brzesc.",
+       "loc": "Chronology (HyperWar Campaign-Chron.html)",
+       "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
+       "grade": "A",
+       "checked": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Oksywie",
+   "lonlat": [
+    18.5467595,
+    54.549236
+   ],
+   "coord_ref": null,
+   "changes": [
+    {
+     "phase": 3,
+     "date": "1939-09-19",
+     "to": "axis",
+     "event": "captured",
+     "verified": true,
+     "refs": [
+      {
+       "src": "kennedy-dapam-20-255",
+       "quote": "Oksywie was taken in the late afternoon",
+       "loc": "p. 115 (HyperWar Campaign-III.html)",
+       "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+       "grade": "A",
+       "checked": true
+      },
+      {
+       "src": "kennedy-dapam-20-255",
+       "quote": "the German attack of 19 September became a clearing operation",
+       "loc": "p. 115 (HyperWar Campaign-III.html)",
+       "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+       "grade": "A",
+       "checked": true
       }
      ],
-     "note": "『波軍被殲』≠城鎮控制變化，待查證"
+     "note": "傍晚"
     }
    ]
   },
   {
-   "name": "Lwów",
+   "name": "Lwow",
    "lonlat": [
-    24.0316,
-    49.842
+    24.03159,
+    49.84195
    ],
-   "coord_ref": "s13",
+   "coord_ref": null,
    "changes": [
-    {
-     "phase": 2,
-     "date": "1939-09-14",
-     "to": "contested",
-     "verified": true,
-     "refs": [
-      {
-       "src": "s3",
-       "quote": "Lwow was completely encircled by XVIII Corps units by 14 September."
-      }
-     ]
-    },
     {
      "phase": 3,
      "date": "1939-09-21",
-     "to": "待查證",
-     "verified": false,
-     "refs": [
-      {
-       "src": "s1",
-       "quote": "21 Sep — Surrender of Lwow."
-      }
-     ],
-     "note": "出處未載向何方投降，控制方待查證"
-    }
-   ]
-  },
-  {
-   "name": "Puck",
-   "lonlat": [
-    18.4326,
-    54.7308
-   ],
-   "coord_ref": "s15",
-   "changes": [
-    {
-     "phase": 2,
-     "date": "1939-09-09",
-     "to": "axis",
-     "verified": true,
-     "refs": [
-      {
-       "src": "s3",
-       "quote": "Corps Kaupisch made another important gain on 9 September when a frontier guard regiment captured the port of Puck"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "name": "Brześć",
-   "lonlat": [
-    23.6852,
-    52.0938
-   ],
-   "coord_ref": "s10",
-   "changes": [
-    {
-     "phase": 3,
-     "date": "1939-09-17",
-     "to": "axis",
-     "verified": true,
-     "refs": [
-      {
-       "src": "s1",
-       "quote": "17 Sep — ... The German XIX Corps captures Brzesc."
-      }
-     ]
-    },
-    {
-     "phase": 3,
-     "date": "1939-09-22",
      "to": "soviet",
+     "event": "surrendered",
      "verified": true,
      "refs": [
       {
-       "src": "s3",
-       "quote": "The XIX Corps turned Brzesc over to the Red Army on 22 September in a formal ceremony"
+       "src": "kennedy-dapam-20-255",
+       "quote": "surrendered to the 1st Mountain Division as it made ready to withdraw",
+       "loc": "p. 118 (HyperWar Campaign-III.html)",
+       "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+       "grade": "A",
+       "checked": true
+      },
+      {
+       "src": "kennedy-dapam-20-255",
+       "quote": "The occupation of the city was left to the Russians",
+       "loc": "p. 118 (HyperWar Campaign-III.html)",
+       "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+       "grade": "A",
+       "checked": true
+      },
+      {
+       "src": "kennedy-dapam-20-255",
+       "quote": "Surrender of Lwow.",
+       "loc": "Chronology (HyperWar Campaign-Chron.html)",
+       "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
+       "grade": "A",
+       "checked": true
+      },
+      {
+       "src": "ipn-suleja-wrzesien-1939",
+       "quote": "postanowił skapitulować nie przed Niemcami, a Armią Czerwoną",
+       "loc": "Przystanek Historia 線上專文（單頁）",
+       "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+       "grade": "B",
+       "checked": true
       }
      ]
     }
    ]
   },
   {
-   "name": "Kutno",
+   "name": "Warsaw",
    "lonlat": [
-    19.357,
-    52.2318
+    21.07115,
+    52.23337
    ],
-   "coord_ref": "s23",
-   "changes": [
-    {
-     "phase": 3,
-     "date": "1939-09-17",
-     "to": "axis",
-     "verified": false,
-     "refs": [
-      {
-       "src": "s1",
-       "quote": "17 Sep — ... Major Polish force destroyed at Kutno."
-      }
-     ],
-     "note": "『波軍被殲』≠城鎮控制變化"
-    }
-   ]
-  },
-  {
-   "name": "Warszawa",
-   "lonlat": [
-    21.0067,
-    52.232
-   ],
-   "coord_ref": "s5",
+   "coord_ref": null,
    "changes": [
     {
      "phase": 3,
      "date": "1939-09-27",
      "to": "axis",
+     "event": "surrendered",
      "verified": true,
      "refs": [
       {
-       "src": "s1",
-       "quote": "27 Sep — Surrender of Warsaw."
+       "src": "kennedy-dapam-20-255",
+       "quote": "Hostilities ceased at 1400 on 27 September",
+       "loc": "p. 113 (HyperWar Campaign-III.html)",
+       "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+       "grade": "A",
+       "checked": true
+      },
+      {
+       "src": "ipn-suleja-wrzesien-1939",
+       "quote": "27 września skapitulowała broniąca się zaciekle Warszawa",
+       "loc": "Przystanek Historia 線上專文（單頁）",
+       "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+       "grade": "B",
+       "checked": true
+      },
+      {
+       "src": "lemo-scriba-polen-1939",
+       "quote": "am 27. September bedingungslos",
+       "loc": "LeMO 線上專文（單頁，Stand 19. Mai 2015）",
+       "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ueberfall-auf-polen-1939",
+       "grade": "B",
+       "checked": true
       }
-     ]
+     ],
+     "note": "14:00 停火（Kennedy）"
     }
    ]
   },
   {
    "name": "Modlin",
    "lonlat": [
-    20.6749,
-    52.4397
+    20.6769324,
+    52.4378568
    ],
-   "coord_ref": "s19",
+   "coord_ref": null,
    "changes": [
     {
      "phase": 4,
      "date": "1939-09-29",
      "to": "axis",
+     "event": "surrendered",
      "verified": true,
      "refs": [
       {
-       "src": "s3",
-       "quote": "German troops entered the fortress at noon."
+       "src": "kennedy-dapam-20-255",
+       "quote": "the formal surrender to Third Army's II Corps took place the following day",
+       "loc": "p. 113 (HyperWar Campaign-III.html)",
+       "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+       "grade": "A",
+       "checked": true
+      },
+      {
+       "src": "kennedy-dapam-20-255",
+       "quote": "Surrender of Modlin.",
+       "loc": "Chronology (HyperWar Campaign-Chron.html)",
+       "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
+       "grade": "A",
+       "checked": true
+      },
+      {
+       "src": "ipn-suleja-wrzesien-1939",
+       "quote": "W dwa dni później w jej ślady poszedł Modlin",
+       "loc": "Przystanek Historia 線上專文（單頁）",
+       "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+       "grade": "B",
+       "checked": true
+      },
+      {
+       "src": "lemo-scriba-polen-1939",
+       "quote": "am 28. September kapitulierenden Festung Modlin",
+       "loc": "LeMO 線上專文（單頁，Stand 19. Mai 2015）",
+       "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ueberfall-auf-polen-1939",
+       "grade": "B",
+       "checked": true
       }
-     ],
-     "note": "28日07:30停火，29日正式投降"
+     ]
     }
    ]
   },
   {
-   "name": "Hel",
+   "name": "Hela",
    "lonlat": [
-    18.8027,
-    54.6066
+    18.8027076,
+    54.6066432
    ],
-   "coord_ref": "s24",
+   "coord_ref": null,
    "changes": [
     {
      "phase": 4,
-     "date": null,
+     "date": "1939-10-01",
      "to": "axis",
-     "verified": false,
+     "event": "surrendered",
+     "verified": true,
      "refs": [
       {
-       "src": "s3",
-       "quote": "On 1 October Rear Admiral J. Unrug, commander at Hela, requested a surrender parley."
+       "src": "kennedy-dapam-20-255",
+       "quote": "accepted the German terms of unconditional surrender at 1700 the same day",
+       "loc": "p. 115 (HyperWar Campaign-III.html)",
+       "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+       "grade": "A",
+       "checked": true
+      },
+      {
+       "src": "kennedy-dapam-20-255",
+       "quote": "On 1 October Rear Admiral J. Unrug, commander at Hela",
+       "loc": "p. 115 (HyperWar Campaign-III.html)",
+       "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+       "grade": "A",
+       "checked": true
+      },
+      {
+       "src": "ipn-suleja-wrzesien-1939",
+       "quote": "2 października złożyli broń obrońcy Helu",
+       "loc": "Przystanek Historia 線上專文（單頁）",
+       "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+       "grade": "B",
+       "checked": true
       }
      ],
-     "note": "正式投降日期待查證，不推定"
+     "note": "17:00（Kennedy）"
     }
    ]
   },
   {
    "name": "Kock",
    "lonlat": [
-    22.4478,
-    51.6384
+    22.44782,
+    51.63839
    ],
-   "coord_ref": "s25",
+   "coord_ref": null,
    "changes": [
     {
      "phase": 4,
      "date": "1939-10-06",
      "to": "axis",
+     "event": "surrendered",
      "verified": true,
      "refs": [
       {
-       "src": "s3",
-       "quote": "the Kock force surrendered on 6 October"
+       "src": "kennedy-dapam-20-255",
+       "quote": "the Kock force surrendered on 6 October",
+       "loc": "p. 119 (HyperWar Campaign-III.html)",
+       "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+       "grade": "A",
+       "checked": true
+      },
+      {
+       "src": "lemo-scriba-polen-1939",
+       "quote": "Letzte versprengte Truppenteile ergaben sich am 6. Oktober bei Kock",
+       "loc": "LeMO 線上專文（單頁，Stand 19. Mai 2015）",
+       "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ueberfall-auf-polen-1939",
+       "grade": "B",
+       "checked": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Grodno",
+   "lonlat": [
+    23.83426,
+    53.68346
+   ],
+   "coord_ref": null,
+   "changes": [
+    {
+     "phase": null,
+     "date": null,
+     "to": "soviet",
+     "event": "capitulated",
+     "verified": false,
+     "refs": [
+      {
+       "src": "ipn-suleja-wrzesien-1939",
+       "quote": "Grodno skapitulowało dopiero po trzydniowych walkach",
+       "loc": "Przystanek Historia 線上專文（單頁）",
+       "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+       "grade": "B",
+       "checked": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Cracow",
+   "lonlat": [
+    19.9972,
+    50.0469
+   ],
+   "coord_ref": null,
+   "changes": [
+    {
+     "phase": 1,
+     "date": "1939-09-06",
+     "to": "axis",
+     "event": "captured",
+     "verified": true,
+     "refs": [
+      {
+       "src": "kennedy-dapam-20-255",
+       "quote": "Fourteenth Army captured the key city of Cracow the same day",
+       "loc": "p. 86 (HyperWar Campaign-III.html)",
+       "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+       "grade": "A",
+       "checked": true
+      },
+      {
+       "src": "da-digests-poland-1942",
+       "quote": "On September 6, without opposition,",
+       "loc": "The German Campaign in Poland: September 1 to October 5, 1939 (Digests and Lessons of Recent Military Operations)",
+       "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+       "grade": "B",
+       "checked": true
+      },
+      {
+       "src": "da-digests-poland-1942",
+       "quote": "the Mahrisch Ostrau group of the Fourteenth Army captured Cracow",
+       "loc": "The German Campaign in Poland: September 1 to October 5, 1939 (Digests and Lessons of Recent Military Operations)",
+       "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+       "grade": "B",
+       "checked": true
       }
      ]
     }
@@ -736,132 +1258,35 @@
   }
  ],
  "sources": {
-  "s1": {
-   "type": "official_history",
-   "citation": "Robert M. Kennedy, The German Campaign in Poland (1939), DA Pamphlet 20-255 (Department of the Army, 1956), Chronology",
-   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
-   "alt_url": "https://history.army.mil/html/books/104/104-20/CMH_Pub_104-20.pdf"
-  },
-  "s2": {
-   "type": "official_history",
-   "citation": "Kennedy, DA Pam 20-255 (1956), Contents",
+  "kennedy-dapam-20-255": {
+   "type": "official",
+   "grade": "A",
+   "citation": "The German Campaign in Poland (1939)",
    "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/"
   },
-  "s3": {
-   "type": "official_history",
-   "citation": "Robert M. Kennedy, The German Campaign in Poland (1939), DA Pamphlet 20-255 (Department of the Army, 1956), Part Three",
-   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
-   "alt_url": "https://history.army.mil/html/books/104/104-20/CMH_Pub_104-20.pdf"
+  "lemo-scriba-polen-1939": {
+   "type": "study",
+   "grade": "B",
+   "citation": "Der Überfall auf Polen 1939",
+   "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ueberfall-auf-polen-1939"
   },
-  "s4": {
-   "type": "gazetteer",
-   "citation": "OpenStreetMap Nominatim, relation/2716225",
-   "url": "https://www.openstreetmap.org/relation/2716225"
+  "da-digests-poland-1942": {
+   "type": "study",
+   "grade": "B",
+   "citation": "The German Campaign in Poland: September 1 to October 5, 1939 (Digests and Lessons of Recent Military Operations)",
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html"
   },
-  "s5": {
-   "type": "gazetteer",
-   "citation": "OpenStreetMap Nominatim, relation/336075",
-   "url": "https://www.openstreetmap.org/relation/336075"
+  "ipn-suleja-wrzesien-1939": {
+   "type": "study",
+   "grade": "B",
+   "citation": "Wrzesień 1939 roku",
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html"
   },
-  "s6": {
-   "type": "gazetteer",
-   "citation": "OpenStreetMap Nominatim, way/1334328771",
-   "url": "https://www.openstreetmap.org/way/1334328771"
-  },
-  "s7": {
-   "type": "gazetteer",
-   "citation": "OpenStreetMap Nominatim, relation/2132438",
-   "url": "https://www.openstreetmap.org/relation/2132438"
-  },
-  "s8": {
-   "type": "gazetteer",
-   "citation": "OpenStreetMap Nominatim, relation/2597486",
-   "url": "https://www.openstreetmap.org/relation/2597486"
-  },
-  "s9": {
-   "type": "gazetteer",
-   "citation": "OpenStreetMap Nominatim, relation/7087134",
-   "url": "https://www.openstreetmap.org/relation/7087134"
-  },
-  "s10": {
-   "type": "gazetteer",
-   "citation": "OpenStreetMap Nominatim, relation/72615",
-   "url": "https://www.openstreetmap.org/relation/72615"
-  },
-  "s11": {
-   "type": "gazetteer",
-   "citation": "OpenStreetMap Nominatim, relation/2420076",
-   "url": "https://www.openstreetmap.org/relation/2420076"
-  },
-  "s12": {
-   "type": "gazetteer",
-   "citation": "OpenStreetMap Nominatim, relation/2768921",
-   "url": "https://www.openstreetmap.org/relation/2768921"
-  },
-  "s13": {
-   "type": "gazetteer",
-   "citation": "OpenStreetMap Nominatim, relation/2032280",
-   "url": "https://www.openstreetmap.org/relation/2032280"
-  },
-  "s14": {
-   "type": "gazetteer",
-   "citation": "OpenStreetMap Nominatim, relation/2723260",
-   "url": "https://www.openstreetmap.org/relation/2723260"
-  },
-  "s15": {
-   "type": "gazetteer",
-   "citation": "OpenStreetMap Nominatim, relation/2550288",
-   "url": "https://www.openstreetmap.org/relation/2550288"
-  },
-  "s16": {
-   "type": "gazetteer",
-   "citation": "OpenStreetMap Nominatim, relation/1429268",
-   "url": "https://www.openstreetmap.org/relation/1429268"
-  },
-  "s17": {
-   "type": "gazetteer",
-   "citation": "OpenStreetMap Nominatim, relation/2024340",
-   "url": "https://www.openstreetmap.org/relation/2024340"
-  },
-  "s18": {
-   "type": "gazetteer",
-   "citation": "OpenStreetMap Nominatim, relation/2995323",
-   "url": "https://www.openstreetmap.org/relation/2995323"
-  },
-  "s19": {
-   "type": "gazetteer",
-   "citation": "OpenStreetMap Nominatim, node/2147675788",
-   "url": "https://www.openstreetmap.org/node/2147675788"
-  },
-  "s20": {
-   "type": "gazetteer",
-   "citation": "OpenStreetMap Nominatim, relation/2979818",
-   "url": "https://www.openstreetmap.org/relation/2979818"
-  },
-  "s21": {
-   "type": "gazetteer",
-   "citation": "OpenStreetMap Nominatim, relation/2966766",
-   "url": "https://www.openstreetmap.org/relation/2966766"
-  },
-  "s22": {
-   "type": "gazetteer",
-   "citation": "OpenStreetMap Nominatim, relation/1748162",
-   "url": "https://www.openstreetmap.org/relation/1748162"
-  },
-  "s23": {
-   "type": "gazetteer",
-   "citation": "OpenStreetMap Nominatim, relation/2929612",
-   "url": "https://www.openstreetmap.org/relation/2929612"
-  },
-  "s24": {
-   "type": "gazetteer",
-   "citation": "OpenStreetMap Nominatim, relation/1555429",
-   "url": "https://www.openstreetmap.org/relation/1555429"
-  },
-  "s25": {
-   "type": "gazetteer",
-   "citation": "OpenStreetMap Nominatim, relation/3128125",
-   "url": "https://www.openstreetmap.org/relation/3128125"
+  "cbw-zbrojownia-inw-300429": {
+   "type": "study",
+   "grade": "B",
+   "citation": "Kampania wrześniowa 1939 roku w Polsce",
+   "url": "https://zbrojownia.cbw.wp.mil.pl/Content/1952/300429_INW_300429_H.pdf"
   }
  }
 }

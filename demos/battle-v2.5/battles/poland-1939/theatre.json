@@ -449,7 +449,41 @@
    1
   ]
  ],
+ "r8_base": {
+  "note": "Tai 2026-11-25「依據建議」：底圖分色與國界線改用主權資料（R8）1939-09-01 切片（tools/r8_geo.py 產生 geo/landc、borders、r8-source.json），取代 Natural Earth 現代國界與手描 1939 國界。陣營分色是畫面設定（開戰時的交戰方），不是史料。",
+  "date": "1939-09-01",
+  "classes": {
+   "axis": ["deutsches-reich", "protectorate-bohemia-moravia", "slovak-state-1939"],
+   "allied": ["polish-republic"],
+   "third": ["soviet-union"]
+  },
+  "tolerance": 0.01,
+  "slices": [
+   {
+    "date": "1939-10-06",
+    "note": "Tai 2026-11-26「1 做」：主權資料在戰役期間只有這一天變動（manifest change 切片：polish-republic 止於 10/6，新增 german-military-administration-poland〔not_sovereign〕、蘇聯新範圍、斯洛伐克新範圍）。展示頁從這一天起換底圖。德軍軍政區歸 axis 是畫面設定（佔領方），不是主權主張。",
+    "classes": {
+     "axis": ["deutsches-reich", "protectorate-bohemia-moravia", "slovak-state-1939", "german-military-administration-poland"],
+     "third": ["soviet-union"]
+    }
+   }
+  ]
+ },
  "control": {
+  "mode": "units",
+  "base": "landc",
+  "allow_coarse": true,
+  "all_schematic": true,
+  "text_lines": false,
+  "sites": true,
+  "sites_note": "Tai 2026-11-26「好」：據點易手紀錄（sourced.json sites，有出處日期的才用）也算進推導範圍，當天起據點 30 公里內歸新控制方（與部隊同半徑）。蘇方目前只有 Lwów 9/21（Kennedy p. 118）一筆；Grodno 沒有日期，不用。",
+  "bbox": [13.5, 48.0, 28.5, 56.0],
+  "radius_km": 30,
+  "grid_w": 960,
+  "note": "推導的控制範圍（憲法 Decision 5 推導圖形，只在展示頁）。Tai 2026-11-26「2 放寬」：允許用全戰區圖（Kennedy 圖 7、9、10，A 級）讀到的集團軍群至軍與裝甲師位置推算，整片畫斜線、只表示大致範圍。起點是主權底圖（R8）的德方與波方；逐日累積「德軍部隊 30 公里內」的範圍為德方，波軍部隊 30 公里內歸波方；中間的日子用內插的位置（推估）。30 公里依全戰區圖的位置誤差（留一 95 百分位 7–13 公里）加軍的正面寬度訂，在計算前定好。文字推定前線不用（城鎮直線連線分不出哪一側是哪一方）。蘇軍沒有部隊位置：9/17–10/5 東波蘭除 Lwów 據點（見 sites_note）外仍照波方底色，10/6 起照主權切片歸蘇聯。"
+ },
+ "control_disabled_note": "2026-11-25 停用：舊展示頁（維基示例）的控制區設定，以手描 1939 國界為底、各日控制區取自已刪除的示例 areas；換成考證檔資料後整個波蘭會塗成德軍。憲法 Decision 5：控制區只能由 A／B 史實主張算出。待 Tai 裁示底色做法後再開。",
+ "control_disabled": {
   "mode": "areas",
   "base_side": "axis",
   "border_name_zh": "1939 年波蘭國界（推估，需查證）",
@@ -1075,5 +1109,7 @@
  },
  "land_classes_note": "現代國界湊出 1939 年 9 月的本土底色（寬鬆、需查證）：axis＝德國本土＋東普魯士＋但澤＋奧地利＋波希米亞摩拉維亞保護國＋斯洛伐克；third＝蘇聯（茲布魯奇河、聶斯特河以東）。梅梅爾、外喀爾巴阡等細節未處理。",
  "bbox_note": "底圖範圍刻意比戰區大：開場畫面在寬螢幕或直式手機上都不會露出紙色留白。控制區的計算範圍另見 control.bbox。",
- "view_pad": 0
+ "view_pad": 0,
+ "fill_days": 11,
+ "fill_days_note": "設計規則 R3：兩個有出處的位置之間內插（推估），讓部隊不中途消失。敦克爾克 6 天；波蘭全戰區圖只有 9/1、9/6、9/17，9/6→9/17 相隔 11 天，Tai 2026-11-26 同意放寬到 11 天。相隔更久的仍不補。"
 }

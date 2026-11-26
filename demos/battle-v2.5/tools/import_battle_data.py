@@ -42,12 +42,21 @@ R5 = L('r5-engagements.json', {'engagements': []})['engagements']
 R6 = L('r6-site-control.json', {'sites': []})['sites']
 R7 = L('r7-commanders.json', {'commanders': []})['commanders']
 LEAD = L('phase-leadin.json', {'phases': []})['phases']
-RES = json.load(open(os.path.normpath(SRC) + '.research.json'))
-MAPS = [json.load(open(f)) for f in sorted(glob.glob(SRC + 'digitized/*.json')) if not f.endswith('.readings.json')]
+CAMP = os.path.normpath(os.path.join(SRC, '../../../campaigns', slug + '.json'))
+if os.path.exists(os.path.normpath(SRC) + '.research.json'):
+    RES = json.load(open(os.path.normpath(SRC) + '.research.json'))
+else:   # 沒有研究檔的戰役（波蘭）：主期階段取主專案考證檔 data/campaigns/<slug>.json 的 phases（end_date 不含，與研究檔相同）
+    _cp = json.load(open(CAMP))['phases']
+    RES = {'sources': {}, 'phases': [{'seq': p['seq'], 'nameZh': p['name_zh'], 'start': p['start_date'], 'end': p['end_date'], 'maps': None,
+                                      'citations': [{'sourceKey': 'campaign-phase', 'quote': c.get('quote'), 'locator': c.get('citation'), 'url': c.get('url')} for c in p.get('date_sources', [])]}
+                                     for p in _cp]}
+MAPS = [json.load(open(f)) for f in sorted(glob.glob(SRC + 'digitized/*.json')) if not f.endswith(('.readings.json', '.cp-seeds.json', '.local.json'))]   # .local.json：georef_local.py 的分區對位報告（未過門檻，不是地圖）
 
 # ---------- 出處 ----------
 src_out = {}
 def sid(key, url=None, label=None):
+    if key == 'campaign-phase':   # 考證檔階段引文只有網址：依網址對回 sources.json
+        key = next((k for k, v in SOURCES.items() if url and v.get('url') and url.rsplit('/', 1)[0].startswith(v['url'].rstrip('/').rsplit('/', 1)[0])), key)
     if key not in src_out:
         s = SOURCES.get(key) or (RES.get('sources') or {}).get(key) or {}
         src_out[key] = {'type': 'official' if s.get('grade') == 'A' else 'study', 'grade': s.get('grade'), 'citation': label or s.get('title') or key, 'url': s.get('url') or url}
@@ -67,6 +76,11 @@ for m in MAPS:
         if c.get('osm'): GAZ[f"{c['osm']['type']}/{c['osm']['id']}"] = c['lonlat']
 for k, v in json.load(open(OUT + 'gazetteer.json'))['items'].items() if os.path.exists(OUT + 'gazetteer.json') else []:
     GAZ.setdefault(k, v['lonlat'])
+_op = L('osm-places.json', {})   # 主線查過的地名（osm_lookup.py／osm_coords.py）：只當地理參照
+for r in [x for rs in (_op.get('results') or {}).values() for x in rs[:1]]:
+    if 'lon' in r: GAZ.setdefault(f"{r['type']}/{r['id']}", [r['lon'], r['lat']])
+for k, c in (_op.get('coords') or {}).items():
+    GAZ.setdefault(f"{ {'R': 'relation', 'W': 'way', 'N': 'node'}[k[0]] }/{k[1:]}", [c['lon'], c['lat']])
 no_coord = collections.Counter()
 def lonlat(place, why):
     o = (place or {}).get('osm')
@@ -94,9 +108,14 @@ mark_map = {d: max(ms, key=lambda m: (not m.get('coarse'), len(m['features']))) 
 mark_maps = {d: [mark_map[d]] + sorted((m for m in ms if m.get('coarse') and m is not mark_map[d]), key=lambda m: m['precision_m']) for d, ms in by_date.items()}
 TEXT_REL = {'holding', 'attacking', 'withdrew_to', 'at', 'within_perimeter', 'rearguard', 'evacuating', 'fighting', 'surrounded', 'reserve', 'surrendered', 'capturing', 'supporting', 'reinforcing', 'arriving'}
 TEXT_ST = {'attacking': 'attack', 'capturing': 'attack', 'holding': 'defend', 'rearguard': 'defend', 'within_perimeter': 'defend', 'fighting': 'defend', 'withdrew_to': 'retreat', 'evacuating': 'evacuating', 'surrounded': 'encircled', 'surrendered': 'surrendered'}
+# 各戰役考證檔自己的關係標籤（view.json text_rel：標籤 → 畫面狀態；null＝在場但只畫一般移動）。只列表示部隊本身所在的標籤。
+for _r, _s in VIEW.get('text_rel', {}).items():
+    TEXT_REL.add(_r)
+    if _s: TEXT_ST[_r] = _s
+R4X = [f for f in R4['fronts'] if f.get('basis') == 'text']   # r4-fronts.json 裡的文字前線（波蘭：主期沒有過門檻的圖，全部是文字推定線）
 # 有文字位置的日期也當關鍵日（否則 5/31、6/2 這些沒有態勢圖的日子，出處明明寫到部隊在哪，卻畫不出來）
 kdates = sorted({p['from'] for p in phases} | set(mark_map) | {D1} | {p['date'] for p in R3 if p.get('relation') in TEXT_REL and D0 <= (p.get('date') or '') <= D1}
-                | {f['date'] for f in R4L + R4T if D0 <= f['date'] <= D1}
+                | {f['date'] for f in R4L + R4T + R4X if D0 <= f['date'] <= D1}
                 | {x['from'] for x in L('schematic.json', {'shapes': []})['shapes'] if x['kind'] in ('country', 'arrow') and D0 <= x['from'] <= D1} | {x['to'] for x in L('schematic.json', {'shapes': []})['shapes'] if x['kind'] == 'arrow' and D0 <= x['to'] <= D1})   # 文字防線生效的日期也當關鍵日（示意領地要在那一天換線）
 def cam(d):
     c = VIEW['camera_from'][0][1]
@@ -110,7 +129,9 @@ for d in kdates:
     m = mark_map.get(d); c = cam(d)
     title = ph['name_zh'] if ph else (f"{int(d[5:7])}/{int(d[8:])} 傍晚態勢" if m else (cur[-1]['name_zh'] if cur else ''))
     line = first_sentence(ph.get('summary_zh')) if ph and ph.get('summary_zh') else ''
-    note = f"部隊位置讀自 {len(m['features'])} 個圖上標註（{m['source']['citation'].split(', Situation Map ')[-1]}）。" if m else ''   # 這是資料備註，不是敘述；畫面放在章節的備註列
+    _mt = lambda m: m['source']['citation'].split(', Situation Map ')[-1] if ', Situation Map ' in m['source']['citation'] else (re.search(r"Map \d+ '[^']+'", m['source']['citation']) or re.search(r'.*', m['source']['citation'])).group(0)
+    note = (f"部隊位置讀自 {sum(1 for f in m['features'] if f.get('usable'))} 個圖上標註（{_mt(m)}；全戰區圖，只取集團軍群、集團軍、軍與裝甲師，位置只表示大致的配置區）。" if m.get('coarse') and VIEW.get('coarse_note')
+            else f"部隊位置讀自 {len(m['features'])} 個圖上標註（{m['source']['citation'].split(', Situation Map ')[-1]}）。") if m else ''   # 這是資料備註，不是敘述；畫面放在章節的備註列
     keyframes.append({'date': d, 'camera': c, 'event_zh': title, 'event_en': '', 'major': bool(ph), 'focus': ['places', 'engagements'], 'focus_units': [], 'places': VIEW['places'][c], 'event_line': line, 'map_note': note})
 
 # ---------- 單位：名冊（R1）＋圖上標註 ----------
@@ -148,7 +169,7 @@ INFORMAL_UNITS = {u['unitKey'] for u in R1 if u.get('informal') and u['unitKey']
 for u in R1:
     if u['unitKey'] not in roster_ids: continue
     ech = u['echelon']
-    units.append({'id': u['unitKey'], 'side': u['side'], 'name_zh': u['nameZh'], 'name_orig': u['nameOrig'], 'echelon': ECH.get(ech, 'corps'), 'echelon_src': ech, 'branch': branch(u['nameOrig'], ech),
+    units.append({'id': u['unitKey'], 'side': VIEW.get('side_map', {}).get(u['side'], u['side']), 'name_zh': u['nameZh'], 'name_orig': u['nameOrig'], 'echelon': ECH.get(ech, 'corps'), 'echelon_src': ech, 'branch': branch(u['nameOrig'], ech),
                   'parent_id': u['parentKey'] if u['parentKey'] in roster_ids else None, 'label': label_of(u), 'display': 'both', 'domain': 'sea' if ech == 'naval_command' else 'air' if ech == 'air_command' else 'ground',
                   'roster': True, 'status': u['status'], 'period': u.get('period'), 'period_note': u.get('periodNote'), 'note': u.get('note'), 'refs': refs(u['citations']),
                   'text_positions': [{'date': p['date'], 'place': p['placeAsInSource'], 'relation': p.get('relation'), 'note': p.get('attributionNote'), 'refs': refs(p['citations'])}
@@ -180,7 +201,7 @@ marks, positions, digitized, linked = {}, [], [], 0
 placed = set(); coarse_later = []   # 全戰區圖的位置排在文字位置之後：同一天出處文字寫到地名（±5 公里）就用文字的
 for d in sorted(mark_maps):
     for m in mark_maps[d]:
-        digitized.append({'file': m['mapKey'] + '.json', 'citation': m['source']['citation'], 'short_zh': ('西點軍校地圖集 ' if m['mapKey'].startswith('usma') else 'Ellis 態勢圖 ') + (re.search(r"'[^']+'.*", m['source']['citation']) or re.search(r'.*', m['source']['citation'].split("Situation Map ")[-1])).group(0).split('（')[0], 'url': m['source']['url'],
+        digitized.append({'file': m['mapKey'] + '.json', 'citation': m['source']['citation'], 'short_zh': ('西點軍校地圖集 ' if m['mapKey'].startswith('usma') else VIEW.get('map_prefix', 'Ellis 態勢圖 ')) + (re.search(r"'[^']+'.*", m['source']['citation']) or re.search(r'.*', m['source']['citation'].split("Situation Map ")[-1])).group(0).split('（')[0], 'url': m['source']['url'],
                           'map_date': d, 'loo_p95_km': m['threshold']['loo_p95_km'], 'precision_m': m['precision_m'], 'control_points': m['georef']['control_points']})
         seen = collections.Counter((f.get('sideGuess'), f.get('echelon'), f['label']) for f in m['features'])
         idx = collections.Counter()
@@ -266,10 +287,14 @@ for e in R5:
     ll = lonlat(e.get('place'), 'r5')
     if not ll: eng_skip.append((e['key'], '沒有可定位的地點')); continue
     us = [{'unit_id': k, 'role': 'attacker'} for k in e['attackers'] if k in roster_ids] + [{'unit_id': k, 'role': 'defender'} for k in e['defenders'] if k in roster_ids]
-    s, t = max(e['period']['start'], D0), min(e['period']['end'], D1)
+    ps, pe = e['period'].get('start'), e['period'].get('end')
+    if not ps and not pe: eng_skip.append((e['key'], '起訖日都未載')); continue
+    # 只有一端日期：只在有出處的那一天顯示，另一端標「未載」，不推算
+    s, t = max(ps or pe, D0), min(pe or ps, D1)
+    _open = [] if (ps and pe) else (['from'] if not ps else ['to'])
     kd = next((k for k in kdates if k >= s), kdates[-1])
     engs.append({'id': 'e-' + e['key'], 'date': kd, 'from': s, 'to': t, 'name_zh': e['nameZh'], 'name_orig': e.get('nameOrig'), 'lng': ll[0], 'lat': ll[1], 'units': us, 'interaction_tag': None,
-                 'interaction_zh': (e.get('place') or {}).get('asInSource') or '', 'outcome': None, 'summary_zh': e.get('outcomeNote') or '', 'note': e.get('note'), 'status': e['status'], 'refs': refs(e['citations'])})
+                 'interaction_zh': (e.get('place') or {}).get('asInSource') or '', 'outcome': None, 'summary_zh': e.get('outcomeNote') or '', 'note': e.get('note'), 'status': e['status'], 'refs': refs(e['citations']), **({'date_unknown': _open} if _open else {})})
     if us and all(x['unit_id'] in NC for x in us) and any(NC[x['unit_id']] == 'air' for x in us): engs[-1]['kind'] = 'air'   # 參戰的只有空軍：空中行動，圖上用飛機記號
     lv = level_of(e, 'verified' if e['status'] == 'sourced' else 'needs-check')
     conf['eng:e-' + e['key']] = {'level': lv, 'fields': {'from': {'level': lv, 'used': s, 'claims': claims(e['citations'][:1], s)}, 'to': {'level': lv, 'used': t, 'claims': claims(e['citations'][:1], t)}}}
@@ -290,9 +315,16 @@ for p in R3:
 
 # ---------- 史料圖層：前線（R4）、據點（R6） ----------
 lines = []
-fdates = sorted({f['date'] for f in R4['fronts']})
+fdates = sorted({f['date'] for f in R4['fronts'] if f not in R4X})
 def ph_of(d): return next((p['seq'] for p in phases if p['from'] <= d <= p['to']), phases[-1]['seq'])
+for f in R4X:   # 文字推定線：頂點已帶 OSM 城鎮中心座標，只畫當天
+    path = [v['lonlat'] for v in f['vertices'] if v.get('lonlat')]
+    if len(path) < 2: continue
+    lines.append({'phase': ph_of(f['date']), 'from': f['date'], 'to': f['date'], 'name': f.get('label'), 'side': VIEW.get('side_map', {}).get(f.get('side'), f.get('side')), 'kind': f.get('lineKind') or 'front',
+                  'vertices': [v.get('nearPlace') for v in f['vertices'] if v.get('lonlat')], 'path': path, 'precision': f.get('precisionNote'), 'precision_m': f.get('precision_m'),
+                  'verified': False, 'level': 'estimate', 'basis': 'text', 'refs': refs(f['citations']), 'note': f.get('readNote') or f.get('dateNote')})
 for f in R4['fronts']:
+    if f in R4X: continue
     i = fdates.index(f['date']); to = plus(fdates[i + 1], -1) if i + 1 < len(fdates) and day(fdates[i + 1]) - day(f['date']) <= datetime.timedelta(days=1) else f['date']
     lines.append({'phase': ph_of(f['date']), 'from': f['date'], 'to': to, 'name': f.get('label'), 'side': f.get('side'), 'kind': f.get('lineKind'), 'vertices': [v.get('nearPlace') for v in f['vertices'] if v.get('nearPlace')],
                   'path': [v['lonlat'] for v in f['vertices']], 'precision': f.get('precisionNote'), 'precision_m': f.get('precision_m'), 'verified': False, 'level': 'estimate', 'basis': 'map',
@@ -329,8 +361,8 @@ for c in R7:
 
 # ---------- 寫檔 ----------
 single = sum(1 for u in R1 if u['status'] not in ('gap', 'informal') and n_src(u['citations']) <= 1)
-meta = {'campaign': bid, 'title_zh': VIEW.get('title_zh', bid), 'is_example': False, 'banner': '出處幾乎只有一部官方戰史；部隊位置讀自態勢圖，是推估', 'schema_version': 2, 'generated_by': 'tools/import_battle_data.py', 'from': REL,
-        'note': f"資料全部來自主線的考證檔（{REL}），展示頁只搬運、不補。名冊 {len(roster_ids)} 個單位中 {single} 個只有一個來源。地圖上的部隊符號是態勢圖上的標註，還沒有對到名冊。不含傷亡數字。",
+meta = {'campaign': bid, 'title_zh': VIEW.get('title_zh', bid), 'is_example': False, 'banner': VIEW.get('banner', '出處幾乎只有一部官方戰史；部隊位置讀自態勢圖，是推估'), 'schema_version': 2, 'generated_by': 'tools/import_battle_data.py', 'from': REL,
+        'note': f"資料全部來自主線的考證檔（{REL}），展示頁只搬運、不補。名冊 {len(roster_ids)} 個單位中 {single} 個只有一個來源。" + VIEW.get('meta_note', "地圖上的部隊符號是態勢圖上的標註，還沒有對到名冊。不含傷亡數字。"),
         'date_start': D0, 'date_end': D1, 'cameras': VIEW['cameras'], 'cameras_mobile': VIEW['cameras_mobile'], 'digitized': digitized}
 # ---------- 示意圖形：進攻箭頭（憲法 Decision 5，2026-11-15）----------
 # 來源：主專案考證檔 data/campaigns/<slug>.json 的 attack_arrows。只收來源檔自己標 verified、而且帶有官方戰史／學術專書逐字引文的；
@@ -372,7 +404,7 @@ W = lambda n, o: json.dump(o, open(OUT + n, 'w'), ensure_ascii=False, indent=1)
 W('battle.json', battle)
 W('assignments.json', {'meta': {'is_example': False, 'note': f'指揮官取自 {REL}r7-commanders.json；任期只填出處有載的日期。'}, 'assignments': asg, 'engagements': {}})
 W('sourced.json', {'meta': {'from': REL, 'schema': 'battle-data', 'campaign_key': slug, 'name_zh': VIEW.get('title_zh'), 'date_start': D0, 'date_end': D1, 'generated_by': 'tools/import_battle_data.py',
-                            'note': '由主線考證檔轉出，只搬運不補。前段（5/10–5/25）的戰線是文字地名連線；主期的戰線讀自態勢圖，屬推估。'},
+                            'note': VIEW.get('sourced_note', '由主線考證檔轉出，只搬運不補。前段（5/10–5/25）的戰線是文字地名連線；主期的戰線讀自態勢圖，屬推估。')},
                    'phases': phases, 'arrows': schem, 'falls': falls, 'lines': lines, 'sites': list(sites.values()), 'sources': src_out})
 conf['map:areas'] = {'level': 'estimate', 'fields': {}}   # 控制區是推導圖形（由部隊位置算出），一律推估
 summ = collections.Counter(v['level'] for v in conf.values())
@@ -392,8 +424,8 @@ rep = f"""# 匯入報告：{bid}
 | 非正式位置（只有 C 級出處） | {inf_shown + len(inf_overruled)} | {inf_shown} | 標「非正式」、不入庫、不算上線標準；同日已有正式位置而不上圖 {len(inf_overruled)} 筆{('：' + '、'.join(inf_overruled[:20])) if inf_overruled else ''} |
 | 態勢圖 | {len(MAPS)} | {len(mark_map)} | 未通過配準門檻不用：{'、'.join(skipped_maps) or '—'}；同日多張只取一張的標註 |
 | 圖上標註 | {sum(len(m['features']) for m in MAPS)} | {len(positions)} | **已對到名冊 {linked} 個**；其餘 {npos_mark} 個位置歸成 {nmark} 個「圖上標註」 |
-| 前線（R4 主期，讀圖） | {len(R4['fronts'])} | {sum(1 for l in lines if l['basis'] == 'map')} | 推估，虛線 |
-| 前線（R4 文字：前段＋主期無圖日） | {len(R4L)}＋{len(R4T)} | {sum(1 for l in lines if l['basis'] == 'text')} | 推估，城鎮連線 |
+| 前線（R4 主期，讀圖） | {len(R4['fronts']) - len(R4X)} | {sum(1 for l in lines if l['basis'] == 'map')} | 推估，虛線 |
+| 前線（R4 文字：前段＋主期無圖日） | {len(R4L)}＋{len(R4T) + len(R4X)} | {sum(1 for l in lines if l['basis'] == 'text')} | 推估，城鎮連線 |
 | 交戰（R5） | {len(R5)} | {len(engs)} | 未匯入：{'；'.join(f'{k}（{w}）' for k, w in eng_skip) or '—'} |
 | 據點（R6） | {len(R6)} | {sum(len(s['changes']) for s in sites.values())} 筆／{len(sites)} 處 | 控制方未載的 {sum(1 for s in R6 if not s.get('controllerAfter'))} 筆照樣帶入，標待查證 |
 
@@ -414,10 +446,10 @@ rep = f"""# 匯入報告：{bid}
 ## 還缺什麼
 
 1. **圖上標註沒有對到名冊**：{npos_mark} 個位置的 `unitKey` 都是空的。補上之後重跑，這些位置就會直接掛到名冊單位上，卡片才看得到指揮官與出處。
-2. **沒有控制區**：來源檔沒有可以圍成面的前線（主期各日是分段的線，5/30 之後沒有線），所以地圖不塗陣營底色。
-3. **疆界（R8）只有紀錄編號**，沒有幾何；展示頁離線讀不到，底圖仍是現代國界。
+{VIEW.get('report_gaps', '''2. **沒有控制區**：來源檔沒有可以圍成面的前線（主期各日是分段的線，5/30 之後沒有線），所以地圖不塗陣營底色。
+3. **疆界（R8）只有紀錄編號**，沒有幾何；展示頁離線讀不到，底圖仍是現代國界。''')}
 4. **查不到座標的地名**：{'、'.join(f'{k}×{v}' for k, v in no_coord.items()) or '無'}。
-5. **主期六個階段沒有摘要文字**（研究檔只有名稱與起訖）。
+5. **主期{'零一二三四五六七八九十'[len(RES['phases'])] if len(RES['phases']) <= 10 else len(RES['phases'])}個階段沒有摘要文字**（研究檔只有名稱與起訖）。
 """
 open(OUT + 'IMPORT-REPORT.md', 'w').write(rep)
 print(f"{bid}: 關鍵日 {len(keyframes)}｜名冊 {len(roster_ids)}（單一來源 {single}）｜圖上標註 {nmark}（位置 {npos_mark}，已對名冊 {linked}）｜交戰 {len(engs)}/{len(R5)}｜前線 {len(lines)}｜據點 {len(sites)}｜指揮官 {len(asg)}｜等級 {dict(summ)}｜缺座標 {dict(no_coord)}")

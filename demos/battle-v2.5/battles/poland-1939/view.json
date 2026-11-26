@@ -1,0 +1,69 @@
+{
+ "note": "畫面設定（鏡頭、各鏡頭要標的地名、短標、陣營與關係標籤對照），不是史料。由 tools/import_battle_data.py 讀取。鏡頭沿用舊展示頁（tools/build_poland.py）的範圍。",
+ "title_zh": "波蘭戰役 1939",
+ "banner": "出處以美國陸軍官方研究（Kennedy 1956）為主；部隊位置讀自全戰區態勢圖或取自文字，前線是文字推定，都是推估",
+ "meta_note": "9/1、9/6、9/17 的集團軍群至軍與裝甲師位置讀自 Kennedy 圖 7、9、10（全戰區圖，±十幾公里，只表示大致的配置區）；其他日子只有文字出處寫到地名才畫（地名中心，±5 公里）；前線是文字點名城鎮的直線連線（推估）。不含傷亡數字。",
+ "sourced_note": "由主線考證檔轉出，只搬運不補。Kennedy 圖 7、9、10 以全戰區圖門檻（留一 95 百分位 ≤ 15 公里，Tai 2026-11-25）讀集團軍群至軍與裝甲師；Kennedy 圖 8、USMA 圖集與 OKH 圖未過門檻，只作參考。前線全是文字推定（城鎮直線連線），屬推估。",
+ "report_gaps": "2. **控制範圍是推導的大致範圍**（Tai 2026-11-26 放寬）：由全戰區圖（Kennedy 7、9、10）與文字位置的集團軍群至軍位置推算，部隊 30 公里內歸該方，整片斜線；有日期的據點易手紀錄也算（據點 30 公里內歸新控制方）；9/17 以後沒有新的德軍位置，蘇軍沒有部隊位置，只有 Lwów 9/21 易手一筆，9/17–10/5 東波蘭其餘地方仍是波方底色。\n3. **主權底圖（R8）**：9/1–10/5 用 1939-09-01 切片，10/6 起用 1939-10-06 切片（波蘭共和國結束、德軍軍政區、蘇聯新範圍）；戰役期間主權資料沒有其他變動。",
+ "cameras": {
+  "overview": [14.5, 48.2, 28.8, 55.6],
+  "mid": [16.0, 49.3, 24.5, 54.6],
+  "close": [19.5, 50.8, 24.5, 52.9]
+ },
+ "cameras_mobile": {
+  "overview": [15.5, 48.6, 27.0, 55.2],
+  "mid": [17.0, 49.8, 24.0, 54.2],
+  "close": [20.3, 51.0, 24.0, 52.7]
+ },
+ "camera_from": [
+  ["1939-09-01", "overview"]
+ ],
+ "places": {
+  "overview": ["華沙", "但澤", "克拉科夫", "波茲南", "利沃夫", "布列斯特", "柏林", "柯尼斯堡", "布雷斯勞"],
+  "mid": ["華沙", "羅茲", "克拉科夫", "拉多姆", "庫特諾", "莫德林", "盧布林"],
+  "close": ["華沙", "莫德林", "庫特諾", "拉多姆", "盧布林", "科克"]
+ },
+ "map_prefix": "Kennedy 圖 ",
+ "coarse_note": true,
+ "side_map": {"soviet": "third", "de": "axis"},
+ "text_rel": {
+  "reached": null,
+  "defending": "defend",
+  "encircled": "encircled",
+  "captured": "attack",
+  "encircling": "attack",
+  "crossing": "attack"
+ },
+ "text_rel_note": "只收表示部隊本身所在的標籤。不收：hq（司令部駐地）、advancing_toward／attacking_toward（目標方向）、assigned_operation（受命）、moving（未說明在哪）。",
+ "labels": {
+  "de-okh": "OKH",
+  "de-hgr-nord": "北",
+  "de-hgr-sued": "南",
+  "de-korps-wodrig": "沃德里希",
+  "de-korps-brand": "布蘭德",
+  "de-gruppe-falkenhorst": "法爾肯霍斯特",
+  "de-gruppe-gienanth": "吉南特",
+  "de-pz-div-kempf": "肯普夫",
+  "pl-naczelny-wodz": "總司令部",
+  "pl-armia-modlin": "莫德林",
+  "pl-sgo-narew": "納雷夫",
+  "pl-armia-pomorze": "波美拉尼亞",
+  "pl-armia-poznan": "波茲南",
+  "pl-armia-lodz": "羅茲",
+  "pl-armia-krakow": "克拉科夫",
+  "pl-armia-karpaty": "喀爾巴阡",
+  "pl-armia-prusy": "普魯士",
+  "pl-armia-lublin": "盧布林",
+  "pl-front-poludniowy": "南方面軍",
+  "pl-sgo-polesie": "波萊西",
+  "pl-obrona-warszawy": "華沙守軍",
+  "pl-obrona-modlina": "莫德林要塞",
+  "pl-low": "海岸防衛",
+  "pl-rejon-umocniony-hel": "海爾",
+  "pl-westerplatte": "西盤",
+  "pl-obrona-lwowa": "利沃夫守軍",
+  "su-belorussian-front": "白俄羅斯",
+  "su-ukrainian-front": "烏克蘭"
+ },
+ "labels_note": "牌子上的短標（設計規則 R4：不顯示原始標號或被截斷的外文）。沒列的單位用編號。"
+}

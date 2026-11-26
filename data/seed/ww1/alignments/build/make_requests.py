@@ -73,8 +73,8 @@ files = []
 # 但迄日（布夫泰預備和約 1918-03-05）仍只有 B，繼續暫緩，待 Tai 決定（README 待拍板 19）。
 HOLD = ('01-source-6-src_reichsanzeiger',
         # 2026-11-26 第 4 批：蒙特內哥羅待 Tai 決定待拍板 26；海地依決定 13 先不建（請求已備好，解除時從這裡拿掉）
-        '01-source-14-src_oeu_dokumente', '01-source-15-src_montenegro_mae',
-        '04-cobelligerent-12-kingdom-of-montenegro', '04-cobelligerent-13-haiti')  # 羅馬尼亞依待拍板 19 (a) 解除暫緩（Tai 2026-11-26 照建議），迄日標待查證
+        # 蒙特內哥羅依待拍板 26 (a) 解除暫緩（Tai 2026-11-26 照建議）：起日說法衝突、標待查證
+        '04-cobelligerent-13-haiti')  # 羅馬尼亞依待拍板 19 (a) 解除暫緩（Tai 2026-11-26 照建議），迄日標待查證
 # Reichsanzeiger：官報引文為人工轉寫，不送（待拍板 16，Tai 2026-11-25 照建議）
 held = []
 
@@ -83,8 +83,8 @@ def decided(t):
     # README 的「待拍板」已由 Tai 2026-11-25 回覆「照建議」；寫進庫的註記改成已決。
     t = t.replace('README 待拍板', '待拍板')
     # 只有 1–17 已決；18 起是 2026-11-26 新增、尚待 Tai 決定，保留「README 待拍板 N」。
-    # 18、19 由 Tai 2026-11-26 回覆「照建議」。
-    done = lambda m, tail='': (f'README 決定 {m.group(1)}（Tai {"2026-11-25" if int(m.group(1)) <= 17 else "2026-11-26"} 照建議）' if int(m.group(1)) <= 19 else f'README 待拍板 {m.group(1)}') + tail
+    # 18、19 由 Tai 2026-11-26 回覆「照建議」；20–27（第 4 批）也由 Tai 2026-11-26 回覆「照建議」。
+    done = lambda m, tail='': (f'README 決定 {m.group(1)}（Tai {"2026-11-25" if int(m.group(1)) <= 17 else "2026-11-26"} 照建議）' if int(m.group(1)) <= 27 else f'README 待拍板 {m.group(1)}') + tail
     t = re.sub(r'待拍板 (\d+)\*?\*?：', lambda m: done(m, '：'), t)
     t = re.sub(r'(?<!README )待拍板 (\d+)', done, t)
     return t.replace('**', '')

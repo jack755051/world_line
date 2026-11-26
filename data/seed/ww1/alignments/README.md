@@ -155,3 +155,9 @@
 - 16：Reichsanzeiger 1888 的引文是依掃描人工轉寫，不算存檔原文——**不送**（`HOLD` 含 `01-source-6`，德奧切片拿掉 DUAL_RA）；primary 不受影響。
 - 17：《Die Große Politik》Nr. 485 擬稿加編者註「簽署本逐字相同」，**接受**當條約本文，評 A。
 - **已寫入 5442**（2026-11-25 Tai 執行，無錯誤）：來源 2（SRC_GROSSE_POLITIK_3、SRC_CN_MFA_1917）＋切片 3（奧匈、德意志帝國 central；中國北洋 co_belligerent/entente）。dry-run 無錯誤。
+
+## 2026-11-26 Tai「照建議」（待拍板 18、19）
+
+- 18：日本加入日以 1915-11-30 五國宣言前言（日本大使簽署、義大利外交部《Trattati e convenzioni》vol. 23 所刊）為 primary，評 A——**接受**；日本協約國與日本共同交戰兩筆解除暫緩。
+- 19：羅馬尼亞選 (a)，照送 [1916-08-17, 1918-03-05)，迄日以 Martens 作 date_check，註記標「迄日待查證」；解除暫緩。
+- 本輪可送：來源 1（SRC_TRATTATI_IT_23）＋切片 3。dry-run 無錯誤。寫入前備份 `.dev/backup/pre-ww1-alignments-3-20261126.dump`。

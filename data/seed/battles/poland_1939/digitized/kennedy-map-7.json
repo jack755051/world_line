@@ -10,14 +10,14 @@
  "mapDate": "1939-09-01",
  "method": "未切塊放大：直接由原圖全幅（1200×1509，原生解析度）目視讀像素座標（原點左上），城鎮取圓點中心（大城為斜線色塊取中心），部隊取符號框中心；讀圖誤差約 ±4–6 px（約 2–3 km；圖比例約 0.45–0.55 km/px）。依 map-9 閘門結果，控制點只取圓點位置看得清楚的地名（≥ 15 個），其餘地名未取。經緯度取自 OSM Nominatim。本檔為第一次判讀，label 與 px 均待第二次判讀比對。",
  "threshold": {
-  "rule": "留一法 95 百分位 ≤ 2 km（主管 2026-11-13 12:05，沿用）",
+  "rule": "全戰區圖：留一法 95 百分位 ≤ 15 km，只用於集團軍群、集團軍、軍、裝甲師（Tai 2026-11-17）",
   "loo_p95_km": 12.67,
-  "p95Passes": false,
-  "passes": false,
+  "p95Passes": true,
+  "passes": true,
   "referenceOnly": false,
   "referenceOnlyReasons": [],
   "controlPointExclusions": [],
-  "use": "僅供參考：不得用於部隊位置或前線頂點"
+  "use": "只可用於集團軍群、集團軍、軍、裝甲師的位置；不得用於前線頂點，不得用來推算領地"
  },
  "georef": {
   "tool": "tools/battles/georef.py",
@@ -30,6 +30,13 @@
   "suspect_control_points": [],
   "frame_km": 5.0
  },
+ "scaleClass": {
+  "class": "theatre",
+  "basis": "Kennedy DA Pam 20-255 圖幅涵蓋全波蘭（東西逾 600 公里），畫的是集團軍群／集團軍／軍的配置；Tai 2026-11-25 裁示：這三張圖 11-13 已配準，改列全戰區圖不算事後決定",
+  "decidedBeforeFit": true,
+  "decidedBy": "Tai 2026-11-25"
+ },
+ "coarse": true,
  "precision_m": 17700,
  "precisionNote": "留一法 95 百分位 12.7 km ＋ 標註框誤差 5 km；位置為部隊符號／標註框中心，非司令部精確位置",
  "control_points": {
@@ -451,7 +458,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "FOURTH",
@@ -478,7 +485,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "THIRD",
@@ -505,7 +512,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "EIGHTH",
@@ -532,7 +539,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "TENTH",
@@ -559,7 +566,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "SOUTH",
@@ -586,7 +593,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "FOURTEENTH",
@@ -613,7 +620,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "207",
@@ -667,7 +674,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "Eberhard",
@@ -746,7 +753,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "206",
@@ -853,7 +860,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "21",
@@ -961,7 +968,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "Wodrig",
@@ -988,7 +995,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "1",
@@ -1081,6 +1088,8 @@
    ],
    "unitKey": "de-pz-div-kempf",
    "note": "框內橢圓（裝甲）",
+   "armoured": true,
+   "armouredBasis": "判讀備註「框內橢圓（裝甲）」（裝甲兵種符號）；2026-11-25 補欄位供全戰區圖門檻判斷",
    "labelCheck": {
     "status": "agree",
     "reading2Label": "Kempf",
@@ -1095,7 +1104,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "?",
@@ -1162,6 +1171,8 @@
    ],
    "unitKey": "de-10-pz-div",
    "note": "框內橢圓（裝甲）",
+   "armoured": true,
+   "armouredBasis": "判讀備註「框內橢圓（裝甲）」（裝甲兵種符號）；2026-11-25 補欄位供全戰區圖門檻判斷",
    "labelCheck": {
     "status": "agree",
     "reading2Label": "10",
@@ -1176,7 +1187,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "XIX",
@@ -1203,7 +1214,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "20(Mtz)",
@@ -1274,6 +1285,8 @@
    ],
    "unitKey": "de-3-pz-div",
    "note": "框內橢圓（裝甲）",
+   "armoured": true,
+   "armouredBasis": "判讀備註「框內橢圓（裝甲）」（裝甲兵種符號）；2026-11-25 補欄位供全戰區圖門檻判斷",
    "labelCheck": {
     "status": "agree",
     "reading2Label": "3",
@@ -1288,7 +1301,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "II",
@@ -1315,7 +1328,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "32",
@@ -1423,7 +1436,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "50",
@@ -1504,7 +1517,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "Netze",
@@ -1584,7 +1597,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "XIII Front Gd Comd",
@@ -1611,7 +1624,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "183",
@@ -1664,7 +1677,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "30",
@@ -1799,7 +1812,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "17",
@@ -1933,7 +1946,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "19",
@@ -2014,7 +2027,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "4",
@@ -2027,6 +2040,8 @@
    ],
    "unitKey": "de-4-pz-div",
    "note": "框內橢圓（裝甲）",
+   "armoured": true,
+   "armouredBasis": "判讀備註「框內橢圓（裝甲）」（裝甲兵種符號）；2026-11-25 補欄位供全戰區圖門檻判斷",
    "labelCheck": {
     "status": "agree",
     "reading2Label": "4",
@@ -2041,7 +2056,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "13(Mtz)",
@@ -2081,6 +2096,8 @@
    ],
    "unitKey": "de-1-pz-div",
    "note": "框內橢圓（裝甲）",
+   "armoured": true,
+   "armouredBasis": "判讀備註「框內橢圓（裝甲）」（裝甲兵種符號）；2026-11-25 補欄位供全戰區圖門檻判斷",
    "labelCheck": {
     "status": "agree",
     "reading2Label": "1",
@@ -2095,7 +2112,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "31",
@@ -2176,7 +2193,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "IV",
@@ -2203,7 +2220,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "46",
@@ -2392,7 +2409,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "27",
@@ -2473,7 +2490,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "SS 'G'**",
@@ -2553,7 +2570,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "28",
@@ -2620,6 +2637,8 @@
    ],
    "unitKey": "de-5-pz-div",
    "note": "框內橢圓（裝甲）",
+   "armoured": true,
+   "armouredBasis": "判讀備註「框內橢圓（裝甲）」（裝甲兵種符號）；2026-11-25 補欄位供全戰區圖門檻判斷",
    "labelCheck": {
     "status": "agree",
     "reading2Label": "5",
@@ -2634,7 +2653,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "44",
@@ -2688,7 +2707,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "45",
@@ -2755,6 +2774,8 @@
    ],
    "unitKey": "de-2-pz-div",
    "note": "框內橢圓（裝甲）",
+   "armoured": true,
+   "armouredBasis": "判讀備註「框內橢圓（裝甲）」（裝甲兵種符號）；2026-11-25 補欄位供全戰區圖門檻判斷",
    "labelCheck": {
     "status": "agree",
     "reading2Label": "2",
@@ -2769,7 +2790,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "XVIII",
@@ -2796,7 +2817,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "4(L)",
@@ -2930,7 +2951,7 @@
    ],
    "estimate": "推估",
    "basis": "map-digitized",
-   "usable": false
+   "usable": true
   },
   {
    "label": "1Mt(Later)",

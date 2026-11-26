@@ -1242,14 +1242,15 @@
    "personKey": null,
    "bioId": null,
    "tenure": {
-    "start": null,
+    "start": "1939-09-08",
     "end": null,
     "precision": {
-     "start": null,
+     "start": "day",
      "end": null
     },
-    "startBasis": "empty-no-source",
-    "endBasis": "empty-no-source"
+    "startBasis": "source",
+    "endBasis": "empty-no-source",
+    "startNote": "8.IX 為接掌中央集團軍群；原文接著說他「也」接掌華沙防務，年份未明寫但在 1939 年戰役敘述中。IPN 片段只說從 Czuma 手中接掌，無日期。"
    },
    "citations": [
     {
@@ -1279,17 +1280,48 @@
       "checkedOn": "2026-11-13",
       "tool": "tools/battles/verify_quotes.py"
      }
+    },
+    {
+     "sourceKey": "cbw-zbrojownia-inw-300429",
+     "locator": "Kampania wrześniowa 1939 roku w Polsce，PDF 第 15 頁",
+     "quote": "Gen. Rómmel, objąwszy dnia 8.IX. z rąk szefa Sztabu N.W.",
+     "quoteLang": "pl",
+     "url": "https://zbrojownia.cbw.wp.mil.pl/Content/1952/300429_INW_300429_H.pdf",
+     "accessedOn": "2026-11-18",
+     "grade": "B",
+     "quoteCheck": {
+      "status": "verbatim",
+      "checkedOn": "2026-11-18",
+      "tool": "~/wl-battle-tools/verify.py"
+     },
+     "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+    },
+    {
+     "sourceKey": "cbw-zbrojownia-inw-300429",
+     "locator": "Kampania wrześniowa 1939 roku w Polsce，PDF 第 15 頁",
+     "quote": "przejął też i obronę Warszawy",
+     "quoteLang": "pl",
+     "url": "https://zbrojownia.cbw.wp.mil.pl/Content/1952/300429_INW_300429_H.pdf",
+     "accessedOn": "2026-11-18",
+     "grade": "B",
+     "quoteCheck": {
+      "status": "verbatim",
+      "checkedOn": "2026-11-18",
+      "tool": "~/wl-battle-tools/verify.py"
+     },
+     "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
     }
    ],
    "bioStatus": "missing_bio",
    "note": "與主檔 Erwin Rommel 不是同一人；接替 Czuma 日期出處未載",
    "confidence": {
     "level": "verified",
-    "why": "2 個獨立 A/B 來源家族（pl-ipn、us-army-dapam）",
+    "why": "3 個獨立 A/B 來源家族（pl-ipn、pl-psz-exile-1943、us-army-dapam）",
     "singleSource": false,
     "opposingOnly": false,
     "sourceFamilies": [
      "pl-ipn",
+     "pl-psz-exile-1943",
      "us-army-dapam"
     ],
     "effectiveGrade": "A",

@@ -930,13 +930,13 @@
      "id": 2768921
     }
    },
-   "date": null,
+   "date": "1939-09-06",
    "datePrecision": "day",
    "controllerAfter": "axis",
    "controllerRegimeSlug": "deutsches-reich",
    "sovereignRegimeSlug": "polish-republic",
    "event": "captured",
-   "status": "partial",
+   "status": "sourced",
    "citations": [
     {
      "sourceKey": "kennedy-dapam-20-255",
@@ -951,21 +951,54 @@
       "checkedOn": "2026-11-13",
       "tool": "tools/battles/verify_quotes.py"
      }
+    },
+    {
+     "sourceKey": "da-digests-poland-1942",
+     "locator": "The German Campaign in Poland: September 1 to October 5, 1939 (Digests and Lessons of Recent Military Operations)",
+     "quote": "On September 6, without opposition,",
+     "quoteLang": "en",
+     "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+     "accessedOn": "2026-11-18",
+     "grade": "B",
+     "quoteCheck": {
+      "status": "verbatim",
+      "checkedOn": "2026-11-18",
+      "tool": "~/wl-battle-tools/verify.py"
+     },
+     "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+    },
+    {
+     "sourceKey": "da-digests-poland-1942",
+     "locator": "The German Campaign in Poland: September 1 to October 5, 1939 (Digests and Lessons of Recent Military Operations)",
+     "quote": "the Mahrisch Ostrau group of the Fourteenth Army captured Cracow",
+     "quoteLang": "en",
+     "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+     "accessedOn": "2026-11-18",
+     "grade": "B",
+     "quoteCheck": {
+      "status": "verbatim",
+      "checkedOn": "2026-11-18",
+      "tool": "~/wl-battle-tools/verify.py"
+     },
+     "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
     }
    ],
    "note": "Kennedy「the same day」所指日期上文未明（約 9/6），日期留空",
    "confidence": {
     "level": "verified",
-    "why": "一筆 A 級出處（us-army-dapam）",
-    "singleSource": true,
+    "why": "2 個獨立 A/B 來源家族（us-army-dapam、us-wd-g2-1942）",
+    "singleSource": false,
     "opposingOnly": false,
     "sourceFamilies": [
-     "us-army-dapam"
+     "us-army-dapam",
+     "us-wd-g2-1942"
     ],
     "effectiveGrade": "A",
     "battleFact": true,
     "tool": "tools/battles/crosscheck.py"
-   }
+   },
+   "dateBasis": "source",
+   "dateNote": "日期依 1942 美國陸軍部 G-2 報告（us-wd-g2-1942）；Kennedy 只寫 the same day"
   }
  ]
 }

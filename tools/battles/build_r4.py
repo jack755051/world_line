@@ -39,6 +39,8 @@ def main():
             noLine.append({"mapKey": mk, "mapDate": m["mapDate"], "reason": m["lines"][0].get("readNote", "")})
         g = m["georef"]
         for ln in m["lines"]:
+            if ln.get("usable") is False:   # 全戰區圖（coarse）的線：georef.py 標不可用，不當前線頂點（docs/source-rules.md 讀圖配準門檻）
+                noLine.append({"mapKey": mk, "mapDate": m["mapDate"], "reason": f"全戰區圖，線不取（{ln.get('lineKey')}）"}); continue
             fronts.append({
                 "date": ln.get("date", m["mapDate"]), "dateNote": rd.get("dateNote", ""),
                 "lineKey": ln["lineKey"], "lineKind": ln["lineKind"], "side": ln["side"], "label": ln["label"],

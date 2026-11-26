@@ -168,8 +168,133 @@
      "url": null,
      "result": "not_relevant",
      "note": "同上，無 A／B"
+    },
+    {
+     "step": 11,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Felipe Segundo Guzmán",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 2 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 12,
+     "sourceType": "authority",
+     "query": "Felipe Segundo Guzmán（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Felipe%20Segundo%20Guzm%C3%A1n&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "Felipe Segundo Guzmán（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Felipe%20Segundo%20Guzm%C3%A1n&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/48514014",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n97071228",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "query": "费利佩·古斯曼 玻利维亚 临时总统 1925",
+     "result": "僅維基系鏡像，不可用",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "query": "Felipe Segundo Guzmán presidente provisorio Bolivia 1925 biografía",
+     "result": "僅維基系與 Lexivox（未評等），無 A／B",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "query": "Felipe S. Guzmán Bolivia Senado presidente 1925 Diccionario histórico biográfico",
+     "result": "僅維基鏡像，無 A／B",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-25",
+    "sources": {
+     "c-wp-ru-c9169d": {
+      "url": "https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%B3%D1%83%D0%BD%D0%B4%D0%BE_%D0%93%D1%83%D1%81%D0%BC%D0%B0%D0%BD%2C_%D0%A4%D0%B5%D0%BB%D0%B8%D0%BF%D0%B5",
+      "title": "Сегундо Гусман, Фелипе – Wikipedia（ru）",
+      "publisher": "Wikipedia",
+      "lang": "ru",
+      "grade": "C",
+      "accessedOn": "2026-11-25"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ru-c9169d",
+      "url": "https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%B3%D1%83%D0%BD%D0%B4%D0%BE_%D0%93%D1%83%D1%81%D0%BC%D0%B0%D0%BD%2C_%D0%A4%D0%B5%D0%BB%D0%B8%D0%BF%D0%B5",
+      "quote": "выступал за преподавание испанского языка для коренных жителей",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1981）",
+      "text": {
+       "zh-Hant": "古斯曼出身拉巴斯，是大學教授與學者，主張對原住民教授西班牙語。",
+       "en": "Born in La Paz, Guzmán was a university professor and scholar who advocated teaching Spanish to the country's indigenous people."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ru-c9169d",
+      "url": "https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%B3%D1%83%D0%BD%D0%B4%D0%BE_%D0%93%D1%83%D1%81%D0%BC%D0%B0%D0%BD%2C_%D0%A4%D0%B5%D0%BB%D0%B8%D0%BF%D0%B5",
+      "quote": "Впоследствии стал сенатором и председателем Сената.",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2052）",
+      "text": {
+       "zh-Hant": "他後來成為參議員並出任參議院議長。",
+       "en": "He later became a senator and president of the Senate."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ru-c9169d",
+      "url": "https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%B3%D1%83%D0%BD%D0%B4%D0%BE_%D0%93%D1%83%D1%81%D0%BC%D0%B0%D0%BD%2C_%D0%A4%D0%B5%D0%BB%D0%B8%D0%BF%D0%B5",
+      "quote": "Фелипе Сегундо Гусман умер в Ла-Пасе 16 июня 1932, в возрасте 53 лет.",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2839）",
+      "text": {
+       "zh-Hant": "他於1932年去世，享年53歲。",
+       "en": "He died in 1932 at the age of 53."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "boles-aw-bierut",
@@ -736,6 +861,51 @@
      "url": "https://www3.congreso.gob.pe/biblioteca/presidentes/1900-1950",
      "result": "not_relevant",
      "note": "頁面未提及此人"
+    },
+    {
+     "step": 7,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Eulogio I. Romero y Salcedo",
+     "url": null,
+     "result": "no_result",
+     "note": "索引沒有可確認的同名人物",
+     "round": "stage2"
+    },
+    {
+     "step": 8,
+     "sourceType": "authority",
+     "query": "Eulogio I. Romero y Salcedo（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Eulogio%20I.%20Romero%20y%20Salcedo&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 9,
+     "sourceType": "authority",
+     "query": "Eulogio I. Romero y Salcedo（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Eulogio%20I.%20Romero%20y%20Salcedo&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 10,
+     "query": "\"Eulogio Romero\" ministro de Gobierno Hacienda Banco de Reserva del Perú presidente",
+     "result": "BCRP官方PDF 已抓，但無可抽文字（textChars=0），無法引用",
+     "round": "stage2"
+    },
+    {
+     "step": 11,
+     "query": "Eulogio Romero Salcedo presidente del Consejo de Ministros 1908 Perú",
+     "result": "只有維基類第三方與無人名的國會訊息 PDF；無A/B來源談及此人",
+     "round": "stage2"
+    },
+    {
+     "step": 12,
+     "query": "Eulogio I. Romero Salcedo Peru prime minister 1908 biography",
+     "result": "只有維基類第三方；無A/B傳記",
+     "round": "stage2"
     }
    ]
   }

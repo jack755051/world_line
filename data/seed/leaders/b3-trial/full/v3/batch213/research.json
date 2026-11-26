@@ -31,6 +31,15 @@
    "license_code": null,
    "grade": "A",
    "gradeBasis": "國立國會圖書館官方數位展覽人物頁"
+  },
+  "deutsche-bio-castren-e832": {
+   "title": "Deutsche Biographie - Castrén, Kaarlo",
+   "authors": [],
+   "publisher": "Deutsche Biographie",
+   "published_text": "Deutsche Biographie（NDB／ADB）",
+   "url": "https://www.deutsche-biographie.de/pnd1013265297.html",
+   "grade": "A",
+   "gradeBasis": "人名權威檔索引（GND）"
   }
  },
  "people": [
@@ -603,18 +612,18 @@
    "roleCandidates": [],
    "gaps": [
     {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：0段／0字；預查無含人名來源，WebSearch 2次僅得 Wikipedia 及其鏡像（不可用），未找到 A／B 來源（國家傳記辭典、議會官方頁）。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-24"
-    },
-    {
      "target": "identity",
      "gapKind": "not_found",
      "note": "不重建：peru head_of_government 1913-06-17～1913-07-27 與 1914-08-22～1914-11-11 已在 5442；無 A／B 來源可寫正文。",
      "candidateCitations": [],
      "checkedOn": "2026-11-24"
+    },
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：0段／0字；補查 WebSearch 2次（西文、英文）仍只得 Wikipedia 及鏡像，未找到 A／B 國家傳記辭典或議會官方人物頁。",
+     "checkedOn": "2026-11-25",
+     "candidateCitations": []
     }
    ],
    "searchLog": [
@@ -657,8 +666,115 @@
      "url": null,
      "result": "not_relevant",
      "note": "僅 Wikipedia 及鏡像，未取用"
+    },
+    {
+     "step": 6,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Aurelio Sousa y Matute",
+     "url": null,
+     "result": "no_result",
+     "note": "取得 0 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 7,
+     "sourceType": "authority",
+     "query": "Aurelio Sousa y Matute（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Aurelio%20Sousa%20y%20Matute&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 8,
+     "sourceType": "authority",
+     "query": "Aurelio Sousa y Matute（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Aurelio%20Sousa%20y%20Matute&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 9,
+     "query": "Aurelio Sousa y Matute presidente del Consejo de Ministros 1913 Perú biografía",
+     "result": "僅 Wikipedia 及鏡像，無 A／B",
+     "round": "stage2"
+    },
+    {
+     "step": 10,
+     "query": "Aurelio Sousa Matute Peru prime minister 1913 1914 biography",
+     "result": "僅 Wikipedia 及鏡像，無 A／B",
+     "round": "stage2"
+    },
+    {
+     "step": 11,
+     "query": "\"Sousa y Matute\" Aurelio senador Cajamarca ministro de Gobierno 1913 Basadre",
+     "result": "僅 Wikipedia 及鏡像；congreso.gob.pe 為無關 PDF，無 A／B 人物頁",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-25",
+    "sources": {
+     "c-wp-en-ebc543": {
+      "url": "https://en.wikipedia.org/wiki/Aurelio_Sousa_Matute",
+      "title": "Aurelio Sousa Matute – Wikipedia（en）",
+      "publisher": "Wikipedia",
+      "lang": "en",
+      "grade": "C",
+      "accessedOn": "2026-11-25"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-ebc543",
+      "url": "https://en.wikipedia.org/wiki/Aurelio_Sousa_Matute",
+      "quote": "Aurelio Sousa y Matute (August 31, 1860 – February 26, 1925)",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1065）",
+      "text": {
+       "zh-Hant": "Aurelio Sousa y Matute生於1860年，卒於1925年。",
+       "en": "Aurelio Sousa y Matute lived 1860 to 1925."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-ebc543",
+      "url": "https://en.wikipedia.org/wiki/Aurelio_Sousa_Matute",
+      "quote": "was its president from 1899 to 1900",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1317）",
+      "text": {
+       "zh-Hant": "他曾任秘魯眾議院議員，並於1899至1900年擔任議長。",
+       "en": "He served in the Chamber of Deputies and was its president from 1899 to 1900."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-ebc543",
+      "url": "https://en.wikipedia.org/wiki/Aurelio_Sousa_Matute",
+      "quote": "He was twice Prime Minister of Peru (June–July 1913, August–November 1914).",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1602）",
+      "text": {
+       "zh-Hant": "他兩度出任秘魯總理，分別在1913年6至7月與1914年8至11月。",
+       "en": "He was twice Prime Minister of Peru, in June–July 1913 and August–November 1914."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "kaarlo-castren",
@@ -669,7 +785,43 @@
     "01a1aa4a-4c33-7812-b580-2076ea57168e"
    ],
    "thickness": "薄",
-   "paragraphs": [],
+   "paragraphs": [
+    {
+     "ord": 1,
+     "period": {
+      "start": "1860-02-28",
+      "end": "1938-11-19"
+     },
+     "periodStartPrecision": "day",
+     "periodEndPrecision": "day",
+     "heading": {
+      "zh-Hant": "生卒與地點",
+      "en": "Life dates and places"
+     },
+     "body": {
+      "zh-Hant": "卡爾洛·卡斯特倫生於1860年2月28日，出生地為圖爾托拉。他於1938年11月19日在赫爾辛基去世。",
+      "en": "Kaarlo Castrén was born on 28 February 1860 in Turtola. He died on 19 November 1938 in Helsinki."
+     },
+     "citations": [
+      {
+       "sourceKey": "deutsche-bio-castren-e832",
+       "locator": "正文（正規化後字元位置 289）",
+       "quote": "Lebensdaten 1860-02-28 – 1938-11-19 Geburtsort Turtola Sterbeort Helsinki",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": [
+        1,
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    }
+   ],
    "positions": [],
    "roleCandidates": [],
    "gaps": [
@@ -824,8 +976,227 @@
      "url": "https://valtioneuvosto.fi/-/04.-castren-k.-17.4.1919-15.8.1919-",
      "result": "blocked_403",
      "note": "放棄"
+    },
+    {
+     "step": 18,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Kaarlo Castrén",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 6 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "sourceType": "authority",
+     "query": "Kaarlo Castrén（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Kaarlo%20Castr%C3%A9n&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "sourceType": "authority",
+     "query": "Kaarlo Castrén（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Kaarlo%20Castr%C3%A9n&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "2 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/262952968",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000122778057",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/nb98032228",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 24,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/1013265297",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 25,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Kansallisbiografia）",
+     "url": "https://kansallisbiografia.fi/kansallisbiografia/henkilo/728",
+     "result": "not_relevant",
+     "note": "cached；460 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 26,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1013265297.html",
+     "result": "found_A",
+     "note": "cached；1302 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 27,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1013265297.json",
+     "result": "found_A",
+     "note": "cached；5705 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 28,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/126271445.json",
+     "result": "found_A",
+     "note": "cached；3515 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 29,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd126271445.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 30,
+     "query": "Kaarlo Castrén pääministeri 1919 kansallisbiografia",
+     "result": "僅維基鏡像與 valtioneuvosto.fi（403）",
+     "round": "stage2"
+    },
+    {
+     "step": 31,
+     "query": "Kaarlo Castrén Prime Minister of Finland 1919 biography",
+     "result": "無 A/B 新頁",
+     "round": "stage2"
+    },
+    {
+     "step": 32,
+     "query": "\"Castrén, Kaarlo\" 1860 1938 Turtola senaattori pankinjohtaja elämäkerta",
+     "result": "僅維基鏡像",
+     "round": "stage2"
+    },
+    {
+     "step": 33,
+     "query": "Kaarlo Castrén Kansallis-Osake-Pankki pääjohtaja valtiovarainministeri 1918",
+     "result": "僅維基鏡像、統計文件，無 A/B 傳記",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-25",
+    "sources": {
+     "c-wp-zh-66376a": {
+      "url": "https://zh.wikipedia.org/wiki/%E5%8D%A1%E6%B4%9B%C2%B7%E5%8D%A1%E6%96%AF%E7%89%B9%E4%BC%A6",
+      "title": "卡洛·卡斯特伦 – Wikipedia（zh）",
+      "publisher": "Wikipedia",
+      "lang": "zh",
+      "grade": "C",
+      "accessedOn": "2026-11-25"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-66376a",
+      "url": "https://zh.wikipedia.org/wiki/%E5%8D%A1%E6%B4%9B%C2%B7%E5%8D%A1%E6%96%AF%E7%89%B9%E4%BC%A6",
+      "quote": "1887年他获得法学学士学位。1888至1892年间他在 芬兰元老院 的财政分支",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 951）",
+      "text": {
+       "zh-Hant": "卡斯特倫於1887年取得法學學士學位，之後進入芬蘭元老院的財政部門任職。",
+       "en": "Castrén obtained a bachelor's degree in law in 1887 and later worked in the finance division of the Senate."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-66376a",
+      "url": "https://zh.wikipedia.org/wiki/%E5%8D%A1%E6%B4%9B%C2%B7%E5%8D%A1%E6%96%AF%E7%89%B9%E4%BC%A6",
+      "quote": "1892至1904年间，卡斯特伦担任 国家股份银行 （ 英语 ： Kansallis-Osake-Pankki ）",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1033）",
+      "text": {
+       "zh-Hant": "1892至1904年間，他擔任國家股份銀行的董事會成員。",
+       "en": "From 1892 to 1904 he sat on the board of the Kansallis-Osake-Pankki bank."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-66376a",
+      "url": "https://zh.wikipedia.org/wiki/%E5%8D%A1%E6%B4%9B%C2%B7%E5%8D%A1%E6%96%AF%E7%89%B9%E4%BC%A6",
+      "quote": "1908-1909年他担任了参议员。之后他成立了一家律师所。1916年他当选为国家股份银行的经理。",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1136）",
+      "text": {
+       "zh-Hant": "他於1908至1909年擔任參議員，並於1916年被選為國家股份銀行的經理。",
+       "en": "He served as a senator in 1908–1909 and was elected manager of the bank in 1916."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-66376a",
+      "url": "https://zh.wikipedia.org/wiki/%E5%8D%A1%E6%B4%9B%C2%B7%E5%8D%A1%E6%96%AF%E7%89%B9%E4%BC%A6",
+      "quote": "1918年他任命为财政部长",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1186）",
+      "text": {
+       "zh-Hant": "維基百科（zh）原文：「1918年他任命为财政部长」",
+       "en": "Wikipedia (zh) says: \"1918年他任命为财政部长\""
+      },
+      "quoteOnly": true
+     }
+    ],
+    "dates": [],
+    "auditLog": [
+     {
+      "action": "quote-only",
+      "target": "paragraph:length",
+      "gaps": [
+       "字數 41>29"
+      ],
+      "text": "他於1918年被任命為財政部長，其內閣遞交了芬蘭作為共和國的提議，提議接受後內閣即解散。"
+     }
+    ]
+   }
   }
  ]
 }

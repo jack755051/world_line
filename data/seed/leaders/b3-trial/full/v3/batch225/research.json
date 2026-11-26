@@ -55,6 +55,17 @@
    "license_code": null,
    "grade": "A",
    "gradeBasis": "德國國家圖書館 GND 人名權威檔（lobid 提供）"
+  },
+  "uc-rhsc-santos": {
+   "title": "Domingos Pereira 相關學術期刊論文（Impactum, Universidade de Coimbra）",
+   "authors": [
+    "未載"
+   ],
+   "publisher": "Impactum – Coimbra University Press",
+   "published_text": null,
+   "url": "https://impactum-journals.uc.pt/rhsc/article/download/1645-2259_17_12/5274/25437",
+   "grade": "B",
+   "gradeBasis": "大學出版期刊學術論文"
   }
  },
  "people": [
@@ -438,8 +449,146 @@
      "url": "https://www.cuhk.edu.hk/ics/journal/articles/v69p123.pdf",
      "result": "not_relevant",
      "note": "主題為譚學衡，僅附帶提及薩鎮冰，無可用其生平的句子"
+    },
+    {
+     "step": 12,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Sa Zhenbing",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 6 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "Sa Zhenbing（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Sa%20Zhenbing&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "Sa Zhenbing（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Sa%20Zhenbing&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/16337998",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "official",
+     "query": "直接開啟候選頁（中央研究院）",
+     "url": "http://db1.ihp.sinica.edu.tw/cbdbc/cbdbkmeng?~~AAA0065608",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000063724365",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n88298161",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "sourceType": "official",
+     "query": "直接開啟候選頁（中央研究院）",
+     "url": "https://mhdb.mh.sinica.edu.tw/mhpeople/result.php?peopleId=eshqttlhvvvlvvj",
+     "result": "found_A",
+     "note": "cached；1872 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "query": "薩鎮冰 生平 海軍 福建",
+     "result": "僅得維基鏡像、Prabook、媒體文章，無 A/B 來源",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "query": "萨镇冰 生平 海军总长 代理国务总理",
+     "result": "僅得維基鏡像與媒體文章，無 A/B 來源",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "query": "Sa Zhenbing admiral biography",
+     "result": "僅得維基鏡像與 Prabook，無 A/B 來源",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-25",
+    "sources": {
+     "c-wp-zh-3e8613": {
+      "url": "https://zh.wikipedia.org/wiki/%E8%90%A8%E9%95%87%E5%86%B0",
+      "title": "萨镇冰 – Wikipedia（zh）",
+      "publisher": "Wikipedia",
+      "lang": "zh",
+      "grade": "C",
+      "accessedOn": "2026-11-25"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-3e8613",
+      "url": "https://zh.wikipedia.org/wiki/%E8%90%A8%E9%95%87%E5%86%B0",
+      "quote": "光緒二十二年（1896）經由建設 自強軍 的洋務重臣 張之洞 延攬",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 3148）",
+      "text": {
+       "zh-Hant": "光緒二十二年（1896），經張之洞延攬復出。",
+       "en": "In 1896 he returned to service at the recruitment of Zhang Zhidong."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-3e8613",
+      "url": "https://zh.wikipedia.org/wiki/%E8%90%A8%E9%95%87%E5%86%B0",
+      "quote": "光緒十二年（1886），調職至 北洋水師 所轄的 威遠號炮艦 擔任管帶",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2846）",
+      "text": {
+       "zh-Hant": "光緒十二年（1886），調任威遠號炮艦管帶。",
+       "en": "In 1886 he was posted as commander of the gunboat Weiyuan."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "jose-domingues-dos-santos",
@@ -532,18 +681,70 @@
       }
      ],
      "relatedRecordIds": []
+    },
+    {
+     "ord": 3,
+     "period": {},
+     "periodStartPrecision": null,
+     "periodEndPrecision": null,
+     "heading": {
+      "zh-Hant": "黨內地位",
+      "en": "Standing within the party"
+     },
+     "body": {
+      "zh-Hant": "一戰後的新一代政治人物中，包括阿爾瓦羅·德卡斯特羅、若澤·多明格斯·多斯桑托斯與多明戈斯·佩雷拉。在後來的黨代表大會上，他的對手勝出，他落敗。反對該領導層的勢力由他領軍。",
+      "en": "Among the new postwar figures were Álvaro de Castro, José Domingues dos Santos and Domingos Pereira. At a later party congress his rival won and he was defeated. The forces opposing that leadership were led by him."
+     },
+     "citations": [
+      {
+       "sourceKey": "uc-rhsc-santos",
+       "locator": "正文（正規化後字元位置 9119）",
+       "quote": "Álvaro de Castro, José Domingues dos Santos e Domingos Pereira",
+       "quoteLang": "pt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "uc-rhsc-santos",
+       "locator": "正文（正規化後字元位置 34063）",
+       "quote": "derrotando o seu rival, José Domingues dos Santos",
+       "quoteLang": "pt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "uc-rhsc-santos",
+       "locator": "正文（正規化後字元位置 34574）",
+       "quote": "capitaneadas por José Domingues dos Santos",
+       "quoteLang": "pt",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
     }
    ],
    "positions": [],
    "roleCandidates": [],
    "gaps": [
-    {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：僅2段／約90字；查過BnF與GND權威檔、補查WebSearch 1次、1914-1918-online遇挑戰頁、Infopédia 403；其餘僅未評等來源。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-24"
-    },
     {
      "target": "identity",
      "gapKind": "conflict",
@@ -557,6 +758,13 @@
      "note": "不重建：5442已有首腦任期 1924-11-22～1925-02-15。",
      "candidateCitations": [],
      "checkedOn": "2026-11-24"
+    },
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：僅3段／約200字；查過BnF、GND權威檔、學術期刊1篇；Infopédia 403、1914-1918-online遇挑戰頁；生年1887與1885待查證。",
+     "checkedOn": "2026-11-25",
+     "candidateCitations": []
     }
    ],
    "searchLog": [
@@ -703,8 +911,173 @@
      "url": "https://encyclopedia.1914-1918-online.net/histperson/1035215136/",
      "result": "challenge_page",
      "note": "放棄"
+    },
+    {
+     "step": 19,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：José Domingues dos Santos",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 5 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "sourceType": "authority",
+     "query": "José Domingues dos Santos（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Jos%C3%A9%20Domingues%20dos%20Santos&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "sourceType": "authority",
+     "query": "José Domingues dos Santos（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Jos%C3%A9%20Domingues%20dos%20Santos&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "2 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/98817021",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/1035215136",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 24,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/no2013129839",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 25,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000068383213",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 26,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1035215136.json",
+     "result": "found_A",
+     "note": "cached；5381 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 27,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1035215136.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 28,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1074663993.json",
+     "result": "found_A",
+     "note": "cached；2344 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 29,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1074663993.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 30,
+     "query": "José Domingues dos Santos 1887 Lavra Presidente do Ministério 1924 biografia",
+     "result": "僅得維基類與Infopédia（403）",
+     "round": "stage2"
+    },
+    {
+     "step": 31,
+     "query": "José Domingues dos Santos Portuguese prime minister 1924",
+     "result": "同上；抓取Impactum期刊論文",
+     "round": "stage2"
+    },
+    {
+     "step": 32,
+     "query": "\"Domingues dos Santos\" 1924 governo Presidente do Ministério Teixeira Gomes biografia Lavra Matosinhos",
+     "result": "仍多為維基類與Infopédia；Diário da República公告未抓取",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-25",
+    "sources": {
+     "c-wp-en-bf5da7": {
+      "url": "https://en.wikipedia.org/wiki/Jos%C3%A9_Domingues_dos_Santos",
+      "title": "José Domingues dos Santos – Wikipedia（en）",
+      "publisher": "Wikipedia",
+      "lang": "en",
+      "grade": "C",
+      "accessedOn": "2026-11-25"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-bf5da7",
+      "url": "https://en.wikipedia.org/wiki/Jos%C3%A9_Domingues_dos_Santos",
+      "quote": "was a Portuguese politician, jurist, professor and journalist",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 3454）",
+      "text": {
+       "zh-Hant": "英文維基百科稱他是葡萄牙的政治人物、法學家、教授與記者。",
+       "en": "English Wikipedia describes him as a Portuguese politician, jurist, professor and journalist."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-bf5da7",
+      "url": "https://en.wikipedia.org/wiki/Jos%C3%A9_Domingues_dos_Santos",
+      "quote": "He was a member of the free masonry , at least since 1922.",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 3686）",
+      "text": {
+       "zh-Hant": "同一條目稱他至少自1922年起即為共濟會成員。",
+       "en": "The same entry says he was a freemason at least since 1922."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "joao-pinheiro-chagas",
@@ -1001,7 +1374,69 @@
      "result": "no_result",
      "note": "SSL 連線失敗"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-25",
+    "sources": {
+     "c-wp-zh-058b5c": {
+      "url": "https://zh.wikipedia.org/wiki/%E8%8B%A5%E6%98%82%C2%B7%E6%B2%99%E5%8A%A0%E6%96%AF",
+      "title": "若昂·沙加斯 – Wikipedia（zh）",
+      "publisher": "Wikipedia",
+      "lang": "zh",
+      "grade": "C",
+      "accessedOn": "2026-11-25"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-058b5c",
+      "url": "https://zh.wikipedia.org/wiki/%E8%8B%A5%E6%98%82%C2%B7%E6%B2%99%E5%8A%A0%E6%96%AF",
+      "quote": "是葡萄牙政治家、文学评论家、宣传者、编辑及新闻工作者",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 816）",
+      "text": {
+       "zh-Hant": "中文維基百科稱他是政治家、文學評論家、宣傳者、編輯及新聞工作者。",
+       "en": "Chinese Wikipedia describes him as a politician, literary critic, propagandist, editor and journalist."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-058b5c",
+      "url": "https://zh.wikipedia.org/wiki/%E8%8B%A5%E6%98%82%C2%B7%E6%B2%99%E5%8A%A0%E6%96%AF",
+      "quote": "他积极参与多次反对君主制的起义，并通过小册子和报纸传播资料，支持 葡萄牙共和党",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 856）",
+      "text": {
+       "zh-Hant": "他積極參與多次反對君主制的起義，並以小冊子和報紙傳播資料，支持葡萄牙共和黨。",
+       "en": "He took an active part in several uprisings against the monarchy and spread material through pamphlets and newspapers in support of the Portuguese Republican Party."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-058b5c",
+      "url": "https://zh.wikipedia.org/wiki/%E8%8B%A5%E6%98%82%C2%B7%E6%B2%99%E5%8A%A0%E6%96%AF",
+      "quote": "他是 1910年10月5日革命 及 里斯本弑君事件 的领导者之一",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 909）",
+      "text": {
+       "zh-Hant": "同一條目稱他是1910年10月5日革命及里斯本弒君事件的領導者之一。",
+       "en": "The same entry calls him one of the leaders of the 5 October 1910 revolution and the Lisbon regicide."
+      }
+     }
+    ],
+    "dates": []
+   }
   }
  ]
 }

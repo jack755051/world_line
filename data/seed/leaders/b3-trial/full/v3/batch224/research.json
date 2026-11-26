@@ -72,18 +72,18 @@
    "roleCandidates": [],
    "gaps": [
     {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：0段／0字；預查無含人名來源，補查2次WebSearch僅得Wikipedia及其鏡像（不可用）與無關官方PDF，未得A／B來源。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-24"
-    },
-    {
      "target": "identity",
      "gapKind": "not_found",
      "note": "不重建：1912-09-24～1912-12-23 Presidente del Consejo de Ministros 已在名單（recordId 342440dd-ca8d-4d22-a129-737b9b9ef5d2）。",
      "candidateCitations": [],
      "checkedOn": "2026-11-24"
+    },
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：0段／0字；補查共5次WebSearch（含西文／英文姓名），僅得Wikipedia及其鏡像（不可用）與無關官方PDF，未得A／B來源。",
+     "checkedOn": "2026-11-25",
+     "candidateCitations": []
     }
    ],
    "searchLog": [
@@ -126,8 +126,115 @@
      "url": null,
      "result": "no_result",
      "note": "仍只有Wikipedia鏡像，無A／B來源"
+    },
+    {
+     "step": 6,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Elías Malpartida Franco",
+     "url": null,
+     "result": "no_result",
+     "note": "取得 0 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 7,
+     "sourceType": "authority",
+     "query": "Elías Malpartida Franco（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=El%C3%ADas%20Malpartida%20Franco&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 8,
+     "sourceType": "authority",
+     "query": "Elías Malpartida Franco（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=El%C3%ADas%20Malpartida%20Franco&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 9,
+     "query": "Elías Malpartida Franco presidente del Consejo de Ministros 1912",
+     "result": "only Wikipedia mirrors",
+     "round": "stage2"
+    },
+    {
+     "step": 10,
+     "query": "Elías Malpartida Peru prime minister 1912 Billinghurst cabinet",
+     "result": "only Wikipedia mirrors",
+     "round": "stage2"
+    },
+    {
+     "step": 11,
+     "query": "Malpartida alcalde de Lima 1914 ministro de Hacienda biografía",
+     "result": "only Wikipedia mirrors",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-25",
+    "sources": {
+     "c-wp-en-7f4dfe": {
+      "url": "https://en.wikipedia.org/wiki/El%C3%ADas_Malpartida",
+      "title": "Elías Malpartida – Wikipedia（en）",
+      "publisher": "Wikipedia",
+      "lang": "en",
+      "grade": "C",
+      "accessedOn": "2026-11-25"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-7f4dfe",
+      "url": "https://en.wikipedia.org/wiki/El%C3%ADas_Malpartida",
+      "quote": "Elías Malpartida Franco (21 July 1844 – 10 August 1922)",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1379）",
+      "text": {
+       "zh-Hant": "Elías Malpartida Franco生於1844年，卒於1922年。",
+       "en": "Elías Malpartida Franco was born in 1844 and died in 1922."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-7f4dfe",
+      "url": "https://en.wikipedia.org/wiki/El%C3%ADas_Malpartida",
+      "quote": "He was Minister of Finance in 1883 and in 1895.",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1468）",
+      "text": {
+       "zh-Hant": "他曾於1883年及1895年出任財政部長。",
+       "en": "He served as Minister of Finance in 1883 and in 1895."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-7f4dfe",
+      "url": "https://en.wikipedia.org/wiki/El%C3%ADas_Malpartida",
+      "quote": "He was the mayor of Lima from 1914 to 1915",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1522）",
+      "text": {
+       "zh-Hant": "他於1914年至1915年擔任利馬市長（mayor of Lima）。",
+       "en": "He was mayor of Lima from 1914 to 1915."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "emilio-bello-codesido",
@@ -517,10 +624,10 @@
      "positionKind": "minister",
      "period": {
       "start": "1923-07-02",
-      "end": null
+      "end": "1924-09-11"
      },
      "startPrecision": "day",
-     "endPrecision": null,
+     "endPrecision": "day",
      "t14Overlap": "cabinet",
      "t14Rule": "R6",
      "roleEligible": true,
@@ -535,6 +642,18 @@
        "quoteLang": "es",
        "evidenceNote": null,
        "accessedOn": "2026-11-24",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": null,
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "bcn-codesido-4cce",
+       "locator": "正文（正規化後字元位置 5760）",
+       "quote": "desde el 2 de julio de 1923 al 11 de septiembre de 1924.",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
        "grade": "A",
        "datePrecision": "day",
        "claimSpan": null,
@@ -582,13 +701,6 @@
    ],
    "roleCandidates": [],
    "gaps": [
-    {
-     "target": "position:foreign-minister-1923",
-     "gapKind": "not_found",
-     "note": "待查證：缺迄日；BCN 片段截斷，僅有起日，未另查其他來源。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-24"
-    },
     {
      "target": "identity",
      "gapKind": "not_found",
@@ -677,6 +789,84 @@
      "url": "https://data.bnf.fr/en/17137454/emilio_bello_codesido/en.pdf",
      "result": "not_relevant",
      "note": "fetched；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 11,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Emilio Bello Codesido",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 4 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 12,
+     "sourceType": "authority",
+     "query": "Emilio Bello Codesido（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Emilio%20Bello%20Codesido&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "Emilio Bello Codesido（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Emilio%20Bello%20Codesido&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000454145600",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/125145856991722921081",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（BnF 權威檔）",
+     "url": "https://catalogue.bnf.fr/ark:/12148/cb17137454n",
+     "result": "found_A",
+     "note": "cached；2956 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1158753268.json",
+     "result": "found_A",
+     "note": "cached；2421 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1158753268.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "query": "Emilio Bello Codesido ministro Relaciones Exteriores 1923 1924 sucesor",
+     "result": "found end date in existing BCN source",
+     "round": "stage2"
     }
    ]
   },

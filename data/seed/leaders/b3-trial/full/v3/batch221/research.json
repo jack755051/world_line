@@ -93,6 +93,15 @@
    "license_code": null,
    "grade": "A",
    "gradeBasis": "荷蘭國家傳記辭典 BWN（Huygens ING），作者 H.W. von der Dunk"
+  },
+  "lobid-o-kelly-dbf2": {
+   "title": "GND 權威檔（lobid）",
+   "authors": [],
+   "publisher": "Deutsche Nationalbibliothek GND / lobid",
+   "published_text": "GND 權威檔（lobid）",
+   "url": "https://lobid.org/gnd/1084235498.json",
+   "grade": "A",
+   "gradeBasis": "人名權威檔"
   }
  },
  "people": [
@@ -779,6 +788,81 @@
       }
      ],
      "relatedRecordIds": []
+    },
+    {
+     "ord": 4,
+     "period": {
+      "end": "1966-11-23"
+     },
+     "periodStartPrecision": null,
+     "periodEndPrecision": "day",
+     "heading": {
+      "zh-Hant": "姓名與權威檔記錄",
+      "en": "Names and authority record"
+     },
+     "body": {
+      "zh-Hant": "德國國家圖書館的GND權威檔將其標準名稱記為「Ó Ceallaigh, Seán T.」。權威檔另列愛爾蘭語異名「Ó Ceallaigh, Seán Tomás」，以及英文寫法「O'Kelly, Seán T.」。該記錄載明他逝世於1966年11月23日，逝世地為都柏林。",
+      "en": "The GND authority file of the German National Library gives his preferred name as 'Ó Ceallaigh, Seán T.'. It also lists the Irish-language variant 'Ó Ceallaigh, Seán Tomás' and the English form 'O'Kelly, Seán T.'. The record states that he died on 23 November 1966, with Dublin as the place of death."
+     },
+     "citations": [
+      {
+       "sourceKey": "lobid-o-kelly-dbf2",
+       "locator": "正文（正規化後字元位置 1656）",
+       "quote": "\"preferredName\": \"Ó Ceallaigh, Seán T.\"",
+       "quoteLang": "ga",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "lobid-o-kelly-dbf2",
+       "locator": "正文（正規化後字元位置 1853）",
+       "quote": "\"variantName\": [ \"Ó Ceallaigh, Seán Tomás\", \"O'Kelly, Seán T.\" ]",
+       "quoteLang": "ga",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "lobid-o-kelly-dbf2",
+       "locator": "正文（正規化後字元位置 281）",
+       "quote": "\"dateOfDeath\": [ \"1966-11-23\" ]",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "lobid-o-kelly-dbf2",
+       "locator": "正文（正規化後字元位置 119）",
+       "quote": "\"id\": \"https://d-nb.info/gnd/4013170-1\", \"label\": \"Dublin\"",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
     }
    ],
    "positions": [
@@ -861,13 +945,6 @@
    ],
    "roleCandidates": [],
    "gaps": [
-    {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：3段、約250字；已查Deutsche Biographie、GND、Treccani兩條目，其他A/B來源被擋或無內容。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-24"
-    },
     {
      "target": "position:head-of-state",
      "gapKind": "not_found",
@@ -996,6 +1073,135 @@
      "url": "https://lobid.org/gnd/1084235498.json",
      "result": "found_A",
      "note": "fetched；5046 字；有人名命中段落"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Seán T. O'Kelly",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 11 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "authority",
+     "query": "Seán T. O'Kelly（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Se%C3%A1n%20T.%20O%27Kelly&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "sourceType": "authority",
+     "query": "Seán T. O'Kelly（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Se%C3%A1n%20T.%20O%27Kelly&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/no97023801",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/11908904",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "sourceType": "official",
+     "query": "直接開啟候選頁（UK Parliament Historic Hansard）",
+     "url": "https://api.parliament.uk/historic-hansard/people/mr-sean-okelly",
+     "result": "challenge_page",
+     "note": "challenge_page；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/1084235498",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Oxford DNB（公開摘要））",
+     "url": "https://www.oxforddnb.com/view/article/35298",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 24,
+     "sourceType": "named_encyclopedia",
+     "query": "直接開啟候選頁（Britannica（須具名作者））",
+     "url": "https://www.britannica.com/biography/Sean-T-OKelly",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 25,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000040004007",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 26,
+     "sourceType": "named_encyclopedia",
+     "query": "直接開啟候選頁（Treccani 百科條目）",
+     "url": "https://www.treccani.it/enciclopedia/sean-thomas-o-kelly_(Dizionario-di-Storia)",
+     "result": "found_B",
+     "note": "cached；835 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 27,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（Biblioteca Nacional de España）",
+     "url": "https://datos.bne.es/resource/XX5457032",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 28,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1084235498.json",
+     "result": "found_A",
+     "note": "cached；5046 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 29,
+     "query": "Seán T. O'Kelly Dictionary of Irish Biography",
+     "result": "no A/B page",
+     "round": "stage2"
+    },
+    {
+     "step": 30,
+     "query": "肖恩·T·奧凱利 愛爾蘭總統",
+     "result": "only wikipedia-type",
+     "round": "stage2"
     }
    ]
   },

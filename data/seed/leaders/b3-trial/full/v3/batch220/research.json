@@ -566,8 +566,159 @@
      "url": null,
      "result": "no_result",
      "note": "未見議會官方頁；UAB論文為挑戰頁"
+    },
+    {
+     "step": 12,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Tomé José de Barros Queirós",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 4 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "Tomé José de Barros Queirós（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Tom%C3%A9%20Jos%C3%A9%20de%20Barros%20Queir%C3%B3s&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "Tomé José de Barros Queirós（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Tom%C3%A9%20Jos%C3%A9%20de%20Barros%20Queir%C3%B3s&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/46605136",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/nr88007015",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/000000005157489X",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（BnF 權威檔）",
+     "url": "https://catalogue.bnf.fr/ark:/12148/cb150485647",
+     "result": "not_relevant",
+     "note": "cached；3039 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "query": "Tomé José de Barros Queirós 1872 1926 presidente do ministério biografia",
+     "result": "僅 Wikipedia 與 Infopedia 摘要，無可用 A/B",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "query": "托梅·德巴羅斯·奎羅斯 葡萄牙 總理 1921",
+     "result": "同上；UAB 論文為挑戰頁放棄",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "query": "\"Barros Queirós\" Tomé presidente do Ministério 1921 Ílhavo biografia Assembleia da República",
+     "result": "無議會官方頁；僅 Wikipedia／Infopedia（被擋）",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-25",
+    "sources": {
+     "c-wp-de-41a11f": {
+      "url": "https://de.wikipedia.org/wiki/Tom%C3%A9_Jos%C3%A9_de_Barros_Queir%C3%B3s",
+      "title": "Tomé José de Barros Queirós – Wikipedia（de）",
+      "publisher": "Wikipedia",
+      "lang": "de",
+      "grade": "C",
+      "accessedOn": "2026-11-25"
+     },
+     "c-wp-en-5cb0ce": {
+      "url": "https://en.wikipedia.org/wiki/Tom%C3%A9_de_Barros_Queir%C3%B3s",
+      "title": "Tomé de Barros Queirós – Wikipedia（en）",
+      "publisher": "Wikipedia",
+      "lang": "en",
+      "grade": "C",
+      "accessedOn": "2026-11-25"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-de-41a11f",
+      "url": "https://de.wikipedia.org/wiki/Tom%C3%A9_Jos%C3%A9_de_Barros_Queir%C3%B3s",
+      "quote": "Abgeordneter , Bürgermeister , Finanzminister und schließlich Regierungschef",
+      "quoteLang": "de",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1754）",
+      "text": {
+       "zh-Hant": "德文維基稱他曾任議員、市長、財政部長，最終成為政府首腦。",
+       "en": "German Wikipedia says he was a deputy, mayor, finance minister and finally head of government."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-de-41a11f",
+      "url": "https://de.wikipedia.org/wiki/Tom%C3%A9_Jos%C3%A9_de_Barros_Queir%C3%B3s",
+      "quote": "* 2. Februar 1872 in Ílhavo ; † 5. Mai 1925 in Lissabon",
+      "quoteLang": "de",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1620）",
+      "text": {
+       "zh-Hant": "他生於 2. Februar 1872 的 Ílhavo，卒於 5. Mai 1925 的里斯本。",
+       "en": "He was born on 2. Februar 1872 in Ílhavo and died on 5. Mai 1925 in Lissabon."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-5cb0ce",
+      "url": "https://en.wikipedia.org/wiki/Tom%C3%A9_de_Barros_Queir%C3%B3s",
+      "quote": "Portuguese trader, capitalist and politician",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1949）",
+      "text": {
+       "zh-Hant": "英文維基稱他是葡萄牙的商人、資本家與政治人物。",
+       "en": "English Wikipedia describes him as a Portuguese trader, capitalist and politician."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "gazi-ahmed-muhtar-pasa",

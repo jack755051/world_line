@@ -69,6 +69,28 @@
    "license_code": null,
    "grade": "B",
    "gradeBasis": "喬治亞議會法律資料庫（rrc.ge）轉錄的喬治亞蘇維埃社會主義共和國革命委員會 1921-04-21 法令，第三方轉錄官方文件記 B"
+  },
+  "lobid-syrovy-a106": {
+   "title": "GND 權威檔（lobid）",
+   "authors": [
+    "Deutsche Nationalbibliothek"
+   ],
+   "publisher": "Deutsche Nationalbibliothek / lobid",
+   "published_text": "GND 權威檔（lobid）",
+   "url": "https://lobid.org/gnd/130045810.json",
+   "grade": "A",
+   "gradeBasis": "人名權威檔"
+  },
+  "lobid-syrovy-bf31": {
+   "title": "GND 權威檔（lobid）",
+   "authors": [
+    "Deutsche Nationalbibliothek"
+   ],
+   "publisher": "Deutsche Nationalbibliothek / lobid",
+   "published_text": "GND 權威檔（lobid）",
+   "url": "https://lobid.org/gnd/1321452632.json",
+   "grade": "A",
+   "gradeBasis": "人名權威檔"
   }
  },
  "people": [
@@ -762,18 +784,84 @@
       }
      ],
      "relatedRecordIds": []
+    },
+    {
+     "ord": 4,
+     "period": {},
+     "periodStartPrecision": null,
+     "periodEndPrecision": null,
+     "heading": {
+      "zh-Hant": "權威檔中的記載",
+      "en": "Authority file records"
+     },
+     "body": {
+      "zh-Hant": "德國國家圖書館的GND權威檔記載他的全名為揚·博胡米爾·西羅維。該檔另一筆記錄登載他的職業為將軍，生於1888年，卒於1970年。檔案中並列有《Armádní generál Jan Syrový》一書。",
+      "en": "The German National Library's GND authority file gives his full name as Jan Bohumír Syrový. A second record lists his occupation as general, born in 1888 and died in 1970. It also lists the publication Armádní generál Jan Syrový."
+     },
+     "citations": [
+      {
+       "sourceKey": "lobid-syrovy-a106",
+       "locator": "正文（正規化後字元位置 2361）",
+       "quote": "\"Syrový, Jan Bohumír\"",
+       "quoteLang": "cs",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "lobid-syrovy-bf31",
+       "locator": "正文（正規化後字元位置 73）",
+       "quote": "\"label\": \"General\"",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "lobid-syrovy-bf31",
+       "locator": "正文（正規化後字元位置 195）",
+       "quote": "\"dateOfDeath\": [ \"1970\" ], \"dateOfBirth\": [ \"1888\" ]",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "A",
+       "datePrecision": "year",
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "lobid-syrovy-bf31",
+       "locator": "正文（正規化後字元位置 523）",
+       "quote": "\"Armádní generál Jan Syrový\"",
+       "quoteLang": "cs",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
     }
    ],
    "positions": [],
    "roleCandidates": [],
    "gaps": [
-    {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：3 段／約 250 字；已查 BnF、GND、Treccani，其餘來源為未評等。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-24"
-    },
     {
      "target": "identity",
      "gapKind": "not_found",
@@ -918,6 +1006,120 @@
      "url": "https://theses.cz/id/rrmz6z/Politicky_vzestup_a_pad_Jana_Syroveho_pohledem_narodnesoc_Archive.pdf",
      "result": "not_relevant",
      "note": "fetched；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 18,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Jan Syrový",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 8 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "sourceType": "authority",
+     "query": "Jan Syrový（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Jan%20Syrov%C3%BD&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "sourceType": "authority",
+     "query": "Jan Syrový（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Jan%20Syrov%C3%BD&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "2 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/13405051",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000078729046",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/130045810",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 24,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/1321452632",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 25,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n90638620",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 26,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd130045810.html",
+     "result": "not_relevant",
+     "note": "cached；1970 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 27,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/130045810.json",
+     "result": "found_A",
+     "note": "cached；6483 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 28,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1321452632.json",
+     "result": "found_A",
+     "note": "cached；1946 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 29,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1321452632.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 30,
+     "query": "Jan Syrový ministr národní obrany 1926 generální inspektor",
+     "result": "僅維基類／無A·B來源，國防部長起迄日未得",
+     "round": "stage2"
     }
    ]
   },
@@ -1115,8 +1317,144 @@
      "url": "https://rrc.ge/law/decre_1921_04_21_e.htm",
      "result": "found_B",
      "note": "法令署名 Chairman Ph. Makharadze"
+    },
+    {
+     "step": 11,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Filipp Makharadze",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 1 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 12,
+     "sourceType": "authority",
+     "query": "Filipp Makharadze（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Filipp%20Makharadze&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "Filipp Makharadze（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Filipp%20Makharadze&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/97122452",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "query": "菲利普·延塞耶维奇·马哈拉泽 生平 格鲁吉亚 革命委员会",
+     "result": "僅維基鏡像、archontology、booksite；無A/B",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "query": "Filipp Makharadze biography Georgian Revolutionary Committee 1921 chairman",
+     "result": "僅維基鏡像、archontology；無A/B",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "query": "菲利普·馬哈拉澤 喬治亞 傳記 大百科 1868 1941",
+     "result": "僅維基鏡像；dspace.nplg.gov.ge 條目未確認為人物傳記",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-25",
+    "sources": {
+     "c-wp-ka-72348e": {
+      "url": "https://ka.wikipedia.org/wiki/%E1%83%A4%E1%83%98%E1%83%9A%E1%83%98%E1%83%9E%E1%83%94_%E1%83%9B%E1%83%90%E1%83%AE%E1%83%90%E1%83%A0%E1%83%90%E1%83%AB%E1%83%94",
+      "title": "ფილიპე მახარაძე – Wikipedia（ka）",
+      "publisher": "Wikipedia",
+      "lang": "ka",
+      "grade": "C",
+      "accessedOn": "2026-11-25"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ka-72348e",
+      "url": "https://ka.wikipedia.org/wiki/%E1%83%A4%E1%83%98%E1%83%9A%E1%83%98%E1%83%9E%E1%83%94_%E1%83%9B%E1%83%90%E1%83%AE%E1%83%90%E1%83%A0%E1%83%90%E1%83%AB%E1%83%94",
+      "quote": "დ. 9 მარტი , 1868 — გ. 10 დეკემბერი , 1941 ) — ქართველი ბოლშევიკი, რევოლუციონერი",
+      "quoteLang": "ka",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1970）",
+      "text": {
+       "zh-Hant": "他生於1868年，卒於1941年。",
+       "en": "Born 1868; died 1941."
+      },
+      "quoteOnly": true
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ka-72348e",
+      "url": "https://ka.wikipedia.org/wiki/%E1%83%A4%E1%83%98%E1%83%9A%E1%83%98%E1%83%9E%E1%83%94_%E1%83%9B%E1%83%90%E1%83%AE%E1%83%90%E1%83%A0%E1%83%90%E1%83%AB%E1%83%94",
+      "quote": "ქართველი ბოლშევიკი, რევოლუციონერი და საბჭოთა პარტიული მოღვაწე",
+      "quoteLang": "ka",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2017）",
+      "text": {
+       "zh-Hant": "他是革命者，也是蘇維埃時期的黨務活動家。",
+       "en": "He was a revolutionary and a Soviet party activist."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ka-72348e",
+      "url": "https://ka.wikipedia.org/wiki/%E1%83%A4%E1%83%98%E1%83%9A%E1%83%98%E1%83%9E%E1%83%94_%E1%83%9B%E1%83%90%E1%83%AE%E1%83%90%E1%83%A0%E1%83%90%E1%83%AB%E1%83%94",
+      "quote": "1921 წლის რუსეთ-საქართველოს ომის დროს საბჭოთა რუსეთის მიერ",
+      "quoteLang": "ka",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2080）",
+      "text": {
+       "zh-Hant": "他在1921年俄喬戰爭期間參與蘇俄的行動。",
+       "en": "He took part in Soviet Russia's 1921 war action."
+      }
+     }
+    ],
+    "dates": [],
+    "auditLog": [
+     {
+      "action": "quote-only",
+      "target": "paragraph:length",
+      "gaps": [
+       "12",
+       "3"
+      ],
+      "text": "他生於1868年3月9日，卒於1941年12月10日。"
+     },
+     {
+      "action": "quote-only",
+      "target": "paragraph:length",
+      "gaps": [
+       "字數 65>50"
+      ],
+      "text": "維基百科（ka）原文：「დ. 9 მარტი , 1868 — გ. 10 დეკემბერი , 1941 ) — ქართველი ბოლშევიკი, რ"
+     }
+    ]
+   }
   }
  ]
 }

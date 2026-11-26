@@ -65,18 +65,18 @@
    "roleCandidates": [],
    "gaps": [
     {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：0 段／0 字；預查來源無人名，WebSearch 兩次（Perú 總理傳記、Julio East Treviño 1944-45 內閣）皆無 A/B 來源提及此人。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-23"
-    },
-    {
      "target": "role:head_of_government",
      "gapKind": "not_found",
      "note": "不重建：peru head_of_government 1944-12-09～1945-07-28 已在 5442（recordId 75510123-8224-485e-8f2e-d32ab1260e46）。",
      "candidateCitations": [],
      "checkedOn": "2026-11-23"
+    },
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：0 段／0 字；補查 WebSearch 兩次（西語姓名＋內閣）與國會 1945 年咨文 PDF（404），皆無 A/B 來源含人名。",
+     "checkedOn": "2026-11-25",
+     "candidateCitations": []
     }
    ],
    "searchLog": [
@@ -127,6 +127,51 @@
      "url": null,
      "result": "no_result",
      "note": "結果不相關"
+    },
+    {
+     "step": 7,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Julio Luis East Treviño",
+     "url": null,
+     "result": "no_result",
+     "note": "索引沒有可確認的同名人物",
+     "round": "stage2"
+    },
+    {
+     "step": 8,
+     "sourceType": "authority",
+     "query": "Julio Luis East Treviño（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Julio%20Luis%20East%20Trevi%C3%B1o&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 9,
+     "sourceType": "authority",
+     "query": "Julio Luis East Treviño（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Julio%20Luis%20East%20Trevi%C3%B1o&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 10,
+     "query": "Julio East Treviño presidente del Consejo de Ministros 1944 1945 Perú",
+     "result": "no A/B with name",
+     "round": "stage2"
+    },
+    {
+     "step": 11,
+     "query": "\"Julio East\" Prado gabinete 1944 biografía",
+     "result": "no A/B with name",
+     "round": "stage2"
+    },
+    {
+     "step": 12,
+     "query": "\"East Treviño\" Julio ministro Hacienda Perú 1944 Manuel Prado",
+     "result": "no A/B with name",
+     "round": "stage2"
     }
    ]
   },

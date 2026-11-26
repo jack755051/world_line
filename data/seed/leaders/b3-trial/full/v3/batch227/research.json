@@ -652,6 +652,57 @@
      "url": null,
      "result": "no_result",
      "note": "無傳記"
+    },
+    {
+     "step": 11,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Pedro E. Muñiz Sevilla",
+     "url": null,
+     "result": "no_result",
+     "note": "取得 0 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 12,
+     "sourceType": "authority",
+     "query": "Pedro E. Muñiz Sevilla（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Pedro%20E.%20Mu%C3%B1iz%20Sevilla&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "Pedro E. Muñiz Sevilla（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Pedro%20E.%20Mu%C3%B1iz%20Sevilla&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "query": "Pedro E. Muñiz general Perú 1914 presidente del Consejo de Ministros Benavides",
+     "result": "無具名傳記；congreso.gob.pe 1914 mensaje PDF 抓取 404",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "query": "General Pedro Muñiz Sevilla ministro de Guerra Perú biografía",
+     "result": "只見無作者名單／維基類頁，未採用",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "query": "\"Pedro E. Muñiz\" general Perú 1914 gabinete Benavides ministro de Guerra y Marina",
+     "result": "只見 FRUS 既有引文與議會名單；無傳記，無新增可用頁",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "query": "\"Muñiz\" general peruano 1914 presidente del Consejo de Ministros Congreso del Perú historia gabinetes",
+     "result": "同上；無任期日期的 A/B 來源",
+     "round": "stage2"
     }
    ]
   },
@@ -669,18 +720,18 @@
    "roleCandidates": [],
    "gaps": [
     {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：0 段／0 字；預查無含人名來源，補查 WebSearch 2 次（僅見無作者百科與私人名單）、congreso.gob.pe PDF 抓取 404，無可用 A/B 來源。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-24"
-    },
-    {
      "target": "identity",
      "gapKind": "not_found",
      "note": "不重建：peru head_of_government 1932-01-28～1932-04-13 已在名單 5442（recordId 572eb0f3-6981-4e53-b81f-2f14df077fec）；無 A/B 來源可引。",
      "candidateCitations": [],
      "checkedOn": "2026-11-24"
+    },
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：0 段／0 字；補查 WebSearch 2 次（原文／英文姓名，僅見無作者百科與 marefa 名單）、congreso.gob.pe 兩份 PDF 抓取皆 404，無 A／B 來源可用。",
+     "checkedOn": "2026-11-25",
+     "candidateCitations": []
     }
    ],
    "searchLog": [
@@ -747,6 +798,51 @@
      "url": "https://www.congreso.gob.pe/Docs/participacion/museo/congreso/files/files/clemente_revilla_a.pdf",
      "result": "no_result",
      "note": "http_404"
+    },
+    {
+     "step": 9,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Francisco R. Lanatta Ramírez",
+     "url": null,
+     "result": "no_result",
+     "note": "索引沒有可確認的同名人物",
+     "round": "stage2"
+    },
+    {
+     "step": 10,
+     "sourceType": "authority",
+     "query": "Francisco R. Lanatta Ramírez（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Francisco%20R.%20Lanatta%20Ram%C3%ADrez&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 11,
+     "sourceType": "authority",
+     "query": "Francisco R. Lanatta Ramírez（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Francisco%20R.%20Lanatta%20Ram%C3%ADrez&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 12,
+     "query": "Francisco Lanatta Ramírez presidente del Consejo de Ministros 1932 Perú",
+     "result": "no A/B source",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "query": "Francisco R. Lanatta Ramírez Prime Minister of Peru 1932 biography",
+     "result": "no A/B source",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "query": "\"Lanatta\" ministro de Hacienda 1932 Sánchez Cerro biografía Francisco Lanatta",
+     "result": "off-target, no A/B source",
+     "round": "stage2"
     }
    ]
   }

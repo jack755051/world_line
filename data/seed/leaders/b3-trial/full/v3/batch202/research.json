@@ -83,6 +83,28 @@
    "license_code": null,
    "grade": "A",
    "gradeBasis": "智利國會圖書館（BCN）官方議員傳記頁"
+  },
+  "dergipark-710788": {
+   "title": "Pontus İsyanı Sırasında Dahiliye Vekili Fethi (Okyar) Bey'in Karadeniz Gezisi (28 Ocak-25 Mart 1922)",
+   "authors": [
+    "Prof. Dr., AÜ Türk İnkılap Tarihi Enstitüsü"
+   ],
+   "publisher": "Karadeniz Araştırmaları (Journal of Black Sea Studies)",
+   "published_text": null,
+   "url": "https://dergipark.org.tr/en/download/article-file/710788",
+   "grade": "B",
+   "gradeBasis": "學術期刊論文，大學研究所教授署名"
+  },
+  "catalogue-osma-4a7d": {
+   "title": "Notice de personne Riva-Agüero, José de la (1885-1944)",
+   "authors": [
+    "Bibliothèque nationale de France"
+   ],
+   "publisher": "Bibliothèque nationale de France",
+   "published_text": "BnF 權威檔",
+   "url": "https://catalogue.bnf.fr/ark:/12148/cb118873910",
+   "grade": "A",
+   "gradeBasis": "國家圖書館人名權威檔"
   }
  },
  "people": [
@@ -242,7 +264,7 @@
        "grade": "B",
        "datePrecision": "day",
        "claimSpan": [
-        4
+        5
        ],
        "policyVersion": "bio-2026-11-v0"
       }
@@ -384,10 +406,10 @@
      "positionKind": "minister",
      "period": {
       "start": "1921-10-11",
-      "end": null
+      "end": "1922-10-04"
      },
      "startPrecision": "day",
-     "endPrecision": null,
+     "endPrecision": "day",
      "t14Overlap": "cabinet",
      "t14Rule": "R6",
      "roleEligible": true,
@@ -405,6 +427,20 @@
        "grade": "B",
        "datePrecision": "day",
        "claimSpan": null,
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "dergipark-710788",
+       "locator": "正文（正規化後字元位置 617）",
+       "quote": "Fethi (Okyar) Bey’in Dâhiliye Vekilliği (10 Ekim 1921-4 Ekim 1922) döneminde",
+       "quoteLang": "tr",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "B",
+       "datePrecision": "day",
+       "claimSpan": [
+        1
+       ],
        "policyVersion": "bio-2026-11-v0"
       }
      ]
@@ -520,13 +556,6 @@
    ],
    "roleCandidates": [],
    "gaps": [
-    {
-     "target": "position:interior-minister-1921",
-     "gapKind": "not_found",
-     "note": "待查證：缺迄日；已查 TDV İslâm Ansiklopedisi、TBMM 議長名單、GND/BnF 權威檔，皆無內政部長迄日。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-24"
-    },
     {
      "target": "position:paris-ambassador-1925",
      "gapKind": "not_found",
@@ -716,8 +745,224 @@
      "url": "https://cdn2.islamansiklopedisi.org.tr/dosya/33/C33010940.pdf",
      "result": "found_B",
      "note": "已抓取，具名作者"
+    },
+    {
+     "step": 21,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Ali Fethi Okyar",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 6 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "sourceType": "authority",
+     "query": "Ali Fethi Okyar（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Ali%20Fethi%20Okyar&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "sourceType": "authority",
+     "query": "Ali Fethi Okyar（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Ali%20Fethi%20Okyar&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "2 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 24,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/24621426",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 25,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/000000008365128X",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 26,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n84141919",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 27,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/123509017",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 28,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（BnF 權威檔）",
+     "url": "https://catalogue.bnf.fr/ark:/12148/cb16530364j",
+     "result": "found_A",
+     "note": "fetched；3515 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 29,
+     "sourceType": "named_encyclopedia",
+     "query": "直接開啟候選頁（TDV İslâm Ansiklopedisi）",
+     "url": "https://islamansiklopedisi.org.tr/okyar-ali-fethi",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 30,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/123509017.json",
+     "result": "found_A",
+     "note": "cached；5717 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 31,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd123509017.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 32,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1378471520.json",
+     "result": "found_A",
+     "note": "cached；2593 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 33,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1378471520.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 34,
+     "query": "Fethi Okyar Paris büyükelçisi 1925 1930 Serbest Cumhuriyet Fırkası",
+     "url": "https://islamansiklopedisi.org.tr/okyar-ali-fethi",
+     "result": "skipped:blocked_403",
+     "round": "stage2"
+    },
+    {
+     "step": 35,
+     "query": "Ali Fethi Okyar ambassador London 1934 1939",
+     "url": "https://ataturkansiklopedisi.gov.tr/bilgi/ali-fethi-okyar-1880-1943/",
+     "result": "skipped:JS 頁面無正文",
+     "round": "stage2"
+    },
+    {
+     "step": 36,
+     "query": "阿里·费特希·奥克亚尔 驻巴黎大使 驻伦敦大使 司法部长",
+     "url": "",
+     "result": "skipped:無相關結果",
+     "round": "stage2"
+    },
+    {
+     "step": 37,
+     "query": "Fethi Okyar Dahiliye Vekili 1921 1922",
+     "url": "https://dergipark.org.tr/en/download/article-file/710788",
+     "result": "fetched",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-25",
+    "sources": {
+     "c-wp-ja-0dff25": {
+      "url": "https://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A7%E3%83%88%E3%83%92%E3%83%BB%E3%82%AA%E3%82%AF%E3%83%A4%E3%83%AB",
+      "title": "フェトヒ・オクヤル – Wikipedia（ja）",
+      "publisher": "Wikipedia",
+      "lang": "ja",
+      "grade": "C",
+      "accessedOn": "2026-11-25"
+     },
+     "c-wp-ru-7be208": {
+      "url": "https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%8C%D1%8F%D1%80%2C_%D0%90%D0%BB%D0%B8_%D0%A4%D0%B5%D1%82%D1%85%D0%B8",
+      "title": "Окьяр, Али Фетхи – Wikipedia（ru）",
+      "publisher": "Wikipedia",
+      "lang": "ru",
+      "grade": "C",
+      "accessedOn": "2026-11-25"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ja-0dff25",
+      "url": "https://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A7%E3%83%88%E3%83%92%E3%83%BB%E3%82%AA%E3%82%AF%E3%83%A4%E3%83%AB",
+      "quote": "1904年 、 サロニカ の第3軍に参謀将校として配属される。",
+      "quoteLang": "ja",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1604）",
+      "text": {
+       "zh-Hant": "1904年，他以參謀軍官身分被派往サロニカ的第3軍。",
+       "en": "In 1904 he was posted as a staff officer to the 3rd Army."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ja-0dff25",
+      "url": "https://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A7%E3%83%88%E3%83%92%E3%83%BB%E3%82%AA%E3%82%AF%E3%83%A4%E3%83%AB",
+      "quote": "1909年 、 フランス 大使館付武官。",
+      "quoteLang": "ja",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1655）",
+      "text": {
+       "zh-Hant": "1909年，他出任大使館武官。",
+       "en": "In 1909 he served as an embassy military attaché."
+      }
+     }
+    ],
+    "dates": [
+     {
+      "target": "position:london-ambassador-1934.end",
+      "cKey": "c-wp-ru-7be208",
+      "url": "https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%8C%D1%8F%D1%80%2C_%D0%90%D0%BB%D0%B8_%D0%A4%D0%B5%D1%82%D1%85%D0%B8",
+      "quote": "Фетхи Окьяр (1934-1939)",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 7655）",
+      "value": "1939-01-01",
+      "precision": "year",
+      "status": "待查證（只有 C 級來源）",
+      "confirmed": false
+     }
+    ]
+   }
   },
   {
    "key": "jose-de-la-riva-aguero-y-osma",
@@ -1005,6 +1250,68 @@
       }
      ],
      "relatedRecordIds": []
+    },
+    {
+     "ord": 5,
+     "period": {
+      "start": "1885-02-26",
+      "end": "1944-10-25"
+     },
+     "periodStartPrecision": "day",
+     "periodEndPrecision": "day",
+     "heading": {
+      "zh-Hant": "家世與權威檔記載",
+      "en": "Family and authority record"
+     },
+     "body": {
+      "zh-Hant": "他是歷史學家，主持《秘魯文化叢書》（Biblioteca de cultura peruana）。他是秘魯首任總統何塞·德拉里瓦-阿圭羅（1783至1858年）的孫子。法國國家圖書館權威檔記載他1885年2月26日生於利馬，1944年10月25日卒於利馬。",
+      "en": "A historian, he directed the Biblioteca de cultura peruana. He was a grandson of José de la Riva-Agüero (1783-1858), Peru's first president. The BnF authority record gives his birth in Lima on 26 February 1885 and his death in Lima on 25 October 1944."
+     },
+     "citations": [
+      {
+       "sourceKey": "catalogue-osma-4a7d",
+       "locator": "正文（正規化後字元位置 1403）",
+       "quote": "Historien, directeur de la \"Biblioteca de cultura peruana\".",
+       "quoteLang": "fr",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "catalogue-osma-4a7d",
+       "locator": "正文（正規化後字元位置 1465）",
+       "quote": "Petit-fils de José de la Riva-Agüero (1783-1858), premier président du Pérou",
+       "quoteLang": "fr",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "catalogue-osma-4a7d",
+       "locator": "正文（正規化後字元位置 1350）",
+       "quote": "Naissance : 1885-02-26, Lima Mort : 1944-10-25, Lima",
+       "quoteLang": "fr",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
     }
    ],
    "positions": [],
@@ -1014,13 +1321,6 @@
      "target": "position:head_of_government",
      "gapKind": "not_found",
      "note": "不重建：秘魯首腦任期 1933-11-24～1934-05-18 已在名單 5442；Treccani 僅載 1933 年",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-24"
-    },
-    {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：4 段，字數偏少；僅有 Treccani 兩條與 GND 權威檔，未補查",
      "candidateCitations": [],
      "checkedOn": "2026-11-24"
     }
@@ -1137,6 +1437,114 @@
      "url": "https://www.deutsche-biographie.de/pnd118913352.html",
      "result": "no_result",
      "note": "http_404；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：José de la Riva-Agüero y Osma",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 9 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "José de la Riva-Agüero y Osma（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Jos%C3%A9%20de%20la%20Riva-Ag%C3%BCero%20y%20Osma&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "authority",
+     "query": "José de la Riva-Agüero y Osma（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Jos%C3%A9%20de%20la%20Riva-Ag%C3%BCero%20y%20Osma&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/100208295",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（BnF 權威檔）",
+     "url": "https://catalogue.bnf.fr/ark:/12148/cb118873910",
+     "result": "found_A",
+     "note": "fetched；3234 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/118913352",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n82066527",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000080783105",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（Biblioteca Nacional de España）",
+     "url": "https://datos.bne.es/resource/XX1141032",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 24,
+     "sourceType": "authority",
+     "query": "候選網址",
+     "url": "https://viaf.org/processed/CAOONL|ncf11286397",
+     "result": "not_relevant",
+     "note": "同網域本輪已被擋，不再試",
+     "round": "stage2"
+    },
+    {
+     "step": 25,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/118913352.json",
+     "result": "found_A",
+     "note": "cached；7354 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 26,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd118913352.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
     }
    ]
   },
@@ -1374,6 +1782,214 @@
        "policyVersion": "bio-2026-11-v0"
       }
      ]
+    },
+    {
+     "ord": 4,
+     "period": {
+      "start": "1901-01-01",
+      "end": "1920-01-01"
+     },
+     "periodStartPrecision": "year",
+     "periodEndPrecision": "year",
+     "heading": {
+      "zh-Hant": "教學與工程界經歷",
+      "en": "Teaching and engineering career"
+     },
+     "body": {
+      "zh-Hant": "1901至1919年間，他在智利大學建築學院講授材料力學。1902至1904年，他獲得獎學金，前往巴黎橋路學院就讀。1910年，他代表智利出席在阿根廷布宜諾斯艾利斯舉行的第一屆南美鐵路大會。1911至1919年，他擔任數學學院院長。1917至1919年，他兼任工程學院院長。",
+      "en": "From 1901 to 1919 he taught strength of materials at the School of Architecture of the University of Chile. From 1902 to 1904 he studied at the Ecole des Ponts et Chaussées in Paris on a scholarship. In 1910 he represented Chile at the First South American Railway Congress in Buenos Aires, Argentina. From 1911 to 1919 he was dean of the Faculty of Mathematics. From 1917 to 1919 he was also director of the School of Engineering."
+     },
+     "citations": [
+      {
+       "sourceKey": "bcn-franzani-b517",
+       "locator": "正文（正規化後字元位置 2540）",
+       "quote": "entre 1901 a 1919, impartió la cátedra de Resistencia de Materiales",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "A",
+       "datePrecision": "year",
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "bcn-franzani-b517",
+       "locator": "正文（正規化後字元位置 2279）",
+       "quote": "Entre 1902 y 1904 estudió en L’Ecole des Ponts et Chaussées de París",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "A",
+       "datePrecision": "year",
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "bcn-franzani-b517",
+       "locator": "正文（正規化後字元位置 2666）",
+       "quote": "En 1910 asistió como representante de Chile",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "A",
+       "datePrecision": "year",
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "bcn-franzani-b517",
+       "locator": "正文（正規化後字元位置 2718）",
+       "quote": "Primer Congreso Sudamericano de Ferrocarriles realizado en Buenos Aires",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "bcn-franzani-b517",
+       "locator": "正文（正規化後字元位置 2802）",
+       "quote": "Entre 1911 a 1919 fue decano de la Facultad de Matemáticas",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "A",
+       "datePrecision": "year",
+       "claimSpan": [
+        4
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "bcn-franzani-b517",
+       "locator": "正文（正規化後字元位置 2882）",
+       "quote": "entre 1917 a 1919, director de la Escuela de Ingeniería",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "A",
+       "datePrecision": "year",
+       "claimSpan": [
+        5
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    },
+    {
+     "ord": 5,
+     "period": {
+      "start": "1931-07-26",
+      "end": "1939-01-01"
+     },
+     "periodStartPrecision": "day",
+     "periodEndPrecision": "year",
+     "heading": {
+      "zh-Hant": "1931年政局與駐美大使",
+      "en": "The 1931 crisis and the embassy in Washington"
+     },
+     "body": {
+      "zh-Hant": "1931年7月26日，伊瓦涅斯離職，將權力交給參議院議長奧帕索·萊特利爾。特魯科隨後在蒙特羅副總統任內獲任命為內政部長，任期自1931年8月7日至20日。同年11月15日，蒙特羅重新接任副總統。1932至1938年，特魯科出任智利駐美國大使。",
+      "en": "On 26 July 1931 Carlos Ibáñez del Campo left office and handed command to the Senate president, Pedro Opazo Letelier. Trucco was then named Minister of the Interior under Vice President Juan Esteban Montero, serving from 7 to 20 August 1931. On 15 November 1931 Montero resumed the vice presidency. From 1932 to 1938 Trucco served as Chile's ambassador to the United States."
+     },
+     "citations": [
+      {
+       "sourceKey": "bcn-franzani-b517",
+       "locator": "正文（正規化後字元位置 3962）",
+       "quote": "El 26 de julio de 1931, Carlos Ibáñez del Campo dejó su cargo",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "bcn-franzani-b517",
+       "locator": "正文（正規化後字元位置 4026）",
+       "quote": "le entregó el mando al presidente del Senado, Pedro Opazo Letelier",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "bcn-franzani-b517",
+       "locator": "正文（正規化後字元位置 4264）",
+       "quote": "Fue nombrado ministro del Interior bajo la vicepresidencia de Juan Esteban",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "bcn-franzani-b517",
+       "locator": "正文（正規化後字元位置 4349）",
+       "quote": "Ejerció el cargo entre el 7 al 20 de agosto de 1931.",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "bcn-franzani-b517",
+       "locator": "正文（正規化後字元位置 6851）",
+       "quote": "El 15 de noviembre de 1931, Juan Esteban Montero reasumió la vicepresidencia.",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "bcn-franzani-b517",
+       "locator": "正文（正規化後字元位置 6929）",
+       "quote": "Entre 1932 a 1938 fue nombrado embajador de Chile ante el gobierno",
+       "quoteLang": "es",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "A",
+       "datePrecision": "year",
+       "claimSpan": [
+        4
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
     }
    ],
    "positions": [
@@ -1416,13 +2032,6 @@
    ],
    "roleCandidates": [],
    "gaps": [
-    {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：3段／約250字；僅查 BCN 兩份官方頁預查段落，未補查。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-24"
-    },
     {
      "target": "position:head",
      "gapKind": "not_found",
@@ -1486,6 +2095,54 @@
      "url": "https://www.bcn.cl/historiapolitica/resenas_biograficas/wiki/Juan_Esteban_Montero_Rodr%C3%ADguez",
      "result": "found_A",
      "note": "fetched；14125 字；有人名命中段落"
+    },
+    {
+     "step": 7,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Manuel Trucco Franzani",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 2 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 8,
+     "sourceType": "authority",
+     "query": "Manuel Trucco Franzani（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Manuel%20Trucco%20Franzani&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 9,
+     "sourceType": "authority",
+     "query": "Manuel Trucco Franzani（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Manuel%20Trucco%20Franzani&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 10,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/347145858087223022087",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 11,
+     "query": "Manuel Trucco Franzani biografía ministro del Interior 1931 embajador",
+     "result": "only mirrors/BCN already held",
+     "round": "stage2"
+    },
+    {
+     "step": 12,
+     "query": "Manuel Trucco Franzani Banco Central de Chile presidente 1946",
+     "result": "bcentral repository 403",
+     "round": "stage2"
     }
    ]
   }

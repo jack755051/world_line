@@ -624,18 +624,18 @@
    "roleCandidates": [],
    "gaps": [
     {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：0段／0字；預查無來源，另查兩次網路搜尋（官方議會頁、學術資料）僅得無作者名簿與維基類頁面，無A/B傳記來源。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-24"
-    },
-    {
      "target": "role:head_of_government",
      "gapKind": "not_found",
      "note": "不重建：Presidente del Consejo de Ministros 1913-02-24～1913-06-17 已在5442。",
      "candidateCitations": [],
      "checkedOn": "2026-11-24"
+    },
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：0段／0字；已查預查（無來源段落）、兩次網路搜尋（國會／名簿類頁面）與一次國會文件抓取（404），僅得名簿類資料，無 A/B 傳記來源。",
+     "checkedOn": "2026-11-25",
+     "candidateCitations": []
     }
    ],
    "searchLog": [
@@ -694,8 +694,101 @@
      "url": null,
      "result": "no_result",
      "note": "無人物傳記；僅提及為Billinghurst競選委員會成員（PUCP文件，未抓取）"
+    },
+    {
+     "step": 8,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Federico Luna y Peralta",
+     "url": null,
+     "result": "no_result",
+     "note": "取得 0 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 9,
+     "sourceType": "authority",
+     "query": "Federico Luna y Peralta（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Federico%20Luna%20y%20Peralta&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 10,
+     "sourceType": "authority",
+     "query": "Federico Luna y Peralta（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Federico%20Luna%20y%20Peralta&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 11,
+     "query": "Federico Luna y Peralta presidente del Consejo de Ministros Perú 1913",
+     "result": "僅名簿類頁面",
+     "round": "stage2"
+    },
+    {
+     "step": 12,
+     "query": "Federico Luna y Peralta ministro de Gobierno Perú biografía",
+     "result": "無傳記",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "query": "\"Luna y Peralta\" Federico gabinete Billinghurst 1913 ministro",
+     "result": "無傳記，僅名簿序列",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-25",
+    "sources": {
+     "c-wp-es-3d20fd": {
+      "url": "https://es.wikipedia.org/wiki/Federico_Luna_y_Peralta",
+      "title": "Federico Luna y Peralta – Wikipedia（es）",
+      "publisher": "Wikipedia",
+      "lang": "es",
+      "grade": "C",
+      "accessedOn": "2026-11-25"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-es-3d20fd",
+      "url": "https://es.wikipedia.org/wiki/Federico_Luna_y_Peralta",
+      "quote": "1853- Génova , 1927), fue un empresario y político peruano",
+      "quoteLang": "es",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2074）",
+      "text": {
+       "zh-Hant": "他生於1853年，卒於1927年，是秘魯的企業家與政治人物。",
+       "en": "He was born in 1853 and died in 1927; he was a Peruvian businessman and politician."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-es-3d20fd",
+      "url": "https://es.wikipedia.org/wiki/Federico_Luna_y_Peralta",
+      "quote": "Hermano del coronel-abogado Miguel Emilio Luna",
+      "quoteLang": "es",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2344）",
+      "text": {
+       "zh-Hant": "其兄為上校兼律師米格爾·埃米利奧·盧納。",
+       "en": "His brother was the colonel and lawyer Miguel Emilio Luna."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "huszar-karoly",
@@ -787,24 +880,117 @@
       }
      ],
      "relatedRecordIds": []
+    },
+    {
+     "ord": 2,
+     "period": {
+      "start": "2020-09-21",
+      "end": "2020-09-22"
+     },
+     "periodStartPrecision": "day",
+     "periodEndPrecision": "day",
+     "heading": {
+      "zh-Hant": "遺稿移交",
+      "en": "Transfer of his papers"
+     },
+     "body": {
+      "zh-Hant": "2020年，匈牙利國家檔案館收到胡薩爾·卡羅伊這位前總理的遺稿，移交在裴多菲文學博物館舉行。這批遺稿是當時政治文件的收藏。",
+      "en": "On 21 September 2020 the Hungarian National Archives received the papers of Károly Huszár, a former prime minister, in a ceremony at the Petőfi Literary Museum. The papers are a collection of political documents from his era."
+     },
+     "citations": [
+      {
+       "sourceKey": "mnl-huszar",
+       "locator": "正文（正規化後字元位置 343）",
+       "quote": "adták át 2020. szeptember 21-én a Petőfi Irodalmi Múzeumban",
+       "quoteLang": "hu",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "mnl-huszar",
+       "locator": "正文（正規化後字元位置 268）",
+       "quote": "a korszak politikai dokumentumainak gyűjteményét",
+       "quoteLang": "hu",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    },
+    {
+     "ord": 3,
+     "period": {},
+     "periodStartPrecision": null,
+     "periodEndPrecision": null,
+     "heading": {
+      "zh-Hant": "遺稿內容",
+      "en": "Contents of the papers"
+     },
+     "body": {
+      "zh-Hant": "他的遺稿共136件。這些文件涉及多種事務，可為研究該時期的歷史提供補充資料。",
+      "en": "His papers comprise 136 items. They cover varied matters and will supply additional material for the history of the period."
+     },
+     "citations": [
+      {
+       "sourceKey": "mnl-huszar",
+       "locator": "正文（正規化後字元位置 568）",
+       "quote": "136 tételből álló irathagyatéka",
+       "quoteLang": "hu",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "mnl-huszar",
+       "locator": "正文（正規化後字元位置 600）",
+       "quote": "változatos ügyekben szolgál majd adalékokkal a korszak történetéhez",
+       "quoteLang": "hu",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-25",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
     }
    ],
    "positions": [],
    "roleCandidates": [],
    "gaps": [
     {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：僅1段／約70字；查過 GND 權威檔、德國傳記網、匈牙利國家檔案館頁、2次網搜（多為維基類或被擋的 Britannica）",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-24"
-    },
-    {
      "target": "role:head_of_government",
      "gapKind": "not_found",
      "note": "不重建：5442 已有首腦任期",
      "candidateCitations": [],
      "checkedOn": "2026-11-24"
+    },
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：補後共3段／約190字；查過國家檔案館頁、GND／德國傳記網（同名他人）、匈牙利學術PDF（無命中）、2次網搜（多為維基類）",
+     "checkedOn": "2026-11-25",
+     "candidateCitations": []
     }
    ],
    "searchLog": [
@@ -943,6 +1129,138 @@
      "url": "https://mnl.gov.hu/print/20260",
      "result": "found_A",
      "note": "僅短新聞"
+    },
+    {
+     "step": 18,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Huszár Károly",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 5 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "sourceType": "authority",
+     "query": "Huszár Károly（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Husz%C3%A1r%20K%C3%A1roly&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "sourceType": "authority",
+     "query": "Huszár Károly（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Husz%C3%A1r%20K%C3%A1roly&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "2 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/9761698",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/nr98039236",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/1136430121",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 24,
+     "sourceType": "authority",
+     "query": "候選網址",
+     "url": "https://viaf.org/en/processed/NSZL%7C000000024728",
+     "result": "not_relevant",
+     "note": "同網域本輪已被擋，不再試",
+     "round": "stage2"
+    },
+    {
+     "step": 25,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000353963671",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 26,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/127798366.json",
+     "result": "found_A",
+     "note": "cached；5773 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 27,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd127798366.html",
+     "result": "not_relevant",
+     "note": "cached；2635 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 28,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1136430121.json",
+     "result": "found_A",
+     "note": "cached；6960 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 29,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1136430121.html",
+     "result": "found_A",
+     "note": "cached；2009 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 30,
+     "query": "Huszár Károly miniszterelnök 1919 koncentrációs kormány életrajz",
+     "result": "only mnl page usable",
+     "round": "stage2"
+    },
+    {
+     "step": 31,
+     "query": "Károly Huszár Hungarian prime minister 1919 1920 biography",
+     "result": "wiki-type only",
+     "round": "stage2"
+    },
+    {
+     "step": 32,
+     "query": "Huszár Károly (1882–1941) miniszterelnök Schorn Károly életrajz",
+     "result": "wiki-type only",
+     "round": "stage2"
+    },
+    {
+     "step": 33,
+     "query": "Huszár Károly Magyar Életrajzi Lexikon keresztényszocialista miniszterelnök",
+     "result": "no A/B entry found",
+     "round": "stage2"
     }
    ]
   }

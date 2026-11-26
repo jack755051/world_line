@@ -208,8 +208,174 @@
      "url": null,
      "result": "unrated",
      "note": "僅維基鏡像，未採用"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Andreas Michalakopoulos",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 5 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "Andreas Michalakopoulos（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Andreas%20Michalakopoulos&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "Andreas Michalakopoulos（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Andreas%20Michalakopoulos&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/34343453",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/139673199",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/nr95002295",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000072624403",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/139673199.json",
+     "result": "found_A",
+     "note": "cached；5506 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "query": "Ανδρέας Μιχαλακόπουλος πρωθυπουργός 1924 Πάτρα βιογραφία",
+     "result": "僅維基鏡像，無A/B",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "query": "Andreas Michalakopoulos Greek prime minister 1924 biography Patras",
+     "result": "僅維基鏡像與 cavafy.onassis.org；amax-cavafy.onassis.org 403",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "query": "Μιχαλακόπουλος Ανδρέας 1938 πολιτικός Φιλελεύθερος Κόμμα βιογραφικό",
+     "result": "僅維基鏡像與ASCSA館藏圖說，無A/B",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-25",
+    "sources": {
+     "c-wp-ru-8e078a": {
+      "url": "https://ru.wikipedia.org/wiki/%D0%9C%D0%B8%D1%85%D0%B0%D0%BB%D0%B0%D0%BA%D0%BE%D0%BF%D1%83%D0%BB%D0%BE%D1%81%2C_%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B0%D1%81",
+      "title": "Михалакопулос, Андреас – Wikipedia（ru）",
+      "publisher": "Wikipedia",
+      "lang": "ru",
+      "grade": "C",
+      "accessedOn": "2026-11-25"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ru-8e078a",
+      "url": "https://ru.wikipedia.org/wiki/%D0%9C%D0%B8%D1%85%D0%B0%D0%BB%D0%B0%D0%BA%D0%BE%D0%BF%D1%83%D0%BB%D0%BE%D1%81%2C_%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B0%D1%81",
+      "quote": "Поступил в Военное училище эвэлпидов в октябре 1892 года.",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2304）",
+      "text": {
+       "zh-Hant": "他在帕特雷完成中學教育，1892年入讀軍官學校，同時在雅典大學法學院就讀。",
+       "en": "He finished secondary school in Patras, entered the officer school in 1892, and studied law at the University of Athens at the same time."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ru-8e078a",
+      "url": "https://ru.wikipedia.org/wiki/%D0%9C%D0%B8%D1%85%D0%B0%D0%BB%D0%B0%D0%BA%D0%BE%D0%BF%D1%83%D0%BB%D0%BE%D1%81%2C_%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B0%D1%81",
+      "quote": "после внезапной смерти отца в феврале 1894 года оставил училище",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2497）",
+      "text": {
+       "zh-Hant": "1894年父親猝逝後，因軍校需自費而離開軍校，繼續在雅典大學求學。",
+       "en": "After his father died suddenly in 1894, he left the officer school and continued his studies at the University of Athens."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ru-8e078a",
+      "url": "https://ru.wikipedia.org/wiki/%D0%9C%D0%B8%D1%85%D0%B0%D0%BB%D0%B0%D0%BA%D0%BE%D0%BF%D1%83%D0%BB%D0%BE%D1%81%2C_%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B0%D1%81",
+      "quote": "умер в больнице в Афинах 7 марта 1938 года",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 4194）",
+      "text": {
+       "zh-Hant": "他於1938年在雅典的醫院去世，部分報刊指責梅塔克薩斯政權與其死亡有關。",
+       "en": "He died in a hospital in Athens in 1938, and part of the press blamed the Metaxas regime for his death."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ru-8e078a",
+      "url": "https://ru.wikipedia.org/wiki/%D0%9C%D0%B8%D1%85%D0%B0%D0%BB%D0%B0%D0%BA%D0%BE%D0%BF%D1%83%D0%BB%D0%BE%D1%81%2C_%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B0%D1%81",
+      "quote": "его библиотека насчитывала 30 000 томов",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 4369）",
+      "text": {
+       "zh-Hant": "他是狂熱的藏書家，藏書達30 000冊。",
+       "en": "He was a fanatical book collector, and his library held 30 000 volumes."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "dobri-bozhilov",
@@ -509,9 +675,9 @@
     {
      "target": "paragraph:length",
      "gapKind": "not_found",
-     "note": "篇幅不足：3 段／約 280 字；只查到財政部官方頁與 GND 權威檔，其餘來源無人名或未取得。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-23"
+     "note": "篇幅不足：3段／約220字；查過財政部官方頁、GND權威檔、BTA照片檔案說明（無作者圖說，未評等，只能當C）、BNB圖錄無傳記，無新增A／B來源。",
+     "checkedOn": "2026-11-25",
+     "candidateCitations": []
     }
    ],
    "searchLog": [
@@ -602,8 +768,159 @@
      "url": "http://www.pametbg.com/index.php/bg/razshireno-tursene-na-jertvi/216-2016-01-15-08-19-33",
      "result": "not_relevant",
      "note": "fetched；4934 字；沒有人名命中段落"
+    },
+    {
+     "step": 12,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Dobri Bozhilov",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 2 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "Dobri Bozhilov（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Dobri%20Bozhilov&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "Dobri Bozhilov（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Dobri%20Bozhilov&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/306272624",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/1046696408",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1224617681.json",
+     "result": "found_A",
+     "note": "cached；2952 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1224617681.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "query": "Добри Божилов министър-председател 1943 биография Котел",
+     "result": "BTA圖說（未評等）、財政部頁",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "query": "Dobri Bozhilov Bulgarian prime minister 1943 biography",
+     "result": "無新A/B",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "query": "Добри Божилов управител БНБ 1935 1938 bnb.bg",
+     "result": "bnb.bg無傳記",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-25",
+    "sources": {
+     "c-wp-ru-cf5e98": {
+      "url": "https://ru.wikipedia.org/wiki/%D0%91%D0%BE%D0%B6%D0%B8%D0%BB%D0%BE%D0%B2%2C_%D0%94%D0%BE%D0%B1%D1%80%D0%B8",
+      "title": "Божилов, Добри – Wikipedia（ru）",
+      "publisher": "Wikipedia",
+      "lang": "ru",
+      "grade": "C",
+      "accessedOn": "2026-11-25"
+     },
+     "c-wp-ja-860d47": {
+      "url": "https://ja.wikipedia.org/wiki/%E3%83%89%E3%83%96%E3%83%AA%E3%83%BB%E3%83%9C%E3%82%B8%E3%83%AD%E3%83%95",
+      "title": "ドブリ・ボジロフ – Wikipedia（ja）",
+      "publisher": "Wikipedia",
+      "lang": "ja",
+      "grade": "C",
+      "accessedOn": "2026-11-25"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ru-cf5e98",
+      "url": "https://ru.wikipedia.org/wiki/%D0%91%D0%BE%D0%B6%D0%B8%D0%BB%D0%BE%D0%B2%2C_%D0%94%D0%BE%D0%B1%D1%80%D0%B8",
+      "quote": "Окончил с отличием торговую гимназию в Сви",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 4702）",
+      "text": {
+       "zh-Hant": "他以優異成績畢業於商業中學。",
+       "en": "He graduated from the commercial secondary school with distinction."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ru-cf5e98",
+      "url": "https://ru.wikipedia.org/wiki/%D0%91%D0%BE%D0%B6%D0%B8%D0%BB%D0%BE%D0%B2%2C_%D0%94%D0%BE%D0%B1%D1%80%D0%B8",
+      "quote": "некоторое время вновь занимал пост управляющего Болгарским народным банком",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 6001）",
+      "text": {
+       "zh-Hant": "內閣辭職後，他一度再任國家銀行總裁。",
+       "en": "After the cabinet resigned, he briefly served again as governor of the National Bank."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ja-860d47",
+      "url": "https://ja.wikipedia.org/wiki/%E3%83%89%E3%83%96%E3%83%AA%E3%83%BB%E3%83%9C%E3%82%B8%E3%83%AD%E3%83%95",
+      "quote": "1943年8月～9月、 ボグダン・フィロフ と共に摂政となった",
+      "quoteLang": "ja",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1137）",
+      "text": {
+       "zh-Hant": "1943年8至9月，他曾出任攝政。",
+       "en": "From August to September 1943 he served as a regent."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "kazimierz-switalski",
@@ -1016,13 +1333,6 @@
      "note": "不重建：名單 5442 已有 1929-04-14～1929-12-29 首腦任期；iPSB 稱至12月30日新內閣宣誓前仍代行職務。",
      "candidateCitations": [],
      "checkedOn": "2026-11-23"
-    },
-    {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：4段／約330字；僅查 iPSB 及預查摘錄，早年經歷、教育部長與眾議院議長日期未取得。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-23"
     }
    ],
    "searchLog": [
@@ -1169,8 +1479,182 @@
      "url": "https://czasopisma.uni.lodz.pl/historica/article/download/22689/22880/53095",
      "result": "unrated",
      "note": "fetched；89543 字；有人名命中段落"
+    },
+    {
+     "step": 19,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Kazimierz Świtalski",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 7 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "sourceType": "authority",
+     "query": "Kazimierz Świtalski（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Kazimierz%20%C5%9Awitalski&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "sourceType": "authority",
+     "query": "Kazimierz Świtalski（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Kazimierz%20%C5%9Awitalski&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/54952765",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000071480356",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 24,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/no95022008",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 25,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/119197812",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 26,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（BnF 權威檔）",
+     "url": "https://catalogue.bnf.fr/ark:/12148/cb166939990",
+     "result": "not_relevant",
+     "note": "fetched；2948 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 27,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Polski Słownik Biograficzny（iPSB））",
+     "url": "https://www.ipsb.nina.gov.pl/a/biografia/kazimierz-switalski-premier-minister-marszalek-wiesz",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 28,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/119197812.json",
+     "result": "found_A",
+     "note": "cached；4909 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 29,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd119197812.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 30,
+     "query": "Kazimierz Świtalski wicemarszałek Senatu 1935 wojewoda krakowski",
+     "result": "skipped:僅 dzieje.pl 圖說與 wiki，無 A/B 迄日",
+     "round": "stage2"
+    },
+    {
+     "step": 31,
+     "query": "wojewoda krakowski Świtalski następca 1936",
+     "url": "https://rcin.org.pl//Content/46614/PDF/WA303_63160_A507-DN-2010-R-42-3_Duber.pdf",
+     "result": "fetched",
+     "round": "stage2"
+    },
+    {
+     "step": 32,
+     "query": "卡齐米日·希维塔尔斯基 克拉科夫省长 参议院副议长",
+     "url": "https://dzieje.pl/node/22315",
+     "result": "skipped:無作者圖說，未評等",
+     "round": "stage2"
+    },
+    {
+     "step": 33,
+     "query": "Kazimierz Świtalski Kraków voivode 1936 dismissed Senate deputy marshal",
+     "url": "https://katalog.bip.ipn.gov.pl/informacje/666334/pdf",
+     "result": "skipped:IPN 目錄頁，片段無迄日資訊",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-25",
+    "sources": {
+     "c-wp-zh-6edda4": {
+      "url": "https://zh.wikipedia.org/wiki/%E5%8D%A1%E9%BD%90%E7%B1%B3%E6%97%A5%C2%B7%E5%B8%8C%E7%BB%B4%E5%A1%94%E5%B0%94%E6%96%AF%E5%9F%BA",
+      "title": "卡齐米日·希维塔尔斯基 – Wikipedia（zh）",
+      "publisher": "Wikipedia",
+      "lang": "zh",
+      "grade": "C",
+      "accessedOn": "2026-11-25"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-6edda4",
+      "url": "https://zh.wikipedia.org/wiki/%E5%8D%A1%E9%BD%90%E7%B1%B3%E6%97%A5%C2%B7%E5%B8%8C%E7%BB%B4%E5%A1%94%E5%B0%94%E6%96%AF%E5%9F%BA",
+      "quote": "1939年9月 第二次世界大战 爆发后，希维塔尔斯基遭到 德军 俘虏",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1025）",
+      "text": {
+       "zh-Hant": "1939年9月第二次世界大戰爆發後，他遭德軍俘虜。",
+       "en": "After the outbreak of the Second World War in September 1939, he was captured by German forces."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-6edda4",
+      "url": "https://zh.wikipedia.org/wiki/%E5%8D%A1%E9%BD%90%E7%B1%B3%E6%97%A5%C2%B7%E5%B8%8C%E7%BB%B4%E5%A1%94%E5%B0%94%E6%96%AF%E5%9F%BA",
+      "quote": "他在1948年至1956年间再度被 波共 当局监禁",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1084）",
+      "text": {
+       "zh-Hant": "他在1948年至1956年間再度被共產黨當局監禁。",
+       "en": "From 1948 to 1956 he was imprisoned again by the communist authorities."
+      }
+     }
+    ],
+    "dates": []
+   }
   }
  ]
 }

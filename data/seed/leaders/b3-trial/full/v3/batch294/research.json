@@ -135,22 +135,26 @@
     {
      "target": "paragraph:length",
      "gapKind": "not_found",
-     "note": "篇幅不足：目前 1 段、約 130 字。已查：IPN Przystanek Historia（A，僅一句提及）、Springer 章節摘要（未提朗格納）、Łódź 大學期刊 PDF（文字層無法檢索）、IPN 教育資料 PDF（文字層無法檢索）；dzieje.pl（403）與 bazhum 的 Leinwand 論文（403）被擋已放棄；generals.dk、tracesofwar、prabook 為未評等來源。"
+     "note": "篇幅不足：目前 1 段、約 130 字。已查：IPN Przystanek Historia（A，僅一句提及）、Springer 章節摘要（未提朗格納）、Łódź 大學期刊 PDF（文字層無法檢索）、IPN 教育資料 PDF（文字層無法檢索）；dzieje.pl（403）與 bazhum 的 Leinwand 論文（403）被擋已放棄；generals.dk、tracesofwar、prabook 為未評等來源。",
+     "checkedOn": "2026-11-18"
     },
     {
      "target": "position:lwow-defence-commander",
      "gapKind": "not_found",
-     "note": "待查證：缺起日；利沃夫守軍指揮官（1939-09）。IPN 文章只稱其為守軍指揮官並決定投降，無起訖日。已查：IPN、Springer、dzieje.pl（403）、bazhum（403）。"
+     "note": "待查證：缺起日；利沃夫守軍指揮官（1939-09）。IPN 文章只稱其為守軍指揮官並決定投降，無起訖日。已查：IPN、Springer、dzieje.pl（403）、bazhum（403）。",
+     "checkedOn": "2026-11-18"
     },
     {
      "target": "position:oc-vi-commander",
      "gapKind": "not_found",
-     "note": "待查證：缺起日；第六軍區（Lwów）司令（約 1938 年起）。僅見於被擋的 dzieje.pl 與未評等來源，無可引原文的 A／B 來源。"
+     "note": "待查證：缺起日；第六軍區（Lwów）司令（約 1938 年起）。僅見於被擋的 dzieje.pl 與未評等來源，無可引原文的 A／B 來源。",
+     "checkedOn": "2026-11-18"
     },
     {
      "target": "identity",
      "gapKind": "not_found",
-     "note": "生卒年、早年經歷與戰後生活無可抓原文的 A／B 來源；需 PSB、Instytut Pileckiego、WBH 或國家級傳記資料。"
+     "note": "生卒年、早年經歷與戰後生活無可抓原文的 A／B 來源；需 PSB、Instytut Pileckiego、WBH 或國家級傳記資料。",
+     "checkedOn": "2026-11-18"
     }
    ],
    "searchLog": [
@@ -296,6 +300,87 @@
      "query": "\"Władysław Langner\" Okręg Korpusu VI Lwów dowódca 1938 Polski Słownik Biograficzny",
      "result": "no PSB; bazhum PHW 2014 PDF fetch 403",
      "round": "stage2"
+    },
+    {
+     "step": 19,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Władysław Langner",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 2 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "sourceType": "authority",
+     "query": "Władysław Langner（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=W%C5%82adys%C5%82aw%20Langner&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "sourceType": "authority",
+     "query": "Władysław Langner（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=W%C5%82adys%C5%82aw%20Langner&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/301250675",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000408550701",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 24,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/120249804.json",
+     "result": "found_A",
+     "note": "cached；5712 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 25,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd120249804.html",
+     "result": "not_relevant",
+     "note": "cached；2108 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 26,
+     "query": "Władysław Langner generał obrona Lwowa 1939 kapitulacja",
+     "result": "只有 Wikipedia／dzieje.pl 等不可用或被擋來源；IPN 資料圖 PDF 抓取成功但文字被拆字、無法逐字引用；Leinwand 1995（bazhum）403",
+     "round": "stage2"
+    },
+    {
+     "step": 27,
+     "query": "Władysław Langner general 1939 Lwów defence commander",
+     "result": "無新增 A／B 可引來源",
+     "round": "stage2"
+    },
+    {
+     "step": 28,
+     "query": "\"Władysław Langner\" generał Polski Słownik Biograficzny Lwów 1939 dowódca",
+     "result": "搜尋結果無 PSB 條目，只有 Wikipedia 類與 dzieje.pl，無 A／B 可引來源",
+     "round": "stage2"
     }
    ],
    "supplementC": {
@@ -303,7 +388,7 @@
     "status": "A/B不足，已用C補",
     "displayFlag": "未查證・維基百科補充",
     "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
-    "addedOn": "2026-11-20",
+    "addedOn": "2026-11-26",
     "sources": {
      "c-wp-ru-718c33": {
       "url": "https://ru.wikipedia.org/wiki/%D0%9B%D0%B0%D0%BD%D0%B3%D0%BD%D0%B5%D1%80%2C_%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D1%81%D0%BB%D0%B0%D0%B2",
@@ -311,7 +396,7 @@
       "publisher": "Wikipedia",
       "lang": "ru",
       "grade": "C",
-      "accessedOn": "2026-11-20"
+      "accessedOn": "2026-11-26"
      }
     },
     "clauses": [
@@ -319,14 +404,28 @@
       "target": "paragraph:length",
       "cKey": "c-wp-ru-718c33",
       "url": "https://ru.wikipedia.org/wiki/%D0%9B%D0%B0%D0%BD%D0%B3%D0%BD%D0%B5%D1%80%2C_%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D1%81%D0%BB%D0%B0%D0%B2",
-      "quote": "С 22 сентября по ноябрь 1939 года находился в Москве",
+      "quote": "18 июня 1896 , Яворов , Австро-Венгрия — 28 сентября 1972",
       "quoteLang": "ru",
-      "accessedOn": "2026-11-20",
+      "accessedOn": "2026-11-26",
       "grade": "C",
-      "locator": "條目正文（正規化後字元位置 4890）",
+      "locator": "條目正文（正規化後字元位置 2059）",
       "text": {
-       "zh-Hant": "俄文維基百科稱，朗格納自 22 日起至 1939 年 11 月間待在莫斯科。",
-       "en": "Russian Wikipedia says Langner stayed in Moscow from the 22nd until November 1939."
+       "zh-Hant": "據俄文維基百科，朗格納生於1896年，卒於1972年。",
+       "en": "Per Russian Wikipedia, Langner was born in 1896 and died in 1972."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ru-718c33",
+      "url": "https://ru.wikipedia.org/wiki/%D0%9B%D0%B0%D0%BD%D0%B3%D0%BD%D0%B5%D1%80%2C_%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D1%81%D0%BB%D0%B0%D0%B2",
+      "quote": "Лангнер отдал приказ о капитуляции гарнизона",
+      "quoteLang": "ru",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 4284）",
+      "text": {
+       "zh-Hant": "同一來源稱，他為避免城市被毀而下令守軍向紅軍投降。",
+       "en": "The same source says that, to prevent the city's destruction, he ordered the garrison to surrender to the Red Army."
       }
      },
      {
@@ -335,12 +434,12 @@
       "url": "https://ru.wikipedia.org/wiki/%D0%9B%D0%B0%D0%BD%D0%B3%D0%BD%D0%B5%D1%80%2C_%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D1%81%D0%BB%D0%B0%D0%B2",
       "quote": "20 ноября 1939 года он добрался до Румынии по реке Черемош",
       "quoteLang": "ru",
-      "accessedOn": "2026-11-20",
+      "accessedOn": "2026-11-26",
       "grade": "C",
       "locator": "條目正文（正規化後字元位置 4951）",
       "text": {
-       "zh-Hant": "同一條目稱，他於 1939 年循切列莫什河抵達羅馬尼亞。",
-       "en": "The same entry says he reached Romania via the river in 1939."
+       "zh-Hant": "他於1939年經切雷穆什河抵達羅馬尼亞，後在拘留營被拘禁，其後前往法國。",
+       "en": "In 1939 he reached Romania via the Cheremosh river, was interned in a camp, and then went to France."
       }
      },
      {
@@ -349,12 +448,12 @@
       "url": "https://ru.wikipedia.org/wiki/%D0%9B%D0%B0%D0%BD%D0%B3%D0%BD%D0%B5%D1%80%2C_%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D1%81%D0%BB%D0%B0%D0%B2",
       "quote": "С октября 1940 года проживал в Великобритании",
       "quoteLang": "ru",
-      "accessedOn": "2026-11-20",
+      "accessedOn": "2026-11-26",
       "grade": "C",
       "locator": "條目正文（正規化後字元位置 5088）",
       "text": {
-       "zh-Hant": "自 1940 年起，他居住在英國。",
-       "en": "From 1940 he lived in Great Britain."
+       "zh-Hant": "自1940年起，他居住於英國。",
+       "en": "From 1940 he lived in Britain."
       }
      }
     ],

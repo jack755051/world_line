@@ -202,12 +202,14 @@
     {
      "target": "position:pl-mlot-fijalkowski-sgo-narew",
      "gapKind": "not_found",
-     "note": "待查證：缺起日；已查 Kennedy DA Pam 20-255（只寫1939年部署、無日期）、Łódź 學術 PDF（亂碼）、IPN 與 Przystanek Historia PDF（無命中）；檢索摘要稱1939-03-23編成，但僅見於 wiki 類，不可引用。"
+     "note": "待查證：缺起日；已查 Kennedy DA Pam 20-255（只寫1939年部署、無日期）、Łódź 學術 PDF（亂碼）、IPN 與 Przystanek Historia PDF（無命中）；檢索摘要稱1939-03-23編成，但僅見於 wiki 類，不可引用。",
+     "checkedOn": "2026-11-18"
     },
     {
      "target": "identity",
      "gapKind": "not_found",
-     "note": "待查證：生卒（檢索摘要稱1892-04-14至1944-04-17）、少將／准將軍銜說法（Kennedy 作 Maj. Gen.，其他線索作 brigadier）、18師師長、戰俘營，皆無可抓 A／B 原文，未寫入。"
+     "note": "待查證：生卒（檢索摘要稱1892-04-14至1944-04-17）、少將／准將軍銜說法（Kennedy 作 Maj. Gen.，其他線索作 brigadier）、18師師長、戰俘營，皆無可抓 A／B 原文，未寫入。",
+     "checkedOn": "2026-11-18"
     },
     {
      "target": "paragraph:length",
@@ -430,6 +432,114 @@
      "query": "Czesław Młot-Fijałkowski Samodzielna Grupa Operacyjna Narew 1939",
      "result": "僅 wiki 類與 403 的 bazhum PDF，無新可用來源",
      "round": "stage2"
+    },
+    {
+     "step": 27,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Czesław Młot-Fijałkowski",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 6 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 28,
+     "sourceType": "authority",
+     "query": "Czesław Młot-Fijałkowski（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Czes%C5%82aw%20M%C5%82ot-Fija%C5%82kowski&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 29,
+     "sourceType": "authority",
+     "query": "Czesław Młot-Fijałkowski（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Czes%C5%82aw%20M%C5%82ot-Fija%C5%82kowski&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 30,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/50325067",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 31,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/no2005034573",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 32,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/130103438",
+     "result": "challenge_page",
+     "note": "challenge_page；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 33,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000053929447",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 34,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Polski Słownik Biograficzny（iPSB））",
+     "url": "https://www.ipsb.nina.gov.pl/a/biografia/czeslaw-mlot-fijalkowski-gen-wiesz",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 35,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/130103438.json",
+     "result": "found_A",
+     "note": "cached；4306 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 36,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd130103438.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 37,
+     "query": "\"Młot-Fijałkowski\" generał 18 Dywizja Piechoty Łomża 1929 1939",
+     "result": "4lomza.pl 目錄 PDF（無作者）與維基鏡像；未抓取，未採用",
+     "round": "stage2"
+    },
+    {
+     "step": 38,
+     "query": "Czesław Młot-Fijałkowski Samodzielna Grupa Operacyjna Narew 1939",
+     "result": "只有維基鏡像與論壇；Łódź 大學典藏頁兩次 fetch 逾時，未取得 A/B 新來源",
+     "round": "stage2"
+    },
+    {
+     "step": 39,
+     "query": "Czesław Młot-Fijałkowski 1892 1944 biografia",
+     "result": "只有維基、generals.dk、prabook 等 C/X 級來源，未採用",
+     "round": "stage2"
     }
    ],
    "supplementC": {
@@ -437,7 +547,7 @@
     "status": "A/B不足，已用C補",
     "displayFlag": "未查證・維基百科補充",
     "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
-    "addedOn": "2026-11-20",
+    "addedOn": "2026-11-26",
     "sources": {
      "c-wp-pl-cbe35d": {
       "url": "https://pl.wikipedia.org/wiki/Czes%C5%82aw_M%C5%82ot-Fija%C5%82kowski",
@@ -445,7 +555,7 @@
       "publisher": "Wikipedia",
       "lang": "pl",
       "grade": "C",
-      "accessedOn": "2026-11-20"
+      "accessedOn": "2026-11-26"
      }
     },
     "clauses": [
@@ -453,14 +563,14 @@
       "target": "paragraph:length",
       "cKey": "c-wp-pl-cbe35d",
       "url": "https://pl.wikipedia.org/wiki/Czes%C5%82aw_M%C5%82ot-Fija%C5%82kowski",
-      "quote": "dowodził SGO „Narew” od 1 do 12 września",
+      "quote": "panii 1939 dowodził SGO „Narew” od 1 do 12 września",
       "quoteLang": "pl",
-      "accessedOn": "2026-11-20",
+      "accessedOn": "2026-11-26",
       "grade": "C",
-      "locator": "條目正文（正規化後字元位置 5961）",
+      "locator": "條目正文（正規化後字元位置 5950）",
       "text": {
-       "zh-Hant": "波蘭語維基百科稱，他於9月1日至12日指揮 SGO „Narew”。",
-       "en": "Polish Wikipedia says he commanded SGO „Narew” from 1 to 12 September."
+       "zh-Hant": "1939年戰役期間，他指揮 SGO „Narew”，自1日至12日止。",
+       "en": "During the 1939 campaign he commanded SGO „Narew” from the 1st to the 12th."
       }
      },
      {
@@ -469,12 +579,12 @@
       "url": "https://pl.wikipedia.org/wiki/Czes%C5%82aw_M%C5%82ot-Fija%C5%82kowski",
       "quote": "Wieczorem 12 września przekazał dowodzenie gen. bryg. Zygmuntowi Podhorskiemu",
       "quoteLang": "pl",
-      "accessedOn": "2026-11-20",
+      "accessedOn": "2026-11-26",
       "grade": "C",
       "locator": "條目正文（正規化後字元位置 6003）",
       "text": {
-       "zh-Hant": "12日晚，他把指揮權交給 Zygmunt Podhorski 准將。",
-       "en": "On the evening of 12 September he handed command to Brig. Gen. Zygmunt Podhorski."
+       "zh-Hant": "12日晚間，他把指揮權移交給波德霍爾斯基准將。",
+       "en": "On the evening of the 12th he handed over command to Brigadier General Podhorski."
       }
      }
     ],

@@ -165,23 +165,27 @@
     {
      "target": "identity",
      "gapKind": "identity_uncertain",
-     "note": "待查證：A／B 來源未將 GND 的 Werner Kempf（1886–1964）與 Panzer Division Kempf 指揮官連結（Kennedy 僅稱 Kempf）；二手來源（wiki 類、ww2gravestone、TracesOfWar）不可用。"
+     "note": "待查證：A／B 來源未將 GND 的 Werner Kempf（1886–1964）與 Panzer Division Kempf 指揮官連結（Kennedy 僅稱 Kempf）；二手來源（wiki 類、ww2gravestone、TracesOfWar）不可用。",
+     "checkedOn": "2026-11-18"
     },
     {
      "target": "position:pz-div-kempf",
      "gapKind": "not_found",
-     "note": "待查證：缺起日與迄日；已查 DA Pam 20-255、GND／Deutsche Biographie、lobid；無 A／B 來源載明 Panzer-Division Kempf 指揮任期。"
+     "note": "待查證：缺起日與迄日；已查 DA Pam 20-255、GND／Deutsche Biographie、lobid；無 A／B 來源載明 Panzer-Division Kempf 指揮任期。",
+     "checkedOn": "2026-11-18"
     },
     {
      "target": "paragraph:length",
      "gapKind": "not_found",
-     "note": "篇幅不足：目前 2 段、約 100 字；已查權威檔（GND/lobid/Deutsche Biographie）、官方出版品（DA Pam 20-255）；VIAF 403；Britannica、Bundesarchiv、國家級傳記辭典無可抓條目。"
+     "note": "篇幅不足：目前 2 段、約 100 字；已查權威檔（GND/lobid/Deutsche Biographie）、官方出版品（DA Pam 20-255）；VIAF 403；Britannica、Bundesarchiv、國家級傳記辭典無可抓條目。",
+     "checkedOn": "2026-11-18"
     },
     {
      "target": "paragraph:2",
      "gapKind": "not_found",
      "note": "待補引文：保留待補「美軍出版品未載其指揮官全名。」",
-     "candidateCitations": []
+     "candidateCitations": [],
+     "checkedOn": "2026-11-18"
     }
    ],
    "searchLog": [
@@ -392,6 +396,141 @@
      "step": 25,
      "query": "Werner Kempf general Panzer Division Kempf 1939 Poland commander biography",
      "result": "同上，無 A／B 來源可採",
+     "round": "stage2"
+    },
+    {
+     "step": 26,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Kempf",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 4 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 27,
+     "sourceType": "authority",
+     "query": "Kempf（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Kempf&count=5",
+     "result": "found_A",
+     "note": "5 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 28,
+     "sourceType": "authority",
+     "query": "Kempf（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Kempf&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "3 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 29,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/122837940",
+     "result": "challenge_page",
+     "note": "challenge_page；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 30,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/000000001547754X",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 31,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/8279071",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 32,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd122837940.html",
+     "result": "found_A",
+     "note": "cached；1349 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 33,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/names/no2024033944.html",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 34,
+     "sourceType": "authority",
+     "query": "候選網址",
+     "url": "https://id.loc.gov/authorities/names/n2012017631.html",
+     "result": "not_relevant",
+     "note": "同網域本輪已被擋，不再試",
+     "round": "stage2"
+    },
+    {
+     "step": 35,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1036236560.json",
+     "result": "found_A",
+     "note": "cached；2864 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 36,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1036236560.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 37,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1042316244.json",
+     "result": "found_A",
+     "note": "cached；2469 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 38,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1042316244.html",
+     "result": "found_A",
+     "note": "cached；926 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 39,
+     "query": "Werner Kempf General der Panzertruppe 1886 Königsberg Panzer-Division Kempf 1939",
+     "result": "僅維基類、收藏者網站，無 A/B 來源",
+     "round": "stage2"
+    },
+    {
+     "step": 40,
+     "query": "Panzer Division Kempf 1939 Poland Werner Kempf commander",
+     "result": "僅維基類與 AI 彙編，無 A/B 來源",
+     "round": "stage2"
+    },
+    {
+     "step": 41,
+     "query": "Werner Kempf 1886 1964 Biographie Bundesarchiv",
+     "result": "無德文官方／學術來源",
      "round": "stage2"
     }
    ]

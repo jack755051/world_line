@@ -376,22 +376,26 @@
     {
      "target": "position:cn-sun-yuanliang-88cmd",
      "gapKind": "not_found",
-     "note": "待查證：缺迄日；已查政大官職資料庫（只列任命，無免職）、國史館館刊／政大歷史學報／近史所 PDF（文字層亂碼）。"
+     "note": "待查證：缺迄日；已查政大官職資料庫（只列任命，無免職）、國史館館刊／政大歷史學報／近史所 PDF（文字層亂碼）。",
+     "checkedOn": "2026-11-18"
     },
     {
      "target": "position:cn-sun-yuanliang-cq-garrison",
      "gapKind": "not_found",
-     "note": "待查證：缺迄日；政大官職資料庫僅列任命。"
+     "note": "待查證：缺迄日；政大官職資料庫僅列任命。",
+     "checkedOn": "2026-11-18"
     },
     {
      "target": "field:identity",
      "gapKind": "not_found",
-     "note": "待查證：生卒、黃埔一期、第七十二軍軍長（1937 年底後）、淞滬會戰與四行倉庫、南京保衛戰等，皆無可抓 A／B 原文；只見 wiki 類與新聞，未寫入正文。蘇聖雄、林桶法 PDF 為合格學術來源，但文字層亂碼，需 OCR 版或其他版本。"
+     "note": "待查證：生卒、黃埔一期、第七十二軍軍長（1937 年底後）、淞滬會戰與四行倉庫、南京保衛戰等，皆無可抓 A／B 原文；只見 wiki 類與新聞，未寫入正文。蘇聖雄、林桶法 PDF 為合格學術來源，但文字層亂碼，需 OCR 版或其他版本。",
+     "checkedOn": "2026-11-18"
     },
     {
      "target": "paragraph:length",
      "gapKind": "not_found",
-     "note": "篇幅不足：目前 2 段、約 210 字；已查來源類型：官方／機構資料庫、學術期刊（亂碼）、具名百科、新聞。需可讀的 A／B 傳記或戰史原文。"
+     "note": "篇幅不足：目前 2 段、約 210 字；已查來源類型：官方／機構資料庫、學術期刊（亂碼）、具名百科、新聞。需可讀的 A／B 傳記或戰史原文。",
+     "checkedOn": "2026-11-18"
     }
    ],
    "searchLog": [
@@ -583,6 +587,108 @@
      "url": "https://generals.dk/nation/China/Sun.html",
      "result": "skipped:私人彙編非A/B",
      "round": "stage2"
+    },
+    {
+     "step": 24,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Sun Yuanliang",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 5 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 25,
+     "sourceType": "authority",
+     "query": "Sun Yuanliang（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Sun%20Yuanliang&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 26,
+     "sourceType": "authority",
+     "query": "Sun Yuanliang（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Sun%20Yuanliang&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 27,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n2009003093",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 28,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/36404133",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 29,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/000000008028957X",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 30,
+     "sourceType": "named_encyclopedia",
+     "query": "直接開啟候選頁（Britannica（須具名作者））",
+     "url": "https://www.britannica.com/biography/Sun-Yun-liang",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 31,
+     "sourceType": "official",
+     "query": "直接開啟候選頁（中央研究院）",
+     "url": "https://mhdb.mh.sinica.edu.tw/mhpeople/result.php?peopleId=ybfebuuouhuxhfe",
+     "result": "found_A",
+     "note": "cached；1732 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 32,
+     "query": "孫元良 重慶警備司令 1946 卸任 後任",
+     "result": "skipped:無後任或卸任資料，結果為 wiki／新聞",
+     "round": "stage2"
+    },
+    {
+     "step": 33,
+     "query": "孙元良 第八十八师 师长 淞沪会战 1937 第七十二军",
+     "result": "skipped:結果為澎湃／新浪／大紀元／中時等新聞與百科，非 A／B",
+     "round": "stage2"
+    },
+    {
+     "step": 34,
+     "query": "Sun Yuanliang 88th Division commander Battle of Shanghai 1937 Sihang Warehouse",
+     "result": "skipped:結果幾乎全為 wiki 類與 warhistoryonline 部落格",
+     "round": "stage2"
+    },
+    {
+     "step": 35,
+     "url": "https://www.thepaper.cn/newsDetail_forward_1368701",
+     "result": "skipped:新聞媒體，非 A／B",
+     "round": "stage2"
+    },
+    {
+     "step": 36,
+     "url": "https://www.mnd.gov.tw/File/14712",
+     "result": "skipped:國防部檔案，與孫元良職務日期無明確對應，未能確認可用",
+     "round": "stage2"
     }
    ],
    "supplementC": {
@@ -590,7 +696,7 @@
     "status": "A/B不足，已用C補",
     "displayFlag": "未查證・維基百科補充",
     "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
-    "addedOn": "2026-11-20",
+    "addedOn": "2026-11-26",
     "sources": {
      "c-wp-zh-b36dcb": {
       "url": "https://zh.wikipedia.org/wiki/%E5%AD%99%E5%85%83%E8%89%AF",
@@ -598,7 +704,7 @@
       "publisher": "Wikipedia",
       "lang": "zh",
       "grade": "C",
-      "accessedOn": "2026-11-20"
+      "accessedOn": "2026-11-26"
      }
     },
     "clauses": [
@@ -608,7 +714,7 @@
       "url": "https://zh.wikipedia.org/wiki/%E5%AD%99%E5%85%83%E8%89%AF",
       "quote": "1937年12月，参加 南京保卫战 ，时任第七十二軍军长兼第八十八師师长",
       "quoteLang": "zh",
-      "accessedOn": "2026-11-20",
+      "accessedOn": "2026-11-26",
       "grade": "C",
       "locator": "條目正文（正規化後字元位置 1801）",
       "text": {
@@ -621,14 +727,28 @@
       "target": "paragraph:length",
       "cKey": "c-wp-zh-b36dcb",
       "url": "https://zh.wikipedia.org/wiki/%E5%AD%99%E5%85%83%E8%89%AF",
-      "quote": "第88师战前约6,000余人，战后仅1,000多人收容归队",
+      "quote": "1948年11月，率兵團参加 徐蚌会战",
       "quoteLang": "zh",
-      "accessedOn": "2026-11-20",
+      "accessedOn": "2026-11-26",
       "grade": "C",
-      "locator": "條目正文（正規化後字元位置 3041）",
+      "locator": "條目正文（正規化後字元位置 3498）",
       "text": {
-       "zh-Hant": "第88師戰前約6,000餘人，戰後僅1,000多人收容歸隊。",
-       "en": "The 88th Division had about 6,000 men before the battle, and only over 1,000 were collected afterward."
+       "zh-Hant": "1948年11月，他率兵團参加徐蚌会战。",
+       "en": "In November 1948 he led his army group in the Huaihai Campaign."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-b36dcb",
+      "url": "https://zh.wikipedia.org/wiki/%E5%AD%99%E5%85%83%E8%89%AF",
+      "quote": "2007年5月25日，孫元良因器官衰竭，在臺灣去世",
+      "quoteLang": "zh",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 4145）",
+      "text": {
+       "zh-Hant": "2007年5月25日，孫元良因器官衰竭在臺灣去世。",
+       "en": "Sun Yuanliang died of organ failure in Taiwan on 25 May 2007."
       }
      }
     ],
@@ -641,7 +761,7 @@
        "72",
        "88"
       ],
-      "text": "1937年12月，孫元良參加南京保衛戰，時任第七十二軍軍長兼第八十八師師長。"
+      "text": "1937年12月，孫元良参加南京保卫战，时任第七十二軍军长兼第八十八師师长。"
      }
     ]
    }

@@ -71,17 +71,20 @@
     {
      "target": "position:songhu-garrison",
      "gapKind": "not_found",
-     "note": "待查證：缺起日；淞滬警備司令任期（戰役側線索 1937）。已查國史館 su2015 PDF、政大 nccu2016 PDF（文字層亂碼，lookup 無命中）、Isaacs、FRUS 1937 v3（無命中）；generals.dk 為未評等來源，只可作候選，不可引。"
+     "note": "待查證：缺起日；淞滬警備司令任期（戰役側線索 1937）。已查國史館 su2015 PDF、政大 nccu2016 PDF（文字層亂碼，lookup 無命中）、Isaacs、FRUS 1937 v3（無命中）；generals.dk 為未評等來源，只可作候選，不可引。",
+     "checkedOn": "2026-11-18"
     },
     {
      "target": "paragraph:length",
      "gapKind": "not_found",
-     "note": "篇幅不足：目前 1 段、約 35 字；已查來源類型：官方（國史館）、學術（政大、Cambridge 期刊）、專書轉錄（Isaacs）、官方文件彙編（FRUS）。需可抽取文字的國史館／近史所人物資料或學術專書。"
+     "note": "篇幅不足：目前 1 段、約 35 字；已查來源類型：官方（國史館）、學術（政大、Cambridge 期刊）、專書轉錄（Isaacs）、官方文件彙編（FRUS）。需可抽取文字的國史館／近史所人物資料或學術專書。",
+     "checkedOn": "2026-11-18"
     },
     {
      "target": "identity",
      "gapKind": "identity_uncertain",
-     "note": "生卒（檢索摘要稱 1889–1966）、籍貫、監察委員任期等無 A／B 可抓原文，未寫入；勿與楊虎城混淆。Isaacs 的 Yang Hu 與淞滬警備司令是否同一人，原文未明說，僅依姓名推定。"
+     "note": "生卒（檢索摘要稱 1889–1966）、籍貫、監察委員任期等無 A／B 可抓原文，未寫入；勿與楊虎城混淆。Isaacs 的 Yang Hu 與淞滬警備司令是否同一人，原文未明說，僅依姓名推定。",
+     "checkedOn": "2026-11-18"
     }
    ],
    "searchLog": [
@@ -296,6 +299,138 @@
      "query": "杨虎 淞沪警备司令部 司令 杨虎 陈群 上海 1927",
      "result": "僅 generals.dk（非A/B）；FRUS 1927 未見楊虎任期",
      "round": "stage2"
+    },
+    {
+     "step": 27,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Yang Hu",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 3 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 28,
+     "sourceType": "authority",
+     "query": "Yang Hu（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Yang%20Hu&count=5",
+     "result": "found_A",
+     "note": "3 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 29,
+     "sourceType": "authority",
+     "query": "Yang Hu（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Yang%20Hu&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "3 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 30,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000443802169",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 31,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/311819442",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 32,
+     "sourceType": "official",
+     "query": "直接開啟候選頁（中央研究院）",
+     "url": "https://mhdb.mh.sinica.edu.tw/mhpeople/result.php?peopleId=ejylqhyilqiqkcv",
+     "result": "found_A",
+     "note": "cached；1749 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 33,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/names/no2005100540.html",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 34,
+     "sourceType": "authority",
+     "query": "候選網址",
+     "url": "https://id.loc.gov/authorities/names/n88033620.html",
+     "result": "not_relevant",
+     "note": "同網域本輪已被擋，不再試",
+     "round": "stage2"
+    },
+    {
+     "step": 35,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1278267778.json",
+     "result": "found_A",
+     "note": "cached；2604 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 36,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1278267778.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 37,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1282592335.json",
+     "result": "found_A",
+     "note": "cached；2888 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 38,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1282592335.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 39,
+     "query": "杨虎 淞沪警备司令 1937 生平",
+     "result": "無 A/B 命中",
+     "round": "stage2"
+    },
+    {
+     "step": 40,
+     "query": "Yang Hu Shanghai Garrison Commander 1927 Chiang Kai-shek biography",
+     "result": "僅 generals.dk 私人彙編（X）與維基，不採用",
+     "round": "stage2"
+    },
+    {
+     "step": 41,
+     "query": "杨虎 1889 1966 监察委员 国民政府 人物传记",
+     "result": "僅 generals.dk（X），無 A/B",
+     "round": "stage2"
+    },
+    {
+     "step": 42,
+     "query": "楊虎 淞滬警備司令 國史館 人物",
+     "result": "無 A/B 命中；政大論文未提楊虎",
+     "round": "stage2"
     }
    ],
    "supplementC": {
@@ -303,7 +438,7 @@
     "status": "A/B不足，已用C補",
     "displayFlag": "未查證・維基百科補充",
     "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
-    "addedOn": "2026-11-20",
+    "addedOn": "2026-11-26",
     "sources": {
      "c-wp-zh-c9cb2f": {
       "url": "https://zh.wikipedia.org/wiki/%E6%9D%A8%E8%99%8E",
@@ -311,7 +446,7 @@
       "publisher": "Wikipedia",
       "lang": "zh",
       "grade": "C",
-      "accessedOn": "2026-11-20"
+      "accessedOn": "2026-11-26"
      }
     },
     "clauses": [
@@ -319,42 +454,42 @@
       "target": "paragraph:length",
       "cKey": "c-wp-zh-c9cb2f",
       "url": "https://zh.wikipedia.org/wiki/%E6%9D%A8%E8%99%8E",
-      "quote": "1913年（ 民国 2年） 二次革命 之際，任 黄興 的参謀，敗北后流亡日本",
+      "quote": "1913年（ 民国 2年） 二次革命 之際，任 黄興 的参謀",
       "quoteLang": "zh",
-      "accessedOn": "2026-11-20",
+      "accessedOn": "2026-11-26",
       "grade": "C",
       "locator": "條目正文（正規化後字元位置 748）",
       "text": {
-       "zh-Hant": "C級補充：楊虎早年加入中國同盟會，1913年（民國2年）二次革命時任黃興的參謀，兵敗後流亡日本，並擔任孫文的秘書。",
-       "en": "C-tier supplement: Yang Hu joined the Tongmenghui early on, served as Huang Xing's staff officer during the 1913 Second Revolution, and after defeat fled to Japan, where he was Sun Yat-sen's secretary."
+       "zh-Hant": "1913年二次革命時，楊虎任黄興的參謀，兵敗後流亡日本。",
+       "en": "In 1913, during the Second Revolution, Yang Hu served as staff officer to 黄興 and fled to Japan after defeat."
       }
      },
      {
       "target": "paragraph:length",
       "cKey": "c-wp-zh-c9cb2f",
       "url": "https://zh.wikipedia.org/wiki/%E6%9D%A8%E8%99%8E",
-      "quote": "1927年（民国16年）蒋介石发动 四一二事件 ，楊虎参与，任上海警備司令",
+      "quote": "1926年（民国15年）任 江西 的 国民革命軍 特務处处長。",
       "quoteLang": "zh",
-      "accessedOn": "2026-11-20",
+      "accessedOn": "2026-11-26",
       "grade": "C",
-      "locator": "條目正文（正規化後字元位置 1283）",
+      "locator": "條目正文（正規化後字元位置 1238）",
       "text": {
-       "zh-Hant": "1927年（民國16年）蔣介石發動四一二事件，楊虎參與其事，出任上海警備司令，負責清黨工作。",
-       "en": "In 1927, when Chiang Kai-shek launched the incident, Yang Hu took part and became Shanghai garrison commander, in charge of the party purge."
+       "zh-Hant": "1926年，楊虎在江西出任國民革命軍特務處處長，後來參與清黨工作。",
+       "en": "In 1926 Yang Hu became head of the special affairs office of the National Revolutionary Army in 江西."
       }
      },
      {
       "target": "paragraph:length",
       "cKey": "c-wp-zh-c9cb2f",
       "url": "https://zh.wikipedia.org/wiki/%E6%9D%A8%E8%99%8E",
-      "quote": "同年4月接替 吴铁城 担任淞滬警備司令",
+      "quote": "1936年（民国25年）1月，获授陸軍少将銜，同年4月接替 吴铁城 担任淞滬警備司令。",
       "quoteLang": "zh",
-      "accessedOn": "2026-11-20",
+      "accessedOn": "2026-11-26",
       "grade": "C",
-      "locator": "條目正文（正規化後字元位置 1653）",
+      "locator": "條目正文（正規化後字元位置 1630）",
       "text": {
-       "zh-Hant": "同年4月，楊虎接替吳鐵城出任淞滬警備司令。",
-       "en": "In April of that year Yang Hu succeeded Wu Tiecheng as Songhu garrison commander."
+       "zh-Hant": "1936年4月，楊虎接替吴铁城出任淞滬警備司令。",
+       "en": "In April 1936 Yang Hu succeeded 吴铁城 as Songhu garrison commander."
       }
      },
      {
@@ -363,12 +498,12 @@
       "url": "https://zh.wikipedia.org/wiki/%E6%9D%A8%E8%99%8E",
       "quote": "1948年（民国37年）2月，任 監察院 監察委員",
       "quoteLang": "zh",
-      "accessedOn": "2026-11-20",
+      "accessedOn": "2026-11-26",
       "grade": "C",
       "locator": "條目正文（正規化後字元位置 1753）",
       "text": {
-       "zh-Hant": "1948年（民國37年）2月，楊虎任監察院監察委員。",
-       "en": "In 1948 Yang Hu became a Control Yuan member."
+       "zh-Hant": "1948年2月，他出任監察院監察委員。",
+       "en": "In February 1948 he became a member of the Control Yuan."
       }
      }
     ],

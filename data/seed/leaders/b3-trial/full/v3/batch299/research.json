@@ -181,17 +181,20 @@
     {
      "target": "position:belorussian-front-commander",
      "gapKind": "not_found",
-     "note": "待查證：缺起日；Kennedy 僅寫1939年9月17日蘇軍越界時科瓦廖夫為司令，未寫任命日。已查 pamyat-naroda（401）、bigenc.ru（401）、prlib.ru（挑戰頁）、history.ric.mil.ru 與 1939.rusarchives.ru（逾時）皆未取得原文。"
+     "note": "待查證：缺起日；Kennedy 僅寫1939年9月17日蘇軍越界時科瓦廖夫為司令，未寫任命日。已查 pamyat-naroda（401）、bigenc.ru（401）、prlib.ru（挑戰頁）、history.ric.mil.ru 與 1939.rusarchives.ru（逾時）皆未取得原文。",
+     "checkedOn": "2026-11-18"
     },
     {
      "target": "position:belorussian-front-commander",
      "gapKind": "not_found",
-     "note": "待查證：缺迄日；同上。"
+     "note": "待查證：缺迄日；同上。",
+     "checkedOn": "2026-11-18"
     },
     {
      "target": "identity",
      "gapKind": "identity_uncertain",
-     "note": "Kennedy 只稱 Kovalev；搜尋摘要指向 M. P. 科瓦廖夫（1897–1967）但來源為 wiki 類與未取得原文頁，不可當出處。需 A／B 原文確認全名與生平。"
+     "note": "Kennedy 只稱 Kovalev；搜尋摘要指向 M. P. 科瓦廖夫（1897–1967）但來源為 wiki 類與未取得原文頁，不可當出處。需 A／B 原文確認全名與生平。",
+     "checkedOn": "2026-11-18"
     },
     {
      "target": "paragraph:length",
@@ -204,7 +207,8 @@
      "target": "paragraph:2",
      "gapKind": "not_found",
      "note": "待補引文：已刪除「書中未寫其名字與父名。」",
-     "candidateCitations": []
+     "candidateCitations": [],
+     "checkedOn": "2026-11-18"
     }
    ],
    "searchLog": [
@@ -401,6 +405,123 @@
      "step": 24,
      "query": "Ковалёв командующий войсками Белорусского фронта сентябрь 1939 назначен приказ НКО",
      "result": "prlib.ru challenge page; no appointment date",
+     "round": "stage2"
+    },
+    {
+     "step": 25,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Kovalev",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 2 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 26,
+     "sourceType": "authority",
+     "query": "Kovalev（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Kovalev&count=5",
+     "result": "found_A",
+     "note": "5 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 27,
+     "sourceType": "authority",
+     "query": "Kovalev（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Kovalev&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "3 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 28,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/311232818",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 29,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000438029669",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 30,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/names/n90615201.html",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 31,
+     "sourceType": "authority",
+     "query": "候選網址",
+     "url": "https://id.loc.gov/authorities/names/n98094654.html",
+     "result": "not_relevant",
+     "note": "同網域本輪已被擋，不再試",
+     "round": "stage2"
+    },
+    {
+     "step": 32,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1230414398.json",
+     "result": "found_A",
+     "note": "cached；3194 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 33,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1230414398.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 34,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1281275662.json",
+     "result": "found_A",
+     "note": "cached；2862 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 35,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1281275662.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 36,
+     "query": "Ковалёв Михаил Прокофьевич командарм Белорусский фронт 1939 Минск",
+     "result": "only wiki-type pages; no A/B",
+     "round": "stage2"
+    },
+    {
+     "step": 37,
+     "query": "Kovalev commander Belorussian Front September 1939",
+     "result": "only wiki-type pages; no A/B",
+     "round": "stage2"
+    },
+    {
+     "step": 38,
+     "query": "Ковалёв Михаил Прокофьевич командарм 2 ранга биография энциклопедия (excl. wiki)",
+     "result": "only ruwiki mirrors, knowbysight, pomnipro, chita.ru, edinstvo.by; none A/B",
      "round": "stage2"
     }
    ]

@@ -1,0 +1,107 @@
+# 國共內戰 1927–1937 研究稿（政權、事件；控制區只列方法與缺口）
+
+> **狀態：研究稿，未寫庫。** 2026-11-26／27 依 `BRIEF.md` 開工（範圍、呈現方式見憲法 §6「陣營」內戰一句、修訂紀錄 2026-11-26）。
+> `send_seed.py` dry-run 無錯誤：新來源 11＋事件 12（`civil_war` 1、`political` 5、`battle` 3、`campaign` 2、`operation` 1）。
+> **暫緩**（`requests/held/`）：中華蘇維埃共和國政權＋它的成立事件，等 Tai 決定待拍板 1。
+> 寫庫只寫開發庫 5442，由 Tai 執行 `--send`；送前送後通知 `world-line-battle-demo-87`。
+
+## 用法（在本資料夾）
+
+```
+python3 -I build/make_requests.py . build/extracts   # 產生 requests/，逐字核對每段引文（≤80 字）
+python3 -I send_seed.py                              # dry-run：本機檢查
+python3 -I send_seed.py --check-api                  # 另以 GET 檢查既有政權、來源；並確認 5051 已是接受 civil_war 的新版
+python3 -I send_seed.py --send                       # 只由 Tai 執行
+```
+
+`--check-api` 比對 5051 行程啟動時間與 `bin/Debug/net10.0/WorldLine.Api.dll` 建置時間；5051 比 dll 舊就報錯、`--send` 拒絕送出（BRIEF 開工必做 2）。前置 id 在 `prior-ids.json`（國民政府 `republic-of-china-nationalist`、既有 FRUS 1937 vol. III），寫入後的 id 記在 `sent-ids.json`。
+
+## 先查的既有資料（BRIEF「規則重點」）
+
+- 開發庫（2026-11-26 唯讀查詢）：**沒有任何中共方政權**；國民政府（`republic-of-china-nationalist`）1926–1938 只有北伐入北京（1928-06-08）、滿洲國成立（1932-03-01）、盧溝橋事變（1937-07-07）三個事件，沒有任何國共之間的事件。
+- `data/seed/ohm-b3-asia-oceania-1908-1937`、`data/seed/battles/shanghai_1937`：沒有蘇區、圍剿、長征的資料。
+- 既有來源可重用：FRUS 1937 vol. III（`01a191c9-07b7-…`，us_federal_pd，B，us-frus）。
+
+## 來源（新 11 筆＋既有 1 筆）
+
+| placeholder | 來源 | 等級 | 家族 | 立場 | 授權 |
+|---|---|---|---|---|---|
+| SRC_FRUS_1927V2 … 1936V4（7 卷）＋既有 1937V3 | 美國國務院 FRUS，在華使領館電報與報告 | B | us-frus | 第三方 | us_federal_pd |
+| SRC_LYTTON_1932 | 國際聯盟調查團報告書（李頓報告書，C.663.M.320.1932.VII）Chapter I 共產主義一節 | B | lon-lytton-1932 | 第三方（部分依國府提供資料） | pd_expired（比照 LNTS） |
+| SRC_LOC_CHINA_1988 | 美國國會圖書館聯邦研究處 *China: A Country Study*（1988） | B | us-loc-frd | 第三方 | us_federal_pd（待拍板 6） |
+| SRC_CYB_1935 | *The China Year Book 1935* 「The Kuomintang」章 | B（待拍板 5） | china-year-book-woodhead | 國府方面 | pd_expired（待拍板 6） |
+| SRC_CHYB_1937 | *The Chinese Year Book 1937*（南京國際事務研究會依官方資料編） | B（待拍板 5） | cn-council-intl-affairs | 國府方面 | pd_expired（待拍板 6） |
+
+原文摘錄全部在 `build/extracts/`（FRUS 逐件全文取自 Office of the Historian TEI；其餘為 archive.org OCR／LoC PDF 文字，照錄不改字）。
+**沒有中共方自己的出處**：本稿每筆事件都靠第三方（FRUS、李頓、LoC）或國府方面出處，沒有一筆只靠國府方面出處去斷定中共方的事實。
+
+## 事件
+
+可信程度依 source-rules：一筆 A 或兩個獨立家族的 B＝已查證；其餘待查證。欄位分開判定（「起」「迄」「日」各自寫）。
+
+| placeholder | 類型 | 期間（半開） | 精度 | 摘要 | 出處 | 可信程度 |
+|---|---|---|---|---|---|---|
+| EV_CW（父事件） | civil_war | [1927-04-01, 1937-10-01) | 月 | 國共內戰 1927–1937 | 李頓 p. 21、FRUS 1927 Doc. 7、FRUS 1937 Doc. 609、LoC p. 37 | 起月已查證（李頓＋FRUS）；迄月待查證（只有 FRUS；LoC 只到年） |
+| EV_PURGE_1927 | political | [1927-04-01, 1927-05-01) | 月 | 國民黨在上海、廣州等地清黨 | FRUS 1927 Doc. 7（廣州 4/15）、Doc. 327（4/17 電報：上海、廣州已搜查）、李頓 p. 21 | 月已查證；**4 月 12 日（上海）查無合格出處** |
+| EV_WUHAN_SPLIT_1927 | political | 1927-07-15 | 日 | 武漢國民黨中執會議決逐出共產黨人 | 李頓 p. 21 | 待查證（單一家族） |
+| EV_NANCHANG_1927 | battle | [1927-07-30, 1927-08-02) | 日 | 南昌起事 | 李頓 p. 21（7/30）、LoC p. 545（8/1） | **說法衝突**，兩個都留（待拍板 7） |
+| EV_CANTON_1927 | battle | 1927-12-11 | 日 | 廣州起事 | FRUS 1928 Doc. 85、李頓 p. 21 | 已查證 |
+| EV_CHANGSHA_1930 | battle | 1930-07-28 | 日 | 彭德懷攻佔長沙 | FRUS 1930 Doc. 17、Doc. 154 | 待查證（同一家族兩件） |
+| EV_ENC_1_3 | campaign | [1930-11-01, 1931-10-01) | 月 | 第一至第三次圍剿 | 李頓 p. 21 | 待查證（單一家族） |
+| EV_CSR_FOUND（暫緩） | political | [1931-01-01, 1932-01-01) | 年 | 中華蘇維埃共和國在瑞金成立 | LoC p. 36（「late 1931」） | 待查證；**1931-11-07 查無合格出處** |
+| EV_ENC_5 | campaign | [1933-08-01, 1934-12-01) | 月 | 第五次圍剿，1934-11-10 攻佔瑞金 | CYB 1935 p. 89、FRUS 1934 Doc. 253 | 起月待查證（只有 CYB，常見說法 9 月）；迄（1934 年 11 月）已查證 |
+| EV_LONG_MARCH | operation | [1934-10-01, 1935-11-01) | 月 | 長征 | FRUS 1934 Doc. 243（10/21 突圍）、FRUS 1935 Doc. 700、LoC p. 36 | 起月已查證；迄月 1935-10 待查證（只有 LoC）；日（10/21 vs 常見 10/10、10/16）待查證 |
+| EV_XIAN_1936 | political | [1936-12-12, 1936-12-26) | 日 | 西安事變，12/25 釋放 | FRUS 1936 Doc. 435、452；CHYB 1937 pp. 128–129 | 已查證（FRUS＋國府方面年鑑，兩說一致） |
+| EV_KMT_RES_1937 | political | 1937-02-21 | 日 | 國民黨五屆三中全會「根絕赤禍案」 | CHYB 1937 p. 130 | 待查證（國民黨自己的決議，己方出處，但單一家族） |
+| EV_UF_1937 | political | [1937-09-01, 1937-10-01) | 月 | 中共宣言取消蘇維埃政府、紅軍改編第八路軍 | FRUS 1937 Doc. 609、586 | 待查證（只有 FRUS；9/22、9/23 查無合格出處） |
+
+參與方：目前都只有國民政府（內戰類 `belligerent`，其餘 `other`）。若待拍板 1 決定另立中華蘇維埃共和國，政權建好後用 `POST /events/{id}/participants`（附理由）補到 EV_CW、EV_ENC_5、EV_LONG_MARCH、EV_UF_1937、EV_CSR_FOUND；1931 年 11 月以前的事件中共方沒有政權可掛（待拍板 4）。
+
+## 政權：中華蘇維埃共和國（暫緩）
+
+佐證它「有自己的法律、軍隊、政府與領域」，不只是一個政黨：
+- 李頓報告書 p. 23：「It possesses its own law, army and government, and its own territorial」（sphere of action）；p. 22：當時只有江西、福建兩個省級蘇維埃政府，基層蘇維埃數以百計。
+- FRUS 1933 Doc. 74（路透社轉述，1933-01）：毛澤東為「chairman of the Provisional Soviet Government of China」。
+- FRUS 1935 Doc. 700 編者註：毛澤東「Head of the Chinese Soviet regime.」
+- CHYB 1937 p. 130：國民黨 1937-02-21 決議要求取消「so-called Chinese Soviet Republic」。
+- 結束：FRUS 1937 Doc. 609（1937-09-24）中共宣言「abolished all existing Soviet governments」。
+
+起日 1931-11-07（第一次全國蘇維埃代表大會）目前只有 LoC「late 1931」；迄日只有 FRUS 到 1937 年 9 月。
+
+## 控制區（本批不建）
+
+本批沒有寫控制紀錄。控制紀錄的 primary 只收地圖類來源（R7），目前找到的合格來源都是文字：
+- 李頓報告書 p. 22（1932）：江西、福建大部與廣東一部「completely sovietised」，影響範圍及於長江以南大片與湖北、安徽、江蘇一部——只到省級，畫出來是「推估」。
+- FRUS 各電報有縣城名（例如 1934 Doc. 243 的郴縣、樂昌、桂林—零陵），可做文字地名連線（推估）。
+- 合格授權的蘇區地圖尚未找到。建議下一批先找公有領域地圖（美軍、國聯附圖、1930 年代政府出版品），找不到就照 R9 記「控制資料缺」（`control_coverage_notes`，reason＝no_qualified_source）。見待拍板 8。
+
+## 待拍板（各附建議）
+
+1. **中共方是否另立政權。** 建議 (a)：另立 `chinese-soviet-republic`（中華蘇維埃共和國），只在控制軸出現（主權軸仍是國民政府），理由見上節李頓報告書「own law, army and government, and its own territorial sphere」。(b) 不立政權，只記事件與「控制資料缺」。(c) 依省級蘇維埃政府分別立政權。
+2. **名稱。** 建議主名「中華蘇維埃共和國」（self、zh）。1935 年底以後陝北時期的「中華蘇維埃人民共和國」改稱、「中央政府西北辦事處」目前查無合格出處，先不加名稱期間。
+3. **起迄。** 建議起日記 1931 年（年精度、待查證），迄日記 1937 年 9 月（月精度、待查證），找到中共方自己的文件（例如《紅色中華》、共產國際 *Inprecorr* 刊載的大會文件）再補日。
+4. **1931 年 11 月以前的蘇區**（井岡山、贛南閩西等）由誰控制。建議：不為它另立政權，控制區留白並記「控制資料缺」，或待拍板 1 選 (c) 時一併處理。
+5. **兩本年鑑的等級。** 建議都記 B：*China Year Book*（具名編者 Woodhead）與 *Chinese Year Book*（國府方面依官方資料編）；兩者在本稿只當國民政府自己行動的己方出處，涉中共方事實時不單獨成立。若 Tai 認為年鑑只到 C，則 EV_KMT_RES_1937、EV_ENC_5 起月改為不送。
+6. **授權判定。** (a) LoC *Country Study* 版權頁印「Copyright ©1988 United States Government as represented by the Secretary of the Army」：建議仍記 us_federal_pd（國會圖書館職員職務著作，17 U.S.C. §105；開發庫已有多筆 Country Study 來源）。(b) 兩本 1935、1937 年在中國出版的年鑑：建議記 pd_expired（團體著作，原出版地保護期出版後 50 年，1996 年前已屆滿，未因 URAA 回復）。(c) 李頓報告書比照開發庫既有國聯條約集記 pd_expired。
+7. **單日事件兩個日期說法衝突（南昌起事）怎麼存。** 建議：期間取兩說的範圍 [07-30, 08-02)、精度 day，`timeNote` 寫明衝突，兩個出處都留。替代：暫緩，等第三個出處。
+8. **事件可信程度不分欄位。** 開發庫 `v_record_confidence` 以整筆事件算（兩個家族就是「已查證」），本稿 EV_CW、EV_ENC_5、EV_LONG_MARCH 的迄月或起月其實只有一個家族。建議：照送，欄位層級的可信程度寫在 `timeNote` 與本 README；或改成只送已查證那一端、另一端用較粗精度。
+9. **控制區下一步**（見上節）：建議先找地圖，找不到就記控制資料缺。
+
+## 缺口（已試的來源與卡住的地方）
+
+- **1927-04-12 上海清黨、1931-11-07 中華蘇維埃成立、1937-09-22 宣言發表的日期**：FRUS 1927–1937 中國相關各卷全文搜尋無；李頓報告書無；兩本年鑑 OCR 無。
+- **中共方自己的出處**：共產國際英文機關報 *International Press Correspondence*（marxists.org 有 1931–34 掃描 PDF，無文字層，1931 年 11–12 月號缺）只看了 1932 年 1 月幾期目錄，未逐頁讀完；*The China Year Book 1932*（archive.org）為借閱限制，沒有繞過。
+- **長征出發日**：FRUS 記 10 月 21 日向粵桂軍進攻突圍；常見 10 月 10 日／16 日說法沒有合格出處。
+- **loc.gov 條目頁對自動請求回 403**，沒有繞過；PDF 本身由 tile.loc.gov 取得。
+
+## 檔案
+
+| 檔案 | 說明 |
+|---|---|
+| `BRIEF.md` | 開工說明（Tai 2026-11-26） |
+| `restart-5051.sh` | 重啟 5051（寫 civil_war 前必做） |
+| `build/make_requests.py` | 產生 `requests/`，逐字核對引文；`HOLD` 寫到 `requests/held/` |
+| `build/extracts/` | 原文摘錄（19 檔） |
+| `requests/` | 來源 11、事件 12；`held/` 政權 1、事件 1 |
+| `send_seed.py` | dry-run／`--check-api`／`--send`（只送 5051） |
+| `prior-ids.json` | 既有政權、來源 id（開發庫 2026-11-26 唯讀查詢） |

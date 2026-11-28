@@ -150,7 +150,7 @@ POLICY += [
     ('www.ine.gob.bo', 'official_website', 'C', '玻利維亞統計局無具名歷史頁；只作候選', "B3 v3 第二層補查第 2 組（batch183–229）寫庫前未歸類網域，§16 T1 同一原則（Tai 2026-11-26「寫」）"),
     ('repositorio.rebiun.org', 'peer_reviewed', 'B', 'REBIUN／馬德里康普頓斯大學具名學術出版品', "B3 v3 第二層補查第 2 組（batch183–229）寫庫前未歸類網域，§16 T1 同一原則（Tai 2026-11-26「寫」）"),
     ('www.mfa.bg', 'official_website', 'A', '保加利亞外交部官方出版物', "B3 v3 第二層補查第 2 組（batch183–229）寫庫前未歸類網域，§16 T1 同一原則（Tai 2026-11-26「寫」）"),
-    ('ru.dgb.unam.mx', 'peer_reviewed', 'B', '墨西哥國立自治大學學位論文', "B3 v3 第二層補查第 2 組（batch183–229）寫庫前未歸類網域，§16 T1 同一原則（Tai 2026-11-26「寫」）"),
+    ('ru.dgb.unam.mx', 'peer_reviewed', 'C', '墨西哥國立自治大學學位論文庫：學位論文依學位評等（碩博 B、學士 C），網域預設 C，逐篇確認學位後才以 URL 鍵改 B（Tai 2026-11-28「照建議」「選一個最嚴謹的」）；原歸類 B', "B3 v3 第二層補查第 2 組（batch183–229）寫庫前未歸類網域，§16 T1 同一原則（Tai 2026-11-26「寫」）"),
     ('mhdb.mh.sinica.edu.tw', 'encyclopedia', 'A', '中央研究院近代史研究所「近現代人物資訊整合系統」（國家級學術機構人物資料庫；T1 國家級傳記辭典）', "B3 v3 第二層補查第 2 組（batch183–229）寫庫前未歸類網域，§16 T1 同一原則（Tai 2026-11-26「寫」）"),
     ('https://www.google.com/books/feeds/volumes?q=%22Bumtsend%22+chairman+presidium+1951+Great+Khural', 'peer_reviewed', 'B', 'Google Books 顯示的學術專書／辭典文字（讀到的是書本身，Google Books 只是管道），具名作者學術出版', "B3 v3 待決 8 人依 Tai 2026-11-28「照建議」解除暫緩；等級評實際讀到的文件（逐 URL 歸類，不歸整個網域）"),
     ('https://www.google.com/books/feeds/volumes?q=%22Bumtsend%22+%22Little+Khural%22', 'peer_reviewed', 'B', 'Google Books 顯示的學術專書／辭典文字（讀到的是書本身，Google Books 只是管道），具名作者學術出版', "B3 v3 待決 8 人依 Tai 2026-11-28「照建議」解除暫緩；等級評實際讀到的文件（逐 URL 歸類，不歸整個網域）"),

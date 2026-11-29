@@ -49,7 +49,10 @@ def main():
                               ("person_positions", "person_position_citations", "position_id"), ("person_roles", "person_role_citations", "role_id")):
                 pre.append("UPDATE %s SET retracted_at=now(), retraction_reason=%s WHERE retracted_at IS NULL AND %s IN (SELECT id FROM %s WHERE bio_id=%s AND retracted_at IS NULL);" % (ct, L(why), fk, t, L(bio)))
                 pre.append("UPDATE %s SET retracted_at=now(), retraction_reason=%s WHERE bio_id=%s AND retracted_at IS NULL;" % (t, L(why), L(bio)))
-            pre.append("UPDATE leader_bio_gaps SET retracted_at=now(), retraction_reason=%s WHERE bio_id=%s AND retracted_at IS NULL AND resolved_at IS NULL;" % (L(why), L(bio)))
+            # field: 缺口多半來自更早的流程（v3 研究檔不帶），新版沒有同 target 時保留，不跟著撤回（2026-11-29 修）
+            ftargets = sorted({g["target"] for g in P["gaps"] if g["bio"] == bio and g["target"].startswith("field:")})
+            keep = "target NOT LIKE 'field:%'" + ("" if not ftargets else " OR target IN (%s)" % ",".join(L(t) for t in ftargets))
+            pre.append("UPDATE leader_bio_gaps SET retracted_at=now(), retraction_reason=%s WHERE bio_id=%s AND retracted_at IS NULL AND resolved_at IS NULL AND (%s);" % (L(why), L(bio), keep))
         lines = [lines[0]] + pre + lines[1:]
         sql = "\n".join(lines)
     dev = REPO / ".dev" / "dbwrite"; dev.mkdir(parents=True, exist_ok=True)

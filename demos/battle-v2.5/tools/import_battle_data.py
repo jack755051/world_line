@@ -22,12 +22,14 @@ slug = bid.replace('-', '_')
 SRC = sys.argv[2] if len(sys.argv) > 2 else f'../../data/seed/battles/{slug}/'
 OUT = f'battles/{bid}/'
 REL = os.path.normpath(SRC).replace(os.path.normpath('../..') + os.sep, '') + '/'
+_DOCS = {}
 def L(n, dflt=None):
     p = SRC + n
     if not os.path.exists(p):
         if dflt is not None: return dflt
         raise SystemExit('缺檔：' + p)
-    return json.load(open(p))
+    if n not in _DOCS: _DOCS[n] = json.load(open(p))
+    return _DOCS[n]
 def day(s): return datetime.date.fromisoformat(s)
 def plus(s, n): return (day(s) + datetime.timedelta(days=n)).isoformat()
 
@@ -42,6 +44,12 @@ R5 = L('r5-engagements.json', {'engagements': []})['engagements']
 R6 = L('r6-site-control.json', {'sites': []})['sites']
 R7 = L('r7-commanders.json', {'commanders': []})['commanders']
 LEAD = L('phase-leadin.json', {'phases': []})['phases']
+L('r4-text-vertices.json', {'fronts': []}); L('r7-missing-people.json', {'people': []})
+# 可信程度與引文核對結果即時算（2026-11-30，工具整合第 4 步）：crosscheck 不再用 --apply 寫回 seed，
+# 這裡依最新的 checks/quote-check.json 在記憶體裡填 confidence 與 quoteCheck，規則照 tools/battles/crosscheck.py。
+sys.path.insert(0, os.path.abspath(os.path.join(SRC, '../../../../tools/battles')))
+import crosscheck as CC
+CC.annotate(os.path.abspath(SRC), _DOCS)
 CAMP = os.path.normpath(os.path.join(SRC, '../../../campaigns', slug + '.json'))
 if os.path.exists(os.path.normpath(SRC) + '.research.json'):
     RES = json.load(open(os.path.normpath(SRC) + '.research.json'))
@@ -244,7 +252,7 @@ def text_level(p):   # docs/source-rules.md §5：只有對手方＝待查證；
 # 非正式資料（憲法 Decision 5，2026-11-23）：只有 C 級出處的位置可以上圖，但標「非正式」、樣式不同、不入庫、不算上線標準。
 # 正式（A／B）先排、讀圖位置已在 have 裡；同一部隊同一天已有正式位置時，非正式那筆不上圖（衝突以正式資料為準），只記在報告。
 QC_OK = ('verbatim', 'verbatim-pdf-hyphen')
-def cit_ok(c): return (c.get('quoteCheck') or {}).get('status', 'verbatim') in QC_OK
+def cit_ok(c): return (c.get('quoteCheck') or {}).get('status', 'unchecked') in QC_OK   # 沒有核對結果不算通過（T5）
 def is_informal(p):
     cs = [c for c in (p.get('citations') or []) if cit_ok(c)]
     return bool(cs) and not any(c.get('grade') in ('A', 'B') for c in cs) and any(c.get('grade') == 'C' for c in cs)
@@ -391,7 +399,7 @@ if os.path.exists(CAMP):
 
 # 主線戰役資料夾裡的 schematic.json：示意箭頭與示意航線，每個都帶引文（引文由 tools/battles/verify_quotes.py 逐字核對）
 for sh in L('schematic.json', {'shapes': []})['shapes']:
-    cits = [c for c in sh.get('citations', []) if c.get('grade') in ('A', 'B') and c.get('quote') and (c.get('quoteCheck') or {}).get('status', 'verbatim') != 'failed']
+    cits = [c for c in sh.get('citations', []) if c.get('grade') in ('A', 'B') and c.get('quote') and (c.get('quoteCheck') or {}).get('status', 'unchecked') in QC_OK]
     if not cits: schem_skip.append(f"{sh['key']}（沒有通過核對的 A／B 引文）"); continue
     if sh['kind'] == 'country': falls.append({'country': sh['country'], 'date': sh['from'], 'name': sh.get('labelZh'), 'note': sh.get('waypointNote'), 'refs': refs(cits)}); continue
     if sh['kind'] == 'front':   # 示意前線：放進戰線清單，示意領地會優先用它

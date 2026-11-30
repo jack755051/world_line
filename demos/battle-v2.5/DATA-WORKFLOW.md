@@ -143,7 +143,10 @@
 1. 修和規則衝突的地方：T5（沒核對過的引文預設通過）優先，再來 T4、T6–T9（`docs/acquisition-inventory.md`）。
 2. ~~定候選檔格式~~：已定，`docs/candidate-format.md`（Tai 2026-11-30）。
 3. ~~最小版合併工具~~：`tools/battles/merge.py`（2026-11-30）。舊候選檔用 `tools/battles/convert_candidates.py` 轉換，轉換來的一律列給 Tai。
-4. 越段的工具改成只輸出候選或報告：`verify_quotes`、`crosscheck`、`mark_fields`、`compare_readings`、`match_units`、`link_bios`、`osm_lookup`，以及 19 支建置程式退役（G1）。
+4. 越段的工具改成只輸出候選或報告（2026-11-30 大部分完成）：
+   - 已改：`battle_run verify` 另輸出候選檔；`verify_quotes`、`crosscheck`、`mark_fields`、`compare_readings` 拿掉 `--apply`，只寫報告；匯入程式改用 `crosscheck.annotate()` 即時算可信程度與引文核對結果；`link_bios` 改輸出 `op＝change` 的候選檔。
+   - 照 Tai 2026-11-30 決定保留：`match_units` 屬讀圖段（對名冊後跟整張圖一起交）；`osm_lookup` 寫的 `osm-places.json` 是地名查詢快取，不是史實主張。
+   - 還沒做：19 支建置程式退役（G1）。原本的寫法：`verify_quotes`、`crosscheck`、`mark_fields`、`compare_readings`、`match_units`、`link_bios`、`osm_lookup`，以及 19 支建置程式退役（G1）。
 5. 去重：核對、`crosscheck`、配準、前線、抓取、快取（G4）。
 6. 補齊：讀圖工具（G6）、格式檢查（5a）、上線標準檢查（5d）。
 

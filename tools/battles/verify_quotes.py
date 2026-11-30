@@ -1,14 +1,13 @@
 """戰役資料引文逐字自檢（可重跑；Tai 2026-11-13 13:39 流程修正第 1 項）。
 
 用法：python3 -I tools/battles/verify_quotes.py <battle>            # 只檢查，寫報告
-      python3 -I tools/battles/verify_quotes.py <battle> --apply    # 另把結果寫回各檔（quoteCheck 欄）、失敗者降級並記入 gaps.json
 
 範圍：data/seed/battles/<battle>/ 下所有 *.json 中帶 quote 與 url 的引文物件（含 leads；leads 不影響事實）。
 做法：依 url 抓原文（HTML 去標籤；PDF 用 pdftotext），以 utf-8 與 cp1252 兩種解碼；
       比對照 docs/source-rules.md §2b：NFC、引號破折號統一、連續空白視為一個空白、PDF 換行連字號接回；
       不可跨頁；超過 80 字判失敗（2026-11-30 起；以前會去除所有空白、另有寬鬆的去連字號比對，超過 80 字只標記）。
 結果：quoteCheck = {"status": "verbatim"|"verbatim-pdf-hyphen"|"failed"|"fetch_error", "checkedOn", "tool"}。
-      --apply 時 failed／fetch_error 的引文：grade 原值移到 gradeBeforeCheck、grade 改 null（不得當事實用），並在 gaps.json 追加一條。
+      （--apply 已於 2026-11-30 拿掉：不寫回 seed；crosscheck 與匯入程式讀本報告的 checked。）
 快取：.dev/battle-cache/（不進版控）。不用 curl -k；同站請求間隔 ≥ 1 秒。
 報告：data/seed/battles/<battle>/checks/quote-check.json
 """
@@ -118,7 +117,9 @@ def cites(o, path=""):
 
 
 def main():
-    battle = sys.argv[1]; apply = "--apply" in sys.argv
+    battle = sys.argv[1]
+    if "--apply" in sys.argv:
+        raise SystemExit("--apply 已拿掉（2026-11-30，工具整合第 4 步；DATA-WORKFLOW 第 2 節）：自檢只寫報告，不寫回 seed。")
     D = REPO / "data" / "seed" / "battles" / battle
     files = sorted(p for p in D.glob("*.json"))
     rows, docs, qc = [], {}, {}
@@ -152,23 +153,6 @@ def main():
     checked = [{"url": r["url"], "quoteSha": quote_sha(r["quote"]), "status": r["status"], "file": r["file"], "path": r["path"]} for r in rows]
     (D / "checks" / "quote-check.json").write_text(json.dumps({"summary": summ, "failures": [r for r in rows if r["status"] not in ("verbatim",)], "checked": checked},
                                                              ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    newgaps = []
-    for f, d in docs.items():
-        for path, c in list(cites(d)):
-            r = qc.get(id(c))
-            if not (apply and r): continue
-            c["quoteCheck"] = {"status": r["status"], "checkedOn": TODAY, "tool": "tools/battles/verify_quotes.py"}
-            if r["status"] in ("failed", "fetch_error"):
-                if c.get("grade") is not None:
-                    c["gradeBeforeCheck"] = c["grade"]; c["grade"] = None
-                newgaps.append({"target": f"quote:{f.name}{path}", "kind": "quote_check_failed", "note": f"引文自檢未通過（{r.get('why')}）：{r['quote'][:60]}", "checkedOn": TODAY})
-        if apply:
-            f.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    if apply and newgaps:
-        G = D / "gaps.json"; g = json.loads(G.read_text())
-        known = {x.get("target") for x in g["gaps"]}
-        g["gaps"] += [x for x in newgaps if x["target"] not in known]
-        G.write_text(json.dumps(g, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(summ, ensure_ascii=False, indent=1))
     sys.exit(0 if summ["facts"].get("failed", 0) + summ["facts"].get("fetch_error", 0) == 0 else 1)
 

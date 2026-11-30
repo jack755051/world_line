@@ -15,9 +15,9 @@
   否則 confidence.battleFact=false，只留作候選並記入 gaps（kind=below_fact_grade）。
 注意：主專案檔目前每筆只存一個值，本工具不判 conflict（衝突仍記在 gaps.json）。
 
-用法：python3 -I tools/battles/crosscheck.py <battle> [--apply]
+用法：python3 -I tools/battles/crosscheck.py <battle>
 寫  data/seed/battles/<battle>/checks/crosscheck.json（逐筆）與 checks/CROSSCHECK.md（總表）
-    --apply：另把 confidence 欄寫回各筆資料
+    （--apply 已於 2026-11-30 拿掉：不寫回 seed；匯入程式呼叫 annotate() 即時算）
 """
 import collections, hashlib, json, sys, unicodedata
 from pathlib import Path
@@ -115,9 +115,8 @@ def judge(rec, fact_grades=("A", "B"), rec_side=None):
             "sourceKeys": sorted({c.get("sourceKey") or c.get("url") for c in good})}
 
 
-def main():
-    battle = sys.argv[1]; apply = "--apply" in sys.argv
-    D = REPO / "data" / "seed" / "battles" / battle
+def load_context(D):
+    """載入判定需要的設定與核對報告（家族、立場、名冊陣營、checks/quote-check.json）。回傳 fact_grades。"""
     cfg = json.loads((D / "battle.config.json").read_text()) if (D / "battle.config.json").exists() else {}
     FAM.clear(); FAM.update((cfg.get("sourceFamilies") or {}).get("map", {}))
     SIDES.clear(); SIDES.update((cfg.get("sourceFamilies") or {}).get("sides", {}))
@@ -128,15 +127,18 @@ def main():
     qp = D / "checks" / "quote-check.json"
     if qp.exists():
         QC_REPORT.update({(x["url"], x["quoteSha"]): x["status"] for x in json.loads(qp.read_text()).get("checked", [])})
-    fact_grades = tuple(cfg.get("battleFactGrades", ["A", "B"]))
+    return tuple(cfg.get("battleFactGrades", ["A", "B"]))
+
+
+def evaluate(docs, fact_grades):
+    """逐筆判定可信程度，並把 confidence 填在記憶體裡的紀錄上（不寫檔）。docs：{檔名: 已載入的內容}。
+    2026-11-30（工具整合第 4 步）：拿掉 --apply，不再把 confidence 寫回 seed；匯入程式改用 annotate() 即時算。"""
     items, per = {}, collections.defaultdict(collections.Counter)
     COLLECTIONS_KIND = {fn: kind for fn, _a, _k, kind in COLLECTIONS}
     below = []
-    docs = {}
     for fn, arr, keyf, kind in COLLECTIONS:
-        p = D / fn
-        if not p.exists(): continue
-        d = json.loads(p.read_text()); docs[p] = d
+        d = docs.get(fn)
+        if d is None: continue
         for i, r in enumerate(d.get(arr, [])):
             j = judge(r, fact_grades, (r.get("side") or UNIT_SIDE.get(r.get("unitKey"))) if fn in SIDED else None); k = f"{fn}:{keyf(r, i)}"
             if j["bestGrade"] and not j["battleFact"]:
@@ -145,7 +147,7 @@ def main():
             per[kind][j["level"]] += 1; per[kind]["single"] += j["singleSource"]
             per[kind]["opp"] += j["opposingOnly"]; per[kind]["nofact"] += bool(j["bestGrade"] and not j["battleFact"])
             per[kind]["informal"] += j["bestGrade"] == "C"
-            if apply:
+            if True:
                 r["confidence"] = {"level": j["level"], "why": j["why"], "singleSource": j["singleSource"], "opposingOnly": j["opposingOnly"], "sourceFamilies": j["independentSources"],
                                    "effectiveGrade": j["effectiveGrade"], "battleFact": j["battleFact"], "tool": "tools/battles/crosscheck.py"}
                 if j["bestGrade"] and not j["battleFact"]:
@@ -160,7 +162,7 @@ def main():
                                            informalNote="依圖上標號推定身分：戰役頁標「非正式」顯示，不寫入資料庫、不算上線標準；找到寫出番號的 A／B 文字出處後改正式")
             if r.get("informal") and (r.get("identity") or {}).get("basis") == "map-label" and not j["bestGrade"]:
                 per[kind]["informal"] += 1
-        if apply and fn == "r3-unit-positions.json":
+        if fn == "r3-unit-positions.json":
             # 同一部隊同一天已有 A／B 位置時，非正式那筆標「已被正式資料裁示」（留檔不刪，§8）；讀圖位置的衝突由匯入程式在上圖時處理
             formal = collections.defaultdict(list)
             for r in d.get(arr, []):
@@ -177,21 +179,37 @@ def main():
                     f = [c.get("formal") for c in r["conflictsWith"]]
                     cf["overruledBy"] = {"places": f, "note": "與 A／B 出處的說法衝突（見 conflictsWith）：畫面只顯示正式資料（已被正式資料裁示）"}
                 per[COLLECTIONS_KIND.get(fn, fn)]["overruled"] += bool(f)
-        if apply:
-            p.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return items, per, below
+
+
+def annotate(D, docs):
+    """給匯入程式用：依最新的核對報告，把 confidence 與每筆引文的 quoteCheck 填在記憶體裡（不寫檔）。
+    docs：{檔名: 已載入的內容}；所有帶 quote 的引文都填 quoteCheck（報告優先，沒有就是 unchecked）。"""
+    fact_grades = load_context(Path(D))
+    def walk(o):
+        if isinstance(o, dict):
+            if isinstance(o.get("quote"), str) and o.get("quote").strip():
+                o["quoteCheck"] = {"status": qc_status(o), "tool": "tools/battles/crosscheck.py annotate（依 checks/quote-check.json）"}
+            for v in o.values(): walk(v)
+        elif isinstance(o, list):
+            for v in o: walk(v)
+    for d in docs.values(): walk(d)
+    return evaluate(docs, fact_grades)
+
+
+def main():
+    battle = sys.argv[1]
+    if "--apply" in sys.argv:
+        raise SystemExit("--apply 已拿掉（2026-11-30，工具整合第 4 步）：自檢只寫報告；匯入程式用 annotate() 即時算可信程度。")
+    D = REPO / "data" / "seed" / "battles" / battle
+    fact_grades = load_context(D)
+    docs = {fn: json.loads((D / fn).read_text()) for fn, *_ in COLLECTIONS if (D / fn).exists()}
+    items, per, below = evaluate(docs, fact_grades)
     summ = {lv: sum(c[lv] for c in per.values()) for lv in ("verified", "needs-check", "estimate", "not-found")}
     summ["singleSource"] = sum(c["single"] for c in per.values()); summ["opposingOnly"] = sum(c["opp"] for c in per.values())
     summ["notBattleFact"] = len(below)
     summ["informal"] = sum(c["informal"] for c in per.values()); summ["informalOverruled"] = sum(c["overruled"] for c in per.values())
     summ["quoteUnchecked"] = sum(QC_MISSING.values())
-    if apply:
-        G = D / "gaps.json"; g = json.loads(G.read_text()); today = __import__("datetime").date.today().isoformat()
-        g["gaps"] = [x for x in g["gaps"] if x.get("kind") not in ("single_source_below_fact_grade", "below_fact_grade")]
-        for k, j in below:
-            g["gaps"].append({"target": k, "kind": "below_fact_grade",
-                              "note": f"出處 {'、'.join(j['sourceKeys'])} 最佳為 {j['bestGrade']} 級；戰役只收 {'/'.join(fact_grades)}，保留為候選、不當戰役事實，待補 A/B 來源",
-                              "checkedOn": today, "tool": "tools/battles/crosscheck.py"})
-        G.write_text(json.dumps(g, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (D / "checks").mkdir(exist_ok=True)
     (D / "checks" / "crosscheck.json").write_text(json.dumps({"meta": {"generated_by": "tools/battles/crosscheck.py", "battle": battle},
                                                               "summary": summ, "items": items}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

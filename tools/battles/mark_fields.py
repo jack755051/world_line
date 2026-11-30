@@ -1,6 +1,6 @@
 """欄位內標記：預設值、空值、未審中文名直接標在欄位旁，不只記在 gaps.json（共用工具；Tai 2026-11-13 13:39 流程修正第 3 項）。
 
-用法：python3 -I tools/battles/mark_fields.py <battle> [--apply]
+用法：python3 -I tools/battles/mark_fields.py <battle>（--apply 已於 2026-11-30 拿掉，只寫報告）
 主期起日取 data/seed/battles/<battle>/battle.config.json 的 mainPhase.start（沒有就不判「預設起日」）。
 標記（寫在該欄位所在物件內，與值並列）：
   period/tenure.startBasis = "default-main-phase-start"  起日等於主期起日，且該筆引文原文沒有出現該日 → 視為套用主期起日的預設值
@@ -33,7 +33,9 @@ def date_in_quotes(rec, iso):
 
 
 def main():
-    battle = sys.argv[1]; apply = "--apply" in sys.argv
+    battle = sys.argv[1]; apply = False
+    if "--apply" in sys.argv:
+        raise SystemExit("--apply 已拿掉（2026-11-30，工具整合第 4 步；DATA-WORKFLOW 第 2 節）：自檢只寫報告，不寫回 seed。")
     D = REPO / "data" / "seed" / "battles" / battle
     cfg = json.loads((D / "battle.config.json").read_text()) if (D / "battle.config.json").exists() else {}
     main_start = (cfg.get("mainPhase") or {}).get("start")

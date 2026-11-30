@@ -6,7 +6,7 @@
 比對：標註文字去大小寫、空白、句點、撇號後須完全相同；含「?」視為不一致。
 結果：第一次判讀每筆加 labelCheck = {"status": "agree"|"待查證", "reading2Label", "reason"}；
       第二次判讀有、第一次沒有的標註列為 reading2Only（可能漏讀），寫入報告並記 gaps.json（kind=map_label_reading_mismatch）。
-用法：python3 -I tools/battles/compare_readings.py <battle> [--apply]
+用法：python3 -I tools/battles/compare_readings.py <battle>（--apply 已於 2026-11-30 拿掉，只寫報告）
 報告：checks/label-readings.json
 """
 import json, math, re, subprocess, sys
@@ -30,7 +30,9 @@ def width(img):
 
 
 def main():
-    battle = sys.argv[1]; apply = "--apply" in sys.argv
+    battle = sys.argv[1]; apply = False
+    if "--apply" in sys.argv:
+        raise SystemExit("--apply 已拿掉（2026-11-30，工具整合第 4 步；DATA-WORKFLOW 第 2 節）：自檢只寫報告，不寫回 seed。")
     D = REPO / "data" / "seed" / "battles" / battle
     rep, tot = {}, {"reading1": 0, "agree": 0, "labelDiffers": 0, "notFoundInReading2": 0, "reading2Only": 0, "mapsWithoutReading2": []}
     gaps = []

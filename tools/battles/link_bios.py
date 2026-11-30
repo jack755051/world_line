@@ -1,10 +1,10 @@
 """戰役指揮官 ↔ 人物生平：回填 bioId，並標出「出處只有姓／縮寫」的人（身分要先確認才能交給生平流程）。
 
-用法：python3 -I tools/battles/link_bios.py <battle> [--apply] [--bios-json FILE]
+用法：python3 -I tools/battles/link_bios.py <battle> [--candidates] [--bios-json FILE]
 讀  data/seed/battles/<battle>/r7-commanders.json、r7-missing-people.json
     生平名單：預設唯讀查 5442 開發庫 leader_bios（docker 容器 worldline-borders-dev-db，只 SELECT）；
     --bios-json 改讀匯出檔（[{id, name, name_zh, birth_date, death_date}]），離線或測試用。
-寫  checks/bio-link.json（逐筆結果，永遠寫）；--apply 才改 r7-commanders.json 與 r7-missing-people.json。
+寫  checks/bio-link.json（逐筆結果，永遠寫）；--candidates 另把要回填 bioId 的指揮官寫成候選檔（op＝change），不直接改 seed（2026-11-30）。
 
 規則（寧可不填也不亂填）：
 - 名字分三級（看出處寫的 name；有 nameFull＝另一份存檔原文寫的較完整名字、附 use="name" 引文時改看它；不看中文譯名）：
@@ -153,7 +153,10 @@ def candidates(name, bios, year, start, need_given=True):
 
 def main(argv):
     battle = argv[0]
-    apply = "--apply" in argv
+    if "--apply" in argv:
+        raise SystemExit("--apply 已拿掉（2026-11-30，工具整合第 4 步）：回填 bioId 是修改既有紀錄，改用 --candidates 輸出候選檔，經 tools/battles/merge.py 列給 Tai。")
+    want_cands = "--candidates" in argv
+    changed = []
     bios_json = argv[argv.index("--bios-json") + 1] if "--bios-json" in argv else None
     D = REPO / "data/seed/battles" / battle
     cfg = json.loads((D / "battle.config.json").read_text()) if (D / "battle.config.json").exists() else {}
@@ -188,8 +191,9 @@ def main(argv):
         elif g == "full" and len(cands) == 1:
             row.update(action="link", candidate=cands[0])
             linked += 1
-            if apply:
+            if want_cands:
                 for r in recs:
+                    changed.append(r)
                     r["bioId"] = cands[0]["bioId"]
                     r["bioStatus"] = "has_bio"
                     r["note"] = ((r.get("note") or "") + "；" if r.get("note") else "") + \
@@ -221,10 +225,21 @@ def main(argv):
             "checkProblems": [r for r in rows if r.get("check") not in (None, "ok")]}
     (D / "checks").mkdir(exist_ok=True)
     (D / "checks" / "bio-link.json").write_text(json.dumps({"summary": summ, "rows": rows}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    if apply:
-        r7p.write_text(json.dumps(r7, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        if mp.exists():
-            mp.write_text(json.dumps(miss, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    if want_cands and changed:
+        # 修改既有紀錄（回填 bioId）→ 候選檔（docs/candidate-format.md，op＝change），由合併工具列給 Tai；不直接寫 seed。
+        sys.path.insert(0, str(REPO / "tools" / "battles"))
+        import merge as M
+        stage = Path.home() / "wl-battle-staging" / battle / "candidates"; stage.mkdir(parents=True, exist_ok=True)
+        n = 1
+        while (stage / f"{TODAY}-text-bios-{n:02d}.json").exists(): n += 1
+        run_id = f"{TODAY}-text-bios-{n:02d}"
+        cands_out = [{"cid": M.make_cid("battle", battle, "r7-commanders.json", r), "target": "r7-commanders.json", "op": "change",
+                      "replaces": M.identity("r7-commanders.json", r), "gapId": None, "record": r,
+                      "producerCheck": {"status": "pass", "tool": "tools/battles/link_bios.py", "why": ["全名在開發庫 leader_bios 恰好對上一個候選"]}, "note": None} for r in changed]
+        (stage / f"{run_id}.json").write_text(json.dumps({"schema": M.SCHEMA, "domain": "battle", "key": battle, "stage": "text",
+            "run": {"runId": run_id, "tool": "tools/battles/link_bios.py", "model": None, "producedOn": TODAY, "reading": None},
+            "candidates": cands_out, "notFound": [], "rejected": []}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"候選檔：{stage / (run_id + '.json')}（{len(cands_out)} 筆，op＝change）")
     print(json.dumps({k: v for k, v in summ.items() if k != "checkProblems"} | {"checkProblems": len(summ["checkProblems"])}, ensure_ascii=False))
     for r in rows:
         if not r.get("bioId"):

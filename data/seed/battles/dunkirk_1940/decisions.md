@@ -47,6 +47,22 @@ dunkirk_1940：r7-missing-people 的 22 位指揮官尚無生平主檔，依主�
 L18: "note": f"{p['name']}（{p.get('nameZh') or '—'}，{p.get('unitKey') or '—'}）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:44 不補，只標待查證缺口",
 ```
 
+### D-003　dunkirk_1940/tools/patch_ellis_catalogue.py（2026-11-30 刪除）
+
+- 日期：2026-11-13
+- 原話：見下方逐字摘錄（搬自程式，非直接取自 Tai）
+- 影響的檔案：`sources.json` 的 Ellis 條、`gaps.json` 的出版年條（11-13 已套用）
+
+一次性修補，已套用過；G2 戰役資料夾不放程式，程式刪除（最後一版在 commit `9d70e7c2`）。程式說明逐字照抄：
+
+```
+Ellis 出版年：以美國國會圖書館（LoC）目錄紀錄核實 HMSO 初版（主管 2026-11-13 11:38 Q8）。
+
+紀錄：LCCN 54001808（LoC 紀錄號 6044946），MODS https://lccn.loc.gov/54001808/mods，2026-11-13 取用：
+  出版地 London；出版者 H.M. Stat. Off.；dateIssued 1953；xviii, 425 p. illus., ports., maps (part fold. col., 1 in pocket) 25 cm；附勘誤條。
+HyperWar 封面頁的 1954 視為再印或轉錄差異，不採。只改 sources.json 的 ellis 條與 gaps.json 的出版年條。
+```
+
 ## 退役的建置程式（全部）
 
 `dunkirk_1940_gaps_arrows.py`, `dunkirk_1940_gaps_bios.py`

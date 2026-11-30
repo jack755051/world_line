@@ -54,7 +54,7 @@ J('battles/index.json').then(idx => { INDEX = (idx.battles || []).filter(b => !A
 function createBattle(cfg) {
 const Q = new URLSearchParams(location.search);   // 蓋掉外殼的 Q：原地換戰役後網址已經不同
 const data = cfg.data, asg = cfg.asg;
-// 史料骨架（主專案考證檔轉出）與每筆資料的可信度（tools/crosscheck.py 算出）；兩個檔都可以沒有
+// 史料骨架（主專案考證檔轉出）與每筆資料的可信度（tools/import_battle_data.py 依 tools/battles/crosscheck.py 算出）；兩個檔都可以沒有
 // v2.12：未查證資料預設不畫（主專案憲法 Decision 5：上圖的每一筆都要有出處）。?unverified=1 或圖層選單可以打開，只給試驗場用。
 let SHOWU = !APP && Q.get('unverified') === '1', SHOWL = Q.get('lines') === '1';
 const engShown = e => SHOWU || cfLevel('eng:' + e.id) === 'verified';

@@ -147,7 +147,10 @@
    - 已改：`battle_run verify` 另輸出候選檔；`verify_quotes`、`crosscheck`、`mark_fields`、`compare_readings` 拿掉 `--apply`，只寫報告；匯入程式改用 `crosscheck.annotate()` 即時算可信程度與引文核對結果；`link_bios` 改輸出 `op＝change` 的候選檔。
    - 照 Tai 2026-11-30 決定保留：`match_units` 屬讀圖段（對名冊後跟整張圖一起交）；`osm_lookup` 寫的 `osm-places.json` 是地名查詢快取，不是史實主張。
    - 19 支建置程式已退役（G1，Tai 2026-11-30「好」）：已無法重跑，沒有比對輸出；程式裡的說明與決定註解逐字搬進各戰役 `decisions.md`，程式刪除（最後一版在 commit `185a2519`）。原本的寫法：`verify_quotes`、`crosscheck`、`mark_fields`、`compare_readings`、`match_units`、`link_bios`、`osm_lookup`，以及 19 支建置程式退役（G1）。
-5. 去重：核對、`crosscheck`、配準、前線、抓取、快取（G4）。
+5. 去重（G4）：
+   - 戰役內部已完成（2026-11-30，Tai「好，直接做」）：刪除展示頁舊版 `crosscheck.py`、`georef.py`、`build_poland.py`，波蘭舊流程產出 `links.json`、`CROSSCHECK.md`、`digitized/`，敦克爾克資料夾的 `georef_ellis.py`、`build_r4.py`（設定搬進 `battle.config.json` 的 `r4`，共用版產出的前線資料相同）、`patch_ellis_catalogue.py`（說明搬進 `decisions.md`）。
+   - 還留著：`dunkirk_1940/tools/build_r8_manifest.py`。`r8` 設定已搬進 `battle.config.json`，但比對共用 `build_r8.py` 要讀 5052 開發 API，2026-11-30 回 HTTP 500，沒辦法確認產出相同，先不刪。
+   - 還沒做：抓取與快取統一（要和人物生平流程協調）。
 6. 補齊：讀圖工具（G6）、格式檢查（5a）、上線標準檢查（5d）。
 
 之後才把三場戰役的既有資料照新標準整理（`decisions.md`、檔案合併、`data/campaigns/` 改由 seed 產生、重新判級）。戰役資料寫進資料庫的方式，等所有戰役做完第二輪再定（Q16）。

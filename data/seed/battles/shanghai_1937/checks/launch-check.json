@@ -1,0 +1,895 @@
+{
+ "battle": "shanghai_1937",
+ "checkedOn": "2026-11-30",
+ "tool": "tools/battles/check_launch.py",
+ "rule": "DATA-WORKFLOW.md 第 3 節上線標準（Q3–Q8）",
+ "battleSpan": [
+  "1937-08-13",
+  "1937-11-26"
+ ],
+ "phaseSource": "data/campaigns/shanghai_1937.json（end 不含）",
+ "keyDays": [
+  "1937-08-13",
+  "1937-08-22",
+  "1937-08-23",
+  "1937-09-30",
+  "1937-10-01",
+  "1937-11-04",
+  "1937-11-05",
+  "1937-11-11",
+  "1937-11-12",
+  "1937-11-26"
+ ],
+ "keyMoments": [],
+ "units": 14,
+ "sides": {
+  "axis": {
+   "cells": 15,
+   "ok": 2,
+   "pct": 13.3,
+   "passes": false
+  },
+  "allied": {
+   "cells": 110,
+   "ok": 3,
+   "pct": 2.7,
+   "passes": false
+  }
+ },
+ "passes": false,
+ "gaps": [
+  "關鍵時刻還沒定（decisions.md 沒有「關鍵時刻：日期」，Q3）",
+  "phases.json 還沒建立（G3），階段暫取 data/campaigns/shanghai_1937.json（end 不含）"
+ ],
+ "rows": [
+  {
+   "unitKey": "jp-ccaa",
+   "nameZh": "華中方面軍",
+   "echelon": "army_group",
+   "side": "axis",
+   "presence": [
+    "1937-11-07",
+    "1937-11-26"
+   ],
+   "presenceFromSource": [
+    true,
+    false
+   ],
+   "cells": [
+    {
+     "date": "1937-11-11",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-12",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-26",
+     "has": null,
+     "mapOnce": null
+    }
+   ]
+  },
+  {
+   "unitKey": "jp-sea",
+   "nameZh": "上海派遣軍",
+   "echelon": "army",
+   "side": "axis",
+   "presence": [
+    "1937-08-23",
+    "1937-11-26"
+   ],
+   "presenceFromSource": [
+    true,
+    false
+   ],
+   "cells": [
+    {
+     "date": "1937-08-23",
+     "has": "text",
+     "mapOnce": null
+    },
+    {
+     "date": "1937-09-30",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-10-01",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-04",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-05",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-11",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-12",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-26",
+     "has": null,
+     "mapOnce": null
+    }
+   ]
+  },
+  {
+   "unitKey": "jp-10-army",
+   "nameZh": "第十軍",
+   "echelon": "army",
+   "side": "axis",
+   "presence": [
+    "1937-11-05",
+    "1937-11-26"
+   ],
+   "presenceFromSource": [
+    true,
+    false
+   ],
+   "cells": [
+    {
+     "date": "1937-11-05",
+     "has": "text",
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-11",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-12",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-26",
+     "has": null,
+     "mapOnce": null
+    }
+   ]
+  },
+  {
+   "unitKey": "cn-3rd-war-zone",
+   "nameZh": "第三戰區",
+   "echelon": "army_group",
+   "side": "allied",
+   "presence": [
+    "1937-08-13",
+    "1937-11-26"
+   ],
+   "presenceFromSource": [
+    false,
+    false
+   ],
+   "cells": [
+    {
+     "date": "1937-08-13",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-08-22",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-08-23",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-09-30",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-10-01",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-04",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-05",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-11",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-12",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-26",
+     "has": null,
+     "mapOnce": null
+    }
+   ]
+  },
+  {
+   "unitKey": "cn-left-wing",
+   "nameZh": "左翼軍",
+   "echelon": "army_group",
+   "side": "allied",
+   "presence": [
+    "1937-08-13",
+    "1937-11-26"
+   ],
+   "presenceFromSource": [
+    false,
+    false
+   ],
+   "cells": [
+    {
+     "date": "1937-08-13",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-08-22",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-08-23",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-09-30",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-10-01",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-04",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-05",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-11",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-12",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-26",
+     "has": null,
+     "mapOnce": null
+    }
+   ]
+  },
+  {
+   "unitKey": "cn-central",
+   "nameZh": "中央作戰軍",
+   "echelon": "army_group",
+   "side": "allied",
+   "presence": [
+    "1937-08-13",
+    "1937-11-26"
+   ],
+   "presenceFromSource": [
+    false,
+    false
+   ],
+   "cells": [
+    {
+     "date": "1937-08-13",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-08-22",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-08-23",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-09-30",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-10-01",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-04",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-05",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-11",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-12",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-26",
+     "has": null,
+     "mapOnce": null
+    }
+   ]
+  },
+  {
+   "unitKey": "cn-right-wing",
+   "nameZh": "右翼軍",
+   "echelon": "army_group",
+   "side": "allied",
+   "presence": [
+    "1937-08-13",
+    "1937-11-26"
+   ],
+   "presenceFromSource": [
+    false,
+    false
+   ],
+   "cells": [
+    {
+     "date": "1937-08-13",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-08-22",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-08-23",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-09-30",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-10-01",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-04",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-05",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-11",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-12",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-26",
+     "has": null,
+     "mapOnce": null
+    }
+   ]
+  },
+  {
+   "unitKey": "cn-9-ag",
+   "nameZh": "第九集團軍",
+   "echelon": "army",
+   "side": "allied",
+   "presence": [
+    "1937-08-13",
+    "1937-11-26"
+   ],
+   "presenceFromSource": [
+    false,
+    false
+   ],
+   "cells": [
+    {
+     "date": "1937-08-13",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-08-22",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-08-23",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-09-30",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-10-01",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-04",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-05",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-11",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-12",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-26",
+     "has": null,
+     "mapOnce": null
+    }
+   ]
+  },
+  {
+   "unitKey": "cn-15-ag",
+   "nameZh": "第十五集團軍",
+   "echelon": "army",
+   "side": "allied",
+   "presence": [
+    "1937-08-13",
+    "1937-11-26"
+   ],
+   "presenceFromSource": [
+    false,
+    false
+   ],
+   "cells": [
+    {
+     "date": "1937-08-13",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-08-22",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-08-23",
+     "has": "text",
+     "mapOnce": null
+    },
+    {
+     "date": "1937-09-30",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-10-01",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-04",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-05",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-11",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-12",
+     "has": "text",
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-26",
+     "has": null,
+     "mapOnce": null
+    }
+   ]
+  },
+  {
+   "unitKey": "cn-19-ag",
+   "nameZh": "第十九集團軍",
+   "echelon": "army",
+   "side": "allied",
+   "presence": [
+    "1937-08-13",
+    "1937-11-26"
+   ],
+   "presenceFromSource": [
+    false,
+    false
+   ],
+   "cells": [
+    {
+     "date": "1937-08-13",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-08-22",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-08-23",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-09-30",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-10-01",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-04",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-05",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-11",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-12",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-26",
+     "has": null,
+     "mapOnce": null
+    }
+   ]
+  },
+  {
+   "unitKey": "cn-21-ag",
+   "nameZh": "第二十一集團軍",
+   "echelon": "army",
+   "side": "allied",
+   "presence": [
+    "1937-08-13",
+    "1937-11-26"
+   ],
+   "presenceFromSource": [
+    false,
+    false
+   ],
+   "cells": [
+    {
+     "date": "1937-08-13",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-08-22",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-08-23",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-09-30",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-10-01",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-04",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-05",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-11",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-12",
+     "has": "text",
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-26",
+     "has": null,
+     "mapOnce": null
+    }
+   ]
+  },
+  {
+   "unitKey": "cn-18-corps",
+   "nameZh": "第十八軍",
+   "echelon": "corps",
+   "side": "allied",
+   "presence": [
+    "1937-08-13",
+    "1937-11-26"
+   ],
+   "presenceFromSource": [
+    false,
+    false
+   ],
+   "cells": [
+    {
+     "date": "1937-08-13",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-08-22",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-08-23",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-09-30",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-10-01",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-04",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-05",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-11",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-12",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-26",
+     "has": null,
+     "mapOnce": null
+    }
+   ]
+  },
+  {
+   "unitKey": "cn-39-corps",
+   "nameZh": "第三十九軍",
+   "echelon": "corps",
+   "side": "allied",
+   "presence": [
+    "1937-08-13",
+    "1937-11-26"
+   ],
+   "presenceFromSource": [
+    false,
+    false
+   ],
+   "cells": [
+    {
+     "date": "1937-08-13",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-08-22",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-08-23",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-09-30",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-10-01",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-04",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-05",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-11",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-12",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-26",
+     "has": null,
+     "mapOnce": null
+    }
+   ]
+  },
+  {
+   "unitKey": "cn-78-corps",
+   "nameZh": "第七十八軍",
+   "echelon": "corps",
+   "side": "allied",
+   "presence": [
+    "1937-08-13",
+    "1937-11-26"
+   ],
+   "presenceFromSource": [
+    false,
+    false
+   ],
+   "cells": [
+    {
+     "date": "1937-08-13",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-08-22",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-08-23",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-09-30",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-10-01",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-04",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-05",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-11",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-12",
+     "has": null,
+     "mapOnce": null
+    },
+    {
+     "date": "1937-11-26",
+     "has": null,
+     "mapOnce": null
+    }
+   ]
+  }
+ ]
+}

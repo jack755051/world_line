@@ -1,0 +1,86 @@
+{
+ "battle": "dunkirk_1940",
+ "checkedOn": "2026-11-30",
+ "tool": "tools/battles/check_format.py",
+ "rule": "DATA-WORKFLOW.md 第 6 節（G2）",
+ "missing": [
+  "phases.json",
+  "map-catalog.json"
+ ],
+ "extra": [
+  {
+   "file": "DATA-REQUESTS-crosswalk.md",
+   "why": "不在固定清單；要留就列進第 6 節，否則併進 PLAN.md"
+  },
+  {
+   "file": "phase-leadin.json",
+   "why": "前導期要併進 phases.json（G2、G3）"
+  },
+  {
+   "file": "r3-leadin-positions.json",
+   "why": "前導期要併進 r3-unit-positions.json，用欄位區分（G2）"
+  },
+  {
+   "file": "r4-leadin-fronts.json",
+   "why": "前導期要併進主檔，用欄位區分（G2）"
+  },
+  {
+   "file": "tools",
+   "why": "戰役資料夾不放程式，搬到 tools/battles/（G2）"
+  }
+ ],
+ "fields": [],
+ "empty": [
+  {
+   "field": "r1-units.json citations 留空",
+   "count": 26,
+   "examples": [
+    "fr-68-di",
+    "fr-32-di",
+    "de-luftflotte-2"
+   ],
+   "note": "留空不算錯誤；要在 gaps.json 有說明"
+  },
+  {
+   "field": "r5-engagements.json attackers 留空",
+   "count": 21,
+   "examples": [
+    "cand-hannut",
+    "cand-sedan",
+    "cand-dinant"
+   ],
+   "note": "留空不算錯誤；要在 gaps.json 有說明"
+  },
+  {
+   "field": "r5-engagements.json defenders 留空",
+   "count": 12,
+   "examples": [
+    "cand-hannut",
+    "cand-sedan",
+    "cand-dinant"
+   ],
+   "note": "留空不算錯誤；要在 gaps.json 有說明"
+  },
+  {
+   "field": "r5-engagements.json citations 留空",
+   "count": 11,
+   "examples": [
+    "cand-hannut",
+    "cand-sedan",
+    "cand-dinant"
+   ],
+   "note": "留空不算錯誤；要在 gaps.json 有說明"
+  },
+  {
+   "field": "r6-site-control.json controllerAfter 留空",
+   "count": 8,
+   "examples": [
+    "Gravelines",
+    "Hazebrouck",
+    "Wormhoudt"
+   ],
+   "note": "留空不算錯誤；要在 gaps.json 有說明"
+  }
+ ],
+ "errors": 2
+}

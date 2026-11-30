@@ -8,6 +8,7 @@
 - 對手方的 A 不能單獨成立：講單一陣營的資料（R1 部隊、R3 位置、R7 指揮官）若 A/B 出處全來自對手方，一律 needs-check（opposingOnly=true）。
   來源立場寫在 battle.config.json 的 sourceFamilies.sides（家族 → 陣營代號，或 "third"）；單一 A 的家族沒登記立場時不升 verified。
 - 「獨立來源」＝不同來源家族：battle.config.json 的 sourceFamilies.map 把 sourceKey 對到家族；沒列的 sourceKey 自成一族。引文 quoteCheck 未通過者不算。
+- 引文核對結果先看引文的 quoteCheck 欄，再查 checks/quote-check.json 的 checked（url＋引文雜湊）；都沒有就算沒核對、不算通過（T5，2026-11-30）。
 - 可當戰役事實（可寫入資料庫）：最佳 grade 屬 battleFactGrades（預設 A/B）。只有一個來源不影響能不能寫入。
   否則 confidence.battleFact=false，只留作候選並記入 gaps（kind=below_fact_grade）。
 注意：主專案檔目前每筆只存一個值，本工具不判 conflict（衝突仍記在 gaps.json）。
@@ -16,7 +17,7 @@
 寫  data/seed/battles/<battle>/checks/crosscheck.json（逐筆）與 checks/CROSSCHECK.md（總表）
     --apply：另把 confidence 欄寫回各筆資料
 """
-import collections, json, sys
+import collections, hashlib, json, sys, unicodedata
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -43,6 +44,28 @@ UNIT_SIDE = {}  # unitKey → 陣營代號
 SIDED = ("r1-units.json", "r3-unit-positions.json", "r7-commanders.json")
 
 
+QC_REPORT = {}   # (url, quoteSha) → status，取自 checks/quote-check.json 的 checked
+QC_MISSING = collections.Counter()  # 沒有核對結果的引文數（依 sourceKey）
+
+
+def qc_status(c):
+    """引文逐字核對結果（T5，2026-11-30）：先看引文本身的 quoteCheck，再查核對報告；都沒有就是 unchecked，不算通過。
+    以前沒有 quoteCheck 時預設當 verbatim，會把沒核對過的引文算成已查證（source-rules §2a、§2b）。"""
+    st = (c.get("quoteCheck") or {}).get("status")
+    if st: return st
+    q = c.get("quote")
+    if isinstance(q, str) and q.strip():
+        st = QC_REPORT.get(((c.get("url") or "").split("#")[0], quote_sha(q)))
+        if st: return st
+    QC_MISSING[c.get("sourceKey") or c.get("url") or "?"] += 1
+    return "unchecked"
+
+
+def quote_sha(q):
+    """與 verify_quotes.quote_sha 相同：NFC 後的 SHA-256 前 16 碼。"""
+    return hashlib.sha256(unicodedata.normalize("NFC", q).encode()).hexdigest()[:16]
+
+
 def fam(c):
     k = c.get("sourceKey") or c.get("url")
     return FAM.get(k, k)
@@ -54,7 +77,7 @@ def judge(rec, fact_grades=("A", "B"), rec_side=None):
     rul = rec.get("confidenceRuling") or {}
     if rul.get("basisFamilies"):
         cits = [c for c in cits if fam(c) in rul["basisFamilies"]]
-    good = [c for c in cits if c.get("grade") in GRADES and (c.get("quoteCheck") or {}).get("status", "verbatim") in OK_QC]
+    good = [c for c in cits if c.get("grade") in GRADES and qc_status(c) in OK_QC]
     ab = [c for c in good if c["grade"] in ("A", "B")]
     srcs = sorted({fam(c) for c in good})
     ab_srcs = sorted({fam(c) for c in ab})
@@ -98,6 +121,10 @@ def main():
     UNIT_SIDE.clear()
     if (D / "r1-units.json").exists():
         UNIT_SIDE.update({u["unitKey"]: u.get("side") for u in json.loads((D / "r1-units.json").read_text()).get("units", [])})
+    QC_REPORT.clear(); QC_MISSING.clear()
+    qp = D / "checks" / "quote-check.json"
+    if qp.exists():
+        QC_REPORT.update({(x["url"], x["quoteSha"]): x["status"] for x in json.loads(qp.read_text()).get("checked", [])})
     fact_grades = tuple(cfg.get("battleFactGrades", ["A", "B"]))
     items, per = {}, collections.defaultdict(collections.Counter)
     COLLECTIONS_KIND = {fn: kind for fn, _a, _k, kind in COLLECTIONS}
@@ -153,6 +180,7 @@ def main():
     summ["singleSource"] = sum(c["single"] for c in per.values()); summ["opposingOnly"] = sum(c["opp"] for c in per.values())
     summ["notBattleFact"] = len(below)
     summ["informal"] = sum(c["informal"] for c in per.values()); summ["informalOverruled"] = sum(c["overruled"] for c in per.values())
+    summ["quoteUnchecked"] = sum(QC_MISSING.values())
     if apply:
         G = D / "gaps.json"; g = json.loads(G.read_text()); today = __import__("datetime").date.today().isoformat()
         g["gaps"] = [x for x in g["gaps"] if x.get("kind") not in ("single_source_below_fact_grade", "below_fact_grade")]
@@ -171,6 +199,8 @@ def main():
     for kind, c in per.items():
         md.append(f"| {kind} | {c['verified']} | {c['needs-check']} | {c['estimate']} | {c['single']} | {c['opp']} | {c['nofact']} |")
     md.append(f"| **合計** | {summ['verified']} | {summ['needs-check']} | {summ['estimate']} | {summ['singleSource']} | {summ['opposingOnly']} | {summ['notBattleFact']} |")
+    md += ["", f"沒有逐字核對結果的引文：{summ['quoteUnchecked']} 筆（不算通過；先跑 `tools/battles/verify_quotes.py {battle}`）"
+           + ("：" + "、".join(f"{k} {n}" for k, n in QC_MISSING.most_common()) if QC_MISSING else "")]
     (D / "checks" / "CROSSCHECK.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print(json.dumps(summ, ensure_ascii=False))
     for kind, c in per.items(): print(kind, dict(c))

@@ -60,6 +60,11 @@ def norm(s):
     return re.sub(r"\s+", "", unicodedata.normalize("NFC", s).translate(TR))
 
 
+def quote_sha(q):
+    """引文的識別雜湊（NFC 後的 SHA-256 前 16 碼）；crosscheck 用同一個算法查報告。"""
+    return hashlib.sha256(unicodedata.normalize("NFC", q).encode()).hexdigest()[:16]
+
+
 def cites(o, path=""):
     if isinstance(o, dict):
         if isinstance(o.get("quote"), str) and o.get("quote").strip():
@@ -105,7 +110,9 @@ def main():
             "facts": dict(Counter(r["status"] for r in rows if not r["isLead"])), "over80": sum(1 for r in rows if r.get("long")),
             "byFile": {f.name: dict(Counter(r["status"] for r in rows if r["file"] == f.name)) for f in files if any(r["file"] == f.name for r in rows)}}
     (D / "checks").mkdir(exist_ok=True)
-    (D / "checks" / "quote-check.json").write_text(json.dumps({"summary": summ, "failures": [r for r in rows if r["status"] not in ("verbatim",)]},
+    # checked：每筆引文的核對結果（含通過者），以 url＋引文雜湊為鍵，讓 crosscheck 不靠 seed 的 quoteCheck 欄也能判定（T5，2026-11-30）
+    checked = [{"url": r["url"], "quoteSha": quote_sha(r["quote"]), "status": r["status"], "file": r["file"], "path": r["path"]} for r in rows]
+    (D / "checks" / "quote-check.json").write_text(json.dumps({"summary": summ, "failures": [r for r in rows if r["status"] not in ("verbatim",)], "checked": checked},
                                                              ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     newgaps = []
     for f, d in docs.items():

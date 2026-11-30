@@ -34,13 +34,24 @@ def fetch(url):
         if wait > 0: time.sleep(wait)
         req = urllib.request.Request(url, headers={"User-Agent": UA})
         raw_p.write_bytes(urllib.request.urlopen(req, timeout=60).read()); _last[host] = time.time()
+    return extract_texts(raw_p, url)
+
+
+def extract_texts(raw_p, url, txt_dir=None):
+    """從已存檔的原文取出要比對的文字：(texts, is_pdf)。不連網。
+    PDF 的 pdftotext 結果放在 txt_dir（預設與原文同一個資料夾），已有就不重跑。合併工具也用這個函式（2026-11-30）。"""
+    raw_p = Path(raw_p); key = raw_p.name[:-4] if raw_p.name.endswith(".raw") else raw_p.stem
+    txt_dir = Path(txt_dir) if txt_dir else raw_p.parent
     raw = raw_p.read_bytes()
     if raw[:5] == b"%PDF-":
         outs = []
         for mode in ("", "-layout"):  # 公報雙欄：預設閱讀順序與 -layout 兩種都試
-            txt_p = CACHE / (key + (mode or "-flow") + ".txt")
+            txt_p = raw_p.parent / (key + (mode or "-flow") + ".txt")
             if not txt_p.exists():
-                subprocess.run(["pdftotext"] + ([mode] if mode else []) + [str(raw_p), str(txt_p)], check=True)
+                txt_p = txt_dir / txt_p.name
+                if not txt_p.exists():
+                    txt_dir.mkdir(parents=True, exist_ok=True)
+                    subprocess.run(["pdftotext"] + ([mode] if mode else []) + [str(raw_p), str(txt_p)], check=True)
             outs.append(txt_p.read_text(errors="replace"))
         return outs, True
     out = []
@@ -77,6 +88,19 @@ def pages(t):
     return PAGE_BREAK.split(t)
 
 
+def check_quote(quote, texts, is_pdf):
+    """§2b 逐字核對一筆引文：回傳 (status, why)。status 為 verbatim 或 failed。合併工具也用這個函式。"""
+    n = len(unicodedata.normalize("NFC", quote).strip())
+    if n > MAX_LEN:
+        return "failed", f"引文 {n} 字，超過 {MAX_LEN} 字（§2b）"
+    q = norm(quote)
+    if any(q in norm(pg, is_pdf) for t in texts for pg in pages(t)):
+        return "verbatim", None
+    if any(q in norm(t, is_pdf) for t in texts):
+        return "failed", "引文跨頁（§2b）"
+    return "failed", "原文找不到逐字相同字串"
+
+
 def quote_sha(q):
     """引文的識別雜湊（NFC 後的 SHA-256 前 16 碼）；crosscheck 用同一個算法查報告。"""
     return hashlib.sha256(unicodedata.normalize("NFC", q).encode()).hexdigest()[:16]
@@ -110,16 +134,11 @@ def main():
             else:
                 try:
                     texts, is_pdf = fetch(url)
-                    q = norm(c["quote"])
+                    st, why = check_quote(c["quote"], texts, is_pdf)
+                    r["status"] = st
+                    if why: r["why"] = why
                     n = len(unicodedata.normalize("NFC", c["quote"]).strip())
-                    if n > MAX_LEN:
-                        r["status"] = "failed"; r["why"] = f"引文 {n} 字，超過 {MAX_LEN} 字（§2b）"; r["long"] = n
-                    elif any(q in norm(pg, is_pdf) for t in texts for pg in pages(t)):
-                        r["status"] = "verbatim"
-                    elif any(q in norm(t, is_pdf) for t in texts):
-                        r["status"] = "failed"; r["why"] = "引文跨頁（§2b）"
-                    else:
-                        r["status"] = "failed"; r["why"] = "原文找不到逐字相同字串" 
+                    if n > MAX_LEN: r["long"] = n
                 except Exception as e:
                     r["status"] = "fetch_error"; r["why"] = str(e)[:120]
             rows.append(r)

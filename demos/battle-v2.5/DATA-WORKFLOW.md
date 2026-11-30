@@ -142,7 +142,7 @@
 
 1. 修和規則衝突的地方：T5（沒核對過的引文預設通過）優先，再來 T4、T6–T9（`docs/acquisition-inventory.md`）。
 2. ~~定候選檔格式~~：已定，`docs/candidate-format.md`（Tai 2026-11-30）。
-3. 最小版合併工具。
+3. ~~最小版合併工具~~：`tools/battles/merge.py`（2026-11-30）。舊候選檔用 `tools/battles/convert_candidates.py` 轉換，轉換來的一律列給 Tai。
 4. 越段的工具改成只輸出候選或報告：`verify_quotes`、`crosscheck`、`mark_fields`、`compare_readings`、`match_units`、`link_bios`、`osm_lookup`，以及 19 支建置程式退役（G1）。
 5. 去重：核對、`crosscheck`、配準、前線、抓取、快取（G4）。
 6. 補齊：讀圖工具（G6）、格式檢查（5a）、上線標準檢查（5d）。

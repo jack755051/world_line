@@ -5,8 +5,8 @@
 
 範圍：data/seed/battles/<battle>/ 下所有 *.json 中帶 quote 與 url 的引文物件（含 leads；leads 不影響事實）。
 做法：依 url 抓原文（HTML 去標籤；PDF 用 pdftotext），以 utf-8 與 cp1252 兩種解碼；
-      比對時兩邊都做 NFC、去除所有空白、統一彎引號與破折號——只容許排版差異，文字必須逐字相同。
-      PDF（公報 OCR）另試「去掉行尾連字號」一種寬鬆比對，命中者標 verbatim-pdf-hyphen（仍算通過，但標出）。
+      比對照 docs/source-rules.md §2b：NFC、引號破折號統一、連續空白視為一個空白、PDF 換行連字號接回；
+      不可跨頁；超過 80 字判失敗（2026-11-30 起；以前會去除所有空白、另有寬鬆的去連字號比對，超過 80 字只標記）。
 結果：quoteCheck = {"status": "verbatim"|"verbatim-pdf-hyphen"|"failed"|"fetch_error", "checkedOn", "tool"}。
       --apply 時 failed／fetch_error 的引文：grade 原值移到 gradeBeforeCheck、grade 改 null（不得當事實用），並在 gaps.json 追加一條。
 快取：.dev/battle-cache/（不進版控）。不用 curl -k；同站請求間隔 ≥ 1 秒。
@@ -49,15 +49,32 @@ def fetch(url):
         if url.split("?")[0].lower().endswith(".txt"):   # 純文字檔（例：archive.org 的 OCR 文字）：零散的 < > 不是標籤，不去標籤
             out.append(t); continue
         t = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", t)
+        t = re.sub(INLINE_TAG, "", t)   # 行內標籤（<i>、<b>、<a>…）直接拿掉，不插空白，免得「<i>X</i>,」變成「X ,」
         out.append(html.unescape(re.sub(r"<[^>]+>", " ", t)))
     return out, False
 
 
-TR = str.maketrans({"’": "'", "‘": "'", "“": '"', "”": '"', "–": "-", "—": "-", "\u00a0": " ", "\u00ad": ""})
+# 逐字核對的正規化：照 docs/source-rules.md §2b（2026-11-29），所有核對程式同一套。T6，2026-11-30。
+#   只做：NFC；彎引號、破折號、不換行空格、軟連字號統一；PDF 換行斷開的連字號接回；連續空白與換行視為一個空白；緊鄰中日韓文字的空白不計。
+#   其他照原文（不改大小寫、不刪標點）。引文不可跨頁；超過 80 個 NFC 字元判失敗。
+TR = str.maketrans({"’": "'", "‘": "'", "“": '"', "”": '"', "„": '"', "–": "-", "—": "-", "\u00a0": " ", "\u00ad": ""})
+INLINE_TAG = r"(?i)</?(?:a|abbr|b|cite|em|font|i|small|span|strong|sub|sup|u)(?:\s[^>]*)?>"
+PAGE_BREAK = re.compile(r"\f|--\s*\d+\s*--")   # PDF 換頁；HyperWar 轉錄本的頁碼標記
+MAX_LEN = 80
+CJK = "\u3000-\u303f\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef\uac00-\ud7af"
+CJK_SPACE = re.compile(rf"(?<=[{CJK}]) | (?=[{CJK}])")   # 中日韓文字與任何字元之間的空白（PDF 排版插入的）
 
 
-def norm(s):
-    return re.sub(r"\s+", "", unicodedata.normalize("NFC", s).translate(TR))
+def norm(s, pdf=False):
+    s = unicodedata.normalize("NFC", s).translate(TR)
+    if pdf:
+        s = re.sub(r"(\w)-[ \t]*\n[ \t]*(\w)", r"\1\2", s)   # PDF 換行斷開的連字號接回原字
+    s = re.sub(r"\s+", " ", s).strip()
+    return CJK_SPACE.sub("", s)   # 緊鄰中日韓文字的空白不計（§2b，Tai 2026-11-30「好」）
+
+
+def pages(t):
+    return PAGE_BREAK.split(t)
 
 
 def quote_sha(q):
@@ -94,13 +111,15 @@ def main():
                 try:
                     texts, is_pdf = fetch(url)
                     q = norm(c["quote"])
-                    if any(q in norm(t) for t in texts):
+                    n = len(unicodedata.normalize("NFC", c["quote"]).strip())
+                    if n > MAX_LEN:
+                        r["status"] = "failed"; r["why"] = f"引文 {n} 字，超過 {MAX_LEN} 字（§2b）"; r["long"] = n
+                    elif any(q in norm(pg, is_pdf) for t in texts for pg in pages(t)):
                         r["status"] = "verbatim"
-                    elif is_pdf and any(q.replace("-", "") in norm(t).replace("-", "") for t in texts):
-                        r["status"] = "verbatim-pdf-hyphen"
+                    elif any(q in norm(t, is_pdf) for t in texts):
+                        r["status"] = "failed"; r["why"] = "引文跨頁（§2b）"
                     else:
-                        r["status"] = "failed"; r["why"] = "原文找不到逐字相同字串"
-                    if len(c["quote"]) > 80: r["long"] = len(c["quote"])
+                        r["status"] = "failed"; r["why"] = "原文找不到逐字相同字串" 
                 except Exception as e:
                     r["status"] = "fetch_error"; r["why"] = str(e)[:120]
             rows.append(r)

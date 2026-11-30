@@ -10,7 +10,7 @@
 - 對手方的 A 不能單獨成立：講單一陣營的資料（R1 部隊、R3 位置、R7 指揮官）若 A/B 出處全來自對手方，一律 needs-check（opposingOnly=true）。
   來源立場寫在 battle.config.json 的 sourceFamilies.sides（家族 → 陣營代號，或 "third"）；單一 A 的家族沒登記立場時不升 verified。
 - 「獨立來源」＝不同來源家族：battle.config.json 的 sourceFamilies.map 把 sourceKey 對到家族；沒列的 sourceKey 自成一族。引文 quoteCheck 未通過者不算。
-- 引文核對結果先看引文的 quoteCheck 欄，再查 checks/quote-check.json 的 checked（url＋引文雜湊）；都沒有就算沒核對、不算通過（T5，2026-11-30）。
+- 引文核對結果先查 checks/quote-check.json 的 checked（url＋引文雜湊），沒有才看引文的 quoteCheck 欄；都沒有就算沒核對、不算通過（T5、T6，2026-11-30）。
 - 可當戰役事實（可寫入資料庫）：最佳 grade 屬 battleFactGrades（預設 A/B）。只有一個來源不影響能不能寫入。
   否則 confidence.battleFact=false，只留作候選並記入 gaps（kind=below_fact_grade）。
 注意：主專案檔目前每筆只存一個值，本工具不判 conflict（衝突仍記在 gaps.json）。
@@ -51,14 +51,15 @@ QC_MISSING = collections.Counter()  # 沒有核對結果的引文數（依 sourc
 
 
 def qc_status(c):
-    """引文逐字核對結果（T5，2026-11-30）：先看引文本身的 quoteCheck，再查核對報告；都沒有就是 unchecked，不算通過。
-    以前沒有 quoteCheck 時預設當 verbatim，會把沒核對過的引文算成已查證（source-rules §2a、§2b）。"""
-    st = (c.get("quoteCheck") or {}).get("status")
-    if st: return st
+    """引文逐字核對結果（T5、T6，2026-11-30）：先查最新的核對報告，報告沒有這筆才看引文本身的 quoteCheck 欄；都沒有就是 unchecked，不算通過。
+    以前沒有 quoteCheck 時預設當 verbatim，會把沒核對過的引文算成已查證（source-rules §2a、§2b）。
+    報告優先：seed 的 quoteCheck 是舊版 --apply 寫的，可能是舊的核對做法。"""
     q = c.get("quote")
     if isinstance(q, str) and q.strip():
         st = QC_REPORT.get(((c.get("url") or "").split("#")[0], quote_sha(q)))
         if st: return st
+    st = (c.get("quoteCheck") or {}).get("status")
+    if st: return st
     QC_MISSING[c.get("sourceKey") or c.get("url") or "?"] += 1
     return "unchecked"
 

@@ -28,33 +28,52 @@ FILES = [  # (舊檔, 類型 → (target, op))
 ]
 
 
+def r4_target_for(battle):
+    D = REPO / "data/seed/battles" / battle
+    return "r4-text-fronts.json" if (D / "r4-text-fronts.json").exists() else "r4-text-vertices.json"
+
+
+def to_candidate(battle, c, stage, r4_target):
+    """一筆 battle_run 舊格式候選 → wl-candidates/1 的一筆。回傳 (candidate 或 None, 沒補到雜湊的引文數)。battle_run verify 也用這個函式。"""
+    types = {"R3": ("r3-unit-positions.json", "add"), "R4": (r4_target, "add"), "R5": ("r5-engagements.json", "change"),
+             "R6": ("r6-site-control.json", "change"), "R7": ("r7-commanders.json", "change")}
+    t = c.get("type") or (c.get("gapId") or "")[:2].upper()
+    if t not in types:
+        return None, 0
+    target, op = types[t]
+    rec = {k: v for k, v in c.items() if k not in STAGING_ONLY and k not in ("verifyNote",)}
+    rec["citations"] = [dict(x) for x in rec.get("citations") or []]
+    missing = 0
+    for cit in rec["citations"]:
+        for k in CITE_DROP: cit.pop(k, None)
+        cit.pop("reusesExistingCitation", None)
+        raw = paths.find_raw(cit.get("url", ""), REPO, battle, stage)
+        if raw: cit["rawSha256"] = M.raw_sha(raw)
+        else: missing += 1
+    v = c.get("verify")
+    return {"cid": M.make_cid("battle", battle, target, rec), "target": target, "op": op,
+            "replaces": M.identity(target, rec) if op == "change" else None, "gapId": c.get("gapId"), "record": rec,
+            "producerCheck": {"status": v.get("status") if isinstance(v, dict) else v, "why": (v or {}).get("why") if isinstance(v, dict) else None, "tool": "battle_run verify"},
+            "note": c.get("note")}, missing
+
+
 def main():
     stage, battle = Path(sys.argv[1]).expanduser(), sys.argv[2]
     run_id = sys.argv[sys.argv.index("--run-id") + 1] if "--run-id" in sys.argv else f"{datetime.date.today().isoformat()}-text-legacy-01"
-    D = REPO / "data/seed/battles" / battle
-    r4_target = "r4-text-fronts.json" if (D / "r4-text-fronts.json").exists() else "r4-text-vertices.json"
+    r4_target = r4_target_for(battle)
     out = stage / "candidates" / f"{run_id}.json"
     if out.exists():
         raise SystemExit(f"已存在，不覆寫：{out}")
     cands, missing_raw = [], 0
-    for fn, types in FILES:
+    for fn, _types in FILES:
         p = stage / fn
         if not p.exists(): continue
         for c in json.loads(p.read_text())["candidates"]:
-            target, op = types.get(c.get("type"), (None, None))
-            if op is None: continue
-            target = target or r4_target
-            rec = {k: v for k, v in c.items() if k not in STAGING_ONLY}
-            for cit in rec.get("citations") or []:
-                for k in CITE_DROP: cit.pop(k, None)
-                raw = paths.find_raw(cit.get("url", ""), REPO, battle, stage)
-                if raw: cit["rawSha256"] = M.raw_sha(raw)
-                else: missing_raw += 1
-            cand = {"cid": M.make_cid("battle", battle, target, rec), "target": target, "op": op,
-                    "replaces": M.identity(target, rec) if op == "change" else None, "gapId": c.get("gapId"), "record": rec,
-                    "producerCheck": {"status": (c.get("verify") or {}).get("status") if isinstance(c.get("verify"), dict) else c.get("verify"), "tool": "battle_run verify（舊格式轉換）"},
-                    "note": c.get("note")}
-            cands.append(cand)
+            cand, miss = to_candidate(battle, c, stage, r4_target)
+            missing_raw += miss
+            if cand:
+                cand["producerCheck"]["tool"] = "battle_run verify（舊格式轉換）"
+                cands.append(cand)
     env = {"schema": M.SCHEMA, "domain": "battle", "key": battle, "stage": "text",
            "run": {"runId": run_id, "tool": "tools/battles/convert_candidates.py", "model": None, "producedOn": datetime.date.today().isoformat(), "reading": None,
                    "convertedFrom": str(stage), "legacy": True},

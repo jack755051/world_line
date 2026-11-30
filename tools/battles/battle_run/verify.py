@@ -102,6 +102,36 @@ def check_quote(repo, battle, stage, c, src, existing, seen, grades_ok, gid=None
     return why
 
 
+def write_wl_candidates(repo, battle, stage, buckets, nofind):
+    """另寫一份 wl-candidates/1（docs/candidate-format.md）給合併工具 tools/battles/merge.py（工具整合第 4 步，2026-11-30）。
+    舊的 r3／r4／r5r6／r7 候選檔照舊寫，給還沒改的流程看；合併只用這一份。
+    通過自己驗收的放 candidates，沒通過的放 rejected（只留紀錄），noFind 放 notFound。可信程度與分流由合併工具重算。"""
+    import sys
+    sys.path.insert(0, str(Path(repo) / "tools" / "battles"))
+    import convert_candidates as CV  # noqa: E402
+    r4t = CV.r4_target_for(battle)
+    cands, rej = [], []
+    for items in buckets.values():
+        for c in items:
+            cand, _ = CV.to_candidate(battle, c, stage, r4t)
+            if not cand:
+                continue
+            (cands if (c.get("verify") or {}).get("status", "").startswith("pass") else rej).append(cand)
+    d = Path(stage) / "candidates"; d.mkdir(parents=True, exist_ok=True)
+    n = 1
+    while (d / f"{TODAY}-text-{n:02d}.json").exists():
+        n += 1
+    run_id = f"{TODAY}-text-{n:02d}"
+    paths.write_json(d / f"{run_id}.json", {
+        "schema": "wl-candidates/1", "domain": "battle", "key": battle, "stage": "text",
+        "run": {"runId": run_id, "tool": TOOL, "model": None, "producedOn": TODAY, "reading": None},
+        "candidates": cands,
+        "notFound": [{"gapId": x.get("gapId"), "note": x.get("why") or x.get("note"), "tried": x.get("tried") or x.get("searched"), "batch": x.get("batch")} for x in nofind],
+        "rejected": rej,
+    })
+    return d / f"{run_id}.json"
+
+
 def run(repo, battle, stage):
     stage = Path(stage)
     cfg = paths.load_battle(repo, battle, "battle.config.json", {}) or {}
@@ -240,10 +270,12 @@ def run(repo, battle, stage):
     })
     paths.write_json(stage / "gaps-candidates.json", g)
     paths.write_json(stage / "verify-report.json", rep)
+    new_file = write_wl_candidates(repo, battle, stage, buckets, nofind)
     passed = sum(v.get("pass", 0) + v.get("pass-reuse", 0) for v in rep["byType"].values())
     failed = sum(v.get("fail", 0) for v in rep["byType"].values())
     summary = (
         f"{battle} verify 通過 {passed} 筆、失敗 {failed} 筆、"
         f"rejects {len(rep['rejects'])}、noFind {len(nofind)}、升級／交辦 {len(rep['escalate'])}"
+        f"；合併用候選檔 {new_file}"
     )
     return rep, summary

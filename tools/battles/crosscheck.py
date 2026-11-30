@@ -2,8 +2,10 @@
 
 來源等級、獨立來源、可信程度分開判定，互不換算：
   verified     一筆 A，或兩個獨立家族的 A/B；引文逐字自檢通過
-  needs-check  有 A/B 出處但不到上列門檻；或只有 C 級
-  estimate     沒有出處，或本來就是推估（地圖數位化位置、前線、疆界）
+  needs-check  有 A/B 出處但不到上列門檻
+  estimate     本來就是推估（地圖數位化位置、前線、疆界），沒有通過核對的文字出處
+  not-found    查無：只有 C 級出處，或沒有通過核對的出處（source-rules §5 第 6 條，T4，2026-11-30）。
+               只有 C 級的戰役紀錄仍標 informal，戰役頁依 §6b E1 以「非正式」顯示；可信程度不因此改變
 - 來源等級不因來源數目更動：effectiveGrade＝最佳 grade（欄位名沿用；已取消「單一來源降一級」）。
 - 對手方的 A 不能單獨成立：講單一陣營的資料（R1 部隊、R3 位置、R7 指揮官）若 A/B 出處全來自對手方，一律 needs-check（opposingOnly=true）。
   來源立場寫在 battle.config.json 的 sourceFamilies.sides（家族 → 陣營代號，或 "third"）；單一 A 的家族沒登記立場時不升 verified。
@@ -35,7 +37,7 @@ COLLECTIONS = [  # (檔名, 陣列欄位, 鍵產生方式, 種類)
 ]
 GRADES = ["A", "B", "C"]
 OK_QC = ("verbatim", "verbatim-pdf-hyphen")
-ZH = {"verified": "已查證", "needs-check": "待查證", "estimate": "推估"}
+ZH = {"verified": "已查證", "needs-check": "待查證", "estimate": "推估", "not-found": "查無"}
 
 
 FAM = {}
@@ -85,7 +87,7 @@ def judge(rec, fact_grades=("A", "B"), rec_side=None):
     estimate_kind = rec.get("estimate") == "推估" or rec.get("basis") in ("map-digitized",)
     opposing = False
     if not good:
-        lv, why = "estimate", "沒有出處" if not estimate_kind else "推估（地圖數位化／依文字推定頂點）"
+        lv, why = ("estimate", "推估（地圖數位化／依文字推定頂點）") if estimate_kind else ("not-found", "沒有通過核對的出處")
     elif ab:
         a_fams = sorted({fam(c) for c in ab if c["grade"] == "A"})
         if len(ab_srcs) >= 2:
@@ -100,7 +102,7 @@ def judge(rec, fact_grades=("A", "B"), rec_side=None):
             opposing = True
             lv, why = "needs-check", f"只有對手方的說法（{'、'.join(ab_srcs)}）：對手方出處不能單獨成立"
     else:
-        lv, why = "needs-check", "只有 C 級出處"
+        lv, why = "not-found", "只有 C 級出處（戰役頁依 source-rules §6b E1 以非正式顯示）"
     if estimate_kind and lv == "verified":
         lv, why = "needs-check", why + "；位置／線形為推估"
     if rul.get("basisFamilies"):
@@ -176,7 +178,7 @@ def main():
                 per[COLLECTIONS_KIND.get(fn, fn)]["overruled"] += bool(f)
         if apply:
             p.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    summ = {lv: sum(c[lv] for c in per.values()) for lv in ("verified", "needs-check", "estimate")}
+    summ = {lv: sum(c[lv] for c in per.values()) for lv in ("verified", "needs-check", "estimate", "not-found")}
     summ["singleSource"] = sum(c["single"] for c in per.values()); summ["opposingOnly"] = sum(c["opp"] for c in per.values())
     summ["notBattleFact"] = len(below)
     summ["informal"] = sum(c["informal"] for c in per.values()); summ["informalOverruled"] = sum(c["overruled"] for c in per.values())
@@ -195,10 +197,10 @@ def main():
     md = [f"# 多來源比對：{battle}", "", "由 `tools/battles/crosscheck.py` 產生，不要手改。規則見 `docs/source-rules.md`：已查證＝一筆 A 或兩個獨立家族的 A/B；來源等級不因來源數目更動；對手方出處不能單獨成立。", "",
           "來源家族（battle.config.json）：" + "；".join(f"{k}→{v}" for k, v in FAM.items()), "",
           "來源立場：" + ("；".join(f"{k}＝{v}" for k, v in SIDES.items()) or "未登記"), "",
-          "| 種類 | 已查證 | 待查證 | 推估 | 單一來源 | 只有對手方說法 | 不到 A/B（不寫入） |", "|---|---|---|---|---|---|---|"]
+          "| 種類 | 已查證 | 待查證 | 推估 | 查無 | 單一來源 | 只有對手方說法 | 不到 A/B（不寫入） |", "|---|---|---|---|---|---|---|---|"]
     for kind, c in per.items():
-        md.append(f"| {kind} | {c['verified']} | {c['needs-check']} | {c['estimate']} | {c['single']} | {c['opp']} | {c['nofact']} |")
-    md.append(f"| **合計** | {summ['verified']} | {summ['needs-check']} | {summ['estimate']} | {summ['singleSource']} | {summ['opposingOnly']} | {summ['notBattleFact']} |")
+        md.append(f"| {kind} | {c['verified']} | {c['needs-check']} | {c['estimate']} | {c['not-found']} | {c['single']} | {c['opp']} | {c['nofact']} |")
+    md.append(f"| **合計** | {summ['verified']} | {summ['needs-check']} | {summ['estimate']} | {summ['not-found']} | {summ['singleSource']} | {summ['opposingOnly']} | {summ['notBattleFact']} |")
     md += ["", f"沒有逐字核對結果的引文：{summ['quoteUnchecked']} 筆（不算通過；先跑 `tools/battles/verify_quotes.py {battle}`）"
            + ("：" + "、".join(f"{k} {n}" for k, n in QC_MISSING.most_common()) if QC_MISSING else "")]
     (D / "checks" / "CROSSCHECK.md").write_text("\n".join(md) + "\n", encoding="utf-8")

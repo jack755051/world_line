@@ -156,7 +156,9 @@ roster_ids = set()
 
 def level_of(rec, fallback):
     """可信程度取主線 crosscheck 寫回的 confidence.level（docs/source-rules.md）；沒有才退回舊的 status 對照。"""
-    lv = (rec.get('confidence') or {}).get('level')
+    cf = rec.get('confidence') or {}; lv = cf.get('level')
+    if lv == 'not-found':   # 查無（source-rules §5 第 6 條，2026-11-30）：只有 C 級的照 §6b E1 以非正式顯示；其他不可退回成已查證
+        return 'informal' if cf.get('informal') else ('needs-check' if fallback == 'verified' else fallback)
     return lv if lv in ('verified', 'needs-check', 'estimate') else fallback
 def why_of(rec):
     c = rec.get('confidence') or {}

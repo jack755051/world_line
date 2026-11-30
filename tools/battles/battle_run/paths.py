@@ -73,17 +73,26 @@ def bind_repo(repo: Path):
     return repo
 
 
-def norm(s: str) -> str:
-    """與 tools/battles/verify_quotes.py 相同。測試若尚未 bind_repo，用同一套規則的本地實作。"""
-    if _VQ is not None:
-        return _VQ["norm"](s)
-    tr = str.maketrans({"’": "'", "‘": "'", "“": '"', "”": '"', "–": "-", "—": "-", "\u00a0": " ", "\u00ad": ""})
-    return re.sub(r"\s+", "", unicodedata.normalize("NFC", s).translate(tr))
+_HERE_REPO = Path(__file__).resolve().parents[3]   # 本檔所在的 repo（tools/battles/battle_run/paths.py）
+
+
+def _ensure_tools():
+    """還沒 bind_repo 時，改用本檔所在 repo 的 verify_quotes 與 source_policy。
+    2026-11-30（T6、T7）：以前沒綁定時，norm 用一份舊的本地實作（刪除所有空白，和 §2b 不同），
+    banned 直接回傳 None（等於不檢查禁用網域）。兩者都改成照抄正本，不另寫一份。"""
+    if _VQ is None or _SP is None:
+        _load_repo_tools(_HERE_REPO)
+
+
+def norm(s: str, pdf: bool = False) -> str:
+    """與 tools/battles/verify_quotes.py 相同（source-rules §2b）。pdf=True 時接回 PDF 換行斷開的連字號。"""
+    _ensure_tools()
+    return _VQ["norm"](s, pdf)
 
 
 def banned(url: str):
-    if _SP is None:
-        return None
+    """禁用網域檢查，照 data/source-policy.json（tools/source_policy.py）。不會因為沒綁定 repo 就略過。"""
+    _ensure_tools()
     return _SP.banned(url)
 
 

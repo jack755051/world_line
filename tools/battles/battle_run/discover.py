@@ -23,7 +23,10 @@ from .run import parse_json
 
 SYSTEM = ("你是史料來源搜尋程式。只用 WebSearch 找候選網址，最後只輸出一個 JSON 物件，不輸出其他文字。"
           "不要猜測或編造網址；只列搜尋結果裡實際出現的網址。")
-NEVER_HOSTS = ("wikipedia.org", "wikidata.org", "web.archive.org", "baidu.com", "wikiwand.com")
+# 禁用網域一律由 paths.banned（data/source-policy.json）判定，這裡不另列一份（T7，2026-11-30）。
+# 這裡只放「不是禁用、但找來源時不收」的：封存網站只能代替原站已失效的頁面（source-rules §2a），
+# 找新來源時不收；wikiwand.com 是 Wikipedia 的鏡像（§2 X 級），待併入 source-policy.json 的 bannedHosts。
+NEVER_HOSTS = ("web.archive.org", "archive.today", "archive.ph", "wikiwand.com")
 
 GRADE_RULE = {
     False: ("只列 A 或 B：A＝當事機關原始作戰檔案或國家機構編的官方戰史；B＝具名學者／學術機構研究、"
@@ -111,7 +114,7 @@ def screen(out, informal, known_urls):
             if hit:
                 why.append(f"{u} 禁用網域 {hit}")
             elif any(host == h or host.endswith("." + h) for h in NEVER_HOSTS):
-                why.append(f"{u} 不收（維基類／Wayback 只能當索引）")
+                why.append(f"{u} 不收（封存網站或維基鏡像，source-rules §2、§2a）")
             elif u in known_urls:
                 why.append(f"{u} 已在既有來源或候選")
             else:

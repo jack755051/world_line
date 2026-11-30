@@ -180,9 +180,13 @@ def main():
     head = []
     for k in sorted(used):
         s = src[k]; sid = uid("source", k)
-        head.append(f"INSERT INTO sources (id, source_kind, title, publisher, authors, published_text, url, note) VALUES ({q(sid)}, {q(SOURCE_KIND.get(fam.get(k), 'official_website'))}, "
+        # T8（2026-11-30）：來源要帶等級、評等依據、家族寫進 sources 的欄位（source-rules §2、§6），不塞在備註。
+        # 有等級就一定要有依據（資料庫 ck_sources_grade_basis）；缺依據就停，不填預設值。
+        if s.get("grade") and not s.get("gradeBasis"):
+            raise SystemExit(f"sources.json 的 {k} 有等級 {s['grade']} 但沒有 gradeBasis：先補評等依據再產生 SQL")
+        head.append(f"INSERT INTO sources (id, source_kind, title, publisher, authors, published_text, url, note, grade, grade_basis, family) VALUES ({q(sid)}, {q(SOURCE_KIND.get(fam.get(k), 'official_website'))}, "
                     f"{q(s['title'])}, {q(s.get('publisher') or s['title'])}, {q(', '.join(s.get('authors') or []) or None)}, {q(s.get('year'))}, {q(s.get('url'))}, "
-                    f"{q('battle ' + battle + ' 考證來源（' + (s.get('gradeBasis') or '') + '）')}) ON CONFLICT (id) DO NOTHING;")
+                    f"{q('battle ' + battle + ' 考證來源')}, {q(s.get('grade'))}, {q(s.get('gradeBasis'))}, {q(s.get('family') or fam.get(k) or k)}) ON CONFLICT (id) DO NOTHING;")
         plan["rows"]["sources"] = plan["rows"].get("sources", 0) + 1
     import re as _re2
     slugs = set(_re2.findall(r"FROM regimes WHERE slug = '([^']+)'", "\n".join(sql)))

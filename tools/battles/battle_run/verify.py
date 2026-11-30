@@ -82,14 +82,13 @@ def check_quote(repo, battle, stage, c, src, existing, seen, grades_ok, gid=None
             nq = paths.norm(q)
             pages = [pg for t in texts for pg in split_pages(t)]
             # --頁碼-- 在 norm 後不會消失，跨頁要比對「去掉頁標記」的全文
-            nopage = [paths.norm(re.sub(r'\f|--\s*\d+\s*--|--pagebreak--|⟨分頁⟩', '', t)) for t in texts]
-            if nq and any(nq in paths.norm(pg) for pg in pages):
+            nopage = [paths.norm(re.sub(r'\f|--\s*\d+\s*--|--pagebreak--|⟨分頁⟩', '', t), is_pdf) for t in texts]
+            if nq and any(nq in paths.norm(pg, is_pdf) for pg in pages):
                 status = "verbatim"
-            elif nq and (any(nq in paths.norm(t) for t in texts) or any(nq in s for s in nopage)):
+            elif nq and (any(nq in paths.norm(t, is_pdf) for t in texts) or any(nq in s for s in nopage)):
                 status = "failed"
                 why.append("引文跨分頁")
-            elif is_pdf and nq and any(nq.replace("-", "") in paths.norm(t).replace("-", "") for t in texts):
-                status = "verbatim-pdf-hyphen"
+            # 2026-11-30（T6）：拿掉「刪掉所有連字號再比」的寬鬆比對；PDF 只接回換行斷開的連字號（source-rules §2b，已在 norm 處理）
             else:
                 status = "failed"
                 why.append("原文找不到逐字相同字串")

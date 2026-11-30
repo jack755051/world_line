@@ -31,7 +31,7 @@
 | 6 匯入 | seed 轉成展示頁資料（以後也產生 `data/campaigns/`，G3） | 展示頁 | 寫資料庫另外要 Tai 同意 |
 
 - **一段的定義**：寫到不同的地方，或要不同的人核可。
-- **第 1–3 段**只輸出候選檔，每筆帶出處、引文、等級、讀圖精度；第 5 段只寫報告。**只有第 4 段寫 seed**，任何工具都不可用 `--apply` 直接改 seed。
+- **第 1–3 段**只輸出候選檔，格式照 `docs/candidate-format.md`（全專案共用；`domain` 為 `battle`，`key` 為戰役代號）；第 5 段只寫報告。戰役的 `target` 就是第 6 節的固定檔清單，`record` 照各檔的欄位。**只有第 4 段寫 seed**，任何工具都不可用 `--apply` 直接改 seed。
 - **seed 是唯一的資料來源**（G1）：不用建置程式產生 seed，也不手改 seed。
 - **合併分流**（G5 (c)）：
   - 自動合併：通過驗收、A／B 出處、和現有資料不衝突、只是新增的紀錄。
@@ -125,6 +125,7 @@
 | `r7-commanders.json`、`r7-missing-people.json` | 指揮官 |
 | `r8-borders.manifest.json` | 疆界 |
 | `gaps.json` | 缺口：試過哪些來源、卡在哪裡、哪本紙本書可以補 |
+| `merge-log.jsonl` | 合併紀錄：每筆候選的 `cid`、結果（已合併／列給 Tai／退件）、日期；只新增不刪改（`docs/candidate-format.md`） |
 | `name.json`、`osm-places.json`、`unit-label-aliases.json`、`georef.config.json` | 名稱、地名、標註別名、配準設定 |
 | `checks/`、`db/`、`digitized/`、`maps/` | 自檢報告、寫庫計畫、讀圖結果、地圖檔 |
 
@@ -140,7 +141,7 @@
 順序：先整理現有的，再補缺的（G5）。
 
 1. 修和規則衝突的地方：T5（沒核對過的引文預設通過）優先，再來 T4、T6–T9（`docs/acquisition-inventory.md`）。
-2. 定候選檔格式。
+2. ~~定候選檔格式~~：已定，`docs/candidate-format.md`（Tai 2026-11-30）。
 3. 最小版合併工具。
 4. 越段的工具改成只輸出候選或報告：`verify_quotes`、`crosscheck`、`mark_fields`、`compare_readings`、`match_units`、`link_bios`、`osm_lookup`，以及 19 支建置程式退役（G1）。
 5. 去重：核對、`crosscheck`、配準、前線、抓取、快取（G4）。

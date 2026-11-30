@@ -150,7 +150,7 @@
 5. 去重（G4）：
    - 戰役內部已完成（2026-11-30，Tai「好，直接做」）：刪除展示頁舊版 `crosscheck.py`、`georef.py`、`build_poland.py`，波蘭舊流程產出 `links.json`、`CROSSCHECK.md`、`digitized/`，敦克爾克資料夾的 `georef_ellis.py`、`build_r4.py`（設定搬進 `battle.config.json` 的 `r4`，共用版產出的前線資料相同）、`patch_ellis_catalogue.py`（說明搬進 `decisions.md`）。
    - 還留著：`dunkirk_1940/tools/build_r8_manifest.py`。`r8` 設定已搬進 `battle.config.json`，但比對共用 `build_r8.py` 要讀 5052 開發 API，2026-11-30 回 HTTP 500，沒辦法確認產出相同，先不刪。
-   - 還沒做：抓取與快取統一（要和人物生平流程協調）。
+   - 抓取與快取（2026-11-30，Tai「做」）：共用 `tools/source_fetch.py`＋`~/wl-source-cache/store/`；戰役的 `verify_quotes`、`battle_run`（fetch／find_raw／texts_for_url）、`merge`、`fetch_readable` 已改用；舊快取 216 檔＋人物清單 121 檔以硬連結接入。人物生平的 `tools/b3v3/fetch_source.py`（瀏覽器 User-Agent、不查禁用網域）與各批次資料夾屬另一個 session，已通知，由 Tai 決定何時改。
 6. 補齊：讀圖工具（G6）、~~格式檢查（5a）~~ `tools/battles/check_format.py`、~~上線標準檢查（5d）~~ `tools/battles/check_launch.py`（2026-11-30）。
 
 之後才把三場戰役的既有資料照新標準整理（`decisions.md`、檔案合併、`data/campaigns/` 改由 seed 產生、重新判級）。戰役資料寫進資料庫的方式，等所有戰役做完第二輪再定（Q16）。

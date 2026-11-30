@@ -69,7 +69,11 @@ def raw_sha(p):
 
 
 def find_raw_with_sha(url, battle, want):
-    """在各快取找這個網址的原文，回傳雜湊相符的那一份。"""
+    """找雜湊相符的原文：先查共用快取（檔名就是內容雜湊），再查舊快取。"""
+    import source_fetch as SF
+    p = SF.by_sha(want)
+    if p:
+        return p
     name = paths.ukey(url) + ".raw"
     for d in paths.cache_roots(REPO, battle):
         p = d / name

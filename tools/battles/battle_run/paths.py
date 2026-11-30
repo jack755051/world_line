@@ -122,6 +122,12 @@ def cache_roots(repo: Path, battle: str, stage: Path | None = None):
 
 
 def find_raw(url: str, repo: Path, battle: str, stage: Path | None = None) -> Path | None:
+    """先查共用快取 ~/wl-source-cache/store（tools/source_fetch.py，2026-11-30），再查舊的快取目錄。"""
+    sys.path.insert(0, str(Path(repo) / "tools"))
+    import source_fetch as SF
+    p = SF.find(url)
+    if p:
+        return p
     name = ukey(url) + ".raw"
     for d in cache_roots(repo, battle, stage):
         p = d / name
@@ -177,35 +183,19 @@ def pdf_to_text(raw_path: Path, dest_dir: Path, key: str) -> list[str]:
 
 
 def texts_for_url(url: str, repo: Path, battle: str, stage: Path | None = None, allow_fetch=False):
-    """回傳 (texts, is_pdf)。預設不連網；raw 不在快取就回 (None, None)。"""
+    """回傳 ({verify, readable, is_pdf}, is_pdf)。不連網；raw 不在快取就回 (None, None)。
+    2026-11-30：原文直接讀共用快取（不再複製一份到戰役快取）；比對用文字照 verify_quotes.extract_texts（§2b）。"""
     url = url.split("#")[0]
     src = find_raw(url, repo, battle, stage)
     if not src:
         if not allow_fetch:
             return None, None
         raise FileNotFoundError(f"原文不在快取，且不允許連網：{url}")
-    dest = writable_cache(battle, stage)
-    key = ukey(url)
-    dest_raw = dest / (key + ".raw")
-    if src.resolve() != dest_raw.resolve():
-        if not dest_raw.exists():
-            shutil.copy2(src, dest_raw)
-        for suf in ("-flow.txt", "-layout.txt"):
-            q = src.parent / (src.name[:-4] + suf)
-            if q.exists() and not (dest / q.name).exists():
-                shutil.copy2(q, dest / q.name)
-    raw = dest_raw.read_bytes()
-    if raw[:5] == b"%PDF-":
-        return pdf_to_text(dest_raw, dest, key), True
-    # 與 verify_quotes 一樣試 utf-8／cp1252；另加一份保留換行的可讀文字供切片段
-    texts, _ = None, False
-    if _VQ is not None:
-        _VQ["fetch"].__globals__["CACHE"] = dest
-        vtexts, is_pdf = _VQ["fetch"](url)
-        readable = html_to_text(raw)
-        # 片段用可讀版（有換行）；verify 仍用 vtexts（與現有腳本一致）
-        return {"verify": vtexts, "readable": readable, "is_pdf": is_pdf}, is_pdf
-    return {"verify": [html_to_text(raw)], "readable": html_to_text(raw), "is_pdf": False}, False
+    _ensure_tools()
+    import source_fetch as SF
+    vtexts, is_pdf = _VQ["extract_texts"](src, url, txt_dir=SF.STORE / "text")
+    readable = vtexts[0] if is_pdf else html_to_text(Path(src).read_bytes())
+    return {"verify": vtexts, "readable": readable, "is_pdf": is_pdf}, is_pdf
 
 
 def readable_text(url: str, repo: Path, battle: str, stage: Path | None = None) -> tuple[str | None, bool | None]:

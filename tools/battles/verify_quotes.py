@@ -24,16 +24,13 @@ _last = {}
 
 
 def fetch(url):
-    CACHE.mkdir(parents=True, exist_ok=True)
-    key = hashlib.sha256(url.encode()).hexdigest()[:24]
-    raw_p = CACHE / (key + ".raw")
-    if not raw_p.exists():
-        host = url.split("/")[2]
-        wait = 1.1 - (time.time() - _last.get(host, 0))
-        if wait > 0: time.sleep(wait)
-        req = urllib.request.Request(url, headers={"User-Agent": UA})
-        raw_p.write_bytes(urllib.request.urlopen(req, timeout=60).read()); _last[host] = time.time()
-    return extract_texts(raw_p, url)
+    """取得原文要比對的文字 (texts, is_pdf)。抓取與快取一律經共用的 tools/source_fetch.py（§2a；2026-11-30）：
+    已在快取（含舊的 .dev/battle-cache 等）就不重抓；被擋、禁用網域、出錯都丟例外，由呼叫端記為 fetch_error。"""
+    import source_fetch as SF
+    r = SF.get(url, who="tools/battles/verify_quotes.py")
+    if r["status"] not in ("cached", "fetched"):
+        raise RuntimeError(f"{r['status']}：{r.get('why') or ''}")
+    return extract_texts(r["path"], url, txt_dir=SF.STORE / "text")
 
 
 def extract_texts(raw_p, url, txt_dir=None):

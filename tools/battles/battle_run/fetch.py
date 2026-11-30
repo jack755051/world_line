@@ -70,48 +70,19 @@ def fetch_one(repo, battle, stage, url, skey, st):
         rec.update(status="banned", why="不用 Wayback（web.archive.org）")
         st[url] = rec
         return rec
-    p = paths.find_raw(url, repo, battle, stage)
-    if p:
-        rec.update(status="cached", where=str(p.parent))
-    else:
-        if st.get(url, {}).get("status") == "blocked":
-            return st[url]
-        host = url.split("/")[2]
-        w = 1.1 - (time.time() - _last.get(host, 0))
-        if w > 0:
-            time.sleep(w)
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": paths.UA})
-            with urllib.request.urlopen(req, timeout=60) as r:
-                raw = r.read(MAXB + 1)
-                final = r.geturl()
-                ctype = r.headers.get("Content-Type", "")
-        except urllib.error.HTTPError as e:
-            _last[host] = time.time()
-            rec.update(status="blocked" if e.code in (401, 403, 429, 451, 503) else "error", why=f"HTTP {e.code}")
-            st[url] = rec
-            return rec
-        except Exception as e:
-            _last[host] = time.time()
-            rec.update(status="error", why=str(e)[:150])
-            st[url] = rec
-            return rec
-        _last[host] = time.time()
-        head = raw[:200000].decode("utf-8", "replace")
-        for name, pat in BLOCK_MARKERS:
-            if raw[:5] != b"%PDF-" and re.search(pat, head, re.I | re.S) and len(re.sub(r"<[^>]+>", "", head)) < 20000:
-                rec.update(status="blocked", why=f"{name} 頁面（不繞過）")
-                st[url] = rec
-                return rec
-        if len(raw) > MAXB:
-            rec.update(status="error", why="超過 40MB，未存")
-            st[url] = rec
-            return rec
-        if final.split("#")[0] != url:
-            rec["redirectedTo"] = final
-        (d / (key + ".raw")).write_bytes(raw)
-        p = d / (key + ".raw")
-        rec.update(status="fetched", bytes=len(raw), contentType=ctype)
+    # 2026-11-30：抓取一律經共用的 tools/source_fetch.py（§2a：如實身分、間隔、被擋不繞過、存共用快取附雜湊）
+    import sys as _sys
+    _sys.path.insert(0, str(Path(repo) / "tools"))
+    import source_fetch as SF
+    if st.get(url, {}).get("status") == "blocked" and not SF.find(url):
+        return st[url]
+    r = SF.get(url, who="tools/battles/battle_run/fetch.py")
+    if r["status"] not in ("cached", "fetched"):
+        rec.update(status=r["status"], why=r.get("why"))
+        st[url] = rec
+        return rec
+    rec.update(status=r["status"], sha256=r.get("sha256"), **({"bytes": r["bytes"]} if r.get("bytes") else {}),
+               **({"contentType": r["contentType"]} if r.get("contentType") else {}), **({"redirectedTo": r["redirectedTo"]} if r.get("redirectedTo") else {}))
     text, is_pdf = paths.readable_text(url, repo, battle, stage)
     if text is not None:
         (tdir / f"{key}.txt").write_text(text, encoding="utf-8")

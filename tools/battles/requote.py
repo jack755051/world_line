@@ -1,6 +1,7 @@
 """引文重摘（一次性修既有資料用；Tai 2026-12-01「依照建議」）：候選檔裡沒過 §2b 的引文，從共用快取的原文摘出逐字片段。
 
 用法：python3 -I tools/battles/requote.py <候選檔.json>
+      python3 -I tools/battles/requote.py <候選檔.json> --split   # 長引文拆成幾句逐字片段，盡量蓋到原引文的詞（示意線頂點、箭頭起訖）
       python3 -I tools/battles/requote.py --from-report <battle>   # seed 裡 checks/quote-check.json 列為沒過的紀錄，先做成 op＝change 候選再重摘
 寫  同資料夾 <runId>-requote.json（新的候選檔，編號重算）與 <runId>-requote.md（逐筆對照，給 Tai 看）。不改 seed、不連網、不花模型費用。
 
@@ -25,6 +26,7 @@ import merge as MG  # noqa: E402
 import source_fetch as SF  # noqa: E402
 
 MAX = VQ.MAX_LEN
+SPLIT = "--split" in sys.argv   # 長引文拆成幾句逐字片段（見 requote()）
 CJK = re.compile(r"[぀-ヿ㐀-鿿豈-﫿]")
 
 
@@ -53,6 +55,13 @@ SMALLCAPS = re.compile(r"\b([A-Z0-9]{1,3}) ([A-Z]{2,})\b")
 def fragments(q):
     parts = re.split(r"\s*(?:…+|\.\.\.+|⋯+|—+|–+)\s*|(?<=[.;。；])\s+", q or "")
     out = [q.strip()] + [p.strip(" ，,；;") for p in parts if p and len(p.strip()) >= 8]
+    if SPLIT:   # 拆句時多試：逗號切開的段、每段開頭與結尾 6 個詞（原引文跨頁時，兩頁各找得到一半）
+        more = []
+        for p in out:
+            more += [x.strip() for x in re.split(r"[,，]", p) if len(x.strip()) >= 8]
+            w = p.split()
+            if len(w) > 6: more += [" ".join(w[:6]), " ".join(w[-6:])]
+        out += [x for x in more if x not in out]
     # 小型大寫字母抽字時首字被拆開（例：「4 TH D IVISION」→ 原文「4TH DIVISION」，2026-12-01）：多試一個併回的版本，仍要在原文逐字找到才用
     joined = SMALLCAPS.sub(r"\1\2", q or "").strip()
     if joined != (q or "").strip(): out.append(joined)
@@ -125,6 +134,24 @@ def requote(c, battle):
             found.append(w)
     if not found:
         return None, f"原引文沒過（{why}），也找不到逐字片段"
+    if SPLIT:
+        # --split：拆成幾句，各自逐字、≤ 80 字，盡量把原引文的詞都蓋到（示意線的頂點地名、箭頭起訖都要有出處；2026-12-01）
+        need = set(qtok); picked = []
+        for w in sorted(set(found), key=lambda w: -len(set(tokens(VQ.norm(w, is_pdf))) & need)):
+            gain = set(tokens(VQ.norm(w, is_pdf))) & need
+            if gain and not any(VQ.norm(w, is_pdf) in VQ.norm(p, is_pdf) for p in picked):
+                picked.append(w); need -= gain
+        want = set(qtok)
+        for w in sorted(list(picked), key=len):   # 拿掉多餘的：它蓋到的原引文詞，別句都已蓋到
+            rest = set().union(*[set(tokens(VQ.norm(x, is_pdf))) for x in picked if x is not w]) if len(picked) > 1 else set()
+            if set(tokens(VQ.norm(w, is_pdf))) & want <= rest: picked.remove(w)
+        if len(picked) > 1:
+            out = []
+            for k, w in enumerate(picked):
+                new = dict(c); new["originalQuote"] = c["quote"]; new["quote"] = w; new.pop("quoteCheck", None)
+                new["requoteNote"] = f"{datetime.date.today().isoformat()} tools/battles/requote.py --split：原引文沒過 §2b（{why}），拆成 {len(picked)} 句原文逐字片段之 {k + 1}；Tai 核對"
+                out.append(new)
+            return out, f"原引文沒過（{why}）→ 拆成 {len(picked)} 句逐字片段" + (f"（仍沒蓋到：{' '.join(sorted(need))}）" if need else "")
     best = max(found, key=lambda w: (2 * overlap(w, qtok)[0] - overlap(w, qtok)[1], -overlap(w, qtok)[1]))
     new = dict(c); new["originalQuote"] = c["quote"]; new["quote"] = best
     new.pop("quoteCheck", None)   # 舊欄記的是原引文的核對結果；新引文以 checks/quote-check.json 為準
@@ -182,6 +209,7 @@ def from_report(battle):
 
 
 def main():
+    sys.argv = [a for a in sys.argv if a != "--split"]
     if sys.argv[1] == "--from-report":
         p = from_report(sys.argv[2])
     else:
@@ -190,13 +218,16 @@ def main():
     out_c, md, cnt = [], [f"# 引文重摘：{env['run']['runId']}", "", "只從原文取子字串，不改寫。逐筆對照：", ""], {"kept": 0, "replaced": 0, "failed": 0}
     for cand in env.get("candidates") or []:
         rec = json.loads(json.dumps(cand["record"])); ident = MG.identity(cand["target"], rec)
+        cits = []
         for i, c in enumerate(rec.get("citations") or []):
             new, why = requote(c, battle)
-            if new is c: cnt["kept"] += 1; continue
+            if new is c: cnt["kept"] += 1; cits.append(c); continue
             if new is None:
-                cnt["failed"] += 1; md.append(f"- **沒辦法重摘** {ident} 引文 {i + 1}：{why}\n  - 原：「{c.get('quote')}」\n  - {c.get('url')}"); continue
-            rec["citations"][i] = new; cnt["replaced"] += 1
-            md.append(f"- {ident} 引文 {i + 1}：{why}\n  - 原：「{c['quote']}」\n  - 新：「{new['quote']}」\n  - {c.get('url')}")
+                cnt["failed"] += 1; cits.append(c); md.append(f"- **沒辦法重摘** {ident} 引文 {i + 1}：{why}\n  - 原：「{c.get('quote')}」\n  - {c.get('url')}"); continue
+            news = new if isinstance(new, list) else [new]
+            cits += news; cnt["replaced"] += 1
+            md.append(f"- {ident} 引文 {i + 1}：{why}\n  - 原：「{c['quote']}」\n" + "".join(f"  - 新：「{n['quote']}」\n" for n in news) + f"  - {c.get('url')}")
+        if rec.get("citations"): rec["citations"] = cits
         cand = {**cand, "record": rec, "cid": MG.make_cid(env["domain"], battle, cand["target"], rec, cand.get("op", "add"))}
         out_c.append(cand)
     run_id = env["run"]["runId"] + "-requote"

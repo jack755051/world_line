@@ -715,3 +715,24 @@ HyperWar 封面頁的 1954 視為再印或轉錄差異，不採。只改 sources
 合併：c-94accc9ad87f 收　（r7-commanders.json ["uk-4-div", "Maj-Gen D. G. Johnson"]）
 合併：c-efd373a7884d 收　（r7-commanders.json ["uk-fighter-command", "hughdowding"]）
 合併：c-773672600d5f 收　（r7-missing-people.json ["Maj-Gen D. G. Johnson"]）
+
+### D-012　data/campaigns 示意箭頭與示意線轉進 schematic.json（2026-12-01）
+
+- 日期：2026-12-01
+- Tai 原話：「好」（照建議：出處完整的 8 筆收；原檔註明推定、未核實的 4 支箭頭不收）
+- 決定：由 `tools/battles/convert_schematic.py` 轉換 `data/campaigns/dunkirk_1940.json` 第 1–4 段的 attack_arrows（7）與 front_lines（5，記 kind＝line，不是接觸線）；超過 80 字的 Ellis 引文以 `tools/battles/requote.py --split` 拆成原文逐字片段（跨頁的分頁各摘一段），原引文留在 `originalQuote`。G3：示意圖形由戰役資料夾持有。
+- 不收的 4 支：p2_arrow1（起點 Diksmuide、番號推定）、p3_arrow1、p3_arrow2（方向、番號推定）、p4_arrow1（終點 Teteghem 推定）。之後有出處再補，或改成只標攻擊地點。
+- 線的 side 留 null（原檔只有 allied_perimeter／french_intermediate_line 標記，轉換程式只認明寫國別）；原標記留在 lineLabel。
+
+合併：c-5472f250aca0 收　（dunkirk_1940_p1_arrow1）
+合併：c-e97757ab46a0 收　（dunkirk_1940_p1_arrow2）
+合併：c-ef85af3981f4 收　（dunkirk_1940_p1_arrow3）
+合併：c-d127a866d839 收　（dunkirk_1940_p1_line1）
+合併：c-5c287eb0c3b6 收　（dunkirk_1940_p2_line1）
+合併：c-be801f440361 收　（dunkirk_1940_p3_line1）
+合併：c-956f5d053050 收　（dunkirk_1940_p4_line1）
+合併：c-79754de697ef 收　（dunkirk_1940_p4_line2）
+合併：c-c1abf80a473a 不收　（dunkirk_1940_p2_arrow1）
+合併：c-af74529f8cd9 不收　（dunkirk_1940_p3_arrow1）
+合併：c-a37f533c320a 不收　（dunkirk_1940_p3_arrow2）
+合併：c-fb467b268554 不收　（dunkirk_1940_p4_arrow1）

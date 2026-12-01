@@ -388,3 +388,13 @@ L221: continue  # Tai 2026-11-18 已裁示：自成 us-wd-g2-1942
 合併：c-b99f78bc38df 收　（sources.json ["kennedy-dapam-20-255"]）
 合併：c-842fd98397ec 收　（source-registry ["halder-war-journal-v1-2"]）
 合併：c-407c1436cdb0 不收　（r3-unit-positions.json ["pl-obrona-modlina", "1939-09-29"]）
+
+### D-013　三筆部隊位置補 OSM 地點（2026-12-01）
+
+- 日期：2026-12-01
+- Tai 原話：「好」（三筆收；Strasburg 對到 Brodnica 可以）
+- 決定：D-012 寫入的三筆 r3 沒有 OSM 編號，以 `tools/battles/osm_lookup.py`（Nominatim，限波蘭境內）查詢，取第 1 筆：Strasburg → Brodnica（relation 2634535，OSM 的德文別名對到）、Wloclawek → Włocławek（relation 2727653）、Lomza → Łomża（relation 3094355）。座標由 `tools/battles/osm_coords.py` 補進 osm-places.json。
+
+合併：c-d3fa4f629227 收　（r3-unit-positions.json ["de-ii-ak", "1939-09-08"]）
+合併：c-cc447a5154f9 收　（r3-unit-positions.json ["de-iii-ak", "1939-09-15"]）
+合併：c-87ac0ae413dd 收　（r3-unit-positions.json ["de-gruppe-falkenhorst", "1939-09-07"]）

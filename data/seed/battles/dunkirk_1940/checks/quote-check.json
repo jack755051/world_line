@@ -4,18 +4,17 @@
   "checkedOn": "2026-12-01",
   "total": 621,
   "byStatus": {
-   "verbatim": 619,
-   "failed": 2
+   "verbatim": 620,
+   "failed": 1
   },
   "facts": {
-   "verbatim": 619,
-   "failed": 2
+   "verbatim": 620,
+   "failed": 1
   },
-  "over80": 1,
+  "over80": 0,
   "byFile": {
    "battle.config.json": {
-    "verbatim": 2,
-    "failed": 1
+    "verbatim": 3
    },
    "name.json": {
     "verbatim": 5
@@ -52,17 +51,6 @@
  },
  "failures": [
   {
-   "file": "battle.config.json",
-   "path": ".campaign.totals.sources[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-16.html",
-   "locator": null,
-   "quote": "When the operation ended 338,226 had been evacuated—308,888 of them in the ships under Admiral Ramsay's orders.",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 111 字，超過 80 字（§2b）",
-   "long": 111
-  },
-  {
    "file": "r3-unit-positions.json",
    "path": ".positions[235].citationsDropped[0]",
    "url": "https://archive.org/download/DTIC_ADB125547/DTIC_ADB125547_djvu.txt",
@@ -90,8 +78,8 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-16.html",
-   "quoteSha": "1da96fa755c14b30",
-   "status": "failed",
+   "quoteSha": "3a2891495b9b4a5e",
+   "status": "verbatim",
    "file": "battle.config.json",
    "path": ".campaign.totals.sources[0]"
   },

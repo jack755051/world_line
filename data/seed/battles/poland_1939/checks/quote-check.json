@@ -4,18 +4,15 @@
   "checkedOn": "2026-12-01",
   "total": 413,
   "byStatus": {
-   "failed": 1,
-   "verbatim": 412
+   "verbatim": 413
   },
   "facts": {
-   "failed": 1,
-   "verbatim": 412
+   "verbatim": 413
   },
   "over80": 0,
   "byFile": {
    "battle.config.json": {
-    "failed": 1,
-    "verbatim": 1
+    "verbatim": 2
    },
    "gaps.json": {
     "verbatim": 1
@@ -55,23 +52,12 @@
    }
   }
  },
- "failures": [
-  {
-   "file": "battle.config.json",
-   "path": ".campaign.date_sources[0]",
-   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
-   "locator": null,
-   "quote": "1 Sep — Wehrmacht crosses Polish frontier",
-   "isLead": false,
-   "status": "failed",
-   "why": "原文找不到逐字相同字串"
-  }
- ],
+ "failures": [],
  "checked": [
   {
    "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
-   "quoteSha": "4e9a28a6dd6ee6bb",
-   "status": "failed",
+   "quoteSha": "0a224f0290a1afa3",
+   "status": "verbatim",
    "file": "battle.config.json",
    "path": ".campaign.date_sources[0]"
   },

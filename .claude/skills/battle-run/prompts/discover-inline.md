@@ -17,5 +17,5 @@
 {CONTEXT}
 
 輸出（只輸出這個 JSON，不加說明）：
-{"sources":[{"sourceKey":"短代號-小寫","title":"","authors":[""],"publisher":"","year":0,"urls":[""],"lang":"en|fr|de|nl","grade":"{GRADES}","gradeBasis":"一句話：依實際那份文件評等的理由","family":"家族代號","familyBasis":"為何獨立／屬於哪個既有家族","side":"axis|allied|third","covers":["R3"],"coversNote":"預期能補哪些缺口","searchedOn":"{TODAY}"}],
+{"sources":[{"sourceKey":"短代號-小寫","title":"","authors":[""],"publisher":"","year":0,"urls":[""],"lang":"en|fr|de|nl","grade":"{GRADES}","gradeBasis":"一句話：依實際那份文件評等的理由","version":"scan|transcription|edition|web（實際讀到的版本：原件掃描影像／第三方轉錄或 OCR 文字／排印本／網頁本身就是原件）","family":"家族代號","familyBasis":"為何獨立／屬於哪個既有家族","side":"axis|allied|third","covers":["R3"],"coversNote":"預期能補哪些缺口","searchedOn":"{TODAY}"}],
  "rejected":[{"what":"","url":"","why":"登入/付費/禁用/等級不符/非獨立…"}]}

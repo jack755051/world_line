@@ -24,7 +24,7 @@ _HERE = Path(__file__).resolve().parent
 if str(_HERE.parent) not in sys.path:
     sys.path.insert(0, str(_HERE.parent))
 
-from battle_run import context, discover, fetch, paths, plan, prep, run, snippets, tokens, verify  # noqa: E402
+from battle_run import context, discover, fetch, paths, plan, prep, register, run, snippets, tokens, verify  # noqa: E402
 
 
 def add_common(p):
@@ -164,6 +164,11 @@ def cmd_fetch(args):
     rows = fetch.run(repo, battle, stage, informal=args.informal)
     from collections import Counter
     print(json.dumps({"battle": battle, "byStatus": dict(Counter(r["status"] for r in rows)), "n": len(rows)}, ensure_ascii=False))
+
+
+def cmd_register(args):
+    repo, battle, stage = resolve(args)
+    print(json.dumps(register.run(repo, battle, stage, informal=args.informal), ensure_ascii=False))
 
 
 def cmd_tokens(args):
@@ -306,6 +311,10 @@ def build_parser():
     sp = base("fetch", "抓 sources-candidates.json 的新網址（不繞過、不重抓）")
     sp.add_argument("--informal", action="store_true", help="改抓 sources-candidates-informal.json")
     sp.set_defaults(func=cmd_fetch)
+
+    sp = base("register", "fetch 抓到原文的來源 → 來源登記候選檔 candidates/<日期>-source-NN.json（一律列給 Tai）")
+    sp.add_argument("--informal", action="store_true", help="改用 sources-candidates-informal.json")
+    sp.set_defaults(func=cmd_register)
 
     sp = base("tokens", "統計用量，超過門檻以結束碼 2 退出")
     sp.add_argument("--since", required=True)

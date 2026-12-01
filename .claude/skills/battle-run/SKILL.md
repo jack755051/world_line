@@ -7,7 +7,7 @@ description: 便宜地跑戰役文字資料（部隊位置、前線城鎮、交�
 
 主 session 只用來調度。不要把原文、片段檔、提示詞全文或 research 檔讀進主 session。規則本文是 `docs/source-rules.md`，操作版是 `.claude/skills/source-rules/SKILL.md`，步驟與完成條件是 `demos/battle-v2.5/DATA-WORKFLOW.md`。本技能只管「讀已有來源的文字」這一半；讀圖（控制點、標註、配準）仍按 DATA-WORKFLOW 步驟 3，以後另做。
 
-產出一律寫到 repo 外的 staging（預設 `~/wl-battle-staging/<battle>/`）。不要改 `data/seed/battles/`。通過驗收的候選交給戰役 session 依 MERGE 說明併入。
+產出一律寫到 repo 外的 staging（預設 `~/wl-battle-staging/<battle>/`）。不要改 `data/seed/battles/`。`verify` 另寫 `candidates/<日期>-text-NN.json`（`docs/candidate-format.md`），由合併工具 `tools/battles/merge.py` 寫進 seed。六段總流程見 `battle` 技能。
 
 ## 主 session
 
@@ -78,9 +78,9 @@ python3 -I tools/battles/battle_run/cli.py verify \
 | 按格式抄錄：部隊代號、日期、地名、逐字引文、sourceKey | `run`：一次 `claude -p`（Sonnet，不給工具），可合併多批；Python 寫 staging |
 | 引文逐字核對、跨頁檢查、地點是否為城鎮、座標對已有 osm-places、來源等級 | `verify`（Python）。主 session 只看一行摘要 |
 | 升較強模型，或列給 Tai | 該筆 verify 失敗，或兩筆來源說法衝突 |
-| 併入戰役資料、`verify_quotes.py`、`crosscheck.py`、缺的地名跑 `osm_lookup.py`、匯入展示頁 | 戰役 session。本技能不改 seed、不跑 `--apply` |
+| 合併（`merge.py`）、自檢、缺的地名跑 `osm_lookup.py`、匯入展示頁 | `battle` 技能的第 4–6 段。本技能不改 seed |
 
-找新來源（可選）：先 `plan`，再 `discover`（一次 `claude -p`，只給 WebSearch，提示詞 `prompts/discover-inline.md`，`--max-budget-usd` 硬上限，Python 再過濾禁用網域／維基／Wayback／等級）寫 `sources-candidates.json` → `fetch` 抓原文（已快取不重抓，同站間隔 ≥ 1.1 秒，遇到 Cloudflare／Anubis／403／登入頁記 blocked，不繞過，不用 Wayback）。這一步不能取代「先把已有來源讀完」。
+找新來源（可選）：先 `plan`，再 `discover`（一次 `claude -p`，只給 WebSearch，提示詞 `prompts/discover-inline.md`，`--max-budget-usd` 硬上限，Python 再過濾禁用網域／維基／Wayback／等級）寫 `sources-candidates.json` → `fetch` 抓原文（已快取不重抓，同站間隔 ≥ 1.1 秒，遇到 Cloudflare／Anubis／403／登入頁記 blocked，不繞過，不用 Wayback）→ `register` 把抓到原文的來源轉成來源登記候選（`candidates/<日期>-source-NN.json`，一律列給 Tai）。這一步不能取代「先把已有來源讀完」。
 
 - `discover --informal`：找 C 級來源給「非正式資料」用（憲法 Decision 5），寫 `sources-candidates-informal.json`，抓取用 `fetch --informal`。X 級不收。
 - `discover --dry` 只寫提示詞、印字數。

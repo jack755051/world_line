@@ -136,7 +136,7 @@
 - 展示頁設定檔（`theatre.json`、`view.json`）只留鏡頭、標籤、配色；資料判斷放 `battle.config.json`（G7）。
 - 決定放哪裡：專案層業務規則寫進憲法修訂紀錄；來源規則寫進 `source-rules.md`（§9a），`decisions.md` 只引用條號；單一戰役的判斷寫進 `decisions.md`（G8）。
 
-## 7. 工具整合（尚未開始）
+## 7. 工具整合（2026-11-30 開始；總流程技能 `.claude/skills/battle/SKILL.md`，G9，2026-12-01）
 
 順序：先整理現有的，再補缺的（G5）。
 

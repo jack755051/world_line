@@ -1,6 +1,7 @@
 """引文重摘（一次性修既有資料用；Tai 2026-12-01「依照建議」）：候選檔裡沒過 §2b 的引文，從共用快取的原文摘出逐字片段。
 
 用法：python3 -I tools/battles/requote.py <候選檔.json>
+      python3 -I tools/battles/requote.py --from-report <battle>   # seed 裡 checks/quote-check.json 列為沒過的紀錄，先做成 op＝change 候選再重摘
 寫  同資料夾 <runId>-requote.json（新的候選檔，編號重算）與 <runId>-requote.md（逐筆對照，給 Tai 看）。不改 seed、不連網、不花模型費用。
 
 做法（不改寫、不翻譯、不補字，只從原文取子字串）：
@@ -46,9 +47,16 @@ def trim(s):
     return (head[:sp] if sp >= MAX // 2 else head).rstrip(" ,;:")
 
 
+SMALLCAPS = re.compile(r"\b([A-Z0-9]{1,3}) ([A-Z]{2,})\b")
+
+
 def fragments(q):
     parts = re.split(r"\s*(?:…+|\.\.\.+|⋯+|—+|–+)\s*|(?<=[.;。；])\s+", q or "")
-    return [q.strip()] + [p.strip(" ，,；;") for p in parts if p and len(p.strip()) >= 8]
+    out = [q.strip()] + [p.strip(" ，,；;") for p in parts if p and len(p.strip()) >= 8]
+    # 小型大寫字母抽字時首字被拆開（例：「4 TH D IVISION」→ 原文「4TH DIVISION」，2026-12-01）：多試一個併回的版本，仍要在原文逐字找到才用
+    joined = SMALLCAPS.sub(r"\1\2", q or "").strip()
+    if joined != (q or "").strip(): out.append(joined)
+    return out
 
 
 NUM = re.compile(r"[0-9〇一二三四五六七八九十百千]")
@@ -119,12 +127,66 @@ def requote(c, battle):
         return None, f"原引文沒過（{why}），也找不到逐字片段"
     best = max(found, key=lambda w: (2 * overlap(w, qtok)[0] - overlap(w, qtok)[1], -overlap(w, qtok)[1]))
     new = dict(c); new["originalQuote"] = c["quote"]; new["quote"] = best
+    new.pop("quoteCheck", None)   # 舊欄記的是原引文的核對結果；新引文以 checks/quote-check.json 為準
     new["requoteNote"] = f"{datetime.date.today().isoformat()} tools/battles/requote.py：原引文沒過 §2b（{why}），改取原文逐字片段；Tai 核對"
     return new, f"原引文沒過（{why}）→ 換成逐字片段"
 
 
+def from_report(battle):
+    """--from-report：依 checks/quote-check.json 的 failures，把 seed 裡引文沒過的紀錄整筆做成 op＝change 候選檔（交給 main 重摘）。
+    citationsDropped 等不在 citations 底下的、不是合併目標的檔，列出不處理。回傳候選檔路徑。"""
+    import collections, copy
+    from battle_run import paths
+    D = REPO / "data/seed/battles" / battle
+    rep = json.loads((D / "checks/quote-check.json").read_text(encoding="utf-8"))
+    cands, skipped, seen = [], [], set()
+    for f in rep.get("failures") or []:
+        m = re.match(r"^\.(\w+)\[(\d+)\]\.citations\[\d+\]$", f.get("path") or "")
+        t = f.get("file")
+        if not m or t not in MG.ARRAY_TARGETS or MG.ARRAY_TARGETS[t][0] != m.group(1):
+            skipped.append(f"{t} {f.get('path')}（不是合併目標的引文欄）"); continue
+        if (t, m.group(2)) in seen: continue
+        seen.add((t, m.group(2)))
+        arr, idf, _ = MG.ARRAY_TARGETS[t]
+        rows = json.loads((D / t).read_text(encoding="utf-8"))[arr]; r = rows[int(m.group(2))]
+        ident = idf(r); same = [x for x in rows if idf(x) == ident and not x.get("retracted")]
+        match = None
+        if len(same) > 1:
+            match = {"placeAsInSource": r.get("placeAsInSource"), "citations[0].quote": MG._field(r, "citations[0].quote")}
+            if sum(all(MG._field(x, k) == v for k, v in match.items()) for x in same) != 1:
+                skipped.append(f"{t} {ident}（同一識別有兩筆以上，分不出）"); continue
+        rec = copy.deepcopy(r)
+        for c in rec.get("citations") or []:
+            # 補原文雜湊（合併工具要重新核對）；HyperWar 轉錄本照 source-rules §2 記 B（D-006 當時因引文沒過被退件，這裡一併補上）
+            if c.get("url") and not c.get("rawSha256"):
+                rr = SF.latest(c["url"]); pp = SF.find(c["url"]) if not rr else None
+                if rr or pp: c["rawSha256"] = rr["sha256"] if rr else pp.stem
+            u = (c.get("url") or "").split("://", 1)[-1]
+            if any(u.startswith(t) for t in ("www.ibiblio.org/hyperwar/", "ibiblio.org/hyperwar/")) and c.get("grade") != "B":
+                c["gradeNote"] = f"原記 {c.get('grade')}；HyperWar 第三方轉錄本，照 source-rules §2「轉錄本記 B」（Tai 2026-11-29）；D-006 時引文沒過被退件，{datetime.date.today().isoformat()} 重摘時補改"
+                c["grade"] = "B"
+        cands.append({"cid": None, "target": t, "op": "change", "replaces": ident, **({"replacesMatch": match} if match else {}),
+                      "gapId": None, "record": rec, "producerCheck": {"status": "requote", "tool": "tools/battles/requote.py --from-report"},
+                      "note": "引文沒過 §2b，重摘原文逐字片段"})
+    C = paths.default_stage_root() / battle / "candidates"; C.mkdir(parents=True, exist_ok=True)
+    today = datetime.date.today().isoformat(); k = 1
+    while (C / f"{today}-text-quotefix-{k:02d}.json").exists(): k += 1
+    run_id = f"{today}-text-quotefix-{k:02d}"
+    env = {"schema": MG.SCHEMA, "domain": "battle", "key": battle, "stage": "text",
+           "run": {"runId": run_id, "tool": "tools/battles/requote.py --from-report", "model": None, "producedOn": today, "reading": None, "usage": None},
+           "candidates": cands, "notFound": [], "rejected": []}
+    out = C / f"{run_id}.json"; out.write_text(json.dumps(env, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"{battle}：核對沒過的紀錄 {len(cands)} 筆 → {out}")
+    for s in skipped: print("   不處理：", s)
+    return out
+
+
 def main():
-    p = Path(sys.argv[1]); env = json.loads(p.read_text(encoding="utf-8")); battle = env["key"]
+    if sys.argv[1] == "--from-report":
+        p = from_report(sys.argv[2])
+    else:
+        p = Path(sys.argv[1])
+    env = json.loads(p.read_text(encoding="utf-8")); battle = env["key"]
     out_c, md, cnt = [], [f"# 引文重摘：{env['run']['runId']}", "", "只從原文取子字串，不改寫。逐筆對照：", ""], {"kept": 0, "replaced": 0, "failed": 0}
     for cand in env.get("candidates") or []:
         rec = json.loads(json.dumps(cand["record"])); ident = MG.identity(cand["target"], rec)

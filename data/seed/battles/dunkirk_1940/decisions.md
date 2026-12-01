@@ -703,3 +703,15 @@ HyperWar 封面頁的 1954 視為再印或轉錄差異，不採。只改 sources
 - PLAN.md 寫 Gort 報告為 London Gazette Supplement 37573（1946-10-10）——**有誤**。實查 37573 是 Brooke 的報告；Gort 報告為 Supplement 35305（1941）。以 `sources.json` 的 `gort-gazette-35305` 為準（見 gaps.json）。
 - Ellis 出版年：LoC 目錄 LCCN 54001808 作 London, H.M. Stat. Off., **1953**（HMSO 初版），結案（`tools/patch_ellis_catalogue.py`）。
 - 試數位化閘門結果：28 May 圖 77 控制點、留一 95 百分位 0.93 km（≤ 2 km 門檻內），已續做其餘各圖。
+
+### D-011　附錄小型大寫字母引文重摘（2026-12-01）
+
+- 日期：2026-12-01
+- Tai 原話：「好」（3 筆收）
+- 決定：Ellis 附錄標題是小型大寫字母，抄錄時首字母被拆開（例「4 TH D IVISION」），§2b 核對沒過，D-006 改等級時因此退件。由 `tools/battles/requote.py --from-report dunkirk_1940` 換成原文逐字片段（原引文留在 `originalQuote`），補原文雜湊，HyperWar 轉錄本照 D-006 改記 B。
+- 沒改的：`name.json` 3 筆 A 級（不是合併目標）、r3 衝突紀錄內 10 筆 A 級引文、`citationsDropped` 裡 1 筆沒過的引文（沒當出處）。
+- 影響：可信程度——這 3 筆的引文由沒核對變已核對。
+
+合併：c-94accc9ad87f 收　（r7-commanders.json ["uk-4-div", "Maj-Gen D. G. Johnson"]）
+合併：c-efd373a7884d 收　（r7-commanders.json ["uk-fighter-command", "hughdowding"]）
+合併：c-773672600d5f 收　（r7-missing-people.json ["Maj-Gen D. G. Johnson"]）

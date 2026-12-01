@@ -1,0 +1,342 @@
+# 人物生平：資料不完整總表
+
+由 `tools/b3v3/incomplete_report.py` 從開發庫 5442 產出（重跑即更新）。全部 1288 人中，1232 人至少有一項不完整。逐人明細（含每個缺口已試過的來源與被擋的網站）在 `incomplete.json`。
+
+重找時的建議：先看缺口說明裡記的「已查」「被擋（403／Cloudflare）」——被擋的官方頁可請 Tai 人工取得（§2a）；只靠 Wikipedia 線索的日期要另找 A／B。2026-12 實測：自動上網補卸任日命中率很低（部長職 3/21、其他職位 0/10），人工取得官方頁才有收穫。
+
+## 各類人數
+
+- 沒有任何段落：72 人
+- 段落未達最低標準（<3 段或 <300 字）：197 人
+- 審查退回、未寫庫：29 人
+- 待決：1 人
+- 職位／角色缺起迄日：937 人
+- 基本欄位待查證：633 人
+- 其他缺口：609 人
+
+## 缺口種類（筆數）
+
+- `position`：1646
+- `paragraph`：625
+- `role`：353
+- `field:party`：346
+- `field:birthDate`：235
+- `field:portrait`：221
+- `identity`：193
+- `field:deathDate`：185
+- `field:birthPlace`：179
+- `field:summary`：25
+- `field:deathPlace`：12
+- `field:nameZh`：8
+- `field:name`：3
+
+## 沒有任何段落（72）
+
+- Abelardo Montalvo（阿貝拉多·蒙塔爾沃）｜batch128｜0 段／0 字
+- Adolfo Díaz（阿道弗·迪亞斯）｜batch015｜0 段／0 字
+- Agustín Guillermo Ganoza y Cavero（奧古斯丁·吉列爾莫·加諾薩·卡韋羅）｜batch155｜0 段／0 字
+- Alberto Rey de Castro y Romaña（阿爾韋托·雷伊·德·卡斯特羅）｜batch192｜0 段／0 字
+- Alexander Khatisian（亞歷山大·哈蒂相）｜batch180｜0 段／0 字
+- Alexandros Othonaios (Αλέξανδρος Οθωναίος)（亞歷山德羅斯·奧索奈奧斯）｜batch263｜0 段／0 字
+- Alfredo Baquerizo Moreno（阿爾弗雷多·巴克里索·莫雷諾）｜batch027｜0 段／0 字
+- Aloys Van de Vyvere（阿洛伊斯·范德維弗）｜batch243｜0 段／0 字
+- Andrés Fernández de Córdova Nieto（安德烈斯·費爾南德斯·德科爾多瓦·涅托）｜batch145｜0 段／0 字
+- Antonio Beingolea Balarezo（安東尼奧·本戈萊亞）｜batch222｜0 段／0 字
+- Antonio I. Villarreal（安東尼奧·比利亞雷亞爾）｜batch255｜0 段／0 字
+- António Maria Baptista（安東尼奧·瑪麗亞·巴蒂斯塔）｜batch223｜0 段／0 字
+- Arthur Văitoianu（阿圖爾·沃伊托亞努）｜batch232｜0 段／0 字
+- Athanasios Eftaxias（阿薩納西奧斯·埃夫塔克西亞斯）｜batch245｜0 段／0 字
+- Aurelio Sousa y Matute（奧雷利奧·蘇薩）｜batch213｜0 段／0 字
+- Benjamín Huamán de los Heros（本哈明·瓦曼·德洛斯埃羅斯）｜batch172｜0 段／0 字
+- Carlos Alberto Washburn Salas（卡洛斯·阿爾韋托·沃什伯恩·薩拉斯）｜batch181｜0 段／0 字
+- Carlos Henrique da Silva Maia Pinto（卡洛斯·恩里克·達席爾瓦·馬亞·平托）｜batch242｜0 段／0 字
+- Carlos Isaac Abril Galindo（卡洛斯·伊薩克·阿夫里爾·加林多）｜batch200｜0 段／0 字
+- Chia Teh-yao (Jia Deyao)（賈德耀）｜batch238｜0 段／0 字
+- Damaskinos (Dimitrios Papandreou), Archbishop of Athens（雅典大主教達瑪斯基諾斯）｜batch179｜0 段／0 字
+- Diego Euclides de Angulo Lemos（迪亞哥·安古洛）｜batch004｜0 段／0 字
+- Elías Malpartida Franco（埃利亞斯·馬爾帕蒂達）｜batch224｜0 段／0 字
+- Emperor Meiji (Mutsuhito)（明治天皇（睦仁））｜batch074｜0 段／0 字
+- Enrique Adolfo Jiménez Brin（恩里克·阿道弗·希門內斯）｜batch192｜0 段／0 字
+- Eulogio I. Romero y Salcedo（歐洛希奧·羅梅羅·薩爾塞多）｜batch184｜0 段／0 字
+- Federico Augusto Boyd López（費德里科·博伊德）｜batch257｜0 段／0 字
+- Federico Luna y Peralta（費德里科·盧納·佩拉爾塔）｜batch215｜0 段／0 字
+- Felipe Segundo Guzmán（費利佩·塞貢多·古斯曼）｜batch184｜0 段／0 字
+- Fernando Sarmiento Ramírez（費爾南多·薩缅托·拉米雷斯）｜batch267｜0 段／0 字
+- Ferruccio Parri（費魯喬·帕里）｜batch219｜0 段／0 字
+- Francisco R. Lanatta Ramírez（法蘭西斯科·拉納塔）｜batch227｜0 段／0 字
+- Germán Arenas y Loayza（赫爾曼·阿雷納斯·洛艾薩）｜batch200｜0 段／0 字
+- Germán Schreiber Waddington（赫爾曼·施賴伯·沃丁頓）｜無研究批次｜0 段／0 字
+- Ghazi I of Iraq（加齊一世）｜batch063｜0 段／0 字
+- Hernando Siles Reyes（埃爾南多·西萊斯·雷耶斯）｜batch032｜0 段／0 字
+- Ivar Lykke（伊瓦爾·呂克）｜無研究批次｜0 段／0 字
+- Jaan Teemant（揚·泰曼特）｜batch072｜0 段／0 字
+- Jesús Ramón Ayala（赫蘇斯·拉蒙·阿亞拉）｜batch244｜0 段／0 字
+- Jin Yunpeng（靳雲鵬）｜batch119｜0 段／0 字
+- Jonas Černius（約納斯·切爾紐斯）｜batch188｜0 段／0 字
+- José Gutiérrez Guerra（何塞·古鐵雷斯·格拉）｜batch061｜0 段／0 字
+- José Mendes Cabeçadas Júnior（若澤·門德斯·卡貝薩達斯）｜batch243｜0 段／0 字
+- José Vicente de Freitas（若澤·維森特·德弗雷塔斯）｜batch149｜0 段／0 字
+- Juan Campisteguy（胡安·坎皮斯特吉）｜batch045｜0 段／0 字
+- Juan Manuel Zuloaga Navarrete（胡安·曼努埃爾·蘇洛阿加）｜batch230｜0 段／0 字
+- Julio Luis East Treviño（胡利奧·伊斯特·特雷維紐）｜batch190｜0 段／0 字
+- Kǒng Xiángxī（孔祥熙）｜batch122｜0 段／0 字
+- Lín Sēn（林森）｜batch022｜0 段／0 字
+- Magnús Guðmundsson（馬格努斯·古德蒙德松）｜batch254｜0 段／0 字
+- Manuel Allendesalazar y Muñoz de Salazar（曼努埃爾·阿連德薩拉薩爾）｜無研究批次｜0 段／0 字
+- Manuel Maria Coelho（曼努埃爾·馬里亞·科埃略）｜batch254｜0 段／0 字
+- Manuel Prado y Ugarteche（曼努埃爾·普拉多）｜batch061｜0 段／0 字
+- Manuel Ugarteche Jiménez（曼努埃爾·烏加特切·希門尼斯）｜batch187｜0 段／0 字
+- Miguel Mariano Gómez y Arias（米格爾·馬里亞諾·戈麥斯）｜batch150｜0 段／0 字
+- Mohammad Nadir Shah（穆罕默德·納迪爾·沙阿）｜batch079｜0 段／0 字
+- Nasib bey Yusifbeyli（納西布·尤西夫貝伊利）｜batch157｜0 段／0 字
+- Navaandorjiin Jadambaa（納旺道爾吉·扎丹巴）｜batch267｜0 段／0 字
+- Olga Konstantinovna of Russia（奧爾加王后）｜batch246｜0 段／0 字
+- Pedro Itriago Chacín（佩德羅·伊特里亞戈·查辛）｜batch233｜0 段／0 字
+- Peljidiin Genden（佩勒吉德·根登）｜batch092｜0 段／0 字
+- Polikarpe (Budu) Mdivani（波利卡爾普（布杜）·姆季瓦尼）｜batch186｜0 段／0 字
+- Rafael Estrella Ureña（拉斐爾·埃斯特雷利亞·烏雷尼亞）｜batch169｜0 段／0 字
+- Rafael Fernández de Villanueva Cortez（拉斐爾·比利亞努埃瓦·科爾特斯）｜batch178｜0 段／0 字
+- Ricardo L. Flórez Gaviño（里卡多·弗洛雷斯·加維尼奧）｜batch255｜0 段／0 字
+- Rudolf Ramek（魯道夫·拉梅克）｜batch123｜0 段／0 字
+- Salih Hulusi Paşa（薩利赫·胡魯西帕夏）｜batch250｜0 段／0 字
+- Shalva Zurabovich Eliava（沙爾瓦·埃利阿瓦）｜batch249｜0 段／0 字
+- Tomé José de Barros Queirós（托梅·若澤·德·巴羅斯·克羅斯）｜batch220｜0 段／0 字
+- Ugyen Wangchuck（烏顏·旺楚克）｜batch012｜0 段／0 字
+- Zhou Ziqi（周自齊）｜batch231｜0 段／0 字
+- 若槻禮次郎（若槻禮次郎（臨時兼任））｜batch123｜0 段／0 字
+
+## 段落未達最低標準（<3 段或 <300 字）（197）
+
+- Adolf Galland（阿道夫·加蘭德）｜無研究批次｜1 段／117 字
+- Albert I, Prince of Monaco（阿爾貝一世）｜無研究批次｜1 段／100 字
+- Albert Wodrig（沃德里希）｜batch279｜1 段／99 字
+- Aleksandar Malinov（亞歷山大·馬利諾夫）｜無研究批次｜1 段／55 字
+- Alexandros Papanastasiou（亞歷山德羅斯·帕帕納斯塔西烏）｜batch208｜1 段／75 字
+- Andreas Michalakopoulos（安德烈亞斯·米哈拉科普洛斯）｜batch183｜1 段／37 字
+- Arminio Borjas（阿米尼奧·博哈斯）｜batch252｜1 段／40 字
+- Artur Ivens Ferraz（阿圖爾·伊文斯·費拉茲）｜batch198｜1 段／54 字
+- Augusto César de Almeida Vasconcelos Correia（奧古斯托·德·瓦斯孔塞洛斯）｜batch192｜1 段／45 字
+- Barbu Știrbei（巴爾布·什蒂爾貝）｜無研究批次｜1 段／47 字
+- Björn Þórðarson（比約恩·索爾達松）｜batch124｜1 段／64 字
+- Bogdan Filov（博格丹·菲洛夫）｜無研究批次｜1 段／164 字
+- Enrique C. Basadre Stevenson（恩里克·巴薩德雷·史蒂文森）｜batch187｜1 段／31 字
+- Ernesto Tisdel Lefevre（埃內斯托·蒂斯德爾·勒菲弗爾）｜batch144｜1 段／68 字
+- Ezequiel Fernández Jaén（埃塞基耶爾·費爾南德斯·哈恩）｜batch262｜1 段／45 字
+- Fausto Navarro Allende（福斯托·納瓦羅·阿連德）｜batch265｜1 段／56 字
+- Federico W. Smith（費德里科·W·史密斯）｜batch259｜1 段／77 字
+- Felipe Horacio Vásquez Lajara（霍拉西奧·巴斯克斯）｜無研究批次｜1 段／168 字
+- Filipp Makharadze（菲利普·馬哈拉澤）｜batch212｜1 段／86 字
+- Francisco Tudela y Varela（法蘭西斯科·圖德拉-瓦雷拉）｜無研究批次｜1 段／57 字
+- Georgios Kondylis（喬治奧斯·康迪利斯）｜batch198｜1 段／41 字
+- Gil Alberto Enríquez Gallo（希爾·阿爾韋托·恩里克斯·加略）｜batch132｜1 段／156 字
+- Habibullah Khan, Amir of Afghanistan（哈比布拉汗）｜無研究批次｜1 段／101 字
+- Ion Gigurtu（揚·吉古爾圖）｜batch231｜1 段／59 字
+- Ismail Qemali（伊斯麥爾·捷馬利）｜無研究批次｜1 段／113 字
+- Iuliu Maniu（尤柳·馬紐）｜無研究批次｜1 段／83 字
+- Joan Baptista Benlloch i Vivó（胡安·包蒂斯塔·本略赫·伊·比沃）｜無研究批次｜1 段／137 字
+- José Eloy Alfaro Delgado（埃洛伊·阿爾法羅）｜無研究批次｜1 段／148 字
+- José Salvador Cavero y Ovalle（何塞·薩爾瓦多·卡韋羅）｜batch235｜1 段／54 字
+- Jules Renkin（朱爾·倫金）｜無研究批次｜1 段／200 字
+- József Ágost főherceg (Archduke Joseph August of Austria)（約瑟夫·奧古斯特大公）｜無研究批次｜1 段／213 字
+- Kaarlo Castrén（卡爾洛·卡斯特倫）｜batch213｜1 段／51 字
+- Lauri Ingman（勞里·英格曼）｜無研究批次｜1 段／109 字
+- Liberato Marcial Rojas Cabral（利貝拉托·馬西亞爾·羅哈斯）｜batch146｜1 段／69 字
+- Manuel María Ponce Brousset（曼努埃爾·龐塞）｜batch264｜1 段／129 字
+- Manuel Márquez Sterling（曼努埃爾·馬克斯·斯特林）｜無研究批次｜1 段／176 字
+- Melitón F. Porras（梅利頓·波拉斯）｜batch198｜1 段／100 字
+- Miguel R. Dávila（米格爾·達維拉）｜無研究批次｜1 段／129 字
+- Nikola Pašić（尼古拉·帕希奇）｜無研究批次｜1 段／185 字
+- Noe Ramishvili（諾埃·拉米什維利）｜batch248｜1 段／108 字
+- Oskari Mantere（奧斯卡里·曼泰雷）｜batch188｜1 段／55 字
+- Paul-Henri Spaak（保羅－亨利·斯巴克）｜無研究批次｜1 段／155 字
+- Pedro E. Muñiz Sevilla（佩德羅·穆尼斯）｜batch227｜1 段／47 字
+- Peidl Gyula（佩德爾·久洛）｜batch261｜1 段／36 字
+- Petar II Karađorđević（彼得二世）｜batch056｜1 段／59 字
+- Petre Dumitrescu（皮埃爾·杜米特斯庫）｜無研究批次｜1 段／126 字
+- Rafael Belaunde Diez Canseco（拉斐爾·貝朗德·迪埃斯·坎塞科）｜無研究批次｜1 段／34 字
+- Ricardo J. Alfaro（里卡多·阿爾法羅）｜無研究批次｜1 段／129 字
+- Ricardo Leoncio Elías Arias（里卡多·埃利亞斯）｜batch263｜1 段／125 字
+- Roderick Carr（羅德里克·卡爾）｜無研究批次｜1 段／110 字
+- Rubén Fulgencio Batista y Zaldívar（—）｜無研究批次｜1 段／96 字
+- Salvador Castañeda Castro（薩爾瓦多·卡斯塔涅達·卡斯特羅）｜無研究批次｜1 段／125 字
+- Serhii Ostapenko（謝爾蓋·奧斯塔片科）｜無研究批次｜1 段／132 字
+- Simonyi-Semadam Sándor（西蒙伊-塞馬達姆·山多爾）｜無研究批次｜1 段／197 字
+- Sulejman Pashë Delvina（蘇萊曼·帕謝·德爾維納）｜batch266｜1 段／51 字
+- Tadeusz Piskor（塔德烏什·皮斯科爾）｜batch291｜1 段／134 字
+- Teodoro Picado Michalski（特奧多羅·皮卡多·米哈爾斯基）｜無研究批次｜1 段／195 字
+- Tryggvi Þórhallsson（特里格維·索哈爾森）｜無研究批次｜1 段／101 字
+- Urho Castrén（烏爾霍·卡斯特倫）｜batch234｜1 段／79 字
+- Vintilă Brătianu（溫蒂勒·布勒蒂亞努）｜batch165｜1 段／48 字
+- Wilhelm I. (Wilhelm Friedrich Heinrich Prinz zu Wied-Neuwied)（威廉·祖·維德）｜batch201｜1 段／57 字
+- Władysław Langner（瓦迪斯瓦夫·朗格納）｜batch294｜1 段／137 字
+- Xu Shiying（許世英）｜batch229｜1 段／37 字
+- Yang Hu（楊虎）｜batch275｜1 段／36 字
+- Ado Birk（阿多·比爾克）｜batch262｜2 段／58 字
+- Adolf Eduard von Steiger（愛德華·馮·施泰格）｜無研究批次｜2 段／312 字
+- Alfonso López Pumarejo（阿方索·洛佩斯·普馬雷霍）｜無研究批次｜2 段／186 字
+- Alfredo Baldomir（阿爾弗雷多·巴爾多米爾）｜無研究批次｜2 段／198 字
+- Alfredo Rodrigues Gaspar（阿爾弗雷多·羅德里格斯·加斯帕爾）｜無研究批次｜2 段／227 字
+- Antonio Pons（安東尼奧·龐斯）｜batch229｜2 段／171 字
+- Antti Tulenheimo（安蒂·圖倫海莫）｜batch179｜2 段／90 字
+- Benigno Asunción Ferreira（—）｜無研究批次｜2 段／225 字
+- Carol I（卡羅爾一世）｜無研究批次｜2 段／232 字
+- Constantin Sănătescu（康斯坦丁·瑟納泰斯庫）｜batch218｜2 段／117 字
+- Czesław Młot-Fijałkowski（切斯瓦夫·姆沃特-菲亞烏科夫斯基）｜batch285｜2 段／246 字
+- Edwin Linkomies（埃德溫·林科米斯）｜無研究批次｜2 段／240 字
+- Enrique Varela y Vidaurre（恩里克·瓦雷拉·比道雷）｜batch185｜2 段／139 字
+- Ernest Chuard（埃內斯特·舒阿爾）｜無研究批次｜2 段／266 字
+- Eulalio Gutiérrez（歐拉利奧·古鐵雷斯）｜batch209｜2 段／185 字
+- Federico Páez（費德里科·派斯）｜無研究批次｜2 段／185 字
+- Fedir Lyzohub（費奧多爾·利佐胡布）｜無研究批次｜2 段／198 字
+- Ferenc Szálasi（薩拉希·費倫茨）｜無研究批次｜2 段／188 字
+- Fuʼād I, King of Egypt（福阿德一世）｜batch017｜2 段／158 字
+- Georges Leygues（喬治·萊格）｜無研究批次｜2 段／284 字
+- Jan Černý（揚·切爾尼）｜batch132｜2 段／98 字
+- Jaroslav Krejčí（雅羅斯拉夫·克雷伊奇）｜無研究批次｜2 段／177 字
+- José Ramos Preto（若澤·拉莫斯·普雷托）｜batch253｜2 段／157 字
+- Juan Negrín López（胡安·內格林）｜無研究批次｜2 段／140 字
+- Juan de Dios Martínez Mera（胡安·德迪奧斯·馬丁內斯·梅拉）｜batch126｜2 段／108 字
+- Julio Acosta García（胡里奧·阿科斯塔·加西亞）｜無研究批次｜2 段／205 字
+- Justas Paleckis（尤斯塔斯·帕列茨基斯）｜batch245｜2 段／84 字
+- Károlyi Mihály（卡羅伊·米哈伊）｜無研究批次｜2 段／151 字
+- Manuel Ávila Camacho（曼努埃爾·阿維拉·卡馬喬）｜無研究批次｜2 段／153 字
+- Marcel Pilet-Golaz（馬塞爾·皮萊-戈拉）｜無研究批次｜2 段／268 字
+- Michel Oreste（米歇爾·奧雷斯特）｜batch136｜2 段／77 字
+- Mihai I (Michael I of Romania)（米哈伊一世）｜batch045｜2 段／159 字
+- Mikhail Ivanovich Kalinin（米哈伊爾·加里寧）｜無研究批次｜2 段／233 字
+- Nikola Mushanov（尼古拉·穆沙諾夫）｜batch101｜2 段／246 字
+- Nikolaos Plastiras（尼古拉奧斯·普拉斯蒂拉斯）｜無研究批次｜2 段／189 字
+- Paul-Émile Janson（保羅-埃米爾·揚松）｜batch203｜2 段／107 字
+- Pedro Pablo Peña（佩德羅·巴勃羅·佩尼亞）｜batch240｜2 段／83 字
+- Rodolfo E. Chiari（羅道夫·基亞里）｜無研究批次｜2 段／289 字
+- Said Halim Pasha（賽義德·哈利姆帕夏）｜無研究批次｜2 段／191 字
+- Sun Yuanliang（孫元良）｜batch274｜2 段／210 字
+- Theodoros Pangalos（塞奧佐羅斯·潘加洛斯）｜無研究批次｜2 段／136 字
+- V. K. Wellington Koo (Gu Weijun)（顧維鈞）｜batch169｜2 段／98 字
+- Vicente Tosta（維森特·托斯塔）｜batch134｜2 段／159 字
+- Vojtech Tuka（沃伊捷赫·圖卡）｜無研究批次｜2 段／217 字
+- Volodymyr Vynnychenko（沃洛季米爾·溫尼琴科）｜無研究批次｜2 段／257 字
+- Werner Kempf（維爾納·肯普夫）｜batch283｜2 段／146 字
+- Zigfrīds Anna Meierovics（齊格弗里茲·安納·梅耶羅維奇）｜無研究批次｜2 段／202 字
+- Óscar Raymundo Benavides Larrea（奧斯卡·貝納維德斯）｜無研究批次｜2 段／158 字
+- ʿInāyat Allāh Khān（伊納亞圖拉汗）｜batch264｜2 段／69 字
+- 伏見宮博恭王（伏見宮博恭王）｜無研究批次｜2 段／186 字
+- 米内光政（米內光政）｜無研究批次｜2 段／169 字
+- Albert Sarraut（阿爾貝·薩羅）｜無研究批次｜3 段／295 字
+- Alejandro Lerroux García（亞歷杭德羅·勒魯）｜batch139｜3 段／274 字
+- Aleksandr Fyodorovich Trepov（亞歷山大·特列波夫）｜batch238｜3 段／105 字
+- Alexander of Greece（亞歷山大一世）｜batch086｜3 段／286 字
+- Alexandros Korizis（亞歷山德羅斯·科里齊斯）｜batch226｜3 段／143 字
+- Alfred Deakin（阿爾弗雷德·迪金）｜batch172｜3 段／187 字
+- Andrey Toshev（安德烈·托舍夫）｜batch206｜3 段／178 字
+- Andrés Ignacio Menéndez（安德烈斯·伊格納西奧·梅嫩德斯）｜batch169｜3 段／160 字
+- Ants Piip（安茨·皮普）｜batch200｜3 段／160 字
+- António José de Almeida（安東尼奧·若澤·德阿爾梅達）｜無研究批次｜3 段／207 字
+- Berinkey Dénes（貝林凱·德內什）｜無研究批次｜3 段／179 字
+- Carlos Eugenio Restrepo Restrepo（卡洛斯·歐亨尼奧·雷斯特雷波）｜無研究批次｜3 段／286 字
+- Carlos Hevia y de los Reyes Gavilán（—）｜batch259｜3 段／129 字
+- Carlos Quintanilla Quiroga（卡洛斯·金塔尼利亞）｜batch146｜3 段／72 字
+- Chiaki Shigeto（重藤千秋）｜batch271｜3 段／289 字
+- Christian Rakovsky（克里斯蒂安·拉科夫斯基）｜無研究批次｜3 段／255 字
+- Dobri Bozhilov（多布里·博日洛夫）｜batch183｜3 段／220 字
+- Emiliano Chamorro Vargas（埃米利亞諾·查莫羅·巴爾加斯）｜無研究批次｜3 段／259 字
+- Emiliano González Navero（埃米利亞諾·岡薩雷斯·納韋羅）｜batch062｜3 段／121 字
+- Ernst Trygger（恩斯特·特呂格）｜batch135｜3 段／228 字
+- Farouk I（法魯克一世）｜無研究批次｜3 段／164 字
+- Francisco Bográn Barahona（弗朗西斯科·博格蘭）｜batch188｜3 段／197 字
+- Francisco Pinto da Cunha Leal（弗朗西斯科·平托·達庫尼亞·萊亞爾）｜batch236｜3 段／123 字
+- Gabino Bugallal Araujo, conde de Bugallal（加比諾·布加利亞爾·阿勞霍）｜batch262｜3 段／185 字
+- Georgios Kafantaris（喬治奧斯·卡凡塔里斯）｜batch244｜3 段／98 字
+- Gienanth（吉南特）｜batch282｜3 段／280 字
+- Gonzalo S. Córdova Rivera（貢薩洛·科爾多瓦）｜batch129｜3 段／252 字
+- Gustavo A. Jiménez（古斯塔沃·希門內斯）｜batch260｜3 段／275 字
+- Huszár Károly（胡薩爾·卡羅伊）｜batch215｜3 段／174 字
+- Jens Hundseid（延斯·洪塞德）｜無研究批次｜3 段／282 字
+- Jorge Holguín Mallarino（豪爾赫·奧爾金）｜batch126｜3 段／267 字
+- José Domingues dos Santos（若澤·多明格斯·多斯桑托斯）｜batch225｜3 段／183 字
+- João Pinheiro Chagas（若昂·皮涅羅·沙加斯）｜batch225｜3 段／104 字
+- Konstantinos Demertzis（康斯坦丁諾斯·德梅爾齊斯）｜batch211｜3 段／107 字
+- Kovalev（科瓦廖夫）｜batch299｜3 段／189 字
+- Kurt von Schleicher（庫爾特·馮·施萊謝爾）｜無研究批次｜3 段／199 字
+- Kálmán Darányi（達拉尼·卡爾曼）｜batch132｜3 段／94 字
+- Luis Alberto Riart（路易斯·阿爾韋托·里亞爾特）｜batch174｜3 段／216 字
+- Luis Larrea Alba（路易斯·拉雷亞·阿爾瓦）｜batch219｜3 段／213 字
+- Mamia (Ivan) Orakhelashvili（馬米亞·奧拉赫拉什維利）｜batch257｜3 段／138 字
+- Manuel Amador Guerrero（曼努埃爾·阿馬多爾·格雷羅）｜batch135｜3 段／126 字
+- Manuel Franco（—）｜batch062｜3 段／127 字
+- Manuel García Prieto, marqués de Alhucemas（曼努埃爾·加西亞·普列托（阿盧塞馬斯侯爵））｜batch142｜3 段／199 字
+- Manuel de Oliveira Gomes da Costa（曼努埃爾·戈梅斯·達科斯塔）｜無研究批次｜3 段／270 字
+- Mustafa Abdülhalik Renda（穆斯塔法·阿卜杜勒哈利克·倫達）｜無研究批次｜3 段／283 字
+- Mykola Vasylenko（米科拉·瓦西連科）｜無研究批次｜3 段／287 字
+- Nikolai Dmitrievich Golitsyn（尼古拉·戈利岑）｜batch232｜3 段／255 字
+- Osmín Aguirre y Salinas（奧斯明·阿吉雷·伊·薩利納斯）｜batch182｜3 段／298 字
+- Paul Deschanel（保羅·德沙內爾）｜無研究批次｜3 段／181 字
+- Pierre Prüm（皮埃爾·普呂姆）｜無研究批次｜3 段／291 字
+- Pius XII（庇護十二世）｜無研究批次｜3 段／233 字
+- Prince Yasuhiko Asaka（朝香宮鳩彥王）｜batch268｜3 段／260 字
+- Ramón González Valencia（拉蒙·岡薩雷斯·巴倫西亞）｜batch116｜3 段／213 字
+- Sa Zhenbing（薩鎮冰）｜batch225｜3 段／265 字
+- Sergei Gerbel（謝爾蓋·格爾別爾）｜batch248｜3 段／167 字
+- Sveinn Björnsson（斯韋恩·比約恩松）｜無研究批次｜3 段／264 字
+- Teodor Teodorov（特奧多爾·特奧多羅夫）｜batch173｜3 段／226 字
+- Themistoklis Sofoulis（塞米斯托克利斯·索福利斯）｜batch228｜3 段／125 字
+- Turhan Pashë Përmeti（圖爾漢·帕夏·佩爾梅蒂）｜batch155｜3 段／114 字
+- Xu Shichang（徐世昌）｜batch133｜3 段／139 字
+- Álvaro Xavier de Castro（阿爾瓦羅·德·卡斯特羅）｜batch193｜3 段／166 字
+- Štefan Tiso（什特凡·蒂索）｜batch194｜3 段／70 字
+- António Joaquim Granjo（安東尼奧·若阿金·格蘭若）｜batch203｜4 段／175 字
+- Arturs Alberings（阿圖爾斯·阿爾貝林格斯）｜batch191｜4 段／294 字
+- August Rei（奧古斯特·雷伊）｜batch151｜4 段／294 字
+- Carlos Lozano y Lozano（卡洛斯·洛薩諾）｜batch256｜4 段／236 字
+- Dámaso Berenguer y Fusté（達馬索·貝倫格爾）｜batch156｜4 段／294 字
+- Francisco Andrade Marín（弗朗西斯科·安德拉德·馬林）｜batch174｜4 段／219 字
+- Francisco Carvajal（弗朗西斯科·卡瓦哈爾）｜batch234｜4 段／258 字
+- Félix Paiva（費利克斯·派瓦）｜batch081｜4 段／253 字
+- Joaquim Pereira Pimenta de Castro（若阿金·皮門塔·德卡斯特羅）｜batch217｜4 段／256 字
+- Joseph Davilmar Théodore（約瑟夫·達維爾馬·泰奧多爾）｜batch186｜4 段／256 字
+- José Matías Manzanilla Barrientos（何塞·馬蒂亞斯·曼薩尼利亞）｜無研究批次｜4 段／264 字
+- João Franco（若昂·佛朗哥）｜batch245｜4 段／239 字
+- João do Canto e Castro（若昂·杜·坎托·伊·卡斯特羅）｜batch175｜4 段／274 字
+- Mahmud Şevket Paşa（馬哈茂德·謝夫凱特帕夏）｜batch209｜4 段／239 字
+- Rafael Erich（拉斐爾·埃里希）｜batch156｜4 段／215 字
+- Ólafur Thors（奧拉維爾·索爾斯）｜batch134｜4 段／272 字
+- 鈴木貫太郎（鈴木貫太郎）｜batch211｜4 段／272 字
+- Leon Kozłowski（萊昂·科茲沃夫斯基）｜batch172｜5 段／284 字
+- ʿAlī Māhir Pasha（阿里·馬赫爾帕夏）｜batch256｜5 段／274 字
+- László Bárdossy（巴爾多希·拉斯洛）｜batch167｜6 段／219 字
+
+## 審查退回、未寫庫（29）
+
+- Adolfo Díaz（阿道弗·迪亞斯）｜batch015｜0 段／0 字
+- Alfredo Baquerizo Moreno（阿爾弗雷多·巴克里索·莫雷諾）｜batch027｜0 段／0 字
+- Damaskinos (Dimitrios Papandreou), Archbishop of Athens（雅典大主教達瑪斯基諾斯）｜batch179｜0 段／0 字
+- Diego Euclides de Angulo Lemos（迪亞哥·安古洛）｜batch004｜0 段／0 字
+- Emperor Meiji (Mutsuhito)（明治天皇（睦仁））｜batch074｜0 段／0 字
+- Ghazi I of Iraq（加齊一世）｜batch063｜0 段／0 字
+- Hernando Siles Reyes（埃爾南多·西萊斯·雷耶斯）｜batch032｜0 段／0 字
+- José Gutiérrez Guerra（何塞·古鐵雷斯·格拉）｜batch061｜0 段／0 字
+- Juan Campisteguy（胡安·坎皮斯特吉）｜batch045｜0 段／0 字
+- Lín Sēn（林森）｜batch022｜0 段／0 字
+- Manuel Prado y Ugarteche（曼努埃爾·普拉多）｜batch061｜0 段／0 字
+- Mohammad Nadir Shah（穆罕默德·納迪爾·沙阿）｜batch079｜0 段／0 字
+- Nasib bey Yusifbeyli（納西布·尤西夫貝伊利）｜batch157｜0 段／0 字
+- Peljidiin Genden（佩勒吉德·根登）｜batch092｜0 段／0 字
+- Ugyen Wangchuck（烏顏·旺楚克）｜batch012｜0 段／0 字
+- Petar II Karađorđević（彼得二世）｜batch056｜1 段／59 字
+- Fuʼād I, King of Egypt（福阿德一世）｜batch017｜2 段／158 字
+- Mihai I (Michael I of Romania)（米哈伊一世）｜batch045｜2 段／159 字
+- Aimo Kaarlo Cajander（艾莫·卡揚德爾）｜batch085｜3 段／376 字
+- Alexander of Greece（亞歷山大一世）｜batch086｜3 段／286 字
+- Venustiano Carranza（貝努斯蒂亞諾·卡蘭薩）｜batch022｜3 段／309 字
+- Carol II（卡羅爾二世）｜batch025｜4 段／454 字
+- Félix Paiva（費利克斯·派瓦）｜batch081｜4 段／253 字
+- Georgi Kyoseivanov（格奧爾基·基謝伊瓦諾夫）｜batch076｜4 段／313 字
+- Mehmed V Reşad（穆罕默德五世）｜batch030｜4 段／351 字
+- Mohammad Zahir Shah（穆罕默德·查希爾·沙阿）｜batch021｜4 段／336 字
+- Tribhuvan Bir Bikram Shah（特里布萬）｜batch002｜4 段／716 字
+- Bautista Saavedra Mallea（包蒂斯塔·薩阿韋德拉）｜batch030｜6 段／388 字
+- José Pardo y Barreda（何塞·帕爾多）｜batch074｜6 段／361 字
+
+## 待決（1）
+
+- Jaan Teemant（揚·泰曼特）｜batch072｜0 段／0 字

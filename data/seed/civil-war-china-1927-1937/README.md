@@ -2,7 +2,7 @@
 
 > **狀態：研究稿，未寫庫。** 2026-11-26／27 依 `BRIEF.md` 開工（範圍、呈現方式見憲法 §6「陣營」內戰一句、修訂紀錄 2026-11-26）。
 > `send_seed.py` dry-run 無錯誤：新來源 11＋事件 12（`civil_war` 1、`political` 5、`battle` 3、`campaign` 2、`operation` 1）。
-> **暫緩**（`requests/held/`）：中華蘇維埃共和國政權＋它的成立事件，等 Tai 決定待拍板 1。
+> **待拍板 1–13 已決定**（Tai 2026-12-01「依照建議」，見末節）：中華蘇維埃共和國政權與成立事件放行，`requests/held/` 已空；dry-run 與 `--check-api`：來源 11＋政權 1＋事件 13，無錯誤。可由 Tai 執行 `--send`。
 > 寫庫只寫開發庫 5442，由 Tai 執行 `--send`；送前送後通知 `world-line-battle-demo-87`。
 > **2026-12-01 對齊取資料層規則**（source-rules §2a、§2b）：原文重抓進共用快取、改用共用逐字核對、一句 82 字引文縮短；登記簿與寫庫路線見待拍板 10–13。
 
@@ -63,16 +63,16 @@ python3 -I send_seed.py --send                       # 只由 Tai 執行
 | EV_CANTON_1927 | battle | 1927-12-11 | 日 | 廣州起事 | FRUS 1928 Doc. 85、李頓 p. 21 | 已查證 |
 | EV_CHANGSHA_1930 | battle | 1930-07-28 | 日 | 彭德懷攻佔長沙 | FRUS 1930 Doc. 17、Doc. 154 | 待查證（同一家族兩件） |
 | EV_ENC_1_3 | campaign | [1930-11-01, 1931-10-01) | 月 | 第一至第三次圍剿 | 李頓 p. 21 | 待查證（單一家族） |
-| EV_CSR_FOUND（暫緩） | political | [1931-01-01, 1932-01-01) | 年 | 中華蘇維埃共和國在瑞金成立 | LoC p. 36（「late 1931」） | 待查證；**1931-11-07 查無合格出處** |
+| EV_CSR_FOUND | political | [1931-01-01, 1932-01-01) | 年 | 中華蘇維埃共和國在瑞金成立 | LoC p. 36（「late 1931」） | 待查證；**1931-11-07 查無合格出處** |
 | EV_ENC_5 | campaign | [1933-08-01, 1934-12-01) | 月 | 第五次圍剿，1934-11-10 攻佔瑞金 | CYB 1935 p. 89、FRUS 1934 Doc. 253 | 起月待查證（只有 CYB，常見說法 9 月）；迄（1934 年 11 月）已查證 |
 | EV_LONG_MARCH | operation | [1934-10-01, 1935-11-01) | 月 | 長征 | FRUS 1934 Doc. 243（10/21 突圍）、FRUS 1935 Doc. 700、LoC p. 36 | 起月已查證；迄月 1935-10 待查證（只有 LoC）；日（10/21 vs 常見 10/10、10/16）待查證 |
 | EV_XIAN_1936 | political | [1936-12-12, 1936-12-26) | 日 | 西安事變，12/25 釋放 | FRUS 1936 Doc. 435、452；CHYB 1937 pp. 128–129 | 已查證（FRUS＋國府方面年鑑，兩說一致） |
 | EV_KMT_RES_1937 | political | 1937-02-21 | 日 | 國民黨五屆三中全會「根絕赤禍案」 | CHYB 1937 p. 130 | 待查證（國民黨自己的決議，己方出處，但單一家族） |
 | EV_UF_1937 | political | [1937-09-01, 1937-10-01) | 月 | 中共宣言取消蘇維埃政府、紅軍改編第八路軍 | FRUS 1937 Doc. 609、586 | 待查證（只有 FRUS；9/22、9/23 查無合格出處） |
 
-參與方：目前都只有國民政府（內戰類 `belligerent`，其餘 `other`）。若待拍板 1 決定另立中華蘇維埃共和國，政權建好後用 `POST /events/{id}/participants`（附理由）補到 EV_CW、EV_ENC_5、EV_LONG_MARCH、EV_UF_1937、EV_CSR_FOUND；1931 年 11 月以前的事件中共方沒有政權可掛（待拍板 4）。
+參與方（內戰類 `belligerent`，其餘 `other`）：國民政府掛在 EV_CSR_FOUND 以外的每一筆。中華蘇維埃共和國（待拍板 1 (a)）在建立事件時一起掛上，不另用 `POST /events/{id}/participants` 補：EV_CW、EV_ENC_5、EV_LONG_MARCH、EV_UF_1937，以及 EV_CSR_FOUND（只有它）。政權在請求順序上先於事件建立。1931 年 11 月以前的事件中共方沒有政權可掛（待拍板 4）。
 
-## 政權：中華蘇維埃共和國（暫緩）
+## 政權：中華蘇維埃共和國（待拍板 1 (a) 已決定：另立，只在控制軸出現）
 
 佐證它「有自己的法律、軍隊、政府與領域」，不只是一個政黨：
 - 李頓報告書 p. 23：「It possesses its own law, army and government, and its own territorial」（sphere of action）；p. 22：當時只有江西、福建兩個省級蘇維埃政府，基層蘇維埃數以百計。
@@ -83,14 +83,16 @@ python3 -I send_seed.py --send                       # 只由 Tai 執行
 
 起日 1931-11-07（第一次全國蘇維埃代表大會）目前只有 LoC「late 1931」；迄日只有 FRUS 到 1937 年 9 月。
 
-## 控制區（本批不建）
+## 控制區（本批不建；待拍板 4、9 已決定）
 
 本批沒有寫控制紀錄。控制紀錄的 primary 只收地圖類來源（R7），目前找到的合格來源都是文字：
 - 李頓報告書 p. 22（1932）：江西、福建大部與廣東一部「completely sovietised」，影響範圍及於長江以南大片與湖北、安徽、江蘇一部——只到省級，畫出來是「推估」。
 - FRUS 各電報有縣城名（例如 1934 Doc. 243 的郴縣、樂昌、桂林—零陵），可做文字地名連線（推估）。
-- 合格授權的蘇區地圖尚未找到。建議下一批先找公有領域地圖（美軍、國聯附圖、1930 年代政府出版品），找不到就照 R9 記「控制資料缺」（`control_coverage_notes`，reason＝no_qualified_source）。見待拍板 8。
+- 合格授權的蘇區地圖尚未找到。下一批先找公有領域地圖（美軍、國聯附圖、1930 年代政府出版品），找不到就照 R9 記「控制資料缺」（`control_coverage_notes`，reason＝no_qualified_source）（待拍板 9）。1931 年 11 月以前的蘇區不另立政權，控制區留白並記控制資料缺（待拍板 4）。找地圖等事件／地圖類的取資料工具整合好再做，避免主 session 讀原文。
 
-## 待拍板（各附建議）
+## 待拍板（各附建議）——**全部已決定：Tai 2026-12-01「依照建議」**
+
+1–13 都照下列「建議」執行；第 11 項的建議是「兩說都列」，所以 FRUS 三卷的等級仍待 Tai 在登記簿決定（候選檔裡列明）。
 
 1. **中共方是否另立政權。** 建議 (a)：另立 `chinese-soviet-republic`（中華蘇維埃共和國），只在控制軸出現（主權軸仍是國民政府），理由見上節李頓報告書「own law, army and government, and its own territorial sphere」。(b) 不立政權，只記事件與「控制資料缺」。(c) 依省級蘇維埃政府分別立政權。
 2. **名稱。** 建議主名「中華蘇維埃共和國」（self、zh）。1935 年底以後陝北時期的「中華蘇維埃人民共和國」改稱、「中央政府西北辦事處」目前查無合格出處，先不加名稱期間。
@@ -104,9 +106,10 @@ python3 -I send_seed.py --send                       # 只由 Tai 執行
 
 2026-12-01 對齊取資料層規則後新增：
 
-10. **掃描 OCR 的斷行連字號。** §2b 只寫「PDF 換行時斷開的連字號接回原字」。*Chinese Year Book 1937* 兩句引文（「released General Chiang on Christmas Day」「Resolution for the Eradication of Communism—was reached on February 21」）原文斷成 re- / leased、Eradica- / tion，要接回才通過。建議：archive.org 等掃描的 OCR 文字層比照 PDF 文字層。`make_requests.py` 目前照建議做；若不採用，這兩句要換。
+10. **掃描 OCR 的斷行連字號。** §2b 只寫「PDF 換行時斷開的連字號接回原字」。*Chinese Year Book 1937* 兩句引文（「released General Chiang on Christmas Day」「Resolution for the Eradication of Communism—was reached on February 21」）原文斷成 re- / leased、Eradica- / tion，要接回才通過。建議：archive.org 等掃描的 OCR 文字層比照 PDF 文字層。已寫回 `docs/source-rules.md` §2b 與操作版 SKILL.md（§9a）。共用的 `tools/battles/verify_quotes.extract_texts` 對 `.txt` 仍回 `is_pdf=False`，要由工具整合那邊改，這裡沒動。
 11. **FRUS 等級衝突（§2「每份來源只評一次」）。** 本稿把 FRUS 1927 v2、1935 v3、1936 v4 評 **B**（對中國的事件是第三方當時官方紀錄，開發庫既有 FRUS 1937 v3 也是 B）；人物生平研究檔（`data/seed/leaders/…` 的 `research.json`）把同三卷評 **A**。兩說都列，不自己選。
 12. **11 份新來源進來源登記簿**（`data/source-registry.jsonl`，目前沒有任何一筆）。照規定新來源經合併工具列給 Tai。建議的版本：FRUS 記 `edition`（Office of the Historian 官方數位版 TEI）；李頓、兩本年鑑、LoC 記 `scan`（LoC 另記 `tile.loc.gov` PDF 為 `altUrls`）。`rawSha256` 照上表。
+    已產出候選檔 `~/wl-staging/event/civil-war-china-1927-1937/candidates/2026-12-01-source-01.json`（`build/make_registry_candidates.py`，12 筆，含既有 FRUS 1937 v3 帶 `dbId`）。合併工具目前只收 domain＝battle，事件類整合好才能合併；不直接寫登記簿。
 13. **事件寫庫路線。** 候選檔格式（`docs/candidate-format.md`）寫明事件類「等工具整合輪到時」再定，合併工具目前只做戰役。建議這批維持 `send_seed.py` 直接走 API；事件類整合做好後，再看要不要改成候選檔＋合併。
 
 ## 缺口（已試的來源與卡住的地方）
@@ -122,8 +125,9 @@ python3 -I send_seed.py --send                       # 只由 Tai 執行
 |---|---|
 | `BRIEF.md` | 開工說明（Tai 2026-11-26） |
 | `restart-5051.sh` | 重啟 5051（寫 civil_war 前必做） |
-| `build/make_requests.py` | 產生 `requests/`，從共用快取讀原文、用共用 §2b 逐字核對引文；`HOLD` 寫到 `requests/held/` |
+| `build/make_requests.py` | 產生 `requests/`，從共用快取讀原文、用共用 §2b 逐字核對引文；`HOLD`（目前空）寫到 `requests/held/` |
 | `build/extracts/` | 原文摘錄（19 檔，給人看；核對改用共用快取） |
-| `requests/` | 來源 11、事件 12；`held/` 政權 1、事件 1 |
+| `requests/` | 來源 11、政權 1、事件 13；`held/` 空 |
+| `build/make_registry_candidates.py` | 產生來源登記簿候選檔（wl-candidates/1，寫到 `~/wl-staging/`，不寫登記簿） |
 | `send_seed.py` | dry-run／`--check-api`／`--send`（只送 5051） |
 | `prior-ids.json` | 既有政權、來源 id（開發庫 2026-11-26 唯讀查詢） |

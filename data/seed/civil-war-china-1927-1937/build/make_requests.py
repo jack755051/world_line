@@ -68,11 +68,7 @@ def q(key, quote):
 
 
 files, held = [], []
-HOLD = {
-    # 待拍板 1：中共方要不要另立政權。政權與它的成立事件一起暫緩。
-    '02-regime-1-chinese-soviet-republic',
-    '03-event-08-ev_csr_found',
-}
+HOLD = set()   # 待拍板 1 已決定另立政權（Tai 2026-12-01「依照建議」），政權與成立事件放行
 
 
 def emit(prefix, n, ph, post, body, meta=None):
@@ -157,12 +153,12 @@ for ph, body in SRC.items():
     n += 1
     emit('01-source', n, ph, '/api/v1/sources', body)
 
-# ───────────── 政權（暫緩：待拍板 1） ─────────────
+# ───────────── 政權（待拍板 1 (a)：另立，只在控制軸出現；Tai 2026-12-01「依照建議」） ─────────────
 emit('02-regime', 1, 'REGIME_CSR', '/api/v1/regimes', {
     'slug': 'chinese-soviet-republic',
     'names': [{'nameKind': 'self', 'originalText': '中華蘇維埃共和國', 'originalLang': 'zh',
                'display': {'zh-Hant': '中華蘇維埃共和國', 'en': 'Chinese Soviet Republic'}, 'isPrimary': True}],
-}, {'decision': 'README 待拍板 1（是否另立政權）；名稱、起迄見待拍板 2、3'})
+}, {'decision': 'README 待拍板 1 (a)、2、3（Tai 2026-12-01「依照建議」）：另立政權，名稱只用主名；起 1931 年、迄 1937 年 9 月記在事件與 README，均待查證'})
 
 # ───────────── 事件 ─────────────
 B_FRUS = '美國駐華使領館當時的電報或報告（第三方當時官方紀錄），B。'
@@ -171,6 +167,7 @@ B_LOC = '美國國會圖書館聯邦研究處的研究著作（第三方二手�
 B_CYB = '具名編者年鑑，該章依國民政府方面資料（待拍板 5），B。'
 B_CHYB = '國民政府方面半官方年鑑（待拍板 5），B。'
 ROC = '{{REGIME_ROC_NATIONALIST}}'
+CSR = '{{REGIME_CSR}}'   # 待拍板 1 (a)：只補到 EV_CW、EV_CSR_FOUND、EV_ENC_5、EV_LONG_MARCH、EV_UF_1937
 
 
 def cite(src, loc, key, quote, note, grade, basis):
@@ -200,7 +197,7 @@ ev(1, 'EV_CW', 'civil_war', '1927-04-01', '1937-10-01', 'month',
          '——漢口總領事 1937-09-24 電報轉述漢口報紙刊出的中共中央宣言；迄月依據（只有這一家族到月，待查證）。', 'B', B_FRUS),
     cite('SRC_LOC_CHINA_1988', 'p. 37', 'loc', 'the formal announcement of the second Guomindang-CCP united front',
          '——1937 年 7 月 7 日以後正式宣布第二次國共合作；只到年。', 'B', B_LOC)],
-   parent=None,
+   parent=None, parts=(ROC, CSR),
    time_note={'zh-Hant': '起月 1927-04 有兩個獨立家族（李頓報告書、FRUS）；常見的 4 月 12 日（上海）沒有找到合格出處。迄月 1937-09 只有 FRUS（待查證），LoC 只到年。',
               'en': 'Start month (April 1927) from two independent families; the commonly cited 12 April (Shanghai) not yet sourced. End month (September 1937) from FRUS only (pending).'})
 
@@ -250,7 +247,7 @@ ev(8, 'EV_CSR_FOUND', 'political', '1931-01-01', '1932-01-01', 'year',
    'The Chinese Soviet Republic is proclaimed at Ruijin, Jiangxi, with Mao Zedong as chairman',
    [cite('SRC_LOC_CHINA_1988', 'p. 36', 'loc', 'In late 1931 he was able to proclaim the establishment of the Chinese Soviet',
          '——只到「1931 年底」。', 'B', B_LOC)],
-   parts=(), meta={'decision': '待拍板 1；參與方在政權建立後補 REGIME_CSR'})
+   parts=(CSR,))
 
 ev(9, 'EV_ENC_5', 'campaign', '1933-08-01', '1934-12-01', 'month',
    '國民政府第五次圍剿：以公路、碉堡與經濟封鎖包圍中央蘇區，1934 年 11 月 10 日攻佔瑞金，佔領江西蘇區',
@@ -261,6 +258,7 @@ ev(9, 'EV_ENC_5', 'campaign', '1933-08-01', '1934-12-01', 'month',
          '——迄：1934-11-10 攻佔瑞金。', 'B', B_CYB),
     cite('SRC_FRUS_1934V3', 'Doc. 253, p. 345', 'f34_253', 'his occupation during the autumn of the Chinese soviet area in Kiangsi Province',
          '——美國代辦 1935-01-09 年度報告：1934 年秋國軍佔領江西蘇區；迄的第三方依據（只到季）。', 'B', B_FRUS)],
+   parts=(ROC, CSR),
    time_note={'zh-Hant': '起月 1933-08 只有《China Year Book 1935》（待查證；常見說法 9 月）；迄 1934-11 有 FRUS 與該年鑑兩個家族。',
               'en': 'Start (August 1933) from one source only (pending); end (November 1934) from two families.'})
 
@@ -272,6 +270,7 @@ ev(10, 'EV_LONG_MARCH', 'operation', '1934-10-01', '1935-11-01', 'month',
     cite('SRC_FRUS_1935V3', 'Doc. 700, p. 695', 'f35_700', 'moved into Kansu in September en route to northern Shensi', '——1935 年 9 月入甘肅。', 'B', B_FRUS),
     cite('SRC_LOC_CHINA_1988', 'p. 36', 'loc', 'Long March of his Red Army and its supporters, which began in October 1934', '', 'B', B_LOC),
     cite('SRC_LOC_CHINA_1988', 'p. 36（arrival）', 'loc', 'areas) arrived in October 1935', '——同段「some 8,000 survivors of the original group from Jiangxi」。迄月只有 LoC，待查證。', 'B', B_LOC)],
+   parts=(ROC, CSR),
    time_note={'zh-Hant': '起月 1934-10 有 FRUS、LoC 兩個家族；迄月 1935-10 只有 LoC（待查證）。',
               'en': 'Start month from two families; end month (October 1935) from LoC only (pending).'})
 
@@ -297,6 +296,7 @@ ev(13, 'EV_UF_1937', 'political', '1937-09-01', '1937-10-01', 'month',
     cite('SRC_FRUS_1937V3', 'Doc. 609, p. 549', 'f37_609', 'abolished all existing Soviet governments', '', 'B', B_FRUS),
     cite('SRC_FRUS_1937V3', 'Doc. 586, p. 522', 'f37_586', 'reorganized into Government forces as the Eighth Route Army',
          '——南京大使 1937-09-13 電報：官方證實朱德、彭德懷任第八路軍正副總指揮。同屬 FRUS 一個家族，月份待查證。', 'B', B_FRUS)],
+   parts=(ROC, CSR),
    time_note={'zh-Hant': '常見日期：宣言 9 月 22 日由中央社發表、蔣中正 9 月 23 日談話；紅軍改編 8 月下旬。目前只有 FRUS 9 月 13、24 日電報，記月、待查證。',
               'en': 'Commonly 22 September (manifesto) / 23 September (Chiang statement); only FRUS telegrams of 13 and 24 September so far — month precision, pending.'})
 

@@ -1,9 +1,6 @@
 {
  "_placeholder": "EV_CSR_FOUND",
  "_post": "/api/v1/events",
- "_meta": {
-  "decision": "待拍板 1；參與方在政權建立後補 REGIME_CSR"
- },
  "body": {
   "eventKind": "political",
   "occurred": {
@@ -15,7 +12,12 @@
    "zh-Hant": "中華蘇維埃共和國在江西瑞金成立，毛澤東任主席（常見日期 1931-11-07 尚無合格出處）",
    "en": "The Chinese Soviet Republic is proclaimed at Ruijin, Jiangxi, with Mao Zedong as chairman"
   },
-  "participants": [],
+  "participants": [
+   {
+    "regimeId": "{{REGIME_CSR}}",
+    "role": "other"
+   }
+  ],
   "citations": [
    {
     "sourceId": "{{SRC_LOC_CHINA_1988}}",

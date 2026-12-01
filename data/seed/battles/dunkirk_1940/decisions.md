@@ -66,3 +66,40 @@ HyperWar 封面頁的 1954 視為再印或轉錄差異，不採。只改 sources
 ## 退役的建置程式（全部）
 
 `dunkirk_1940_gaps_arrows.py`, `dunkirk_1940_gaps_bios.py`
+
+
+### D-004　階段 phases.json 建立、轉錄本等級改 B（2026-12-01）
+
+- 日期：2026-12-01
+- Tai 原話：「依照建議」（同日先後回覆「好」「依照建議」「依照建議」）
+- 決定：
+  - 主期 6 段照研究檔（Tai 2026-12-01 選「6 段（研究檔）」）＋前導期 5 段照 phase-leadin.json，用 part 區分；迄日改為含當天。由 `tools/battles/convert_phases.py` 轉換（G3：階段由戰役資料夾持有，`data/campaigns/` 之後改由它產生）。
+  - 沒過 §2b 的引文用 `tools/battles/requote.py` 從原文摘逐字片段（原引文留在 `originalQuote`）；逐筆對照在 staging 的 `*-requote.md`。
+  - HyperWar 上的轉錄本照 `source-rules.md` §2「轉錄本記 B」記 B，登記進全專案來源登記簿（`data/source-registry.jsonl`）。
+- 影響：`phases.json`（新建）、`data/source-registry.jsonl`、`merge-log.jsonl`。
+
+合併：c-b52277b8558b 收　（2026-12-01-source-grade-01.json：source-registry ellis-war-in-france-flanders）
+合併：c-336a42819f78 收　（2026-12-01-text-phases-01-requote.json：phases.json allied-advance-belgium）
+合併：c-88d59c63fe23 收　（2026-12-01-text-phases-01-requote.json：phases.json meuse-breakthrough-dutch-surrender）
+合併：c-ca66ee654347 收　（2026-12-01-text-phases-01-requote.json：phases.json withdrawal-to-escaut）
+合併：c-fee7685f2605 收　（2026-12-01-text-phases-01-requote.json：phases.json german-reach-channel）
+合併：c-e1d722b7f37d 收　（2026-12-01-text-phases-01-requote.json：phases.json canal-line-arras-channel-ports）
+合併：c-8e6813ca7e5d 收　（2026-12-01-text-phases-01-requote.json：phases.json dunkirk_1940_main_1）
+合併：c-f6e34944d9b2 收　（2026-12-01-text-phases-01-requote.json：phases.json dunkirk_1940_main_2）
+合併：c-18488cfd29c1 收　（2026-12-01-text-phases-01-requote.json：phases.json dunkirk_1940_main_3）
+合併：c-3c1e0d9e4a31 收　（2026-12-01-text-phases-01-requote.json：phases.json dunkirk_1940_main_4）
+合併：c-f734aadd0bd4 收　（2026-12-01-text-phases-01-requote.json：phases.json dunkirk_1940_main_5）
+合併：c-7a4b9d6c23da 收　（2026-12-01-text-phases-01-requote.json：phases.json dunkirk_1940_main_6）
+
+
+### D-005　關鍵時刻（2026-12-01）
+
+- 日期：2026-12-01
+- Tai 原話：「繼續」後，Tai 2026-12-01 在選單中勾選（每場 4 個）
+- 決定：上線標準的關鍵日＝階段起訖（phases.json）＋下列關鍵時刻（Q3、design R6）。出處指向 seed 既有紀錄，可信程度照 crosscheck 判定。上線前另做截圖確認（Q15）。
+- 影響：`checks/launch-check.json`（關鍵日）。
+
+關鍵時刻：1940-05-26　加萊失守（出處：r6-site-control.json Calais 1940-05-26（易手→axis））
+關鍵時刻：1940-05-28　尼烏波特戰鬥（出處：r5-engagements.json 尼烏波特戰鬥 1940-05-28）
+關鍵時刻：1940-05-29　卡塞爾失守（出處：r6-site-control.json Cassel 1940-05-29（易手→axis））
+關鍵時刻：1940-06-04　敦克爾克陷落（出處：r6-site-control.json Dunkirk 1940-06-04（易手→axis）；r5-engagements.json 敦克爾克法軍餘部投降（6/4））

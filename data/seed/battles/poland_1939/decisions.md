@@ -79,3 +79,33 @@ L221: continue  # Tai 2026-11-18 已裁示：自成 us-wd-g2-1942
 ## 退役的建置程式（全部）
 
 `poland_1939_gaps_bios.py`, `poland_1939_gaps_r1r7.py`, `poland_1939_name.py`, `poland_1939_r1r7.py`, `poland_1939_r356.py`, `poland_1939_r4.py`, `poland_1939_staging.py`
+
+
+### D-004　階段 phases.json 建立、轉錄本等級改 B（2026-12-01）
+
+- 日期：2026-12-01
+- Tai 原話：「依照建議」（同日先後回覆「好」「依照建議」「依照建議」）
+- 決定：
+  - 主期 4 段照 data/campaigns/poland_1939.json；迄日改為含當天。由 `tools/battles/convert_phases.py` 轉換（G3：階段由戰役資料夾持有，`data/campaigns/` 之後改由它產生）。
+  - 沒過 §2b 的引文用 `tools/battles/requote.py` 從原文摘逐字片段（原引文留在 `originalQuote`）；逐筆對照在 staging 的 `*-requote.md`。
+  - HyperWar 上的轉錄本照 `source-rules.md` §2「轉錄本記 B」記 B，登記進全專案來源登記簿（`data/source-registry.jsonl`）。
+- 影響：`phases.json`（新建）、`data/source-registry.jsonl`、`merge-log.jsonl`。
+
+合併：c-6d9bf9afe726 收　（2026-12-01-source-grade-01.json：source-registry kennedy-dapam-20-255）
+合併：c-c32c88453409 收　（2026-12-01-text-phases-01-requote.json：phases.json poland_1939_p1）
+合併：c-7ef59ca4063b 收　（2026-12-01-text-phases-01-requote.json：phases.json poland_1939_p2）
+合併：c-a89690a65e2a 收　（2026-12-01-text-phases-01-requote.json：phases.json poland_1939_p3）
+合併：c-ee216c83b827 收　（2026-12-01-text-phases-01-requote.json：phases.json poland_1939_p4）
+
+
+### D-005　關鍵時刻（2026-12-01）
+
+- 日期：2026-12-01
+- Tai 原話：「繼續」後，Tai 2026-12-01 在選單中勾選（每場 4 個）
+- 決定：上線標準的關鍵日＝階段起訖（phases.json）＋下列關鍵時刻（Q3、design R6）。出處指向 seed 既有紀錄，可信程度照 crosscheck 判定。上線前另做截圖確認（Q15）。
+- 影響：`checks/launch-check.json`（關鍵日）。
+
+關鍵時刻：1939-09-09　布楚拉河會戰（出處：r5-engagements.json 布楚拉河會戰（庫特諾包圍戰）1939-09-09）
+關鍵時刻：1939-09-21　利沃夫交給蘇軍（出處：r6-site-control.json Lwow 1939-09-21（易手→soviet））
+關鍵時刻：1939-09-27　華沙投降（出處：r6-site-control.json Warsaw 1939-09-27（易手→axis））
+關鍵時刻：1939-10-06　科克之戰結束（出處：r6-site-control.json Kock 1939-10-06（易手→axis）；r5-engagements.json 科克之戰）

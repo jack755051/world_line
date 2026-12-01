@@ -192,3 +192,32 @@ L28: "set": {"conflict": "止日：FRUS 1937 Vol. III Doc. 709（11/1 電）稱 
 ## 退役的建置程式（全部）
 
 `shanghai_1937_dbconfig.py`, `shanghai_1937_frus.py`, `shanghai_1937_gaps.py`, `shanghai_1937_jacar2.py`, `shanghai_1937_maps.py`, `shanghai_1937_name.py`, `shanghai_1937_r1r7.py`, `shanghai_1937_r356.py`, `shanghai_1937_r4.py`, `shanghai_1937_rulings.py`
+
+
+### D-010　階段 phases.json 建立、轉錄本等級改 B（2026-12-01）
+
+- 日期：2026-12-01
+- Tai 原話：「依照建議」（同日先後回覆「好」「依照建議」「依照建議」）
+- 決定：
+  - 主期只到第 4 段（11/12），第 5 段「中國軍全線西撤」沒有出處，記缺口（Tai 2026-12-01 選 (a)）；第 3 段拿掉一筆引文（原文 OCR 作「金出衛城」，引文改正了錯字）。由 `tools/battles/convert_phases.py` 轉換（G3：階段由戰役資料夾持有，`data/campaigns/` 之後改由它產生）。
+  - 沒過 §2b 的引文用 `tools/battles/requote.py` 從原文摘逐字片段（原引文留在 `originalQuote`）；逐筆對照在 staging 的 `*-requote.md`。
+  - HyperWar 上的轉錄本照 `source-rules.md` §2「轉錄本記 B」記 B，登記進全專案來源登記簿（`data/source-registry.jsonl`）。
+- 影響：`phases.json`（新建）、`data/source-registry.jsonl`、`merge-log.jsonl`。
+
+合併：c-24180ef4d0e0 收　（2026-12-01-text-phases-02.json：phases.json shanghai_1937_p1）
+合併：c-c5c8d4ff41fc 收　（2026-12-01-text-phases-02.json：phases.json shanghai_1937_p2）
+合併：c-73d05212eb77 收　（2026-12-01-text-phases-02.json：phases.json shanghai_1937_p3）
+合併：c-e73947e0a2d8 收　（2026-12-01-text-phases-02.json：phases.json shanghai_1937_p4）
+
+
+### D-011　關鍵時刻（2026-12-01）
+
+- 日期：2026-12-01
+- Tai 原話：「繼續」後，Tai 2026-12-01 在選單中勾選（每場 4 個）
+- 決定：上線標準的關鍵日＝階段起訖（phases.json）＋下列關鍵時刻（Q3、design R6）。出處指向 seed 既有紀錄，可信程度照 crosscheck 判定。上線前另做截圖確認（Q15）。
+- 影響：`checks/launch-check.json`（關鍵日）。
+
+關鍵時刻：1937-08-23　日軍吳淞登陸（出處：r6-site-control.json 呉淞 1937-08-23（易手→axis）；r5-engagements.json 吳淞至瀏河鎮間反登陸作戰）
+關鍵時刻：1937-10-26　大場鎮、閘北失守（出處：r6-site-control.json 大場鎮 1937-10-26（待查證 B）、閘北 1937-10-26（已查證 B）；r5-engagements.json 閘北八百壯士）
+關鍵時刻：1937-11-05　杭州灣登陸（出處：r6-site-control.json 金山衛 1937-11-05（易手→axis）；r5-engagements.json 杭州灣北岸反登陸作戰）
+關鍵時刻：1937-11-11　南市失守（出處：r6-site-control.json 上海南市 1937-11-11（易手→axis））

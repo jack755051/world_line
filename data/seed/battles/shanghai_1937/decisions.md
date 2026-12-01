@@ -318,3 +318,15 @@ L28: "set": {"conflict": "止日：FRUS 1937 Vol. III Doc. 709（11/1 電）稱 
   (b) 閘北八百壯士：10/30 只作 endCandidate，寫入 conflict，period.end 留空。(c) 波蘭 9/1 標籤不處理。
 - 五項檢查（crosscheck 以 --apply 重寫各檔 confidence；前兩輪 b220a68／181258e 漏了 --apply，本次一併補回）：已查證 37、單一來源 71、單一且只有 B（降 C）70；引文 261 筆全 verbatim。
 - 寫庫準備：`shanghai_1937_dbconfig.py`（db.sideRegimes：axis＝empire-of-japan、allied＝republic-of-china-nationalist）、`osm_coords.py`（補 20 個座標）、`write_battle_sql.py shanghai_1937`、`db_write.py shanghai_1937` dry-run（交易內 ROLLBACK；之後重數：未留下任何列）。報告見 `db/`。實寫待 Tai 另行同意。
+
+### D-015　第十軍杭州灣登陸箭頭、第 5 段「中國軍全線西撤」補出處（2026-12-01）
+
+- 日期：2026-12-01
+- Tai 原話：「依照建議處理」（箭頭收；第 5 段摘要選 (a) 只寫有出處的部分）
+- 決定：
+  - 箭頭 `shanghai_1937_p4_arrow1`（金山衛 → 松江，第 4 段 11/5–11/11，方依名冊 jp-10-army）：引文改用 JACAR C11112056100 原文「五日午前三時三十分金出衛城南方予定泊地ニ投錨ヲ完了セリ」（照原文「金出衛」，不改字；是目錄本身誤植或轉錄錯字無法判斷）、mnd2017「11月5日拂曉，日軍以其第10軍在金山」「過黃埔江向松江進攻」。補回 D-012 時不收的那一支。
+  - 第 5 段 `shanghai_1937_p5`（1937-11-12–1937-11-26）：起日 JM-179「12 November, the Expeditionary Army began a full-scale pursuit and」；轉進 mnd2017「下令向吳福線轉進」（原文這段沒寫日期）；19 日進抵、26 日吳興失陷用 r6 已核對的 mnd2017 引文。摘要只寫有出處的部分；data/campaigns 原摘要的「錫澄線」「無錫」在已快取來源找不到，不寫。關閉缺口 phase:shanghai_1937:5。
+  - 引文全部取自已快取原文的逐字片段（§2b 核對通過），候選由一次性腳本組出，不花模型費用。
+
+合併：c-33620dddfac8 收　（schematic.json ["shanghai_1937_p4_arrow1"]）
+合併：c-fe432d211913 收　（phases.json ["shanghai_1937_p5"]）

@@ -51,14 +51,17 @@ def extract_texts(raw_p, url, txt_dir=None):
             outs.append(txt_p.read_text(errors="replace"))
         return outs, True
     out = []
+    u = url.split("?")[0].lower()
+    # 掃描的 OCR 文字層（archive.org 的 _djvu.txt）：§2b 比照 PDF 接回換行斷字（Tai 2026-12-01「依照建議」，source-rules commit 11a25624）
+    ocr = u.endswith("_djvu.txt") or ("archive.org/" in u and u.endswith(".txt"))
     for enc in ("utf-8", "cp1252"):
         t = raw.decode(enc, "replace")
-        if url.split("?")[0].lower().endswith(".txt"):   # 純文字檔（例：archive.org 的 OCR 文字）：零散的 < > 不是標籤，不去標籤
+        if u.endswith(".txt"):   # 純文字檔（例：archive.org 的 OCR 文字）：零散的 < > 不是標籤，不去標籤
             out.append(t); continue
         t = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", t)
         t = re.sub(INLINE_TAG, "", t)   # 行內標籤（<i>、<b>、<a>…）直接拿掉，不插空白，免得「<i>X</i>,」變成「X ,」
         out.append(html.unescape(re.sub(r"<[^>]+>", " ", t)))
-    return out, False
+    return out, ocr   # 第二個值＝要不要接回換行斷字（PDF、掃描 OCR 文字層）
 
 
 # 逐字核對的正規化：照 docs/source-rules.md §2b（2026-11-29），所有核對程式同一套。T6，2026-11-30。

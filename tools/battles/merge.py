@@ -482,6 +482,19 @@ class Merge:
                     if (item["target"], item["kind"], item["note"]) not in known:
                         g["gaps"].append(item); known.add((item["target"], item["kind"], item["note"]))
                 dump_like(G, g)
+            # 候選帶 gapId、而且已寫入（或 seed 已有同一筆）：把那個缺口結案（kind→resolved，原說明留著；2026-12-01 淞滬第 5 段）
+            by_cid = {c.get("cid"): c for c in self.env.get("candidates") or []}
+            done = {}
+            for r in self.results:
+                gid = (by_cid.get(r["cid"]) or {}).get("gapId")
+                if gid and r["result"] in ("merged", "merged-by-tai", "duplicate"): done.setdefault(gid, []).append(r["cid"])
+            if done:
+                G = self.D / "gaps.json"; g = load(G, {"gaps": []}); n = 0
+                for x in g["gaps"]:
+                    if x.get("target") in done and x.get("kind") != "resolved":
+                        x["kind"] = "resolved"; x["resolvedOn"] = TODAY
+                        x["resolvedBy"] = f"{TOOL} {self.run_id}：{'、'.join(done[x['target']])}"; n += 1
+                if n: dump_like(G, g)
             with (self.D / "merge-log.jsonl").open("a", encoding="utf-8") as f:
                 for r in self.results:
                     res = "merged" if r["result"] == "merged-by-tai" else r["result"]

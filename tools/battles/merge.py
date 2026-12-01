@@ -221,7 +221,9 @@ class Merge:
         if target in ARRAY_TARGETS:
             if target not in self.docs:
                 d = load(self.D / target)
-                if d is None: return None, None
+                if d is None:
+                    # 固定清單上的檔還沒建立（例：phases.json 第一次寫入）：從空的陣列開始（2026-12-01）
+                    d = {ARRAY_TARGETS[target][0]: []}
                 self.docs[target] = d
             return self.docs[target], ARRAY_TARGETS[target][0]
         if target == "sources.json":

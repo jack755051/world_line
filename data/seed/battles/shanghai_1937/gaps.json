@@ -657,6 +657,17 @@
    "note": "地圖標註「5 FLD HV」（japanese）未對上 R1 名冊：brigade：低於 R1 名冊層級或非正規編組；出現於 jm179-map1",
    "checkedOn": "2026-11-13",
    "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "phase:shanghai_1937:5",
+   "kind": "not_found",
+   "note": "主期第 5 段「中國軍全線西撤」（1937-11-12–1937-11-26）：data/campaigns 這段沒有日期出處與摘要出處，先不列為階段，補到 A／B 出處再加回",
+   "tried": [
+    "data/campaigns/shanghai_1937.json 的 date_sources、summary_sources"
+   ],
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-phases-02"
   }
  ]
 }

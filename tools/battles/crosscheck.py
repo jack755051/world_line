@@ -26,14 +26,15 @@ REPO = Path(__file__).resolve().parents[2]
 COLLECTIONS = [  # (檔名, 陣列欄位, 鍵產生方式, 種類)
     ("r1-units.json", "units", lambda r, i: r["unitKey"], "R1 部隊"),
     ("r3-unit-positions.json", "positions", lambda r, i: f'{r["unitKey"]}@{r["date"]}#{i}', "R3 部隊位置（文字）"),
-    ("r4-leadin-fronts.json", "fronts", lambda r, i: f'{r["date"]}#{i}', "R4 前段前線（文字）"),
-    ("r4-text-fronts.json", "fronts", lambda r, i: f'{r["date"]}#{i}', "R4 主期前線（文字）"),
+    ("r4-leadin-fronts.json", "fronts", lambda r, i: f'{r["date"]}#{i}', "R4 前段前線（文字，舊檔）"),   # 2026-12-01 起併進 r4-text-fronts（part＝leadIn）；舊檔還在時照讀
+    ("r4-text-fronts.json", "fronts", lambda r, i: f'{r["date"]}#{i}', "R4 前線（文字）"),
     ("r4-fronts.json", "fronts", lambda r, i: r["lineKey"], "R4 主期前線（地圖）"),
     ("r5-engagements.json", "engagements", lambda r, i: r["key"], "R5 交戰"),
     ("r6-site-control.json", "sites", lambda r, i: f'{r["placeAsInSource"]}@{r["date"]}#{i}', "R6 據點易手"),
     ("r7-commanders.json", "commanders", lambda r, i: f'{r["unitKey"]}:{r.get("personKey") or r.get("name")}#{i}', "R7 指揮官"),
     ("r7-missing-people.json", "people", lambda r, i: r.get("key") or r.get("name") or str(i), "R7 待補人物"),
-    ("phase-leadin.json", "phases", lambda r, i: r["key"], "前段階段"),
+    ("phase-leadin.json", "phases", lambda r, i: r["key"], "前段階段（舊檔）"),   # 已由 phases.json 取代（2026-12-01）
+    ("phases.json", "phases", lambda r, i: r["key"], "階段"),
 ]
 GRADES = ["A", "B", "C"]
 OK_QC = ("verbatim", "verbatim-pdf-hyphen")

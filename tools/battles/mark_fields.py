@@ -15,7 +15,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 TARGETS = [("r1-units.json", "units", "period"), ("r5-engagements.json", "engagements", "period"), ("r7-commanders.json", "commanders", "tenure"),
            ("r7-missing-people.json", "people", "tenure"), ("phase-leadin.json", "phases", "period"),
-           ("r3-unit-positions.json", "positions", None), ("r6-site-control.json", "sites", None), ("r4-leadin-fronts.json", "fronts", None)]
+           ("r3-unit-positions.json", "positions", None), ("r6-site-control.json", "sites", None), ("r4-leadin-fronts.json", "fronts", None),
+           ("r4-text-fronts.json", "fronts", None)]   # 前導期併進主檔後（part＝leadIn）由 r4-text-fronts 涵蓋；舊檔還在時照讀
 MONTHS = {"01": "January", "02": "February", "03": "March", "04": "April", "05": "May", "06": "June", "07": "July",
           "08": "August", "09": "September", "10": "October", "11": "November", "12": "December"}
 # 德文、波蘭文月份（引文非英文時用；波蘭文取屬格）

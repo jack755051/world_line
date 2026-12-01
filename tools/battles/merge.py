@@ -474,12 +474,12 @@ class Merge:
                 else:
                     dump_like(self.D / t, self.docs[t])
             if nf:
-                G = self.D / "gaps.json"; g = load(G, {"gaps": []}); known = {(x.get("target"), x.get("kind")) for x in g["gaps"]}
+                G = self.D / "gaps.json"; g = load(G, {"gaps": []}); known = {(x.get("target"), x.get("kind"), x.get("note")) for x in g["gaps"]}   # 同一缺口可有幾筆不同說明（2026-12-01）
                 for x in nf:
                     item = {"target": x.get("gapId") or x.get("target"), "kind": "not_found", "note": x.get("note") or x.get("why"),
                             "tried": x.get("tried") or x.get("triedSources"), "checkedOn": self.run.get("producedOn") or TODAY, "tool": TOOL, "runId": self.run_id}
-                    if (item["target"], item["kind"]) not in known:
-                        g["gaps"].append(item); known.add((item["target"], item["kind"]))
+                    if (item["target"], item["kind"], item["note"]) not in known:
+                        g["gaps"].append(item); known.add((item["target"], item["kind"], item["note"]))
                 dump_like(G, g)
             with (self.D / "merge-log.jsonl").open("a", encoding="utf-8") as f:
                 for r in self.results:

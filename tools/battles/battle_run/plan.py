@@ -410,8 +410,21 @@ def load_battle_files(repo, battle, paths_mod):
         "r7-commanders.json", "r7-missing-people.json", "gaps.json",
     ]
     files = {"_battle": battle}
-    for n in names:
+    for n in names + ["r4-text-fronts.json"]:
         files[n] = paths_mod.load_battle(repo, battle, n, {})
+    return split_leadin(files)
+
+
+def split_leadin(files):
+    """前導期併進主檔（part＝leadIn，G2，2026-12-01）之後，照舊把前導期分成虛擬的 r3-leadin／r4-leadin 給後面的程式用。
+    舊的前導期檔還在時不動。"""
+    r3 = files.get("r3-unit-positions.json") or {}
+    if not (files.get("r3-leadin-positions.json") or {}).get("positions") and any(p.get("part") == "leadIn" for p in r3.get("positions") or []):
+        files["r3-leadin-positions.json"] = {"positions": [p for p in r3["positions"] if p.get("part") == "leadIn"]}
+        files["r3-unit-positions.json"] = {**r3, "positions": [p for p in r3["positions"] if p.get("part") != "leadIn"]}
+    tf = files.get("r4-text-fronts.json") or {}
+    if not (files.get("r4-leadin-fronts.json") or {}).get("fronts") and any(x.get("part") == "leadIn" for x in tf.get("fronts") or []):
+        files["r4-leadin-fronts.json"] = {"fronts": [x for x in tf["fronts"] if x.get("part") == "leadIn"]}
     return files
 
 

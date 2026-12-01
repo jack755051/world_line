@@ -11,7 +11,7 @@
     關鍵時刻：decisions.md 裡寫成「關鍵時刻：YYYY-MM-DD」的行；沒有就列為缺口。
 - 在場期間（Q4）：名冊 period 有出處的起訖（startBasis／endBasis 不是 default-main-phase-start／empty-no-source）；沒有出處就用整場戰役。
 - 有位置（Q5）：
-    文字：r3-unit-positions／r3-leadin-positions 裡最佳出處為 A／B、引文通過核對、不是非正式（§6b E1、E2）的紀錄。
+    文字：r3-unit-positions（含 part＝leadIn 的前導期；舊的 r3-leadin-positions 還在時照讀）裡最佳出處為 A／B、引文通過核對、不是非正式（§6b E1、E2）的紀錄。
     讀圖：digitized 的標註，圖通過配準門檻（threshold.passes）、標註可用（usable）、已對上名冊（unitKeyStatus＝matched），
           而且那張圖讀過兩次（checks/label-reading2/<mapKey>.json 存在，Q13）。只讀一次的另外列出，不算。
     內插不算。位置日期要和關鍵日同一天。

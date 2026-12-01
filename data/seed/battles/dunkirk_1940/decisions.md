@@ -736,3 +736,12 @@ HyperWar 封面頁的 1954 視為再印或轉錄差異，不採。只改 sources
 合併：c-af74529f8cd9 不收　（dunkirk_1940_p3_arrow1）
 合併：c-a37f533c320a 不收　（dunkirk_1940_p3_arrow2）
 合併：c-fb467b268554 不收　（dunkirk_1940_p4_arrow1）
+
+### D-013　ellis-sm-24may 原圖補回（2026-12-01）
+
+- 日期：2026-12-01
+- Tai 原話：「依照建議執行」「好」
+- 決定：`UK-NWE-Flanders-14.jpg` 經 `tools/source_fetch.py` 從 HyperWar 原網址抓回（HTTP 200，sha256 dae4eca8…，1200×919，與 `digitized/ellis-sm-24may.json` 記的原圖尺寸相同），放進 `maps/`（不進版控）並登記於 `maps/SHA256SUMS.txt`；圖目錄 `file` 填上、拿掉 imageNote。
+- 影響：`compare_readings.py` 第一次能比對這張圖的兩次讀圖（57 筆：一致 45、標字不同 7、第二次沒找到 4、只有第二次有 6），未逐筆處理。
+
+合併：c-08279b0eba77 收　（map-catalog.json）

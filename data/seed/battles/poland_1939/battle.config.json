@@ -209,5 +209,53 @@
    }
   },
   "workDir": ".dev/battle/poland"
+ },
+ "campaign": {
+  "note": "G3（Tai 2026-12-01「好」）：data/campaigns/ 改由 seed 產生（tools/battles/build_campaign.py）；這些欄位 seed 原本沒有，照 data/campaigns/poland_1939.json 原文照抄（2026-12-01）",
+  "milestone": "戰役模式第一批",
+  "module": "campaigns/poland",
+  "schema_note": "ARCHITECTURE.md D13 未決；主管 2026-11-04 核准沿用此格式，日後轉換；end_date exclusive",
+  "battle_scale": "short",
+  "belligerents": {
+   "allied": [
+    "波蘭"
+   ],
+   "axis": [
+    "德國",
+    "斯洛伐克（待查證）"
+   ],
+   "soviet": [
+    "蘇聯（1939-09-17 起）"
+   ]
+  },
+  "date_sources": [
+   {
+    "type": "official_history",
+    "citation": "Robert M. Kennedy, The German Campaign in Poland (1939), DA Pamphlet 20-255 (Department of the Army, 1956), Chronology",
+    "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
+    "alt_url": "https://history.army.mil/html/books/104/104-20/CMH_Pub_104-20.pdf",
+    "quote": "1 Sep — Wehrmacht crosses Polish frontier"
+   },
+   {
+    "type": "official_history",
+    "citation": "Robert M. Kennedy, The German Campaign in Poland (1939), DA Pamphlet 20-255 (Department of the Army, 1956), Part Three",
+    "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+    "alt_url": "https://history.army.mil/html/books/104/104-20/CMH_Pub_104-20.pdf",
+    "quote": "the Kock force surrendered on 6 October"
+   }
+  ],
+  "strongpointsNote": "據點（Tai 2026-12-01「好」）：舊 data/campaigns 人工挑的據點，對得上 r6-site-control.json 的照 seed 紀錄；同地點但控制方或日期不同的改用 seed 紀錄；seed 沒有紀錄的先不放（波蘭 Częstochowa、Grudziądz、Radom、Kutno、Lwów 9/14；淞滬 川沙鎮、無錫）",
+  "strongpoints": [
+   {"placeAsInSource": "Mlawa defenses", "date": "1939-09-03"},
+   {"placeAsInSource": "Westerplatte", "date": "1939-09-07"},
+   {"placeAsInSource": "Puck (Putzig)", "date": "1939-09-09"},
+   {"placeAsInSource": "Gdynia", "date": "1939-09-14"},
+   {"placeAsInSource": "Brzesc (Citadel)", "date": "1939-09-17"},
+   {"placeAsInSource": "Lwow", "date": "1939-09-21"},
+   {"placeAsInSource": "Warsaw", "date": "1939-09-27"},
+   {"placeAsInSource": "Modlin", "date": "1939-09-29"},
+   {"placeAsInSource": "Hela", "date": "1939-10-01"},
+   {"placeAsInSource": "Kock", "date": "1939-10-06"}
+  ]
  }
 }

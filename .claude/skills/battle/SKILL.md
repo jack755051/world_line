@@ -106,6 +106,7 @@ python3 -I tools/source_registry.py check-citations data/seed/battles/$B   # 引
 
 - `tools/battles/build_r4.py <battle>`：由已合併的讀圖前線與文字頂點推 `r4-fronts.json`，寫到 `$ST/derived/` 並交候選檔（`candidates/<日期>-derived-r4-NN.json`，整個檔一筆），走合併工具、一律列給 Tai。和 seed 相同就不交。
 - `tools/battles/build_r8.py`：當年疆界參照清單，要讀 5052 開發 API（2026-11-30 回 500），直接寫 seed，用之前先問 Tai。
+- `tools/battles/build_campaign.py <battle>`：由 seed 產生 `data/campaigns/<battle>.json`（G3；名稱 name.json、起訖與交戰方等 battle.config.json 的 mainPhase／campaign、階段 phases.json、示意圖形 schematic.json、據點 campaign.strongpoints 列的 r6 紀錄）。`data/campaigns/` 不手改。之後 `tools/campaigns/build.py` 產生前端靜態檔（動 `frontend/` 前問 Tai）。
 - 既有階段資料一次性轉換：`tools/battles/convert_phases.py <battle> [--main campaigns|research] [--max-seq N]`，交 `phases.json` 候選。
 
 ## 回報格式

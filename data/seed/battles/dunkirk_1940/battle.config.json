@@ -48,5 +48,65 @@
   "focusRegimes": ["deutsches-reich", "french-third-republic", "grand-duchy-of-luxembourg", "kingdom-of-belgium", "kingdom-of-the-netherlands", "united-kingdom"],
   "decision": "主管 2026-11-13 11:38 Q7；R8 只用主專案主權資料（OpenHistoricalMap 來源），不手描",
   "note": "2026-11-30 由 r8-borders.manifest.json 抄來，給共用 tools/battles/build_r8.py 用"
+ },
+ "campaign": {
+  "note": "G3（Tai 2026-12-01「好」）：data/campaigns/ 改由 seed 產生（tools/battles/build_campaign.py）；這些欄位 seed 原本沒有，照 data/campaigns/dunkirk_1940.json 原文照抄（2026-12-01）",
+  "milestone": "戰役模式第一批",
+  "module": "campaigns/dunkirk",
+  "schema_note": "ARCHITECTURE.md D13 戰役欄位仍為提案未決（schema 未動），本檔為暫定格式；end_date 為 exclusive，與 regimes 慣例一致",
+  "battle_scale": "short",
+  "belligerents": {
+   "allied": [
+    "英國",
+    "法國",
+    "比利時（至1940-05-28）"
+   ],
+   "axis": [
+    "德國"
+   ]
+  },
+  "date_sources": [
+   {
+    "type": "official_history",
+    "citation": "L.F. Ellis, The War in France and Flanders 1939–1940 (HMSO, 1953), ch. 12",
+    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-12.html",
+    "quote": "when Operation Dynamo was ordered"
+   },
+   {
+    "type": "official_history",
+    "citation": "L.F. Ellis, The War in France and Flanders 1939–1940 (HMSO, 1953), ch. 16",
+    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-16.html",
+    "quote": "Operation Dynamo was officially ended by an Admiralty message timed 2.23 p.m."
+   }
+  ],
+  "totals": {
+   "evacuated_dynamo": 338226,
+   "verified": true,
+   "sources": [
+    {
+     "type": "official_history",
+     "citation": "L.F. Ellis, The War in France and Flanders 1939–1940 (HMSO, 1953), ch. 16",
+     "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-16.html",
+     "quote": "When the operation ended 338,226 had been evacuated—308,888 of them in the ships under Admiral Ramsay's orders."
+    }
+   ]
+  },
+  "strongpointsNote": "據點（Tai 2026-12-01「好」）：舊 data/campaigns 人工挑的據點，對得上 r6-site-control.json 的照 seed 紀錄；同地點但控制方或日期不同的改用 seed 紀錄；seed 沒有紀錄的先不放（波蘭 Częstochowa、Grudziądz、Radom、Kutno、Lwów 9/14；淞滬 川沙鎮、無錫）",
+  "strongpoints": [
+   {"placeAsInSource": "Calais", "date": "1940-05-26"},
+   {"placeAsInSource": "Cassel", "date": "1940-05-27"},
+   {"placeAsInSource": "Gravelines", "date": "1940-05-27"},
+   {"placeAsInSource": "Hazebrouck", "date": "1940-05-27"},
+   {"placeAsInSource": "La Panne", "date": "1940-05-28"},
+   {"placeAsInSource": "Nieuport", "date": "1940-05-28"},
+   {"placeAsInSource": "Cassel", "date": "1940-05-29"},
+   {"placeAsInSource": "Furnes", "date": "1940-05-31"},
+   {"placeAsInSource": "La Panne", "date": "1940-05-31"},
+   {"placeAsInSource": "Nieuport", "date": "1940-05-31"},
+   {"placeAsInSource": "Bergues", "date": "1940-06-01"},
+   {"placeAsInSource": "Hoymille", "date": "1940-06-01"},
+   {"placeAsInSource": "Malo-les-Bains (Male les Bains)", "date": "1940-06-01"},
+   {"placeAsInSource": "Dunkirk", "date": "1940-06-04"}
+  ]
  }
 }

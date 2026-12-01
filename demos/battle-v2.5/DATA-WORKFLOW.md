@@ -28,7 +28,7 @@
 | 3 讀圖 | 讀控制點和標註、對名冊（`tools/battles/map_run`）；配準和兩次比對由合併工具重算 | staging | — |
 | 4 合併 | 候選檔寫進 seed | **seed（唯一寫入口）** | 分流，見下 |
 | 5 自檢 | 5a–5d，見第 4 節 | 只寫檢查報告 | — |
-| 6 匯入 | seed 轉成展示頁資料（以後也產生 `data/campaigns/`，G3） | 展示頁 | 寫資料庫另外要 Tai 同意 |
+| 6 匯入 | seed 轉成展示頁資料；`data/campaigns/` 由 `tools/battles/build_campaign.py` 從 seed 產生（G3，2026-12-01），不手改 | 展示頁 | 寫資料庫另外要 Tai 同意 |
 
 - **一段的定義**：寫到不同的地方，或要不同的人核可。
 - **第 1–3 段**只輸出候選檔，格式照 `docs/candidate-format.md`（全專案共用；`domain` 為 `battle`，`key` 為戰役代號）；第 5 段只寫報告。戰役的 `target` 就是第 6 節的固定檔清單，`record` 照各檔的欄位。**只有第 4 段寫 seed**，任何工具都不可用 `--apply` 直接改 seed。

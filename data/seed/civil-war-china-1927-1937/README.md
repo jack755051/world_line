@@ -4,11 +4,12 @@
 > `send_seed.py` dry-run 無錯誤：新來源 11＋事件 12（`civil_war` 1、`political` 5、`battle` 3、`campaign` 2、`operation` 1）。
 > **暫緩**（`requests/held/`）：中華蘇維埃共和國政權＋它的成立事件，等 Tai 決定待拍板 1。
 > 寫庫只寫開發庫 5442，由 Tai 執行 `--send`；送前送後通知 `world-line-battle-demo-87`。
+> **2026-12-01 對齊取資料層規則**（source-rules §2a、§2b）：原文重抓進共用快取、改用共用逐字核對、一句 82 字引文縮短；登記簿與寫庫路線見待拍板 10–13。
 
 ## 用法（在本資料夾）
 
 ```
-python3 -I build/make_requests.py . build/extracts   # 產生 requests/，逐字核對每段引文（≤80 字）
+python3 -I build/make_requests.py .                  # 產生 requests/；原文讀共用快取，用共用 §2b 核對每段引文（不連網）
 python3 -I send_seed.py                              # dry-run：本機檢查
 python3 -I send_seed.py --check-api                  # 另以 GET 檢查既有政權、來源；並確認 5051 已是接受 civil_war 的新版
 python3 -I send_seed.py --send                       # 只由 Tai 執行
@@ -32,7 +33,21 @@ python3 -I send_seed.py --send                       # 只由 Tai 執行
 | SRC_CYB_1935 | *The China Year Book 1935* 「The Kuomintang」章 | B（待拍板 5） | china-year-book-woodhead | 國府方面 | pd_expired（待拍板 6） |
 | SRC_CHYB_1937 | *The Chinese Year Book 1937*（南京國際事務研究會依官方資料編） | B（待拍板 5） | cn-council-intl-affairs | 國府方面 | pd_expired（待拍板 6） |
 
-原文摘錄全部在 `build/extracts/`（FRUS 逐件全文取自 Office of the Historian TEI；其餘為 archive.org OCR／LoC PDF 文字，照錄不改字）。
+**原文存檔（§2a，2026-12-01）**：全部在共用快取 `~/wl-source-cache/store/`（`tools/source_fetch.py`），`make_requests.py` 從那裡讀全文核對。11-26 下載的原檔放在暫存區已遺失，這次重抓。
+
+| 抓取網址 | SHA-256（前 16 碼） |
+|---|---|
+| `raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1927v02.xml` | b62e416ea491abd9 |
+| 同上 `frus1928v02.xml`／`frus1930v02.xml`／`frus1933v03.xml` | 322ddc06db9a1ae6／35775abf5d8508e1／368bbe09ae30be58 |
+| 同上 `frus1934v03.xml`／`frus1935v03.xml`／`frus1936v04.xml`／`frus1937v03.xml` | d4b5c098be2fbf33／95f0b8a2c4859d4b／71e520e632cc6d9b／3d086d5b46b1347e |
+| `archive.org/download/service-gdc-gdcwdl-wd-l_-11-60-1-wdl_11601-wdl_11601/…_djvu.txt`（李頓） | 8a2da493a493bff6 |
+| `archive.org/download/china-year-book-1935/The China Year Book 1935_djvu.txt` | ec10020351a66e05 |
+| `archive.org/download/chinese-year-book-1937/chinese-year-book-1937_djvu.txt` | 26888f89d0dd41c6 |
+| `archive.org/download/chinacountrystud00word/chinacountrystud00word_djvu.txt`（LoC） | b84757c009d0c9f1 |
+
+- LoC *Country Study*：原本讀的 `tile.loc.gov` PDF 有 67 MB，超過共用工具 40 MB 上限，沒存。改存 archive.org 上同一份掃描（LoC 提供、識別碼相同 `chinacountrystud00word`）的 OCR 文字層，頁碼不變；登記時記成同一份掃描的另一個網址（待拍板 12）。
+- archive.org 的 OCR 文字沒有換頁符，這 4 份的引文無法做「不可跨頁」檢查；FRUS 用 TEI 的 `<pb/>` 檢查跨頁。
+- `build/extracts/` 保留給人看，不再拿來核對。
 **沒有中共方自己的出處**：本稿每筆事件都靠第三方（FRUS、李頓、LoC）或國府方面出處，沒有一筆只靠國府方面出處去斷定中共方的事實。
 
 ## 事件
@@ -87,6 +102,13 @@ python3 -I send_seed.py --send                       # 只由 Tai 執行
 8. **事件可信程度不分欄位。** 開發庫 `v_record_confidence` 以整筆事件算（兩個家族就是「已查證」），本稿 EV_CW、EV_ENC_5、EV_LONG_MARCH 的迄月或起月其實只有一個家族。建議：照送，欄位層級的可信程度寫在 `timeNote` 與本 README；或改成只送已查證那一端、另一端用較粗精度。
 9. **控制區下一步**（見上節）：建議先找地圖，找不到就記控制資料缺。
 
+2026-12-01 對齊取資料層規則後新增：
+
+10. **掃描 OCR 的斷行連字號。** §2b 只寫「PDF 換行時斷開的連字號接回原字」。*Chinese Year Book 1937* 兩句引文（「released General Chiang on Christmas Day」「Resolution for the Eradication of Communism—was reached on February 21」）原文斷成 re- / leased、Eradica- / tion，要接回才通過。建議：archive.org 等掃描的 OCR 文字層比照 PDF 文字層。`make_requests.py` 目前照建議做；若不採用，這兩句要換。
+11. **FRUS 等級衝突（§2「每份來源只評一次」）。** 本稿把 FRUS 1927 v2、1935 v3、1936 v4 評 **B**（對中國的事件是第三方當時官方紀錄，開發庫既有 FRUS 1937 v3 也是 B）；人物生平研究檔（`data/seed/leaders/…` 的 `research.json`）把同三卷評 **A**。兩說都列，不自己選。
+12. **11 份新來源進來源登記簿**（`data/source-registry.jsonl`，目前沒有任何一筆）。照規定新來源經合併工具列給 Tai。建議的版本：FRUS 記 `edition`（Office of the Historian 官方數位版 TEI）；李頓、兩本年鑑、LoC 記 `scan`（LoC 另記 `tile.loc.gov` PDF 為 `altUrls`）。`rawSha256` 照上表。
+13. **事件寫庫路線。** 候選檔格式（`docs/candidate-format.md`）寫明事件類「等工具整合輪到時」再定，合併工具目前只做戰役。建議這批維持 `send_seed.py` 直接走 API；事件類整合做好後，再看要不要改成候選檔＋合併。
+
 ## 缺口（已試的來源與卡住的地方）
 
 - **1927-04-12 上海清黨、1931-11-07 中華蘇維埃成立、1937-09-22 宣言發表的日期**：FRUS 1927–1937 中國相關各卷全文搜尋無；李頓報告書無；兩本年鑑 OCR 無。
@@ -100,8 +122,8 @@ python3 -I send_seed.py --send                       # 只由 Tai 執行
 |---|---|
 | `BRIEF.md` | 開工說明（Tai 2026-11-26） |
 | `restart-5051.sh` | 重啟 5051（寫 civil_war 前必做） |
-| `build/make_requests.py` | 產生 `requests/`，逐字核對引文；`HOLD` 寫到 `requests/held/` |
-| `build/extracts/` | 原文摘錄（19 檔） |
+| `build/make_requests.py` | 產生 `requests/`，從共用快取讀原文、用共用 §2b 逐字核對引文；`HOLD` 寫到 `requests/held/` |
+| `build/extracts/` | 原文摘錄（19 檔，給人看；核對改用共用快取） |
 | `requests/` | 來源 11、事件 12；`held/` 政權 1、事件 1 |
 | `send_seed.py` | dry-run／`--check-api`／`--send`（只送 5051） |
 | `prior-ids.json` | 既有政權、來源 id（開發庫 2026-11-26 唯讀查詢） |

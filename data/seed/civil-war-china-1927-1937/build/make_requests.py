@@ -1,13 +1,21 @@
 #!/usr/bin/env python3
 """產生 data/seed/civil-war-china-1927-1937/requests/*.json（國共內戰 1927–1937 研究稿），並逐字核對每段引文。
 
-用法（在本資料夾）：python3 -I build/make_requests.py . build/extracts
-每段引文 ≤80 字，且必須逐字（正規化空白、斷行連字號、彎引號後）出現在 build/extracts/ 的原文摘錄裡，否則中止。
+用法（在本資料夾）：python3 -I build/make_requests.py .
+原文從共用快取讀（tools/source_fetch.py，~/wl-source-cache/store/，附 SHA-256；source-rules §2a），不連網；
+快取沒有就中止，先用 source_fetch.py get <網址> 抓。build/extracts/ 只是給人看的摘錄，不再拿來核對。
+逐字核對用共用的 tools/battles/verify_quotes.check_quote（§2b：NFC、統一引號破折號、斷行連字號接回、≤80 字、不可跨頁）。
+evidenceNote 裡每一段「」都要通過，不只第一段。
 HOLD 裡的請求寫到 requests/held/（send_seed.py 不讀），等 Tai 決定 README「待拍板」後再移出。
 """
 import json, os, re, sys
 
-OUT, DL = sys.argv[1], sys.argv[2]
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../..'))
+sys.path[:0] = [os.path.join(REPO, 'tools'), os.path.join(REPO, 'tools', 'battles')]
+import source_fetch as F  # noqa: E402
+import verify_quotes as V  # noqa: E402
+
+OUT = sys.argv[1]
 REQ = os.path.join(OUT, 'requests')
 HELD = os.path.join(REQ, 'held')
 for d in (REQ, HELD):
@@ -16,33 +24,46 @@ for d in (REQ, HELD):
         if f.endswith('.json'):
             os.remove(os.path.join(d, f))
 
+FRUS = 'https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/%s.xml'
+IA = 'https://archive.org/download/%s/%s_djvu.txt'
+# 掃描的 OCR 文字層照 PDF 文字層處理（斷行連字號接回）——README 待拍板 10，Tai 未決定前沿用。
+# archive.org 的 OCR 文字沒有換頁符，跨頁檢查只對 FRUS（<pb/>）有效。
+SRC = {  # 鍵：(網址, FRUS 文件 id 或 None, 是否 OCR)
+    **{f'f{v[6:8]}_{d}': (FRUS % v, f'd{d}', False) for v, ds in {
+        'frus1927v02': (7, 327), 'frus1928v02': (85,), 'frus1930v02': (17, 154), 'frus1933v03': (74,),
+        'frus1934v03': (243, 253), 'frus1935v03': (700,), 'frus1936v04': (63, 405, 435, 452),
+        'frus1937v03': (586, 609)}.items() for d in ds},
+    'lytton': (IA % ('service-gdc-gdcwdl-wd-l_-11-60-1-wdl_11601-wdl_11601', 'service-gdc-gdcwdl-wd-l_-11-60-1-wdl_11601-wdl_11601'), None, True),
+    'loc': (IA % ('chinacountrystud00word', 'chinacountrystud00word'), None, True),
+    'cyb35': ('https://archive.org/download/china-year-book-1935/The China Year Book 1935_djvu.txt', None, True),
+    'chyb37': (IA % ('chinese-year-book-1937', 'chinese-year-book-1937'), None, True),
+}
 
-def norm(s):
-    s = s.replace('’', "'").replace('‘', "'").replace('“', '"').replace('”', '"')
-    s = re.sub(r'-\s*\n\s*', '', s)          # OCR／排版斷行連字號
-    return re.sub(r'\s+', ' ', s)
+
+def load(url, doc):
+    r = F.get(url, network=False)
+    if r['status'] != 'cached':
+        sys.exit(f'共用快取沒有原文：{url}——先跑 python3 -I tools/source_fetch.py get <網址>')
+    t = open(r['path'], encoding='utf-8', errors='replace').read()
+    if doc:   # FRUS TEI：只取該文件；<pb/> 換成換頁符供跨頁檢查；行內標籤直接拿掉，其餘標籤換空白
+        m = re.search(r'<div[^>]*xml:id="%s"[^>]*>' % doc, t)
+        n = re.search(r'<div[^>]*type="document"', t[m.end():])
+        t = t[m.start(): m.end() + (n.start() if n else len(t))]
+        t = re.sub(r'<pb\b[^>]*/>', '\f', t)
+        t = re.sub(r'(?i)</?(?:hi|persName|placeName|orgName|gloss|date|ref|term|rs)(?:\s[^>]*)?>', '', t)
+        t = re.sub(V.INLINE_TAG, '', t)
+        t = re.sub(r'<[^>]+>', ' ', t)
+    return t
 
 
-TEXT = {k: norm(open(os.path.join(DL, f), encoding='utf-8').read()) for k, f in {
-    'f27_7': 'frus1927v02_d7.txt', 'f27_327': 'frus1927v02_d327.txt',
-    'f28_85': 'frus1928v02_d85.txt',
-    'f30_17': 'frus1930v02_d17.txt', 'f30_154': 'frus1930v02_d154.txt',
-    'f33_74': 'frus1933v03_d74.txt',
-    'f34_243': 'frus1934v03_d243.txt', 'f34_253': 'frus1934v03_d253.txt',
-    'f35_700': 'frus1935v03_d700.txt',
-    'f36_63': 'frus1936v04_d63.txt', 'f36_405': 'frus1936v04_d405.txt',
-    'f36_435': 'frus1936v04_d435.txt', 'f36_452': 'frus1936v04_d452.txt',
-    'f37_586': 'frus1937v03_d586.txt', 'f37_609': 'frus1937v03_d609.txt',
-    'lytton': 'lon_lytton_report_1932_ch1.txt',
-    'loc': 'loc_china_country_study_1988.txt',
-    'cyb35': 'cyb1935_ch5_kuomintang.txt',
-    'chyb37': 'chyb1937_history.txt',
-}.items()}
+TEXT = {k: (load(u, d), ocr) for k, (u, d, ocr) in SRC.items()}
 
 
 def q(key, quote):
-    assert len(quote) <= 80, (len(quote), quote)
-    assert norm(quote) in TEXT[key], f'quote not found in {key}: {quote}'
+    t, ocr = TEXT[key]
+    st, why = V.check_quote(quote, [t], ocr)
+    if st != 'verbatim':
+        sys.exit(f'引文未通過 §2b（{key}）：{why}：{quote}')
     return quote
 
 
@@ -153,6 +174,8 @@ ROC = '{{REGIME_ROC_NATIONALIST}}'
 
 
 def cite(src, loc, key, quote, note, grade, basis):
+    for extra in re.findall('「([^」]+)」', note):
+        if re.search('[A-Za-z]', extra): q(key, extra)   # 註記裡的英文引文也要核對；中文「」是我的註記，不是引文
     return {'sourceId': '{{%s}}' % src, 'locator': loc, 'evidenceNote': f'「{q(key, quote)}」{note}', 'grade': grade, 'gradeBasis': basis}
 
 
@@ -218,7 +241,7 @@ ev(6, 'EV_CHANGSHA_1930', 'battle', '1930-07-28', '1930-07-29', 'day',
 ev(7, 'EV_ENC_1_3', 'campaign', '1930-11-01', '1931-10-01', 'month',
    '國民政府對江西等地紅軍的第一至第三次圍剿（第一次失敗、第二次受挫、第三次在 1931 年 7 月中攻下主要據點，九一八後中止）',
    'National Government campaigns against the Red armies in Kiangsi (first to third), suspended after September 1931',
-   [cite('SRC_LYTTON_1932', 'Chapter I, p. 21（November 1930）', 'lytton', 'Only in November 1930', '——同段「was the Central Government able to take up the suppression of Communism in earnest」。', 'B', B_LYT),
+   [cite('SRC_LYTTON_1932', 'Chapter I, p. 21（November 1930）', 'lytton', 'Only in November 1930', '——同段「able to take up the suppression of Communism in earnest」。', 'B', B_LYT),
     cite('SRC_LYTTON_1932', 'Chapter I, p. 21（July 1931）', 'lytton', 'By the middle of July 1931, the most important Communist strongholds',
          '——第三次圍剿；其後因石友三叛變、九一八事變撤兵（p. 22）。只有一個家族，待查證。', 'B', B_LYT)])
 

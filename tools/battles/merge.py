@@ -50,6 +50,10 @@ TEXT_TARGETS = {
     "r5-engagements.json": ("engagements", lambda r: [r.get("key")], ["key", "period", "place", "citations"]),
     "r6-site-control.json": ("sites", lambda r: [r.get("placeAsInSource"), r.get("date")], ["placeAsInSource", "place", "date", "controllerAfter", "citations"]),
     "r7-commanders.json": ("commanders", lambda r: [r.get("unitKey"), r.get("personKey") or r.get("name")], ["unitKey", "name", "citations"]),
+    "r7-missing-people.json": ("people", lambda r: [r.get("name")], ["name", "citations"]),
+    # 前導期兩個檔要併進主檔（G2），併之前先列為目標，讓改等級等修改能走合併工具（2026-12-01）
+    "r3-leadin-positions.json": ("positions", lambda r: [r.get("unitKey"), r.get("date")], ["unitKey", "date", "placeAsInSource", "place", "citations"]),
+    "r4-leadin-fronts.json": ("fronts", lambda r: [r.get("date"), r.get("side"), r.get("lineKey") or r.get("label")], ["date", "side", "vertices", "citations"]),
 }
 ARRAY_TARGETS = {**TEXT_TARGETS,
                  "phases.json": ("phases", lambda r: [r.get("key")], ["key", "nameZh", "start", "end", "citations"]),
@@ -110,6 +114,14 @@ def find_raw_with_sha(url, battle, want):
         if p.is_file() and raw_sha(p) == want:
             return p
     return None
+
+
+def _field(rec, path):
+    """match 用的欄位：一般欄位，或 citations[0].quote 這種寫法。"""
+    if path == "citations[0].quote":
+        cs = rec.get("citations") or []
+        return cs[0].get("quote") if cs and isinstance(cs[0], dict) else None
+    return rec.get(path)
 
 
 def strip(record):
@@ -276,7 +288,7 @@ class Merge:
         cont, arr = self._existing(target)
         if op != "add":
             tai.append(f"op＝{op}：修改或撤掉既有紀錄一律列給 Tai")
-            if self._find(target, cont, arr, cand.get("replaces") or r["identity"]) is None:
+            if self._find(target, cont, arr, cand.get("replaces") or r["identity"], cand.get("replacesMatch")) is None:
                 return {**r, "result": "rejected", "why": [f"要{('修改' if op == 'change' else '撤掉')}的既有紀錄找不到（{cand.get('replaces')}）"]}
         if target in TEXT_TARGETS and op == "add":
             j = CC.judge(rec, self.fact_grades, (rec.get("side") or CC.UNIT_SIDE.get(rec.get("unitKey"))) if target in CC.SIDED else None)
@@ -365,14 +377,16 @@ class Merge:
         return R, R2, json.loads(json.dumps(out)), f"配準 {line}；{cmp}"
 
     @staticmethod
-    def _find(target, cont, arr, ident):
-        """依識別欄位找既有紀錄：回傳 (索引或鍵) 或 None。"""
+    def _find(target, cont, arr, ident, match=None):
+        """依識別欄位找既有紀錄：回傳 (索引或鍵) 或 None。
+        同一識別有好幾筆時（例：同一部隊同一天兩個地點），要靠 match（{欄位: 值}，候選的 replacesMatch）分出唯一一筆；分不出就 None。"""
         if cont is None: return None
         ident = ident if isinstance(ident, list) else [ident]
         if arr is not None:
-            for k, x in enumerate(cont.get(arr, [])):
-                if identity(target, x) == ident: return k
-            return None
+            ks = [k for k, x in enumerate(cont.get(arr, [])) if identity(target, x) == ident and not x.get("retracted")]
+            if len(ks) > 1 and match:
+                ks = [k for k in ks if all(_field(cont[arr][k], f) == v for f, v in match.items())]
+            return ks[0] if len(ks) == 1 else None
         if target == REG_TARGET:
             return ident[0] if ident[0] in cont else None
         if target in DERIVED_TARGETS:
@@ -422,7 +436,7 @@ class Merge:
         lst = cont.setdefault(arr, [])
         if op == "add":
             lst.append(rec); return target, None
-        k = self._find(target, cont, arr, cand.get("replaces") or identity(target, rec))
+        k = self._find(target, cont, arr, cand.get("replaces") or identity(target, rec), cand.get("replacesMatch"))
         prev = lst[k]
         if op == "change":
             lst[k] = rec

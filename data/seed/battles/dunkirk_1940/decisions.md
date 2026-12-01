@@ -103,3 +103,421 @@ HyperWar 封面頁的 1954 視為再印或轉錄差異，不採。只改 sources
 關鍵時刻：1940-05-28　尼烏波特戰鬥（出處：r5-engagements.json 尼烏波特戰鬥 1940-05-28）
 關鍵時刻：1940-05-29　卡塞爾失守（出處：r6-site-control.json Cassel 1940-05-29（易手→axis））
 關鍵時刻：1940-06-04　敦克爾克陷落（出處：r6-site-control.json Dunkirk 1940-06-04（易手→axis）；r5-engagements.json 敦克爾克法軍餘部投降（6/4））
+
+
+### D-006　Ellis（HMSO 1953） HyperWar 轉錄本引文改記 B（2026-12-01）
+
+- 日期：2026-12-01
+- Tai 原話：「好」（要照規則整批改嗎？→ 好；85 筆重摘引文 → 好）
+- 決定：照 `source-rules.md` §2「轉錄本記 B」（Tai 2026-11-29），seed 各檔引用 Ellis（HMSO 1953） HyperWar 轉錄本的引文由 A 改 B（`gradeNote` 記原等級）。由 `tools/battles/regrade.py` 產生修改候選；沒過 §2b 的引文用 `tools/battles/requote.py` 換成原文逐字片段（原引文留在 `originalQuote`）。修改前版本存在 `merge-log.jsonl` 的 `previous`。
+- 沒改的：合併預演退件的（附錄小型大寫字母抽字斷開）照舊；`phase-leadin.json` 已由 `phases.json` 取代、`name.json` 不是合併目標；推導檔 `r4-fronts.json` 另以 `build_r4.py` 重推。
+- 影響：可信程度——只靠這份來源的紀錄由已查證變待查證。上線標準檢查不受影響（B 照算）。
+
+合併：c-ae0b51074a2b 收　（r1-units.json ["uk-bef"]）
+合併：c-272c0f3a4f59 收　（r1-units.json ["uk-i-corps"]）
+合併：c-5772438ec85e 收　（r1-units.json ["uk-ii-corps"]）
+合併：c-fcd8339bdafe 收　（r1-units.json ["uk-iii-corps"]）
+合併：c-2fc6596223c1 收　（r1-units.json ["uk-1-div"]）
+合併：c-5e0eeb35419b 收　（r1-units.json ["uk-2-div"]）
+合併：c-0a16306a3c45 收　（r1-units.json ["uk-3-div"]）
+合併：c-c8866c0c050f 收　（r1-units.json ["uk-4-div"]）
+合併：c-bb925a5b0d71 收　（r1-units.json ["uk-5-div"]）
+合併：c-7577b39a6137 收　（r1-units.json ["uk-42-div"]）
+合併：c-733408521012 收　（r1-units.json ["uk-44-div"]）
+合併：c-b681ff7c3393 收　（r1-units.json ["uk-46-div"]）
+合併：c-249ea50b237d 收　（r1-units.json ["uk-48-div"]）
+合併：c-c705803d7c56 收　（r1-units.json ["uk-50-div"]）
+合併：c-d0726db4f151 收　（r1-units.json ["uk-dover-command"]）
+合併：c-828878fb89cf 收　（r1-units.json ["uk-fighter-command"]）
+合併：c-098f32c56075 收　（r1-units.json ["uk-11-group"]）
+合併：c-86b1e9d69636 收　（r1-units.json ["fr-1-gpe-armees"]）
+合併：c-3a0d6dec0d0d 收　（r1-units.json ["fr-1-armee"]）
+合併：c-d220d1bde4dc 收　（r1-units.json ["fr-iii-ca"]）
+合併：c-10659fe62e1e 收　（r1-units.json ["fr-iv-ca"]）
+合併：c-facbc6ca58f8 收　（r1-units.json ["fr-cavalry-corps"]）
+合併：c-c295e36130b8 收　（r1-units.json ["fr-xvi-ca"]）
+合併：c-6b83c3f18baf 收　（r1-units.json ["fr-admiral-nord"]）
+合併：c-ec6035860409 收　（r1-units.json ["fr-2-dlm"]）
+合併：c-440be555bbeb 收　（r1-units.json ["fr-60-di"]）
+合併：c-ed4fcd39a862 收　（r1-units.json ["fr-12-di"]）
+合併：c-61bb076549e2 收　（r1-units.json ["be-armee"]）
+合併：c-d9a62d970257 收　（r1-units.json ["de-hgr-a"]）
+合併：c-2f7a6394fe30 收　（r1-units.json ["de-hgr-b"]）
+合併：c-121a35bb8a03 收　（r1-units.json ["de-4-armee"]）
+合併：c-a67e3c3d541a 收　（r1-units.json ["de-6-armee"]）
+合併：c-896e89262bb0 收　（r1-units.json ["de-18-armee"]）
+合併：c-606603ab5ab0 收　（r1-units.json ["de-kleist-gr"]）
+合併：c-8331206ba79a 收　（r1-units.json ["de-hoth-gr"]）
+合併：c-e28bf59885ac 收　（r1-units.json ["de-xix-ak"]）
+合併：c-343c6e0d3247 收　（r1-units.json ["de-xxxxi-ak"]）
+合併：c-4019be4d1443 收　（r1-units.json ["de-xxxix-ak"]）
+合併：c-1b7ed7672b55 收　（r1-units.json ["de-xvi-ak"]）
+合併：c-e0520f14f569 收　（r1-units.json ["de-ix-ak"]）
+合併：c-de79dcd95f53 收　（r1-units.json ["de-x-ak"]）
+合併：c-d0878c5d8187 收　（r1-units.json ["de-xiv-ak"]）
+合併：c-0996bb44d94a 收　（r1-units.json ["de-xxvi-ak"]）
+合併：c-8de5d843644e 收　（r1-units.json ["de-14-id"]）
+合併：c-04cd0d01f6db 收　（r1-units.json ["de-18-id"]）
+合併：c-0e17d1950ee2 收　（r1-units.json ["de-56-id"]）
+合併：c-5f2c3d5f87c8 收　（r1-units.json ["de-216-id"]）
+合併：c-a9c3051d521d 收　（r1-units.json ["de-254-id"]）
+合併：c-a33aaee85f18 收　（r1-units.json ["de-256-id"]）
+合併：c-632080c863c0 收　（r1-units.json ["de-61-id"]）
+合併：c-30d1dff45b11 收　（r1-units.json ["de-3-pzdiv"]）
+合併：c-bb2c221eb5b5 收　（r1-units.json ["de-4-pzdiv"]）
+合併：c-77dd0210ab8f 收　（r1-units.json ["de-7-pzdiv"]）
+合併：c-6e043251fa0f 收　（r1-units.json ["de-8-pzdiv"]）
+合併：c-3162db951710 收　（r1-units.json ["de-6-pzdiv"]）
+合併：c-84b3d395088e 收　（r1-units.json ["de-1-pzdiv"]）
+合併：c-d2f337b1c9a8 收　（r1-units.json ["de-2-pzdiv"]）
+合併：c-f4ba17cc29b6 收　（r1-units.json ["de-10-pzdiv"]）
+合併：c-ca26c833004e 收　（r1-units.json ["de-5-pzdiv"]）
+合併：c-1e637fbcb84d 收　（r1-units.json ["de-9-pzdiv"]）
+合併：c-c6b88cdde02d 收　（r1-units.json ["de-20-mot-div"]）
+合併：c-8223d984bf28 收　（r1-units.json ["de-ss-v-div"]）
+合併：c-b70fece62b17 收　（r1-units.json ["de-ss-t-div"]）
+合併：c-32c60d789bda 收　（r1-units.json ["de-viii-fliegerkorps"]）
+合併：c-5d7d961ee6eb 收　（r1-units.json ["uk-23-div"]）
+合併：c-a10f0181dc34 收　（r1-units.json ["de-31-id"]）
+合併：c-d507563effca 收　（r3-unit-positions.json ["uk-ii-corps", "1940-05-26"]）
+合併：c-1ce733617b8e 收　（r3-unit-positions.json ["uk-i-corps", "1940-05-26"]）
+合併：c-f538802b605a 收　（r3-unit-positions.json ["uk-iii-corps", "1940-05-26"]）
+合併：c-280de87ffd88 收　（r3-unit-positions.json ["uk-5-div", "1940-05-26"]）
+合併：c-c952555cdb38 收　（r3-unit-positions.json ["uk-50-div", "1940-05-26"]）
+合併：c-4762541db613 收　（r3-unit-positions.json ["uk-48-div", "1940-05-26"]）
+合併：c-0e91583e25a9 收　（r3-unit-positions.json ["uk-44-div", "1940-05-26"]）
+合併：c-cab98116fd29 收　（r3-unit-positions.json ["uk-46-div", "1940-05-26"]）
+合併：c-4b1df6a6ba9c 收　（r3-unit-positions.json ["uk-2-div", "1940-05-26"]）
+合併：c-beef212318dc 收　（r3-unit-positions.json ["de-hgr-b", "1940-05-26"]）
+合併：c-ea71f7410c40 收　（r3-unit-positions.json ["de-hgr-a", "1940-05-26"]）
+合併：c-79824611d924 收　（r3-unit-positions.json ["fr-xvi-ca", "1940-05-26"]）
+合併：c-98734a88f3f5 收　（r3-unit-positions.json ["fr-xvi-ca", "1940-05-27"]）
+合併：c-8ef1f2b7d166 收　（r3-unit-positions.json ["fr-admiral-nord", "1940-05-27"]）
+合併：c-383629ba479f 收　（r3-unit-positions.json ["fr-1-gpe-armees", "1940-05-27"]）
+合併：c-ab5a92c60b2a 收　（r3-unit-positions.json ["fr-xvi-ca", "1940-05-27"]）
+合併：c-6d0fb3ce7b02 收　（r3-unit-positions.json ["fr-1-armee", "1940-05-27"]）
+合併：c-234590d2b229 收　（r3-unit-positions.json ["uk-48-div", "1940-05-27"]）
+合併：c-c4c37892bb80 收　（r3-unit-positions.json ["uk-48-div", "1940-05-27"]）
+合併：c-33e5f356cd9f 收　（r3-unit-positions.json ["uk-44-div", "1940-05-27"]）
+合併：c-402f98264348 收　（r3-unit-positions.json ["uk-46-div", "1940-05-27"]）
+合併：c-b9b2019e78a3 收　（r3-unit-positions.json ["uk-2-div", "1940-05-27"]）
+合併：c-476f7fa6a301 收　（r3-unit-positions.json ["uk-5-div", "1940-05-27"]）
+合併：c-f21e3654c61f 收　（r3-unit-positions.json ["uk-ii-corps", "1940-05-27"]）
+合併：c-470ce411dc78 收　（r3-unit-positions.json ["uk-i-corps", "1940-05-27"]）
+合併：c-218f82abbc94 收　（r3-unit-positions.json ["uk-50-div", "1940-05-27"]）
+合併：c-29216f791f5f 收　（r3-unit-positions.json ["uk-3-div", "1940-05-27"]）
+合併：c-f3e0454b0043 收　（r3-unit-positions.json ["uk-4-div", "1940-05-27"]）
+合併：c-408342ae6981 收　（r3-unit-positions.json ["uk-1-div", "1940-05-27"]）
+合併：c-51570b181db4 收　（r3-unit-positions.json ["uk-42-div", "1940-05-27"]）
+合併：c-e1b4dee4ab89 收　（r3-unit-positions.json ["uk-bef", "1940-05-27"]）
+合併：c-799505f1663d 收　（r3-unit-positions.json ["uk-bef", "1940-05-27"]）
+合併：c-9844ffda0738 收　（r3-unit-positions.json ["be-armee", "1940-05-27"]）
+合併：c-49113990a340 收　（r3-unit-positions.json ["de-kleist-gr", "1940-05-27"]）
+合併：c-7a404d9ced60 收　（r3-unit-positions.json ["de-hoth-gr", "1940-05-27"]）
+合併：c-f14785baa16c 收　（r3-unit-positions.json ["de-hgr-b", "1940-05-27"]）
+合併：c-27d95e71d57e 收　（r3-unit-positions.json ["de-6-armee", "1940-05-27"]）
+合併：c-9cf676fde68a 收　（r3-unit-positions.json ["de-3-pzdiv", "1940-05-27"]）
+合併：c-16f597dfaf32 收　（r3-unit-positions.json ["de-4-pzdiv", "1940-05-27"]）
+合併：c-99a964aaec07 收　（r3-unit-positions.json ["de-7-pzdiv", "1940-05-27"]）
+合併：c-b504b345ed4b 收　（r3-unit-positions.json ["de-ss-t-div", "1940-05-27"]）
+合併：c-2123664b654a 收　（r3-unit-positions.json ["de-8-pzdiv", "1940-05-27"]）
+合併：c-b77b6dd4ff86 收　（r3-unit-positions.json ["de-6-pzdiv", "1940-05-27"]）
+合併：c-7548826af25f 收　（r3-unit-positions.json ["de-ss-v-div", "1940-05-27"]）
+合併：c-0b144b4c590b 收　（r3-unit-positions.json ["de-xxxix-ak", "1940-05-27"]）
+合併：c-3a53cfc187a6 收　（r3-unit-positions.json ["uk-bef", "1940-05-28"]）
+合併：c-98f9596405dd 收　（r3-unit-positions.json ["uk-5-div", "1940-05-28"]）
+合併：c-123ec20bcc36 收　（r3-unit-positions.json ["uk-50-div", "1940-05-28"]）
+合併：c-895a2a9c1fef 收　（r3-unit-positions.json ["uk-3-div", "1940-05-28"]）
+合併：c-793562a8318b 收　（r3-unit-positions.json ["uk-ii-corps", "1940-05-28"]）
+合併：c-f509c5a52d6b 收　（r3-unit-positions.json ["uk-5-div", "1940-05-28"]）
+合併：c-b6ac2fe56a78 收　（r3-unit-positions.json ["uk-42-div", "1940-05-28"]）
+合併：c-08b950e78bf3 收　（r3-unit-positions.json ["uk-50-div", "1940-05-28"]）
+合併：c-23798ee1f248 收　（r3-unit-positions.json ["uk-3-div", "1940-05-28"]）
+合併：c-dab5b26ac0ad 收　（r3-unit-positions.json ["uk-1-div", "1940-05-28"]）
+合併：c-ee5c13eb7c48 收　（r3-unit-positions.json ["uk-i-corps", "1940-05-28"]）
+合併：c-c22629b033ec 收　（r3-unit-positions.json ["uk-iii-corps", "1940-05-28"]）
+合併：c-1e5b98621bae 收　（r3-unit-positions.json ["uk-48-div", "1940-05-28"]）
+合併：c-f166607b22c8 收　（r3-unit-positions.json ["uk-48-div", "1940-05-28"]）
+合併：c-93e55f655377 收　（r3-unit-positions.json ["uk-44-div", "1940-05-28"]）
+合併：c-443a23b2eb70 收　（r3-unit-positions.json ["uk-44-div", "1940-05-28"]）
+合併：c-1fd0575da9f4 收　（r3-unit-positions.json ["uk-46-div", "1940-05-28"]）
+合併：c-dc9025b9819f 收　（r3-unit-positions.json ["uk-2-div", "1940-05-28"]）
+合併：c-0837eaa40304 收　（r3-unit-positions.json ["fr-iii-ca", "1940-05-28"]）
+合併：c-a94f82a9156c 收　（r3-unit-positions.json ["fr-cavalry-corps", "1940-05-28"]）
+合併：c-1762f3d007fd 收　（r3-unit-positions.json ["fr-iv-ca", "1940-05-28"]）
+合併：c-c9242a67fe39 收　（r3-unit-positions.json ["fr-1-armee", "1940-05-28"]）
+合併：c-312becd26af2 收　（r3-unit-positions.json ["fr-iii-ca", "1940-05-28"]）
+合併：c-2b7f788b8be1 收　（r3-unit-positions.json ["fr-60-di", "1940-05-28"]）
+合併：c-033e35ef2873 收　（r3-unit-positions.json ["fr-2-dlm", "1940-05-28"]）
+合併：c-647ead0678c1 收　（r3-unit-positions.json ["de-xix-ak", "1940-05-28"]）
+合併：c-a1bbbaaf8113 收　（r3-unit-positions.json ["de-xix-ak", "1940-05-28"]）
+合併：c-e48378051ab6 收　（r3-unit-positions.json ["de-4-armee", "1940-05-28"]）
+合併：c-d54269644e61 收　（r3-unit-positions.json ["de-6-armee", "1940-05-28"]）
+合併：c-a006896d43e5 收　（r3-unit-positions.json ["uk-44-div", "1940-05-29"]）
+合併：c-f6b0435d5fb4 收　（r3-unit-positions.json ["uk-48-div", "1940-05-29"]）
+合併：c-2a886750a94a 收　（r3-unit-positions.json ["uk-50-div", "1940-05-29"]）
+合併：c-1b6c1b36de59 收　（r3-unit-positions.json ["uk-3-div", "1940-05-29"]）
+合併：c-2fc1384a9ed2 收　（r3-unit-positions.json ["uk-48-div", "1940-05-29"]）
+合併：c-21762853ea89 收　（r3-unit-positions.json ["uk-42-div", "1940-05-29"]）
+合併：c-79568d291be0 收　（r3-unit-positions.json ["uk-42-div", "1940-05-29"]）
+合併：c-ad5c8d804dfb 收　（r3-unit-positions.json ["uk-5-div", "1940-05-29"]）
+合併：c-72ed84551021 收　（r3-unit-positions.json ["uk-4-div", "1940-05-29"]）
+合併：c-46192c7ddf3a 收　（r3-unit-positions.json ["de-hgr-b", "1940-05-29"]）
+合併：c-e31b02637270 收　（r3-unit-positions.json ["de-6-armee", "1940-05-29"]）
+合併：c-67f1770a4c4e 收　（r3-unit-positions.json ["de-20-mot-div", "1940-05-29"]）
+合併：c-9d9937ba33ac 收　（r3-unit-positions.json ["uk-bef", "1940-05-30"]）
+合併：c-18ca2400998d 收　（r3-unit-positions.json ["uk-i-corps", "1940-05-30"]）
+合併：c-382284c5b8bb 收　（r3-unit-positions.json ["uk-ii-corps", "1940-05-30"]）
+合併：c-dd01fb1aa2eb 收　（r3-unit-positions.json ["uk-iii-corps", "1940-05-30"]）
+合併：c-871ee3c0f0b7 收　（r3-unit-positions.json ["uk-1-div", "1940-05-30"]）
+合併：c-446ee632982b 收　（r3-unit-positions.json ["uk-3-div", "1940-05-30"]）
+合併：c-73ec66130654 收　（r3-unit-positions.json ["uk-42-div", "1940-05-30"]）
+合併：c-d3c8cfa0cc85 收　（r3-unit-positions.json ["uk-2-div", "1940-05-30"]）
+合併：c-d438123fd511 收　（r3-unit-positions.json ["uk-5-div", "1940-05-30"]）
+合併：c-200b910b418c 收　（r3-unit-positions.json ["uk-46-div", "1940-05-30"]）
+合併：c-65ba77373625 收　（r3-unit-positions.json ["fr-admiral-nord", "1940-05-30"]）
+合併：c-630fae293a10 收　（r3-unit-positions.json ["de-4-armee", "1940-05-30"]）
+合併：c-f354a1751318 收　（r3-unit-positions.json ["de-kleist-gr", "1940-05-30"]）
+合併：c-c658702b0e6e 收　（r3-unit-positions.json ["de-viii-fliegerkorps", "1940-05-30"]）
+合併：c-68d9369bc0f7 收　（r3-unit-positions.json ["de-20-mot-div", "1940-05-30"]）
+合併：c-e96c431ac5fc 收　（r3-unit-positions.json ["uk-bef", "1940-05-31"]）
+合併：c-8d9176a6ef60 收　（r3-unit-positions.json ["fr-admiral-nord", "1940-05-31"]）
+合併：c-3e26797a8d0d 收　（r3-unit-positions.json ["fr-xvi-ca", "1940-05-31"]）
+合併：c-76a378902004 收　（r3-unit-positions.json ["fr-iii-ca", "1940-05-31"]）
+合併：c-b580c9e7bbf2 收　（r3-unit-positions.json ["uk-ii-corps", "1940-05-31"]）
+合併：c-29a3a9d64b75 收　（r3-unit-positions.json ["uk-i-corps", "1940-05-31"]）
+合併：c-5620c7c66f4b 收　（r3-unit-positions.json ["uk-50-div", "1940-05-31"]）
+合併：c-9a478e0187f1 收　（r3-unit-positions.json ["uk-3-div", "1940-05-31"]）
+合併：c-e285aabbd6ba 收　（r3-unit-positions.json ["uk-4-div", "1940-05-31"]）
+合併：c-b774aa6c32ed 收　（r3-unit-positions.json ["de-18-armee", "1940-05-31"]）
+合併：c-1be2b141dc0f 收　（r3-unit-positions.json ["de-ix-ak", "1940-05-31"]）
+合併：c-e7c67abda6da 收　（r3-unit-positions.json ["de-x-ak", "1940-05-31"]）
+合併：c-7e9568895e4c 收　（r3-unit-positions.json ["de-xiv-ak", "1940-05-31"]）
+合併：c-617e18216bbb 收　（r3-unit-positions.json ["de-xxvi-ak", "1940-05-31"]）
+合併：c-bc858454f06b 收　（r3-unit-positions.json ["de-14-id", "1940-05-31"]）
+合併：c-8032127381bc 收　（r3-unit-positions.json ["de-18-id", "1940-05-31"]）
+合併：c-8eb0eecf9f0e 收　（r3-unit-positions.json ["de-56-id", "1940-05-31"]）
+合併：c-b371c6a2c298 收　（r3-unit-positions.json ["de-216-id", "1940-05-31"]）
+合併：c-33eeeba61bfc 收　（r3-unit-positions.json ["de-254-id", "1940-05-31"]）
+合併：c-bf57d03764f2 收　（r3-unit-positions.json ["de-256-id", "1940-05-31"]）
+合併：c-a6b50342c1f6 收　（r3-unit-positions.json ["de-61-id", "1940-05-31"]）
+合併：c-26f91afcbe82 收　（r3-unit-positions.json ["uk-i-corps", "1940-06-01"]）
+合併：c-33cb815110d0 收　（r3-unit-positions.json ["fr-xvi-ca", "1940-06-01"]）
+合併：c-00afcca51dce 收　（r3-unit-positions.json ["uk-46-div", "1940-06-01"]）
+合併：c-50a2f9dc8a4a 收　（r3-unit-positions.json ["uk-1-div", "1940-06-01"]）
+合併：c-82e112f43dc4 收　（r3-unit-positions.json ["fr-12-di", "1940-06-01"]）
+合併：c-84f53c03dd68 收　（r3-unit-positions.json ["uk-50-div", "1940-06-01"]）
+合併：c-c490145f5879 收　（r3-unit-positions.json ["uk-i-corps", "1940-06-02"]）
+合併：c-a5ff1a77be8f 收　（r3-unit-positions.json ["uk-1-div", "1940-06-02"]）
+合併：c-33691c8a26b7 收　（r3-unit-positions.json ["uk-i-corps", "1940-06-03"]）
+合併：c-a3d34c2a89cc 收　（r3-unit-positions.json ["fr-admiral-nord", "1940-06-03"]）
+合併：c-bd31eedd74d5 收　（r3-unit-positions.json ["fr-xvi-ca", "1940-06-03"]）
+合併：c-e5859869871f 收　（r3-unit-positions.json ["fr-iii-ca", "1940-06-03"]）
+合併：c-7bc5e9495b70 收　（r3-unit-positions.json ["fr-xvi-ca", "1940-06-03"]）
+合併：c-32a9f3b58dcf 收　（r3-unit-positions.json ["de-hgr-b", "1940-06-03"]）
+合併：c-50891fd31e05 收　（r3-unit-positions.json ["fr-xvi-ca", "1940-06-04"]）
+合併：c-a64ca1bc2305 收　（r3-unit-positions.json ["de-18-armee", "1940-06-04"]）
+合併：c-7a73ab7696df 收　（r3-unit-positions.json ["uk-11-group", "1940-05-26"]）
+合併：c-79cbf3b40e23 收　（r4-text-fronts.json ["1940-05-31", "allied", null]）
+合併：c-ca96683c55b6 收　（r5-engagements.json ["calais"]）
+合併：c-f0ed908a3301 收　（r5-engagements.json ["lille"]）
+合併：c-03330ac73f3a 收　（r5-engagements.json ["lys"]）
+合併：c-11957ae9cb57 收　（r5-engagements.json ["beach-air-26"]）
+合併：c-5077dd34d999 收　（r5-engagements.json ["beach-air-31"]）
+合併：c-880c636dae47 收　（r5-engagements.json ["ypres-front"]）
+合併：c-686a82597c0f 收　（r5-engagements.json ["bridgehead-defence"]）
+合併：c-a6e001d5fb43 收　（r5-engagements.json ["dunkirk-fall"]）
+合併：c-667f4ef98afd 收　（r5-engagements.json ["cassel"]）
+合併：c-e78d5c5f13a3 收　（r5-engagements.json ["wormhoudt"]）
+合併：c-fc1df1531a69 收　（r5-engagements.json ["hazebrouck"]）
+合併：c-5e257d5dbabd 收　（r5-engagements.json ["2nd-div-canal-line"]）
+合併：c-8f8abbfd13eb 收　（r5-engagements.json ["44th-div-hazebrouck-line"]）
+合併：c-13dddd9f2aa5 收　（r5-engagements.json ["nieuport"]）
+合併：c-fc59e1be03b1 收　（r5-engagements.json ["furnes-canal"]）
+合併：c-3f86c299b687 收　（r5-engagements.json ["bergues-hoymille"]）
+合併：c-55efb323c08e 收　（r5-engagements.json ["gravelines-aa"]）
+合併：c-f4859346c0ba 收　（r6-site-control.json ["Calais", "1940-05-26"]）
+合併：c-bda6ea55cce8 收　（r6-site-control.json ["Gravelines", "1940-05-27"]）
+合併：c-a6631c992ce5 收　（r6-site-control.json ["Cassel", "1940-05-27"]）
+合併：c-18b72035106a 收　（r6-site-control.json ["Cassel", "1940-05-28"]）
+合併：c-729d222af4d1 收　（r6-site-control.json ["Cassel", "1940-05-29"]）
+合併：c-b5edcaa18fe6 收　（r6-site-control.json ["Hazebrouck", "1940-05-27"]）
+合併：c-d27d611c8ce9 收　（r6-site-control.json ["Hazebrouck", "1940-05-28"]）
+合併：c-5f7b0e68759e 收　（r6-site-control.json ["Soex", "1940-05-28"]）
+合併：c-4c538dcd5b45 收　（r6-site-control.json ["Wormhoudt", "1940-05-28"]）
+合併：c-5680e45de440 收　（r6-site-control.json ["Merville", "1940-05-27"]）
+合併：c-5b3921cbacd7 收　（r6-site-control.json ["St Venant", "1940-05-27"]）
+合併：c-91b231c1d266 收　（r6-site-control.json ["Nieuport", "1940-05-28"]）
+合併：c-aa4f7a9b3d0f 收　（r6-site-control.json ["Nieuport", "1940-05-31"]）
+合併：c-05536b7acd32 收　（r6-site-control.json ["Furnes", "1940-05-30"]）
+合併：c-c2047ecee34c 收　（r6-site-control.json ["Furnes", "1940-05-31"]）
+合併：c-5535d1c25a21 收　（r6-site-control.json ["La Panne", "1940-05-28"]）
+合併：c-9347beae0a87 收　（r6-site-control.json ["La Panne", "1940-05-31"]）
+合併：c-cfecdadfa3e4 收　（r6-site-control.json ["Bergues", "1940-05-29"]）
+合併：c-ddadb83394d8 收　（r6-site-control.json ["Bergues", "1940-06-01"]）
+合併：c-4315de424ec7 收　（r6-site-control.json ["Hoymille", "1940-06-01"]）
+合併：c-672fcf6cbbf2 收　（r6-site-control.json ["Malo-les-Bains (Male les Bains)", "1940-06-01"]）
+合併：c-035b8b297311 收　（r6-site-control.json ["Dunkirk", "1940-06-04"]）
+合併：c-ae4595ba4375 收　（r6-site-control.json ["Lille area", "1940-05-31"]）
+合併：c-d95d9080e189 收　（r7-commanders.json ["uk-bef", "johnvereker6thviscountgort"]）
+合併：c-03949a4f6701 收　（r7-commanders.json ["uk-bef", "haroldalexander1stearlalexanderoftunis"]）
+合併：c-73132a8b2d3b 收　（r7-commanders.json ["uk-bef", "Lt-Gen Sir Ronald Adam, Bt."]）
+合併：c-fcab12418e41 收　（r7-commanders.json ["uk-i-corps", "Lt-Gen M. G. H. Barker"]）
+合併：c-7f0f51af7589 收　（r7-commanders.json ["uk-i-corps", "haroldalexander1stearlalexanderoftunis"]）
+合併：c-9f99dbe48eb8 收　（r7-commanders.json ["uk-ii-corps", "alanbrooke1stviscountalanbrooke"]）
+合併：c-da2d9e85344a 收　（r7-commanders.json ["uk-ii-corps", "bernardmontgomery1stviscountmontgomeryofalamein"]）
+合併：c-5836c6a837ee 收　（r7-commanders.json ["uk-iii-corps", "Lt-Gen Wason"]）
+合併：c-27e76eb04e90 收　（r7-commanders.json ["uk-1-div", "haroldalexander1stearlalexanderoftunis"]）
+合併：c-a0e2f6a7c6c6 收　（r7-commanders.json ["uk-2-div", "Maj-Gen N. M. S. Irwin"]）
+合併：c-93d63ad36dbe 收　（r7-commanders.json ["uk-3-div", "bernardmontgomery1stviscountmontgomeryofalamein"]）
+合併：c-c551622b3499 收　（r7-commanders.json ["uk-3-div", "Brig K. A. N. Anderson"]）
+合併：c-f7aeef360e8c 收　（r7-commanders.json ["uk-5-div", "Maj-Gen H. E. Franklyn"]）
+合併：c-a3c7f12b4cf3 收　（r7-commanders.json ["uk-42-div", "Maj-Gen W. G. Holmes"]）
+合併：c-00a560173185 收　（r7-commanders.json ["uk-44-div", "Maj-Gen Osborne"]）
+合併：c-3e67884271fa 收　（r7-commanders.json ["uk-46-div", "Maj-Gen H. O. Curtis"]）
+合併：c-b4754c9e49c8 收　（r7-commanders.json ["uk-48-div", "Maj-Gen A. F. A. N. Thorne"]）
+合併：c-740eb320071d 收　（r7-commanders.json ["uk-50-div", "Maj-Gen G. le Q. Martel"]）
+合併：c-fef7c5c9a6fa 收　（r7-commanders.json ["uk-dover-command", "bertramramsay"]）
+合併：c-df8b5abb15f2 收　（r7-commanders.json ["uk-dover-command", "Rear-Adm W. F. Wake-Walker"]）
+合併：c-cdde77ea4291 收　（r7-commanders.json ["uk-11-group", "keithpark"]）
+合併：c-65b027ed2a72 收　（r7-commanders.json ["fr-1-gpe-armees", "Blanchard"]）
+合併：c-2a8a3ce12ec4 收　（r7-commanders.json ["fr-1-armee", "Prioux"]）
+合併：c-6a22fe72d1c6 收　（r7-commanders.json ["fr-iii-ca", "de la Laurencie"]）
+合併：c-8f3a3af27cae 收　（r7-commanders.json ["fr-xvi-ca", "Fagalde"]）
+合併：c-81d229d9b43e 收　（r7-commanders.json ["fr-admiral-nord", "Abrial"]）
+合併：c-5a853236c569 收　（r7-commanders.json ["be-armee", "Leopold III, King of the Belgians"]）
+合併：c-65f1dfe6c82a 收　（r7-commanders.json ["de-hgr-a", "gerdvonrundstedt"]）
+合併：c-0b850cd1f37e 收　（r7-commanders.json ["de-kleist-gr", "paulludwigewaldvonkleist"]）
+合併：c-d9db55129624 收　（r7-commanders.json ["de-hoth-gr", "hermannhoth"]）
+合併：c-f9bba047227d 收　（r7-commanders.json ["de-xix-ak", "heinzguderian"]）
+合併：c-a8797bea7763 收　（r7-commanders.json ["de-xxxxi-ak", "Lt-Gen Reinhardt"]）
+合併：c-ad6ae2e38fd2 收　（r7-commanders.json ["de-xvi-ak", "General Hoepner"]）
+合併：c-a6a12def931a 收　（r7-commanders.json ["de-xxxix-ak", "General Schmidt"]）
+合併：c-24f05432f95e 收　（r7-commanders.json ["de-viii-fliegerkorps", "wolframvonrichthofen"]）
+合併：c-21389bc907d5 收　（r7-missing-people.json ["Abrial"]）
+合併：c-44c0e505d1fd 收　（r7-missing-people.json ["Blanchard"]）
+合併：c-7d5319d6eb5b 收　（r7-missing-people.json ["Fagalde"]）
+合併：c-f605c54666f8 收　（r7-missing-people.json ["General Hoepner"]）
+合併：c-78af39d9bb5d 收　（r7-missing-people.json ["Lt-Gen M. G. H. Barker"]）
+合併：c-f6d1aaed2681 收　（r7-missing-people.json ["Lt-Gen Reinhardt"]）
+合併：c-f65387abbdd6 收　（r7-missing-people.json ["Lt-Gen Sir Ronald Adam, Bt."]）
+合併：c-f3e760580cc1 收　（r7-missing-people.json ["Lt-Gen Wason"]）
+合併：c-7259b7198736 收　（r7-missing-people.json ["Prioux"]）
+合併：c-356b19397ce4 收　（r7-missing-people.json ["de la Laurencie"]）
+合併：c-4b77f4706866 收　（r7-missing-people.json ["General Schmidt"]）
+合併：c-a06e456e58df 收　（r7-missing-people.json ["Maj-Gen A. F. A. N. Thorne"]）
+合併：c-9cfa3cb8ca73 收　（r7-missing-people.json ["Maj-Gen G. le Q. Martel"]）
+合併：c-d2ca25c9f37f 收　（r7-missing-people.json ["Maj-Gen H. E. Franklyn"]）
+合併：c-405382bb2e6f 收　（r7-missing-people.json ["Maj-Gen N. M. S. Irwin"]）
+合併：c-5899c1cebdcc 收　（r7-missing-people.json ["Rear-Adm W. F. Wake-Walker"]）
+合併：c-68667992ad7b 收　（r7-missing-people.json ["Brig K. A. N. Anderson"]）
+合併：c-da0331dc77f3 收　（r7-missing-people.json ["Maj-Gen H. O. Curtis"]）
+合併：c-d4074d821282 收　（r7-missing-people.json ["Maj-Gen Osborne"]）
+合併：c-2e5b5a38721f 收　（r7-missing-people.json ["Maj-Gen W. G. Holmes"]）
+合併：c-b486810b2f68 收　（r3-leadin-positions.json ["uk-bef", "1940-05-10"]）
+合併：c-29c5ddc1db0f 收　（r3-leadin-positions.json ["uk-bef", "1940-05-11"]）
+合併：c-26a374b2e22f 收　（r3-leadin-positions.json ["uk-bef", "1940-05-14"]）
+合併：c-c50d47720789 收　（r3-leadin-positions.json ["uk-bef", "1940-05-15"]）
+合併：c-62d559b80ed7 收　（r3-leadin-positions.json ["uk-bef", "1940-05-16"]）
+合併：c-6da03e029a44 收　（r3-leadin-positions.json ["uk-bef", "1940-05-17"]）
+合併：c-381a8e77ca35 收　（r3-leadin-positions.json ["uk-bef", "1940-05-18"]）
+合併：c-6e1fb2dc0ff8 收　（r3-leadin-positions.json ["uk-bef", "1940-05-19"]）
+合併：c-8a503171af84 收　（r3-leadin-positions.json ["uk-bef", "1940-05-20"]）
+合併：c-e973037362cd 收　（r3-leadin-positions.json ["uk-bef", "1940-05-21"]）
+合併：c-048e5f58353e 收　（r3-leadin-positions.json ["uk-bef", "1940-05-22"]）
+合併：c-88887f8443c2 收　（r3-leadin-positions.json ["uk-bef", "1940-05-23"]）
+合併：c-3ceea7a333c2 收　（r3-leadin-positions.json ["uk-bef", "1940-05-25"]）
+合併：c-40e7064bb571 收　（r3-leadin-positions.json ["uk-i-corps", "1940-05-15"]）
+合併：c-83f6669037c7 收　（r3-leadin-positions.json ["uk-i-corps", "1940-05-20"]）
+合併：c-69ba77662d90 收　（r3-leadin-positions.json ["uk-i-corps", "1940-05-23"]）
+合併：c-ab12e896484a 收　（r3-leadin-positions.json ["uk-ii-corps", "1940-05-23"]）
+合併：c-e0285bc50b1d 收　（r3-leadin-positions.json ["uk-2-div", "1940-05-15"]）
+合併：c-37bb716216e3 收　（r3-leadin-positions.json ["uk-2-div", "1940-05-25"]）
+合併：c-6b70fd245d9d 收　（r3-leadin-positions.json ["uk-3-div", "1940-05-14"]）
+合併：c-66a8025a0737 收　（r3-leadin-positions.json ["uk-3-div", "1940-05-15"]）
+合併：c-bb450e83aa40 收　（r3-leadin-positions.json ["uk-3-div", "1940-05-16"]）
+合併：c-18eb07f1707f 收　（r3-leadin-positions.json ["uk-4-div", "1940-05-15"]）
+合併：c-bc712f3b2a0f 收　（r3-leadin-positions.json ["uk-5-div", "1940-05-19"]）
+合併：c-4970323509a9 收　（r3-leadin-positions.json ["uk-5-div", "1940-05-23"]）
+合併：c-a6b386c15525 收　（r3-leadin-positions.json ["uk-42-div", "1940-05-21"]）
+合併：c-5ed47bbc307c 收　（r3-leadin-positions.json ["uk-44-div", "1940-05-21"]）
+合併：c-c3e58ceaec78 收　（r3-leadin-positions.json ["uk-48-div", "1940-05-25"]）
+合併：c-3ad239452f58 收　（r3-leadin-positions.json ["uk-50-div", "1940-05-20"]）
+合併：c-d636dbaf504a 收　（r3-leadin-positions.json ["uk-50-div", "1940-05-23"]）
+合併：c-a8e24b538586 收　（r3-leadin-positions.json ["fr-1-armee", "1940-05-15"]）
+合併：c-580673798d9d 收　（r3-leadin-positions.json ["fr-1-armee", "1940-05-20"]）
+合併：c-ed06698ba5e5 收　（r3-leadin-positions.json ["fr-1-armee", "1940-05-23"]）
+合併：c-6fa2570c12ef 收　（r3-leadin-positions.json ["fr-1-armee", "1940-05-24"]）
+合併：c-89de5ec64b1c 收　（r3-leadin-positions.json ["fr-1-armee", "1940-05-25"]）
+合併：c-216149b2e9e7 收　（r3-leadin-positions.json ["fr-cavalry-corps", "1940-05-14"]）
+合併：c-fab10370cc57 收　（r3-leadin-positions.json ["fr-cavalry-corps", "1940-05-20"]）
+合併：c-14e4f44571db 收　（r3-leadin-positions.json ["fr-cavalry-corps", "1940-05-23"]）
+合併：c-84a00c283980 收　（r3-leadin-positions.json ["be-armee", "1940-05-10"]）
+合併：c-6e302ef259b2 收　（r3-leadin-positions.json ["be-armee", "1940-05-18"]）
+合併：c-1c4469ff10a4 收　（r3-leadin-positions.json ["be-armee", "1940-05-24"]）
+合併：c-12ee6db24728 收　（r3-leadin-positions.json ["be-armee", "1940-05-25"]）
+合併：c-ddbc63b19d2c 收　（r3-leadin-positions.json ["de-hgr-a", "1940-05-20"]）
+合併：c-7a07ceb57cd8 收　（r3-leadin-positions.json ["de-hgr-a", "1940-05-23"]）
+合併：c-9d38c138854c 收　（r3-leadin-positions.json ["de-hgr-b", "1940-05-21"]）
+合併：c-013c6371a8f9 收　（r3-leadin-positions.json ["de-hgr-b", "1940-05-23"]）
+合併：c-ee0f36e99786 收　（r3-leadin-positions.json ["de-hgr-b", "1940-05-24"]）
+合併：c-e60692e86a16 收　（r3-leadin-positions.json ["de-4-armee", "1940-05-16"]）
+合併：c-43fc226948e7 收　（r3-leadin-positions.json ["de-4-armee", "1940-05-23"]）
+合併：c-a082474beb89 收　（r3-leadin-positions.json ["de-4-armee", "1940-05-25"]）
+合併：c-978de27759f6 收　（r3-leadin-positions.json ["de-6-armee", "1940-05-15"]）
+合併：c-a31b29617f33 收　（r3-leadin-positions.json ["de-kleist-gr", "1940-05-22"]）
+合併：c-fe616cf6299c 收　（r3-leadin-positions.json ["de-kleist-gr", "1940-05-25"]）
+合併：c-45329f51fd75 收　（r3-leadin-positions.json ["de-hoth-gr", "1940-05-25"]）
+合併：c-0967f30b2b84 收　（r3-leadin-positions.json ["de-xix-ak", "1940-05-14"]）
+合併：c-b1bef9917219 收　（r3-leadin-positions.json ["de-xix-ak", "1940-05-23"]）
+合併：c-ddf465d0a317 收　（r3-leadin-positions.json ["de-3-pzdiv", "1940-05-23"]）
+合併：c-5f2426f3667c 收　（r3-leadin-positions.json ["de-4-pzdiv", "1940-05-11"]）
+合併：c-8850037d3f57 收　（r3-leadin-positions.json ["de-4-pzdiv", "1940-05-23"]）
+合併：c-c911458a00bd 收　（r3-leadin-positions.json ["de-7-pzdiv", "1940-05-19"]）
+合併：c-7ee377b01652 收　（r3-leadin-positions.json ["de-7-pzdiv", "1940-05-20"]）
+合併：c-a22990e904aa 收　（r3-leadin-positions.json ["de-7-pzdiv", "1940-05-21"]）
+合併：c-194bf1dc0eab 收　（r3-leadin-positions.json ["de-7-pzdiv", "1940-05-23"]）
+合併：c-6de91d3db9d8 收　（r3-leadin-positions.json ["de-7-pzdiv", "1940-05-23"]）
+合併：c-91eccf7e5ead 收　（r3-leadin-positions.json ["de-8-pzdiv", "1940-05-19"]）
+合併：c-21a8192f511f 收　（r3-leadin-positions.json ["de-8-pzdiv", "1940-05-20"]）
+合併：c-97a909ca6fd9 收　（r3-leadin-positions.json ["de-8-pzdiv", "1940-05-23"]）
+合併：c-37b79e2b0560 收　（r3-leadin-positions.json ["de-6-pzdiv", "1940-05-16"]）
+合併：c-c6f22f70aa84 收　（r3-leadin-positions.json ["de-6-pzdiv", "1940-05-19"]）
+合併：c-b16363133ba4 收　（r3-leadin-positions.json ["de-6-pzdiv", "1940-05-20"]）
+合併：c-45270c3366f4 收　（r3-leadin-positions.json ["de-6-pzdiv", "1940-05-22"]）
+合併：c-eb67dd2b16c3 收　（r3-leadin-positions.json ["de-6-pzdiv", "1940-05-23"]）
+合併：c-aeae97ffd07e 收　（r3-leadin-positions.json ["de-6-pzdiv", "1940-05-23"]）
+合併：c-7fb03877d7fe 收　（r3-leadin-positions.json ["de-1-pzdiv", "1940-05-18"]）
+合併：c-049f29dc5a5c 收　（r3-leadin-positions.json ["de-1-pzdiv", "1940-05-19"]）
+合併：c-4082aa742023 收　（r3-leadin-positions.json ["de-1-pzdiv", "1940-05-20"]）
+合併：c-85bb90a6cf22 收　（r3-leadin-positions.json ["de-1-pzdiv", "1940-05-22"]）
+合併：c-78a5d136f5e3 收　（r3-leadin-positions.json ["de-1-pzdiv", "1940-05-23"]）
+合併：c-8b6ec45da1c8 收　（r3-leadin-positions.json ["de-1-pzdiv", "1940-05-23"]）
+合併：c-139c51159b2e 收　（r3-leadin-positions.json ["de-1-pzdiv", "1940-05-24"]）
+合併：c-724a311de1d9 收　（r3-leadin-positions.json ["de-2-pzdiv", "1940-05-19"]）
+合併：c-64cfc3c79e19 收　（r3-leadin-positions.json ["de-2-pzdiv", "1940-05-20"]）
+合併：c-890ada529a5f 收　（r3-leadin-positions.json ["de-2-pzdiv", "1940-05-22"]）
+合併：c-0a1a4b74d5fa 收　（r3-leadin-positions.json ["de-2-pzdiv", "1940-05-23"]）
+合併：c-3016ca36ff7d 收　（r3-leadin-positions.json ["de-2-pzdiv", "1940-05-23"]）
+合併：c-9a81eb612d79 收　（r3-leadin-positions.json ["de-2-pzdiv", "1940-05-25"]）
+合併：c-2d0e1c06ffdd 收　（r3-leadin-positions.json ["de-10-pzdiv", "1940-05-23"]）
+合併：c-593b0fd46507 收　（r3-leadin-positions.json ["de-10-pzdiv", "1940-05-23"]）
+合併：c-e3592b507319 收　（r3-leadin-positions.json ["de-10-pzdiv", "1940-05-24"]）
+合併：c-61905e3a4b97 收　（r3-leadin-positions.json ["de-10-pzdiv", "1940-05-25"]）
+合併：c-e0e2f5c07274 收　（r3-leadin-positions.json ["de-5-pzdiv", "1940-05-21"]）
+合併：c-c32cde9fc452 收　（r3-leadin-positions.json ["de-5-pzdiv", "1940-05-23"]）
+合併：c-96553143876b 收　（r3-leadin-positions.json ["de-5-pzdiv", "1940-05-23"]）
+合併：c-83ab2f5af5bd 收　（r4-leadin-fronts.json ["1940-05-10", "allied", "D 計畫目標線（色當—默茲河—那慕爾—代爾河—安特衛普）"]）
+合併：c-fd4f61382560 收　（r4-leadin-fronts.json ["1940-05-17", "allied", "森訥河線"]）
+合併：c-7e79f46c482d 收　（r4-leadin-fronts.json ["1940-05-18", "allied", "登德爾河線"]）
+合併：c-1ff72dbd0221 收　（r4-leadin-fronts.json ["1940-05-19", "allied", "斯海爾德河線（Escaut line）"]）
+合併：c-b97cb0850b9a 收　（r4-leadin-fronts.json ["1940-05-23", "allied", "法比邊界防線（英軍縮短後前線）"]）
+合併：c-52a2e522fa94 收　（r4-leadin-fronts.json ["1940-05-23", "allied", "運河線（Canal Line）"]）
+合併：c-64b7a42024f4 收　（r4-leadin-fronts.json ["1940-05-24", "german", "德軍裝甲部隊止步線（Lens—Béthune—Aire—St Omer—Gravelines）"]）
+合併：c-72805cc39871 收　（schematic.json ["front-albert-canal-meuse"]）
+合併：c-d6e827d36a2a 收　（schematic.json ["arrow-meuse-to-abbeville"]）
+合併：c-7a78c0de1da8 收　（schematic.json ["arrow-abbeville-to-boulogne"]）
+合併：c-87bdbd67e1e5 收　（schematic.json ["route-z"]）
+合併：c-897cf7ed69f7 收　（schematic.json ["route-y"]）
+合併：c-a02f509fee56 收　（schematic.json ["country-netherlands"]）
+合併：c-9fdf540cbe05 收　（schematic.json ["country-belgium"]）

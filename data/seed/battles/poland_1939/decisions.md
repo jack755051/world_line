@@ -109,3 +109,188 @@ L221: continue  # Tai 2026-11-18 已裁示：自成 us-wd-g2-1942
 關鍵時刻：1939-09-21　利沃夫交給蘇軍（出處：r6-site-control.json Lwow 1939-09-21（易手→soviet））
 關鍵時刻：1939-09-27　華沙投降（出處：r6-site-control.json Warsaw 1939-09-27（易手→axis））
 關鍵時刻：1939-10-06　科克之戰結束（出處：r6-site-control.json Kock 1939-10-06（易手→axis）；r5-engagements.json 科克之戰）
+
+
+### D-006　Kennedy（DA Pam 20-255） HyperWar 轉錄本引文改記 B（2026-12-01）
+
+- 日期：2026-12-01
+- Tai 原話：「好」（要照規則整批改嗎？→ 好；85 筆重摘引文 → 好）
+- 決定：照 `source-rules.md` §2「轉錄本記 B」（Tai 2026-11-29），seed 各檔引用 Kennedy（DA Pam 20-255） HyperWar 轉錄本的引文由 A 改 B（`gradeNote` 記原等級）。由 `tools/battles/regrade.py` 產生修改候選；沒過 §2b 的引文用 `tools/battles/requote.py` 換成原文逐字片段（原引文留在 `originalQuote`）。修改前版本存在 `merge-log.jsonl` 的 `previous`。
+- 沒改的：合併預演退件的（附錄小型大寫字母抽字斷開）照舊；`phase-leadin.json` 已由 `phases.json` 取代、`name.json` 不是合併目標；推導檔 `r4-fronts.json` 另以 `build_r4.py` 重推。
+- 影響：可信程度——只靠這份來源的紀錄由已查證變待查證。上線標準檢查不受影響（B 照算）。
+
+合併：c-f8eac7ece354 收　（r1-units.json ["de-okh"]）
+合併：c-c8929e5fdf0f 收　（r1-units.json ["de-hgr-nord"]）
+合併：c-4428d05659bb 收　（r1-units.json ["de-hgr-sued"]）
+合併：c-539856764334 收　（r1-units.json ["de-3-armee"]）
+合併：c-a01d5e530837 收　（r1-units.json ["de-4-armee"]）
+合併：c-8591671f93b4 收　（r1-units.json ["de-8-armee"]）
+合併：c-afc3e99620b1 收　（r1-units.json ["de-10-armee"]）
+合併：c-a010e61c51c7 收　（r1-units.json ["de-14-armee"]）
+合併：c-e0de3219e38e 收　（r1-units.json ["de-luftflotte-1"]）
+合併：c-bd0c50df9afd 收　（r1-units.json ["de-luftflotte-4"]）
+合併：c-75a25138f697 收　（r1-units.json ["de-i-ak"]）
+合併：c-957a7d6a1763 收　（r1-units.json ["de-korps-wodrig"]）
+合併：c-316f9803df32 收　（r1-units.json ["de-xxi-ak"]）
+合併：c-8cfc9ffec651 收　（r1-units.json ["de-korps-brand"]）
+合併：c-d3fb886001c7 收　（r1-units.json ["de-xix-ak"]）
+合併：c-765736716a78 收　（r1-units.json ["de-ii-ak"]）
+合併：c-dffcd2e4584a 收　（r1-units.json ["de-iii-ak"]）
+合併：c-dbb8f16fae73 收　（r1-units.json ["de-xiii-ak"]）
+合併：c-fd34be2f899e 收　（r1-units.json ["de-x-ak"]）
+合併：c-de63ea8e1745 收　（r1-units.json ["de-xv-ak"]）
+合併：c-84788e4d5ad6 收　（r1-units.json ["de-iv-ak"]）
+合併：c-dc43a657f2f2 收　（r1-units.json ["de-xvi-ak"]）
+合併：c-00c20b6f9567 收　（r1-units.json ["de-xi-ak"]）
+合併：c-7b961a44d347 收　（r1-units.json ["de-xiv-ak"]）
+合併：c-aca31574a1c7 收　（r1-units.json ["de-xviii-ak"]）
+合併：c-6081e2f1fb4c 收　（r1-units.json ["de-xvii-ak"]）
+合併：c-779a1fd2164b 收　（r1-units.json ["de-viii-ak"]）
+合併：c-ae10d1331752 收　（r1-units.json ["de-vii-ak"]）
+合併：c-b7e110fcd4b6 收　（r1-units.json ["de-xxii-ak"]）
+合併：c-e850b9d985d7 收　（r1-units.json ["de-gruppe-falkenhorst"]）
+合併：c-ca9eb7d1ec54 收　（r1-units.json ["de-gruppe-gienanth"]）
+合併：c-ff4178017e60 收　（r1-units.json ["de-pz-div-kempf"]）
+合併：c-80ebcb2e7f77 收　（r1-units.json ["de-10-pz-div"]）
+合併：c-772c11b3d92e 收　（r1-units.json ["de-3-pz-div"]）
+合併：c-104d66d032a2 收　（r1-units.json ["de-20-mot-div"]）
+合併：c-ae17fe8a9842 收　（r1-units.json ["de-2-mot-div"]）
+合併：c-6367ec02ecb3 收　（r1-units.json ["de-4-pz-div"]）
+合併：c-b0b0857944f4 收　（r1-units.json ["de-1-pz-div"]）
+合併：c-dcdff30bc5a9 收　（r1-units.json ["de-2-pz-div"]）
+合併：c-ba8ec2c7f122 收　（r1-units.json ["de-1-geb-div"]）
+合併：c-0e83f2ede6a3 收　（r1-units.json ["de-50-inf-div"]）
+合併：c-a012ef6c4314 收　（r1-units.json ["pl-naczelny-wodz"]）
+合併：c-d380aec8bddb 收　（r1-units.json ["pl-armia-modlin"]）
+合併：c-9173b0344557 收　（r1-units.json ["pl-sgo-narew"]）
+合併：c-30112f630037 收　（r1-units.json ["pl-armia-pomorze"]）
+合併：c-44bcc03e88c6 收　（r1-units.json ["pl-armia-poznan"]）
+合併：c-09565dfddffa 收　（r1-units.json ["pl-armia-lodz"]）
+合併：c-84e34a02683b 收　（r1-units.json ["pl-armia-krakow"]）
+合併：c-d8cc952db09d 收　（r1-units.json ["pl-armia-karpaty"]）
+合併：c-51231d166bfd 收　（r1-units.json ["pl-sgo-polesie"]）
+合併：c-62e3f1fa98c7 收　（r1-units.json ["pl-obrona-warszawy"]）
+合併：c-483237cdf78f 收　（r1-units.json ["pl-obrona-modlina"]）
+合併：c-c04b1ab35ede 收　（r1-units.json ["pl-low"]）
+合併：c-1a5a26c1e200 收　（r1-units.json ["pl-rejon-umocniony-hel"]）
+合併：c-46fbee592f02 收　（r1-units.json ["pl-westerplatte"]）
+合併：c-ec497d7a33e2 收　（r1-units.json ["pl-obrona-lwowa"]）
+合併：c-3b460c5527ce 收　（r1-units.json ["pl-7-dp"]）
+合併：c-2b49f7451a32 收　（r1-units.json ["pl-6-dp"]）
+合併：c-7735d241ca89 收　（r1-units.json ["pl-21-dpg"]）
+合併：c-d9c3e85f1759 收　（r1-units.json ["pl-23-dp"]）
+合併：c-fd0c8cff616e 收　（r1-units.json ["pl-9-dp"]）
+合併：c-b16d05471d5b 收　（r1-units.json ["pl-27-dp"]）
+合併：c-1e2642262cc9 收　（r1-units.json ["pl-16-dp"]）
+合併：c-0433987728f3 收　（r1-units.json ["pl-10-dp"]）
+合併：c-3d7f270e5a64 收　（r1-units.json ["pl-28-dp"]）
+合併：c-d4a9f5144dc0 收　（r1-units.json ["pl-30-dp"]）
+合併：c-f27e5b88501a 收　（r1-units.json ["pl-14-dp"]）
+合併：c-5ff3898c05a3 收　（r1-units.json ["pl-25-dp"]）
+合併：c-f77cf4bab9a2 收　（r1-units.json ["pl-5-dp"]）
+合併：c-86f9244bdd02 收　（r1-units.json ["pl-12-dp"]）
+合併：c-3a877810075c 收　（r1-units.json ["su-belorussian-front"]）
+合併：c-b88ceabd2a18 收　（r1-units.json ["su-ukrainian-front"]）
+合併：c-1fca9763fa17 收　（r3-unit-positions.json ["pl-armia-modlin", "1939-09-01"]）
+合併：c-d54eb6759c3e 收　（r3-unit-positions.json ["de-i-ak", "1939-09-02"]）
+合併：c-c4ca0ecc0f8f 收　（r3-unit-positions.json ["de-i-ak", "1939-09-03"]）
+合併：c-5632024965cf 收　（r3-unit-positions.json ["de-korps-wodrig", "1939-09-03"]）
+合併：c-199855c7ac8c 收　（r3-unit-positions.json ["de-xxi-ak", "1939-09-02"]）
+合併：c-9a01b67f3cd9 收　（r3-unit-positions.json ["pl-16-dp", "1939-09-03"]）
+合併：c-e1a4bcf9244f 收　（r3-unit-positions.json ["de-4-pz-div", "1939-09-08"]）
+合併：c-e5371656287c 收　（r3-unit-positions.json ["de-8-armee", "1939-09-07"]）
+合併：c-d829485c3c6b 收　（r3-unit-positions.json ["de-8-armee", "1939-09-11"]）
+合併：c-c7f34fbce892 收　（r3-unit-positions.json ["pl-armia-poznan", "1939-09-11"]）
+合併：c-bda115fb8433 收　（r3-unit-positions.json ["de-10-armee", "1939-09-09"]）
+合併：c-1cdac6cddb56 收　（r3-unit-positions.json ["de-hgr-sued", "1939-09-13"]）
+合併：c-49cb024148f9 收　（r3-unit-positions.json ["de-10-pz-div", "1939-09-14"]）
+合併：c-35ae2711d499 收　（r3-unit-positions.json ["de-20-mot-div", "1939-09-17"]）
+合併：c-2c6a4ecc4b4d 收　（r3-unit-positions.json ["de-3-pz-div", "1939-09-17"]）
+合併：c-09d2eaf90ac1 收　（r3-unit-positions.json ["de-1-geb-div", "1939-09-12"]）
+合併：c-c03ff4a7c9da 收　（r3-unit-positions.json ["de-xviii-ak", "1939-09-14"]）
+合併：c-9308990bac64 收　（r3-unit-positions.json ["pl-low", "1939-09-14"]）
+合併：c-8ee13951fa13 收　（r3-unit-positions.json ["pl-obrona-warszawy", "1939-09-27"]）
+合併：c-b441a8395ed3 收　（r3-unit-positions.json ["pl-obrona-modlina", "1939-09-29"]）
+合併：c-600152dee844 收　（r3-unit-positions.json ["pl-rejon-umocniony-hel", "1939-10-01"]）
+合併：c-29a3916c2973 收　（r3-unit-positions.json ["pl-sgo-polesie", "1939-10-04"]）
+合併：c-091ef16a290d 收　（r3-unit-positions.json ["de-viii-ak", "1939-09-13"]）
+合併：c-7cfe15f882a7 收　（r3-unit-positions.json ["de-iv-ak", "1939-09-15"]）
+合併：c-16452f28fa25 收　（r4-text-vertices.json ["1939-10-01", "de|su", "de-su-demarcation-1939-10-01"]）
+合併：c-e5261daaddff 收　（r4-text-vertices.json ["1939-09-05", "de", "de-advance-1939-09-05-text"]）
+合併：c-739d9a5338f5 收　（r4-text-vertices.json ["1939-09-10", "de", "de-advance-1939-09-10-text"]）
+合併：c-dcf3cfb7f282 收　（r4-text-vertices.json ["1939-09-17", "de", "de-advance-1939-09-17-text"]）
+合併：c-f808dc674508 收　（r4-text-vertices.json ["1939-09-03", "de", "de-front-1939-09-03-text"]）
+合併：c-8149e5c55c27 收　（r5-engagements.json ["westerplatte"]）
+合併：c-83b53baf436a 收　（r5-engagements.json ["mlawa"]）
+合併：c-b7842e5be63f 收　（r5-engagements.json ["tuchola"]）
+合併：c-9939aa19759d 收　（r5-engagements.json ["wizna"]）
+合併：c-384c52c8bfc1 收　（r5-engagements.json ["warsaw"]）
+合併：c-b128e258a3b5 收　（r5-engagements.json ["bzura"]）
+合併：c-1e6a58a22a05 收　（r5-engagements.json ["radom"]）
+合併：c-8efdcf332b41 收　（r5-engagements.json ["lwow"]）
+合併：c-e170e006518b 收　（r5-engagements.json ["brzesc"]）
+合併：c-9effbc38bf81 收　（r5-engagements.json ["gdynia-oksywie"]）
+合併：c-9f7590b53232 收　（r5-engagements.json ["modlin"]）
+合併：c-375071b52f1f 收　（r5-engagements.json ["hel"]）
+合併：c-ca47a781fd6b 收　（r5-engagements.json ["kock"]）
+合併：c-df61c6256bd4 收　（r6-site-control.json ["Danzig", "1939-09-01"]）
+合併：c-5b2537bd9789 收　（r6-site-control.json ["Mlawa defenses", "1939-09-03"]）
+合併：c-4e45ebfdce5c 收　（r6-site-control.json ["Wejherowo", "1939-09-09"]）
+合併：c-c437a4edb35c 收　（r6-site-control.json ["Puck (Putzig)", "1939-09-09"]）
+合併：c-e3b2997db1cf 收　（r6-site-control.json ["Gdynia", "1939-09-14"]）
+合併：c-d4abf799178d 收　（r6-site-control.json ["Brzesc (Citadel)", "1939-09-17"]）
+合併：c-09abfc311b9d 收　（r6-site-control.json ["Oksywie", "1939-09-19"]）
+合併：c-6dfff3cb1cc3 收　（r6-site-control.json ["Lwow", "1939-09-21"]）
+合併：c-79c57804f556 收　（r6-site-control.json ["Warsaw", "1939-09-27"]）
+合併：c-d04b89c5a52f 收　（r6-site-control.json ["Modlin", "1939-09-29"]）
+合併：c-6c69f73a9aa7 收　（r6-site-control.json ["Hela", "1939-10-01"]）
+合併：c-686e28181ed8 收　（r6-site-control.json ["Kock", "1939-10-06"]）
+合併：c-7222236f2081 收　（r6-site-control.json ["Cracow", "1939-09-06"]）
+合併：c-0035bebe9f3c 收　（r7-commanders.json ["de-okh", "walthervonbrauchitsch"]）
+合併：c-c9c26086b785 收　（r7-commanders.json ["de-hgr-nord", "fedorvonbock"]）
+合併：c-0957b9932ffb 收　（r7-commanders.json ["de-hgr-sued", "gerdvonrundstedt"]）
+合併：c-ce5598133a5c 收　（r7-commanders.json ["de-3-armee", "georgvonkuchler"]）
+合併：c-dc642119942f 收　（r7-commanders.json ["de-4-armee", "gunthervonkluge"]）
+合併：c-39e68677ed31 收　（r7-commanders.json ["de-8-armee", "Johannes Blaskowitz"]）
+合併：c-fc36de168bb9 收　（r7-commanders.json ["de-10-armee", "Walther von Reichenau"]）
+合併：c-312e32709a38 收　（r7-commanders.json ["de-14-armee", "wilhelmlist"]）
+合併：c-450a698917ec 收　（r7-commanders.json ["de-luftflotte-1", "albertkesselring"]）
+合併：c-0f7bfcd195c2 收　（r7-commanders.json ["de-luftflotte-4", "Alexander Löhr"]）
+合併：c-402bb690a8e9 收　（r7-commanders.json ["de-xix-ak", "heinzguderian"]）
+合併：c-25f28660b414 收　（r7-commanders.json ["de-korps-wodrig", "Wodrig"]）
+合併：c-07826456a1b7 收　（r7-commanders.json ["de-korps-brand", "Brand"]）
+合併：c-9597687f6478 收　（r7-commanders.json ["de-gruppe-falkenhorst", "Falkenhorst"]）
+合併：c-4128651ee9b3 收　（r7-commanders.json ["de-gruppe-gienanth", "Gienanth"]）
+合併：c-2d1d589adee6 收　（r7-commanders.json ["de-pz-div-kempf", "Kempf"]）
+合併：c-b27980a50750 收　（r7-commanders.json ["pl-armia-modlin", "Emil Krukowicz-Przedrzymirski"]）
+合併：c-50bf844ed443 收　（r7-commanders.json ["pl-sgo-narew", "Czesław Młot-Fijałkowski"]）
+合併：c-a61d29bca203 收　（r7-commanders.json ["pl-armia-pomorze", "Władysław Bortnowski"]）
+合併：c-784d1a887f96 收　（r7-commanders.json ["pl-armia-poznan", "Tadeusz Kutrzeba"]）
+合併：c-099c5af91345 收　（r7-commanders.json ["pl-armia-lodz", "Juliusz Rómmel"]）
+合併：c-e1c661850427 收　（r7-commanders.json ["pl-obrona-warszawy", "Juliusz Rómmel"]）
+合併：c-fb073d1f7a56 收　（r7-commanders.json ["pl-armia-krakow", "Antoni Szylling"]）
+合併：c-53482e5f5b24 收　（r7-commanders.json ["pl-armia-karpaty", "Kazimierz Fabrycy"]）
+合併：c-edd154b3c61f 收　（r7-commanders.json ["pl-obrona-modlina", "Thommée"]）
+合併：c-18db56e8b3cd 收　（r7-commanders.json ["pl-rejon-umocniony-hel", "Józef Unrug"]）
+合併：c-62702b302ae9 收　（r7-commanders.json ["pl-low", "Stanisław Dąbek"]）
+合併：c-cd8b4bf79cdd 收　（r7-commanders.json ["su-belorussian-front", "Kovalev"]）
+合併：c-35cbd297d659 收　（r7-commanders.json ["su-ukrainian-front", "semyontimoshenko"]）
+合併：c-af35cf18edc8 收　（r7-missing-people.json ["Johannes Blaskowitz"]）
+合併：c-eacdb0da2a9c 收　（r7-missing-people.json ["Walther von Reichenau"]）
+合併：c-1474c1780901 收　（r7-missing-people.json ["Alexander Löhr"]）
+合併：c-a3506a3387a9 收　（r7-missing-people.json ["Wodrig"]）
+合併：c-407eddd0bcc3 收　（r7-missing-people.json ["Brand"]）
+合併：c-ef05f060597d 收　（r7-missing-people.json ["Falkenhorst"]）
+合併：c-5e4b3659998b 收　（r7-missing-people.json ["Gienanth"]）
+合併：c-f63947549342 收　（r7-missing-people.json ["Kempf"]）
+合併：c-10096820fa7e 收　（r7-missing-people.json ["Emil Krukowicz-Przedrzymirski"]）
+合併：c-5552aecd9f1f 收　（r7-missing-people.json ["Czesław Młot-Fijałkowski"]）
+合併：c-d2318f6f90e0 收　（r7-missing-people.json ["Władysław Bortnowski"]）
+合併：c-7d9d2e47683a 收　（r7-missing-people.json ["Tadeusz Kutrzeba"]）
+合併：c-851bbeb6e457 收　（r7-missing-people.json ["Juliusz Rómmel"]）
+合併：c-40969b761413 收　（r7-missing-people.json ["Antoni Szylling"]）
+合併：c-cc98e016b794 收　（r7-missing-people.json ["Kazimierz Fabrycy"]）
+合併：c-47a7d4ded8d7 收　（r7-missing-people.json ["Thommée"]）
+合併：c-7862ce0de297 收　（r7-missing-people.json ["Józef Unrug"]）
+合併：c-9b8c57f023d8 收　（r7-missing-people.json ["Stanisław Dąbek"]）
+合併：c-2bd738afff65 收　（r7-missing-people.json ["Kovalev"]）

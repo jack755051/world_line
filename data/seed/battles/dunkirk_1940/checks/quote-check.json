@@ -1,17 +1,17 @@
 {
  "summary": {
   "battle": "dunkirk_1940",
-  "checkedOn": "2026-11-30",
-  "total": 581,
+  "checkedOn": "2026-12-01",
+  "total": 619,
   "byStatus": {
-   "verbatim": 492,
-   "failed": 89
+   "verbatim": 615,
+   "failed": 4
   },
   "facts": {
-   "verbatim": 492,
-   "failed": 89
+   "verbatim": 615,
+   "failed": 4
   },
-  "over80": 81,
+  "over80": 0,
   "byFile": {
    "name.json": {
     "verbatim": 5
@@ -19,12 +19,15 @@
    "phase-leadin.json": {
     "verbatim": 18
    },
+   "phases.json": {
+    "verbatim": 38
+   },
    "r1-units.json": {
     "verbatim": 84
    },
    "r3-leadin-positions.json": {
-    "failed": 77,
-    "verbatim": 75
+    "verbatim": 151,
+    "failed": 1
    },
    "r3-unit-positions.json": {
     "verbatim": 150
@@ -42,856 +45,19 @@
     "verbatim": 30
    },
    "r7-commanders.json": {
-    "verbatim": 51,
-    "failed": 5
-   },
-   "r7-missing-people.json": {
-    "verbatim": 25,
+    "verbatim": 54,
     "failed": 2
    },
+   "r7-missing-people.json": {
+    "verbatim": 26,
+    "failed": 1
+   },
    "schematic.json": {
-    "failed": 5,
-    "verbatim": 6
+    "verbatim": 11
    }
   }
  },
  "failures": [
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[0].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "locator": "Ch. III, p. 36 (HyperWar UK-NWE-Flanders-3.html)",
-   "quote": "For months the British Expeditionary Force had been deployed along the Franco-Belgian frontier between Halluin and Maulde",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 121 字，超過 80 字（§2b）",
-   "long": 121
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[1].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "locator": "Ch. III, p. 40 (HyperWar UK-NWE-Flanders-3.html)",
-   "quote": "Our leading infantry brigades took up their positions on the river on May the 11th",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 82 字，超過 80 字（§2b）",
-   "long": 82
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[1].citations[1]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "locator": "Ch. III, p. 38 (HyperWar UK-NWE-Flanders-3.html)",
-   "quote": "the British force holding approximately seventeen miles of the Dyle, from Wavre to Louvain",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 90 字，超過 80 字（§2b）",
-   "long": 90
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[2].citations[1]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "locator": "Ch. III, p. 38 (HyperWar UK-NWE-Flanders-3.html)",
-   "quote": "the British force holding approximately seventeen miles of the Dyle, from Wavre to Louvain",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 90 字，超過 80 字（§2b）",
-   "long": 90
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[3].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "locator": "Ch. III, p. 46 (HyperWar UK-NWE-Flanders-3.html)",
-   "quote": "Throughout the next, May the 15th, attacks were resumed along the whole British front, the German IV Corps attacking in the 2nd Division's sector near Wavre and their XI Corps the 3rd Division in action at Louvain",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 213 字，超過 80 字（§2b）",
-   "long": 213
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[4].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-4.html",
-   "locator": "Ch. IV, p. 62 (HyperWar UK-NWE-Flanders-4.html)",
-   "quote": "Only at Louvain, which the enemy made further and equally unsuccessful attempts to capture, was the British front seriously tested on the 16th",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 142 字，超過 80 字（§2b）",
-   "long": 142
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[5].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-4.html",
-   "locator": "Ch. IV, p. 63 (HyperWar UK-NWE-Flanders-4.html)",
-   "quote": "the line of the Charleroi–Willebroeck Canal (the Senne line) was held throughout the 17th",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 89 字，超過 80 字（§2b）",
-   "long": 89
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[5].citations[1]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-4.html",
-   "locator": "Ch. IV, p. 59 (HyperWar UK-NWE-Flanders-4.html)",
-   "quote": "the British Expeditionary Force would retire that night to the line Charleroi–Brussels–Willebroeck Canal",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 104 字，超過 80 字（§2b）",
-   "long": 104
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[6].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-4.html",
-   "locator": "Ch. IV, p. 67 (HyperWar UK-NWE-Flanders-4.html)",
-   "quote": "The 4th and 5th were already moving to the Escaut; the divisions on the Dendre were due to move in the coming night",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 115 字，超過 80 字（§2b）",
-   "long": 115
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[7].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-4.html",
-   "locator": "Ch. IV, p. 69 (HyperWar UK-NWE-Flanders-4.html)",
-   "quote": "Meanwhile the withdrawal to the Escaut had begun during the 18th and continued during the early hours of the 19th",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 113 字，超過 80 字（§2b）",
-   "long": 113
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[7].citations[1]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-4.html",
-   "locator": "Ch. IV, p. 69 (HyperWar UK-NWE-Flanders-4.html)",
-   "quote": "Audenarde was also heavily bombed and it looked as though a serious attack was impending there",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 94 字，超過 80 字（§2b）",
-   "long": 94
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[9].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-6.html",
-   "locator": "Ch. VI, p. 100 (HyperWar UK-NWE-Flanders-6.html)",
-   "quote": "units of Army Group B began their attacks on our main Escaut front early in the morning",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 87 字，超過 80 字（§2b）",
-   "long": 87
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[10].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-7.html",
-   "locator": "Ch. VII, p. 114 (HyperWar UK-NWE-Flanders-7.html)",
-   "quote": "It was to be the last day on the Escaut and in the southern and central sectors it passed comparatively quietly",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 111 字，超過 80 字（§2b）",
-   "long": 111
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[11].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-7.html",
-   "locator": "Ch. VII, p. 115 (HyperWar UK-NWE-Flanders-7.html)",
-   "quote": "on the 23rd the British Expeditionary Force was again holding the frontier between Maulde and Halluin",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 101 字，超過 80 字（§2b）",
-   "long": 101
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[12].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-9.html",
-   "locator": "Ch. IX, p. 147 (HyperWar UK-NWE-Flanders-9.html)",
-   "quote": "Line runs Dunkirk St Omer Aire Bethune Carvin Raches then French First Army holds Denain–St Amand–Bourghelles here B.E.F. takes up line of original frontier defences to Halluin where Belgians continue line along Lys to Ghent",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 224 字，超過 80 字（§2b）",
-   "long": 224
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[13].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "locator": "Ch. III, p. 49 (HyperWar UK-NWE-Flanders-3.html)",
-   "quote": "the British I Corps had to conform by swinging back its right from Rhode St Agathe along the line of the River Lasne",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 116 字，超過 80 字（§2b）",
-   "long": 116
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[15].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-8.html",
-   "locator": "Ch. VIII, p. 121 (HyperWar UK-NWE-Flanders-8.html)",
-   "quote": "the shortened front, which followed the frontier defences from Bourghelles to Halluin on the Lys, would be held by four divisions—on the right I Corps with the 42 and 1st Divisions; on the left II Corps with the 3rd and 4th Divisions",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 233 字，超過 80 字（§2b）",
-   "long": 233
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[16].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-8.html",
-   "locator": "Ch. VIII, p. 121 (HyperWar UK-NWE-Flanders-8.html)",
-   "quote": "the shortened front, which followed the frontier defences from Bourghelles to Halluin on the Lys, would be held by four divisions—on the right I Corps with the 42 and 1st Divisions; on the left II Corps with the 3rd and 4th Divisions",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 233 字，超過 80 字（§2b）",
-   "long": 233
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[17].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "locator": "Ch. III, p. 46 (HyperWar UK-NWE-Flanders-3.html)",
-   "quote": "the German IV Corps attacking in the 2nd Division's sector near Wavre and their XI Corps the 3rd Division in action at Louvain",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 126 字，超過 80 字（§2b）",
-   "long": 126
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[18].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-9.html",
-   "locator": "Ch. IX, p. 146 (HyperWar UK-NWE-Flanders-9.html)",
-   "quote": "when the 2nd Division arrived, the 6th Brigade established our positions between Tannay and Robecq, turning the enemy out of St Venant",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 134 字，超過 80 字（§2b）",
-   "long": 134
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[19].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "locator": "Ch. III, p. 46 (HyperWar UK-NWE-Flanders-3.html)",
-   "quote": "capture Louvain where Major-General B. K. Montgomery's 3rd Division held the front",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 82 字，超過 80 字（§2b）",
-   "long": 82
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[20].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "locator": "Ch. III, p. 46 (HyperWar UK-NWE-Flanders-3.html)",
-   "quote": "the German IV Corps attacking in the 2nd Division's sector near Wavre and their XI Corps the 3rd Division in action at Louvain",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 126 字，超過 80 字（§2b）",
-   "long": 126
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[22].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "locator": "Ch. III, p. 49 (HyperWar UK-NWE-Flanders-3.html)",
-   "quote": "II Corps stationed the 4th Division in a defensive position behind our left flank, with two brigades on the road between Nosseghem and Grimberghen",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 146 字，超過 80 字（§2b）",
-   "long": 146
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[26].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-6.html",
-   "locator": "Ch. VI, p. 101 (HyperWar UK-NWE-Flanders-6.html)",
-   "quote": "The German penetration of the 44th Division's front reached Petegem (two miles south-west of Audenarde and a mile from the river)",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 129 字，超過 80 字（§2b）",
-   "long": 129
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[27].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-9.html",
-   "locator": "Ch. IX, p. 145 (HyperWar UK-NWE-Flanders-9.html)",
-   "quote": "Accordingly General Thorne placed the 144th Brigade at Wormhoudt and the 145th at Cassel and Hazebrouk",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 102 字，超過 80 字（§2b）",
-   "long": 102
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[28].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-5.html",
-   "locator": "Ch. V, p. 83 (HyperWar UK-NWE-Flanders-5.html)",
-   "quote": "the 1st Army Tank Brigade and the 5th Division had been ordered to join the 50th Division in the Vimy area to the north of the town",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 131 字，超過 80 字（§2b）",
-   "long": 131
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[30].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "locator": "Ch. III, p. 49 (HyperWar UK-NWE-Flanders-3.html)",
-   "quote": "the French Commander decided to withdraw the First Army to a line between Châtelet and Ottignies, and the British I Corps had to conform by swinging back its right from Rhode St Agathe along the line of the River Lasne to link up with the French in their new position",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 267 字，超過 80 字（§2b）",
-   "long": 267
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[31].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-5.html",
-   "locator": "Ch. V, p. 76 (HyperWar UK-NWE-Flanders-5.html)",
-   "quote": "The French line ran from Maulde to Valenciennes but was then folded back to Douai and Arras",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 91 字，超過 80 字（§2b）",
-   "long": 91
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[32].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-8.html",
-   "locator": "Ch. VIII, p. 125 (HyperWar UK-NWE-Flanders-8.html)",
-   "quote": "the front running through Condé, Valenciennes, and Douai measured over forty miles",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 82 字，超過 80 字（§2b）",
-   "long": 82
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[33].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-9.html",
-   "locator": "Ch. IX, p. 137 (HyperWar UK-NWE-Flanders-9.html)",
-   "quote": "South-west of Raches the French First Army blocked every attempts by the enemy to advance between the two British fronts",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 120 字，超過 80 字（§2b）",
-   "long": 120
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[33].citations[1]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-8.html",
-   "locator": "Ch. VIII, p. 132 (HyperWar UK-NWE-Flanders-8.html)",
-   "quote": "It left the French First Army deployed in a quadrilateral Maulde, Condé, Valenciennes, Douai",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 92 字，超過 80 字（§2b）",
-   "long": 92
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[34].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-9.html",
-   "locator": "Ch. IX, p. 147 (HyperWar UK-NWE-Flanders-9.html)",
-   "quote": "Line runs Dunkirk St Omer Aire Bethune Carvin Raches then French First Army holds Denain–St Amand–Bourghelles here B.E.F. takes up line of original frontier defences to Halluin where Belgians continue line along Lys to Ghent",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 224 字，超過 80 字（§2b）",
-   "long": 224
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[35].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "locator": "Ch. III, p. 46 (HyperWar UK-NWE-Flanders-3.html)",
-   "quote": "Meanwhile the French Cavalry Corps, out in front of the French First Army astride the Gembloux gap, were heavily engaged and gradually forced back",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 146 字，超過 80 字（§2b）",
-   "long": 146
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[36].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-6.html",
-   "locator": "Ch. VI, p. 88 (HyperWar UK-NWE-Flanders-6.html)",
-   "quote": "General Franklyn visited General Prioux, commanding the French Cavalry Corps, whose patrols were on the Scarpe",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 110 字，超過 80 字（§2b）",
-   "long": 110
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[36].citations[1]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-6.html",
-   "locator": "Ch. VI, p. 88 (HyperWar UK-NWE-Flanders-6.html)",
-   "quote": "be responsible for its defence between Arras and Biache, and that the French cavalry, on being relieved, should move to the west of Arras",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 137 字，超過 80 字（§2b）",
-   "long": 137
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[38].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "locator": "Ch. III, p. 40 (HyperWar UK-NWE-Flanders-3.html)",
-   "quote": "the Belgian defence of the Albert Canal front had been gravely prejudiced by the loss of the bridges at Briedgen, Veldwezelt and Vroenhoven",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 139 字，超過 80 字（§2b）",
-   "long": 139
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[39].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-4.html",
-   "locator": "Ch. IV, p. 66 (HyperWar UK-NWE-Flanders-4.html)",
-   "quote": "by nine o'clock in the morning they were back at the Dendre–Escaut line on the British left",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 91 字，超過 80 字（§2b）",
-   "long": 91
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[40].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-9.html",
-   "locator": "Ch. IX, p. 136 (HyperWar UK-NWE-Flanders-9.html)",
-   "quote": "by nightfall the Belgians had been forced back to the line Menin–Moorseele–Winkel St Eloi",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 89 字，超過 80 字（§2b）",
-   "long": 89
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[42].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-5.html",
-   "locator": "Ch. V, p. 85 (HyperWar UK-NWE-Flanders-5.html)",
-   "quote": "Now that we have reached the coast at Abbeville the first stage of the offensive has been achieved",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 98 字，超過 80 字（§2b）",
-   "long": 98
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[44].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-6.html",
-   "locator": "Ch. VI, p. 100 (HyperWar UK-NWE-Flanders-6.html)",
-   "quote": "units of Army Group B began their attacks on our main Escaut front early in the morning",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 87 字，超過 80 字（§2b）",
-   "long": 87
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[44].citations[1]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-6.html",
-   "locator": "Ch. VI, p. 100 (HyperWar UK-NWE-Flanders-6.html)",
-   "quote": "At this point the enemy established a small bridgehead about three miles south of Tournai",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 89 字，超過 80 字（§2b）",
-   "long": 89
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[46].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-9.html",
-   "locator": "Ch. IX, p. 135 (HyperWar UK-NWE-Flanders-9.html)",
-   "quote": "A four-division attack on the Courtai sector of the Belgian-held Lus which Bock had ordered",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 91 字，超過 80 字（§2b）",
-   "long": 91
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[46].citations[1]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-9.html",
-   "locator": "Ch. IX, p. 136 (HyperWar UK-NWE-Flanders-9.html)",
-   "quote": "By four o'clock in the afternoon the enemy had crossed the Lys between Wijk and Courtrai",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 88 字，超過 80 字（§2b）",
-   "long": 88
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[47].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-4.html",
-   "locator": "Ch. IV, p. 61 (HyperWar UK-NWE-Flanders-4.html)",
-   "quote": "The bulk of the motorised units of the German Fourth Army and some of the infantry divisions reached the French frontier fortifications south-east of Maubeuge during the day",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 173 字，超過 80 字（§2b）",
-   "long": 173
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[48].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-II.html",
-   "locator": "Appendix II, p. 398 (HyperWar UK-NWE-Flanders-II.html)",
-   "quote": "Südlich Calais und bei Boulogne wird noch gekämpft, südlich St Omer ist es vorwärts gegangen",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 92 字，超過 80 字（§2b）",
-   "long": 92
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[49].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-9.html",
-   "locator": "Ch. IX, p. 150 (HyperWar UK-NWE-Flanders-9.html)",
-   "quote": "The attack of the Fourth Army, its eastern flank still held facing Valenciennes, Denain, and the river line to the south-west",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 125 字，超過 80 字（§2b）",
-   "long": 125
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[50].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "locator": "Ch. III, p. 49 (HyperWar UK-NWE-Flanders-3.html)",
-   "quote": "The German Sixth Army reported to Army Group B that they had not succeeded in penetrating the Dyle defences at any point",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 120 字，超過 80 字（§2b）",
-   "long": 120
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[50].citations[1]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "locator": "Ch. III, p. 46 (HyperWar UK-NWE-Flanders-3.html)",
-   "quote": "the German IV Corps attacking in the 2nd Division's sector near Wavre and their XI Corps the 3rd Division in action at Louvain",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 126 字，超過 80 字（§2b）",
-   "long": 126
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[51].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-7.html",
-   "locator": "Ch. VII, p. 120 (HyperWar UK-NWE-Flanders-7.html)",
-   "quote": "The Somme flank was more firmly held by advanced mobile units of the Kleist Group with bridgeheads at key points",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 112 字，超過 80 字（§2b）",
-   "long": 112
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[51].citations[1]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-7.html",
-   "locator": "Ch. VII, p. 120 (HyperWar UK-NWE-Flanders-7.html)",
-   "quote": "The importance of bridgeheads at Abbeville, Amiens, Péronne and towards Noyon was however noted",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 95 字，超過 80 字（§2b）",
-   "long": 95
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[52].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-9.html",
-   "locator": "Ch. IX, p. 150 (HyperWar UK-NWE-Flanders-9.html)",
-   "quote": "the north-western wing (Hoth and Kleist Groups) will hold the favourable defensive line Lens–Béthune–Aire–St Omer–Gravelines",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 124 字，超過 80 字（§2b）",
-   "long": 124
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[53].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-9.html",
-   "locator": "Ch. IX, p. 150 (HyperWar UK-NWE-Flanders-9.html)",
-   "quote": "the north-western wing (Hoth and Kleist Groups) will hold the favourable defensive line Lens–Béthune–Aire–St Omer–Gravelines",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 124 字，超過 80 字（§2b）",
-   "long": 124
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[54].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "locator": "Ch. III, p. 56 (HyperWar UK-NWE-Flanders-3.html)",
-   "quote": "the German XIX Corps War Diary's situation summary at 8 p.m. notes that 'the completion of the military bridge at Donchery had not yet been carried out",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 151 字，超過 80 字（§2b）",
-   "long": 151
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[57].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "locator": "Ch. III, p. 54 (HyperWar UK-NWE-Flanders-3.html)",
-   "quote": "on May the 11th the Maastricht bridges and the marching volumes of the 4th Armoured Division 'are separately attacked by enemy bombers",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 134 字，超過 80 字（§2b）",
-   "long": 134
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[60].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-5.html",
-   "locator": "Ch. V, p. 79 (HyperWar UK-NWE-Flanders-5.html)",
-   "quote": "The German 7th Armoured Division had been attacking Arras all day without success",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 81 字，超過 80 字（§2b）",
-   "long": 81
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[61].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-6.html",
-   "locator": "Ch. VI, p. 95 (HyperWar UK-NWE-Flanders-6.html)",
-   "quote": "That night the tanks of the German 7th Armoured Division harboured to the south of Dainville",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 92 字，超過 80 字（§2b）",
-   "long": 92
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[62].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-8.html",
-   "locator": "Ch. VIII, p. 130 (HyperWar UK-NWE-Flanders-8.html)",
-   "quote": "Fifteen miles away to the south of the Canal Line, Arras still held out. When the morning of the 23rd dawned, the advanced elements of the German 5th and 7th Armoured Divisions had crossed the Scarpe to the west of the town",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 223 字，超過 80 字（§2b）",
-   "long": 223
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[64].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-5.html",
-   "locator": "Ch. V, p. 78 (HyperWar UK-NWE-Flanders-5.html)",
-   "quote": "advanced troops of the 8th and 6th Armoured Divisions crossed the canal and formed bridgeheads at Inchy et Artois and east of Beaumetz les Cambrai",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 146 字，超過 80 字（§2b）",
-   "long": 146
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[65].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-5.html",
-   "locator": "Ch. V, p. 80 (HyperWar UK-NWE-Flanders-5.html)",
-   "quote": "the 8th Armoured Division, after its encounter with the 70th brigade near Ficheux and Blairville, went on through Saulty and Avesnes le Comte, and by nightfall not only reached its objective at Hesdin but had advanced units at Montreuil",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 236 字，超過 80 字（§2b）",
-   "long": 236
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[68].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-5.html",
-   "locator": "Ch. V, p. 78 (HyperWar UK-NWE-Flanders-5.html)",
-   "quote": "advanced troops of the 8th and 6th Armoured Divisions crossed the canal and formed bridgeheads at Inchy et Artois and east of Beaumetz les Cambrai",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 146 字，超過 80 字（§2b）",
-   "long": 146
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[70].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-10.html",
-   "locator": "Ch. X, p. 162 (HyperWar UK-NWE-Flanders-10.html)",
-   "quote": "leading units of the German 6th Armoured Division (of Reinhardt's XXXXI Corps) had lain that night round Guines",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 111 字，超過 80 字（§2b）",
-   "long": 111
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[73].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-5.html",
-   "locator": "Ch. V, p. 78 (HyperWar UK-NWE-Flanders-5.html)",
-   "quote": "On the evening of the 18th, advanced troops of the German 1st Armoured Division reached the Canal du Nord and occupied Péronne",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 126 字，超過 80 字（§2b）",
-   "long": 126
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[75].citations[1]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-5.html",
-   "locator": "Ch. V, p. 80 (HyperWar UK-NWE-Flanders-5.html)",
-   "quote": "The Royal West Kent battalion at Albert fought hard to stop them but were overwhelmed, and the tanks went on to take Amiens",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 123 字，超過 80 字（§2b）",
-   "long": 123
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[76].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-10.html",
-   "locator": "Ch. X, p. 156 (HyperWar UK-NWE-Flanders-10.html)",
-   "quote": "those near Desvres succeeded in holding up the advance of the German 1st Armoured Division, who, according to their War Diary, fought vainly to overcome the French resistance on the 22nd and were still held up at midday on the 23rd",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 231 字，超過 80 字（§2b）",
-   "long": 231
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[77].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-10.html",
-   "locator": "Ch. X, p. 163 (HyperWar UK-NWE-Flanders-10.html)",
-   "quote": "the German 1st Armoured Division were also moving and had deployed tanks and anti-tank guns on the high ground covering Guines as they turned north-eastwards towards Gravelines",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 176 字，超過 80 字（§2b）",
-   "long": 176
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[77].citations[1]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-10.html",
-   "locator": "Ch. X, p. 163 (HyperWar UK-NWE-Flanders-10.html)",
-   "quote": "other units of the German 1st Armoured Division on their way to Gravelines encountered at Les Attaques a detachment of the 1st Searchlight Regiment",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 147 字，超過 80 字（§2b）",
-   "long": 147
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[79].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-9.html",
-   "locator": "Ch. IX, p. 136 (HyperWar UK-NWE-Flanders-9.html)",
-   "quote": "who guarded the bridges at Gravelines and for three miles to the south, held off all attempts by the German 1st Armoured Division to seize the bridges",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 150 字，超過 80 字（§2b）",
-   "long": 150
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[82].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-10.html",
-   "locator": "Ch. X, p. 161 (HyperWar UK-NWE-Flanders-10.html)",
-   "quote": "On May the 22nd, when the German 2nd Armoured Division was already closing in on Boulogne",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 89 字，超過 80 字（§2b）",
-   "long": 89
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[82].citations[1]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-10.html",
-   "locator": "Ch. X, p. 155 (HyperWar UK-NWE-Flanders-10.html)",
-   "quote": "reached the outskirts of Boulogne and mad first contact with teh Irish Guards in the middle of the afternoon",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 108 字，超過 80 字（§2b）",
-   "long": 108
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[83].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-10.html",
-   "locator": "Ch. X, p. 157 (HyperWar UK-NWE-Flanders-10.html)",
-   "quote": "The long-awaited air attack on the sea off Boulogne temporarily relives pressure on 2nd Armoured Division",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 105 字，超過 80 字（§2b）",
-   "long": 105
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[85].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-9.html",
-   "locator": "Ch. IX, p. 151 (HyperWar UK-NWE-Flanders-9.html)",
-   "quote": "the 2nd was still occupied at Boulogne and the 10th was engaged in trying to take Calais",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 88 字，超過 80 字（§2b）",
-   "long": 88
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[86].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-10.html",
-   "locator": "Ch. X, p. 163 (HyperWar UK-NWE-Flanders-10.html)",
-   "quote": "By now yet another German armoured division—the 10th—had come up from the south and was shelling Calais from the high ground which overlooks it",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 143 字，超過 80 字（§2b）",
-   "long": 143
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[88].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-10.html",
-   "locator": "Ch. X, p. 164 (HyperWar UK-NWE-Flanders-10.html)",
-   "quote": "Calais was by then under heavy shell-fire. The artillery and mortar bombardment had started at dawn on the 24th in preparation for an attack by the 10th Armoured Division",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 170 字，超過 80 字（§2b）",
-   "long": 170
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[89].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-9.html",
-   "locator": "Ch. IX, p. 151 (HyperWar UK-NWE-Flanders-9.html)",
-   "quote": "the 2nd was still occupied at Boulogne and the 10th was engaged in trying to take Calais",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 88 字，超過 80 字（§2b）",
-   "long": 88
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[90].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-6.html",
-   "locator": "Ch. VI, p. 95 (HyperWar UK-NWE-Flanders-6.html)",
-   "quote": "the 5th and 7th Armoured Divisions, trying to take Arras, were to be relieved of that ask by the 20th Motorised Division",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 120 字，超過 80 字（§2b）",
-   "long": 120
-  },
-  {
-   "file": "r3-leadin-positions.json",
-   "path": ".positions[91].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-8.html",
-   "locator": "Ch. VIII, p. 130 (HyperWar UK-NWE-Flanders-8.html)",
-   "quote": "Fifteen miles away to the south of the Canal Line, Arras still held out. When the morning of the 23rd dawned, the advanced elements of the German 5th and 7th Armoured Divisions had crossed the Scarpe to the west of the town",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 223 字，超過 80 字（§2b）",
-   "long": 223
-  },
   {
    "file": "r3-leadin-positions.json",
    "path": ".positions[95].citations[0]",
@@ -904,40 +70,10 @@
   },
   {
    "file": "r7-commanders.json",
-   "path": ".commanders[8].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-I.html",
-   "locator": "Appendix A (HyperWar Appendix I), p. 369 (HyperWar UK-NWE-Flanders-I.html)",
-   "quote": "1 ST D IVISION Major-General The Hon. H. R. L. G. Alexander",
-   "isLead": false,
-   "status": "failed",
-   "why": "原文找不到逐字相同字串"
-  },
-  {
-   "file": "r7-commanders.json",
-   "path": ".commanders[10].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-I.html",
-   "locator": "Appendix A (HyperWar Appendix I), p. 369 (HyperWar UK-NWE-Flanders-I.html)",
-   "quote": "3 RD D IVISION Major-General B. L. Montgomery",
-   "isLead": false,
-   "status": "failed",
-   "why": "原文找不到逐字相同字串"
-  },
-  {
-   "file": "r7-commanders.json",
    "path": ".commanders[12].citations[0]",
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-I.html",
    "locator": "Appendix A (HyperWar Appendix I), p. 369 (HyperWar UK-NWE-Flanders-I.html)",
    "quote": "4 TH D IVISION Major-General D. G. Johnson",
-   "isLead": false,
-   "status": "failed",
-   "why": "原文找不到逐字相同字串"
-  },
-  {
-   "file": "r7-commanders.json",
-   "path": ".commanders[13].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-I.html",
-   "locator": "Appendix A (HyperWar Appendix I), p. 369 (HyperWar UK-NWE-Flanders-I.html)",
-   "quote": "5 TH D IVISION Major-General H. E. Franklyn",
    "isLead": false,
    "status": "failed",
    "why": "原文找不到逐字相同字串"
@@ -961,71 +97,6 @@
    "isLead": false,
    "status": "failed",
    "why": "原文找不到逐字相同字串"
-  },
-  {
-   "file": "r7-missing-people.json",
-   "path": ".people[15].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-I.html",
-   "locator": "Appendix A (HyperWar Appendix I), p. 369 (HyperWar UK-NWE-Flanders-I.html)",
-   "quote": "5 TH D IVISION Major-General H. E. Franklyn",
-   "isLead": false,
-   "status": "failed",
-   "why": "原文找不到逐字相同字串"
-  },
-  {
-   "file": "schematic.json",
-   "path": ".shapes[0].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "locator": "Ch. III, p. 40 (HyperWar UK-NWE-Flanders-3.html)",
-   "quote": "The Belgian plan was to fight a delaying action on the Albert Canal from Antwerp to the Meuse and thence along the Meuse from Liége to Namur",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 140 字，超過 80 字（§2b）",
-   "long": 140
-  },
-  {
-   "file": "schematic.json",
-   "path": ".shapes[2].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-10.html",
-   "locator": "Ch. X, p. 155 (HyperWar UK-NWE-Flanders-10.html)",
-   "quote": "2nd Armoured Division will advance direct to Boulogne via the line Baincthun–Samer",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 82 字，超過 80 字（§2b）",
-   "long": 82
-  },
-  {
-   "file": "schematic.json",
-   "path": ".shapes[3].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-12.html",
-   "locator": "Ch. XII, p. 184 (HyperWar UK-NWE-Flanders-12.html)",
-   "quote": "Ships sailing by this western route (route Z) must approach to within a few miles of Calais and then sail eastwards",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 115 字，超過 80 字（§2b）",
-   "long": 115
-  },
-  {
-   "file": "schematic.json",
-   "path": ".shapes[4].citations[1]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-14.html",
-   "locator": "Ch. XIV, p. 219 (HyperWar UK-NWE-Flanders-14.html)",
-   "quote": "sailed for Dover by the northerly route Y. She had just cleared the North Channel and turned sharply to westward",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 112 字，超過 80 字（§2b）",
-   "long": 112
-  },
-  {
-   "file": "schematic.json",
-   "path": ".shapes[6].citations[0]",
-   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-12.html",
-   "locator": "Ch. XII, p. 199 (HyperWar UK-NWE-Flanders-12.html)",
-   "quote": "the King of the Belgians had accepted defeat and the Belgian Army had been ordered to cease fire",
-   "isLead": false,
-   "status": "failed",
-   "why": "引文 96 字，超過 80 字（§2b）",
-   "long": 96
   }
  ],
  "checked": [
@@ -1189,6 +260,272 @@
    "status": "verbatim",
    "file": "phase-leadin.json",
    "path": ".phases[4].citations[3]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
+   "quoteSha": "4e85541659a541d8",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[0].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
+   "quoteSha": "c18b8c61e53c2701",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[0].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
+   "quoteSha": "0da9af4a47a22940",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[0].citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
+   "quoteSha": "4c38b503f9440804",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[0].citations[3]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
+   "quoteSha": "e01ac4b84d6f0e60",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[1].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
+   "quoteSha": "6d0b2f250ed8839a",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[1].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
+   "quoteSha": "8fb1b503c6980996",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[1].citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
+   "quoteSha": "38adabefe08442e8",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[1].citations[3]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-4.html",
+   "quoteSha": "06b9e9fdaa315e59",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[2].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-4.html",
+   "quoteSha": "dd7bd9aaf389f50f",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[2].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-4.html",
+   "quoteSha": "4420e863c78767d4",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[2].citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-5.html",
+   "quoteSha": "ee4da441fec303d7",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[3].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-10.html",
+   "quoteSha": "eb07bdfd13e819be",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[3].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-5.html",
+   "quoteSha": "a1f140bd2fb0a012",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[3].citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-6.html",
+   "quoteSha": "07f073b8a7969a00",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[4].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-8.html",
+   "quoteSha": "d4ea735ea6221497",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[4].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-9.html",
+   "quoteSha": "58703998b448411c",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[4].citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-10.html",
+   "quoteSha": "673aae5342aa3c21",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[4].citations[3]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-11.html",
+   "quoteSha": "94463cf0bf83c945",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[5].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-12.html",
+   "quoteSha": "3723a824a042e17b",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[5].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-12.html",
+   "quoteSha": "1f45b56b0620548b",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[5].citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-12.html",
+   "quoteSha": "7be685e0a235add4",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[5].citations[3]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-13.html",
+   "quoteSha": "89c4f63a8339704d",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[6].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-14.html",
+   "quoteSha": "3022743d4e356a98",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[7].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-15.html",
+   "quoteSha": "5edb68bf6d582b59",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[8].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-15.html",
+   "quoteSha": "ac33098ddd42e4f6",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[8].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-15.html",
+   "quoteSha": "8a093aa4f1212b92",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[8].citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-15.html",
+   "quoteSha": "3cf50a0a1a9b27cd",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[8].citations[3]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-15.html",
+   "quoteSha": "8a093aa4f1212b92",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[8].citations[4]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-16.html",
+   "quoteSha": "6baa8f2b8fb484cb",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[9].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-16.html",
+   "quoteSha": "674cbe9afbcd9208",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[9].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-16.html",
+   "quoteSha": "90e7872940fdb89e",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[9].citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-16.html",
+   "quoteSha": "de164a874c831bb8",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[9].citations[3]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-16.html",
+   "quoteSha": "674cbe9afbcd9208",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[9].citations[4]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-16.html",
+   "quoteSha": "4178234cd1b19fd6",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[10].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-16.html",
+   "quoteSha": "f835c4f120817786",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[10].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-16.html",
+   "quoteSha": "188655fa2e088f36",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[10].citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-16.html",
+   "quoteSha": "3a2891495b9b4a5e",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[10].citations[3]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-15.html",
@@ -1780,22 +1117,22 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "quoteSha": "19d99e8fdd481c1f",
-   "status": "failed",
+   "quoteSha": "842552e8b946dfd5",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[0].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "quoteSha": "4bb46a3d4643895f",
-   "status": "failed",
+   "quoteSha": "5fe9a560dbb3f389",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[1].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "quoteSha": "bd0811d5f0c38dc4",
-   "status": "failed",
+   "quoteSha": "6cc795ac2eb144a4",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[1].citations[1]"
   },
@@ -1808,43 +1145,43 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "quoteSha": "bd0811d5f0c38dc4",
-   "status": "failed",
+   "quoteSha": "6cc795ac2eb144a4",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[2].citations[1]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "quoteSha": "150faa21d5c8c1a0",
-   "status": "failed",
+   "quoteSha": "86af0570d9ceb30d",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[3].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-4.html",
-   "quoteSha": "ea8cdc13171bde6b",
-   "status": "failed",
+   "quoteSha": "d4daeab6bf97b5c5",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[4].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-4.html",
-   "quoteSha": "3c7c331f3d1af27e",
-   "status": "failed",
+   "quoteSha": "3845529b49fb7965",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[5].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-4.html",
-   "quoteSha": "2c167b0b19f7d07c",
-   "status": "failed",
+   "quoteSha": "92de07d0dcfd4a04",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[5].citations[1]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-4.html",
-   "quoteSha": "ef0ea18e3955ab55",
-   "status": "failed",
+   "quoteSha": "d631c3745a8ce41d",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[6].citations[0]"
   },
@@ -1857,15 +1194,15 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-4.html",
-   "quoteSha": "d705f621ff8747a9",
-   "status": "failed",
+   "quoteSha": "846a792d6e9cc235",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[7].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-4.html",
-   "quoteSha": "58071c26d809128e",
-   "status": "failed",
+   "quoteSha": "05e106d69a27d1a6",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[7].citations[1]"
   },
@@ -1885,8 +1222,8 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-6.html",
-   "quoteSha": "22a9202a4b389a78",
-   "status": "failed",
+   "quoteSha": "d2e93907121836a9",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[9].citations[0]"
   },
@@ -1899,29 +1236,29 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-7.html",
-   "quoteSha": "10201efe5982b6db",
-   "status": "failed",
+   "quoteSha": "0e68b1b3b1a381c3",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[10].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-7.html",
-   "quoteSha": "254b8a82cea8cda3",
-   "status": "failed",
+   "quoteSha": "76b3bd60182b4cc6",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[11].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-9.html",
-   "quoteSha": "56d85794e823ce70",
-   "status": "failed",
+   "quoteSha": "0e86c84da0f4b0b5",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[12].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "quoteSha": "fd2bb87d5c33fe09",
-   "status": "failed",
+   "quoteSha": "df15a423d25598a4",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[13].citations[0]"
   },
@@ -1934,43 +1271,43 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-8.html",
-   "quoteSha": "671b4c3300c064f1",
-   "status": "failed",
+   "quoteSha": "06fb23e35aec5411",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[15].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-8.html",
-   "quoteSha": "671b4c3300c064f1",
-   "status": "failed",
+   "quoteSha": "06fb23e35aec5411",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[16].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "quoteSha": "1b11dfed084990ca",
-   "status": "failed",
+   "quoteSha": "86af0570d9ceb30d",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[17].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-9.html",
-   "quoteSha": "5912c1e60df93e9c",
-   "status": "failed",
+   "quoteSha": "956491e0411f8e30",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[18].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "quoteSha": "e7aa0ec5bb08d4f8",
-   "status": "failed",
+   "quoteSha": "a5348a80e33236df",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[19].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "quoteSha": "1b11dfed084990ca",
-   "status": "failed",
+   "quoteSha": "86af0570d9ceb30d",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[20].citations[0]"
   },
@@ -1983,8 +1320,8 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "quoteSha": "a83c805c7fcfffd7",
-   "status": "failed",
+   "quoteSha": "55a08ba783b40422",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[22].citations[0]"
   },
@@ -2011,22 +1348,22 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-6.html",
-   "quoteSha": "09cd5aed0f138a5f",
-   "status": "failed",
+   "quoteSha": "c23d0425134c78e0",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[26].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-9.html",
-   "quoteSha": "1a7070072574ccf5",
-   "status": "failed",
+   "quoteSha": "028baf7da6a0820b",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[27].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-5.html",
-   "quoteSha": "f3a1bc359dc30aa9",
-   "status": "failed",
+   "quoteSha": "955114668e21c0f8",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[28].citations[0]"
   },
@@ -2039,64 +1376,64 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "quoteSha": "3e14c6014904801c",
-   "status": "failed",
+   "quoteSha": "48ec50852d139c56",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[30].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-5.html",
-   "quoteSha": "481b3ab177c84923",
-   "status": "failed",
+   "quoteSha": "76c6409b10e8701e",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[31].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-8.html",
-   "quoteSha": "52ee86be43a481e2",
-   "status": "failed",
+   "quoteSha": "7ea3e73d31afa399",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[32].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-9.html",
-   "quoteSha": "5a385cd4399a74e4",
-   "status": "failed",
+   "quoteSha": "f991f3f5dbe0124b",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[33].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-8.html",
-   "quoteSha": "6cdee2a2ec0db155",
-   "status": "failed",
+   "quoteSha": "f935cc73751e6cac",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[33].citations[1]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-9.html",
-   "quoteSha": "56d85794e823ce70",
-   "status": "failed",
+   "quoteSha": "0e86c84da0f4b0b5",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[34].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "quoteSha": "275041ee45a22a6f",
-   "status": "failed",
+   "quoteSha": "59200d66dd817fe9",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[35].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-6.html",
-   "quoteSha": "d13371fd1a3548ae",
-   "status": "failed",
+   "quoteSha": "c57db1539f42e5fa",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[36].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-6.html",
-   "quoteSha": "2b5a6cbbaf243e04",
-   "status": "failed",
+   "quoteSha": "98adc4e721bffa6a",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[36].citations[1]"
   },
@@ -2109,15 +1446,15 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "quoteSha": "55b7d00c4f5a4d08",
-   "status": "failed",
+   "quoteSha": "9719165dc1dcc5fd",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[38].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-4.html",
-   "quoteSha": "f942f58730435edc",
-   "status": "failed",
+   "quoteSha": "c4d1c95b5c1483dc",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[39].citations[0]"
   },
@@ -2130,8 +1467,8 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-9.html",
-   "quoteSha": "f7d3ce96a8323630",
-   "status": "failed",
+   "quoteSha": "8ce8bc6f886e2604",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[40].citations[0]"
   },
@@ -2144,8 +1481,8 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-5.html",
-   "quoteSha": "1cb8f9290be2955a",
-   "status": "failed",
+   "quoteSha": "c609efaa41c76f44",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[42].citations[0]"
   },
@@ -2172,15 +1509,15 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-6.html",
-   "quoteSha": "22a9202a4b389a78",
-   "status": "failed",
+   "quoteSha": "d2e93907121836a9",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[44].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-6.html",
-   "quoteSha": "f613c5c40e0c7467",
-   "status": "failed",
+   "quoteSha": "eee525084523d26e",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[44].citations[1]"
   },
@@ -2207,29 +1544,29 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-9.html",
-   "quoteSha": "3a38b5a05a32e438",
-   "status": "failed",
+   "quoteSha": "47ef1aa681a16a2d",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[46].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-9.html",
-   "quoteSha": "3fdf106459c11297",
-   "status": "failed",
+   "quoteSha": "07e1c72b87bd7818",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[46].citations[1]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-4.html",
-   "quoteSha": "8c0aa06fa4f6796c",
-   "status": "failed",
+   "quoteSha": "9f77ff1f247faf53",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[47].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-II.html",
-   "quoteSha": "9ade983cd3cca03e",
-   "status": "failed",
+   "quoteSha": "0fd9822d14823e9d",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[48].citations[0]"
   },
@@ -2249,8 +1586,8 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-9.html",
-   "quoteSha": "1af551e866b754ce",
-   "status": "failed",
+   "quoteSha": "bf7ba7685b1136ae",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[49].citations[0]"
   },
@@ -2263,36 +1600,36 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "quoteSha": "8460f95f23a5cc56",
-   "status": "failed",
+   "quoteSha": "a5707530298e937d",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[50].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "quoteSha": "1b11dfed084990ca",
-   "status": "failed",
+   "quoteSha": "86af0570d9ceb30d",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[50].citations[1]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-7.html",
-   "quoteSha": "de603774130bc857",
-   "status": "failed",
+   "quoteSha": "8ee9186b8f803106",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[51].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-7.html",
-   "quoteSha": "2d9faa93863c8964",
-   "status": "failed",
+   "quoteSha": "c81b2c6ff905cc30",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[51].citations[1]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-9.html",
-   "quoteSha": "c54603d66b1c05c7",
-   "status": "failed",
+   "quoteSha": "f2992d90f3633108",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[52].citations[0]"
   },
@@ -2305,8 +1642,8 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-9.html",
-   "quoteSha": "c54603d66b1c05c7",
-   "status": "failed",
+   "quoteSha": "f2992d90f3633108",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[53].citations[0]"
   },
@@ -2319,8 +1656,8 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "quoteSha": "972262a4a7f45165",
-   "status": "failed",
+   "quoteSha": "48d9bde51a2a08de",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[54].citations[0]"
   },
@@ -2354,8 +1691,8 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "quoteSha": "e7c3ca51db624bf0",
-   "status": "failed",
+   "quoteSha": "ed62a5a02bdf3a66",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[57].citations[0]"
   },
@@ -2389,22 +1726,22 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-5.html",
-   "quoteSha": "6836942f4ab23404",
-   "status": "failed",
+   "quoteSha": "e5d1c1db07e23db8",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[60].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-6.html",
-   "quoteSha": "579d796f36ae3955",
-   "status": "failed",
+   "quoteSha": "129dd0ee0a184771",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[61].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-8.html",
-   "quoteSha": "0a1c07a681631ac6",
-   "status": "failed",
+   "quoteSha": "ebaa594358bb81cc",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[62].citations[0]"
   },
@@ -2431,15 +1768,15 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-5.html",
-   "quoteSha": "196877b2b39c8686",
-   "status": "failed",
+   "quoteSha": "6679bf2e844d456f",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[64].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-5.html",
-   "quoteSha": "6b87d9e627926486",
-   "status": "failed",
+   "quoteSha": "7330259b172c82d7",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[65].citations[0]"
   },
@@ -2473,8 +1810,8 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-5.html",
-   "quoteSha": "196877b2b39c8686",
-   "status": "failed",
+   "quoteSha": "6679bf2e844d456f",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[68].citations[0]"
   },
@@ -2487,8 +1824,8 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-10.html",
-   "quoteSha": "7ed2ce1cd4ddf171",
-   "status": "failed",
+   "quoteSha": "2311933e81b7aed4",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[70].citations[0]"
   },
@@ -2522,8 +1859,8 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-5.html",
-   "quoteSha": "1835a009d9ecc05d",
-   "status": "failed",
+   "quoteSha": "547e68051aa91fb3",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[73].citations[0]"
   },
@@ -2543,29 +1880,29 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-5.html",
-   "quoteSha": "5e2c1f0a2ab6cb25",
-   "status": "failed",
+   "quoteSha": "dc887c6829bcf560",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[75].citations[1]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-10.html",
-   "quoteSha": "8281f9d69449fd1e",
-   "status": "failed",
+   "quoteSha": "62175bd0c281f161",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[76].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-10.html",
-   "quoteSha": "db5693bee6ebce3e",
-   "status": "failed",
+   "quoteSha": "12f9a547bd7b340d",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[77].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-10.html",
-   "quoteSha": "39f1f3457a0e75fa",
-   "status": "failed",
+   "quoteSha": "de4804686869ee90",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[77].citations[1]"
   },
@@ -2592,8 +1929,8 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-9.html",
-   "quoteSha": "3d860f5b4866a8da",
-   "status": "failed",
+   "quoteSha": "aff3ff2d459a813f",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[79].citations[0]"
   },
@@ -2613,22 +1950,22 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-10.html",
-   "quoteSha": "fc42b8dc987be2bc",
-   "status": "failed",
+   "quoteSha": "0e6d775a038507cb",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[82].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-10.html",
-   "quoteSha": "857a9f010b951199",
-   "status": "failed",
+   "quoteSha": "2ed841435032b0da",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[82].citations[1]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-10.html",
-   "quoteSha": "a3037a0bd66e3f49",
-   "status": "failed",
+   "quoteSha": "f5ef024749184b94",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[83].citations[0]"
   },
@@ -2655,15 +1992,15 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-9.html",
-   "quoteSha": "e592f7c18e85cc59",
-   "status": "failed",
+   "quoteSha": "98cf35f25b980ffa",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[85].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-10.html",
-   "quoteSha": "79451546c8e41afd",
-   "status": "failed",
+   "quoteSha": "659af7b95485b649",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[86].citations[0]"
   },
@@ -2690,29 +2027,29 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-10.html",
-   "quoteSha": "4d257c120daf71c4",
-   "status": "failed",
+   "quoteSha": "c7bbfa5803fcd454",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[88].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-9.html",
-   "quoteSha": "e592f7c18e85cc59",
-   "status": "failed",
+   "quoteSha": "98cf35f25b980ffa",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[89].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-6.html",
-   "quoteSha": "97fe88cc81837900",
-   "status": "failed",
+   "quoteSha": "2bdc6fba1dd339fe",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[90].citations[0]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-8.html",
-   "quoteSha": "0a1c07a681631ac6",
-   "status": "failed",
+   "quoteSha": "ebaa594358bb81cc",
+   "status": "verbatim",
    "file": "r3-leadin-positions.json",
    "path": ".positions[91].citations[0]"
   },
@@ -4524,8 +3861,8 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-I.html",
-   "quoteSha": "198c6caad0f4e5b9",
-   "status": "failed",
+   "quoteSha": "c71711adf9e3554d",
+   "status": "verbatim",
    "file": "r7-commanders.json",
    "path": ".commanders[8].citations[0]"
   },
@@ -4538,8 +3875,8 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-I.html",
-   "quoteSha": "8e7d6d4e6d463061",
-   "status": "failed",
+   "quoteSha": "1531db7ffc5564a3",
+   "status": "verbatim",
    "file": "r7-commanders.json",
    "path": ".commanders[10].citations[0]"
   },
@@ -4566,8 +3903,8 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-I.html",
-   "quoteSha": "fa13b75d6e592416",
-   "status": "failed",
+   "quoteSha": "f95ec023df334cf8",
+   "status": "verbatim",
    "file": "r7-commanders.json",
    "path": ".commanders[13].citations[0]"
   },
@@ -4965,8 +4302,8 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-I.html",
-   "quoteSha": "fa13b75d6e592416",
-   "status": "failed",
+   "quoteSha": "f95ec023df334cf8",
+   "status": "verbatim",
    "file": "r7-missing-people.json",
    "path": ".people[15].citations[0]"
   },
@@ -5021,8 +4358,8 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-3.html",
-   "quoteSha": "3e3d3c30b25bc684",
-   "status": "failed",
+   "quoteSha": "61f017a249d41a62",
+   "status": "verbatim",
    "file": "schematic.json",
    "path": ".shapes[0].citations[0]"
   },
@@ -5042,8 +4379,8 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-10.html",
-   "quoteSha": "3a00db34e8ce650c",
-   "status": "failed",
+   "quoteSha": "9fa6889f566b7e76",
+   "status": "verbatim",
    "file": "schematic.json",
    "path": ".shapes[2].citations[0]"
   },
@@ -5056,8 +4393,8 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-12.html",
-   "quoteSha": "e31f1157df4c0d4c",
-   "status": "failed",
+   "quoteSha": "633332fc99fa1759",
+   "status": "verbatim",
    "file": "schematic.json",
    "path": ".shapes[3].citations[0]"
   },
@@ -5077,8 +4414,8 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-14.html",
-   "quoteSha": "20d44141ed2dc257",
-   "status": "failed",
+   "quoteSha": "f17ac68870c9bd68",
+   "status": "verbatim",
    "file": "schematic.json",
    "path": ".shapes[4].citations[1]"
   },
@@ -5091,8 +4428,8 @@
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-12.html",
-   "quoteSha": "860b2c27e17b7b8c",
-   "status": "failed",
+   "quoteSha": "efc291416e81beb0",
+   "status": "verbatim",
    "file": "schematic.json",
    "path": ".shapes[6].citations[0]"
   }

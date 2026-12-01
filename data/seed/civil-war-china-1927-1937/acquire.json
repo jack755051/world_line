@@ -1,0 +1,211 @@
+{
+ "_note": "事件類取資料設定（tools/events/cli.py）：每筆事件的關鍵字與想找的內容；aliases 為威妥瑪／拼音／中文別名。",
+ "aliases": {
+  "Kiangsi": [
+   "Jiangxi",
+   "江西"
+  ],
+  "Juichin": [
+   "Ruijin",
+   "Juikin",
+   "瑞金"
+  ],
+  "Nanchang": [
+   "Nan-chang",
+   "南昌"
+  ],
+  "Canton": [
+   "Guangzhou",
+   "廣州"
+  ],
+  "Changsha": [
+   "長沙"
+  ],
+  "Sian": [
+   "Xi'an",
+   "Sianfu",
+   "西安"
+  ],
+  "Chang Hsueh-liang": [
+   "Zhang Xueliang",
+   "張學良"
+  ],
+  "Long March": [
+   "長征"
+  ],
+  "Mao Tse-tung": [
+   "Mao Zedong",
+   "Mao Tse-tung",
+   "毛澤東"
+  ],
+  "Peng Teh-hwai": [
+   "P'eng Teh-huai",
+   "Peng Dehuai",
+   "彭德懷"
+  ],
+  "Eighth Route Army": [
+   "第八路軍"
+  ],
+  "Wuhan": [
+   "Wu-Han",
+   "Hankow",
+   "武漢"
+  ],
+  "Shensi": [
+   "Shaanxi",
+   "陝西"
+  ]
+ },
+ "events": {
+  "EV_CW": {
+   "want": "國共內戰起訖：國共分裂（1927）、中共宣言取消蘇維埃（1937）",
+   "keywords": [
+    "purification of the Army",
+    "united front",
+    "abolished all existing Soviet"
+   ]
+  },
+  "EV_PURGE_1927": {
+   "want": "國民黨對共產黨人的鎮壓（上海、廣州）",
+   "keywords": [
+    "move against the communists",
+    "raids on Communist",
+    "purification",
+    "coup"
+   ]
+  },
+  "EV_WUHAN_SPLIT_1927": {
+   "want": "武漢國民黨決議驅逐共產黨人",
+   "keywords": [
+    "excluding Communists",
+    "Wuhan",
+    "Borodin"
+   ]
+  },
+  "EV_NANCHANG_1927": {
+   "want": "南昌起事日期",
+   "keywords": [
+    "Nanchang",
+    "Nanchang Uprising"
+   ]
+  },
+  "EV_CANTON_1927": {
+   "want": "廣州起事日期",
+   "keywords": [
+    "Canton",
+    "Communist rising",
+    "Communist outbreak"
+   ]
+  },
+  "EV_CHANGSHA_1930": {
+   "want": "紅軍攻佔長沙日期",
+   "keywords": [
+    "Changsha",
+    "Peng Teh-hwai"
+   ]
+  },
+  "EV_ENC_1_3": {
+   "want": "第一至第三次圍剿起訖",
+   "keywords": [
+    "suppression of Communism",
+    "Communist strongholds",
+    "bandit suppression",
+    "campaign against the Communists"
+   ]
+  },
+  "EV_CSR_FOUND": {
+   "want": "中華蘇維埃共和國成立日期",
+   "keywords": [
+    "Chinese Soviet",
+    "Soviet Government",
+    "Soviet Republic",
+    "Juichin"
+   ]
+  },
+  "EV_ENC_5": {
+   "want": "第五次圍剿起訖、攻佔瑞金",
+   "keywords": [
+    "fifth anti-Communist campaign",
+    "Juichin",
+    "blockhouse",
+    "Kiangsi"
+   ]
+  },
+  "EV_LONG_MARCH": {
+   "want": "長征出發與抵達陝北",
+   "keywords": [
+    "Long March",
+    "northern Shensi",
+    "Shensi",
+    "broke through"
+   ]
+  },
+  "EV_XIAN_1936": {
+   "want": "西安事變起訖（扣留、釋放）",
+   "keywords": [
+    "Sian",
+    "Chang Hsueh-liang",
+    "Generalissimo",
+    "detained"
+   ]
+  },
+  "EV_KMT_RES_1937": {
+   "want": "國民黨三中全會根絕赤禍案日期",
+   "keywords": [
+    "Eradication of Communism",
+    "Plenary Session",
+    "Third Plenary"
+   ]
+  },
+  "EV_UF_1937": {
+   "want": "中共宣言、紅軍改編第八路軍日期",
+   "keywords": [
+    "manifesto",
+    "Eighth Route Army",
+    "Soviet governments",
+    "reorganized"
+   ]
+  }
+ },
+ "wanted": [
+  {
+   "id": "W:purge-shanghai-0412",
+   "event": "EV_PURGE_1927",
+   "field": "day",
+   "want": "上海清黨（四一二）是否記為 4 月 12 日",
+   "keywords": [
+    "April 12",
+    "Shanghai"
+   ],
+   "years": [
+    "1927"
+   ]
+  },
+  {
+   "id": "W:csr-1107",
+   "event": "EV_CSR_FOUND",
+   "field": "day",
+   "want": "中華蘇維埃共和國成立是否記為 11 月 7 日",
+   "keywords": [
+    "November 7",
+    "Soviet"
+   ],
+   "years": [
+    "1931"
+   ]
+  },
+  {
+   "id": "W:manifesto-0922",
+   "event": "EV_UF_1937",
+   "field": "day",
+   "want": "中共宣言發表是否記為 9 月 22 日",
+   "keywords": [
+    "September 22",
+    "manifesto"
+   ],
+   "years": [
+    "1937"
+   ]
+  }
+ ]
+}

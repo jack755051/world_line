@@ -764,3 +764,11 @@ HyperWar 封面頁的 1954 視為再印或轉錄差異，不採。只改 sources
 合併：c-1ebd46518e70 收　（r3-unit-positions.json#unmatchedUnits ["9th and 11th Motorised Brigades (German)", "1940-05-31", "Dunkirk (under Eighteenth Army)"]）
 合併：c-3b706f05b0b7 收　（r3-unit-positions.json#unmatchedUnits ["French V Corps", "1940-05-28", "Lille area"]）
 合併：c-b2d01b545943 收　（name.json ["name.json"]）
+
+### D-015　sources.json 的 Ellis 改記 B（2026-12-01）
+
+- 日期：2026-12-01
+- Tai 原話：「依照建議處理」
+- 決定：D-006 只改了引文；戰役 `sources.json` 的 `ellis-war-in-france-flanders` 仍記 A，`battle_run verify` 照它標新引文等級，和登記簿（B）不一致。照 source-rules §2「轉錄本記 B」改 B（原等級與依據記在 gradeNote）；補上登記簿已有的家族 uk-army-official-bef（必要欄位）。
+
+合併：c-054aacae0a87 收　（sources.json ["ellis-war-in-france-flanders"]）

@@ -373,3 +373,18 @@ L221: continue  # Tai 2026-11-18 已裁示：自成 us-wd-g2-1942
 - 決定：D-006 當時合併工具不認得的位置——`name.json`（1 句）——裡的 HyperWar 轉錄本引文照 source-rules §2「轉錄本記 B」改 B（`gradeNote` 記原等級），缺原文雜湊的補上。由 `tools/battles/regrade.py` 產生；`merge.py` 增加 `name.json`（整個檔一筆）與「檔名#欄位」目標。
 
 合併：c-b2ad38e46e0b 收　（name.json ["name.json"]）
+
+### D-012　抄文字一輪（2026-12-01）與來源等級補正
+
+- 日期：2026-12-01
+- Tai 原話：「好」（7 次 Sonnet 呼叫，估 12–15 萬 token）；「依照建議處理」
+- 決定：
+  - `battle_run run` 7 次（實際約 17.8 萬 token、0.82 美元）：115 個缺口抄到 6 筆、查無 107（寫進 gaps.json，不重查）。`verify` 加 `--only`，只驗收這次的輸出（out/ 裡十一月的舊輸出已處理過）。
+  - `sources.json` 的 `kennedy-dapam-20-255` 改 B（D-006 只改引文；verify 照 sources.json 標等級，造成「等級不一致」）。
+  - 新來源 `halder-war-journal-v1-2`（Halder 戰爭日記英譯油印本，archive.org 掃描）登記：B、家族 de-halder-diary、version scan；欄位取自 discover 的 sources-candidates.json。同一份 register 候選檔另外 13 筆來源沒有列給 Tai，未登記。
+  - 莫德林 9/29（改等級重新驗收後編號為 c-407c1436cdb0）不收：seed 已有同日同地的投降紀錄，不是不同說法。
+  - Częstochowa、Grudziądz、Radom、Kutno、Lwów 9/14 五個據點先不登記為缺口。
+
+合併：c-b99f78bc38df 收　（sources.json ["kennedy-dapam-20-255"]）
+合併：c-842fd98397ec 收　（source-registry ["halder-war-journal-v1-2"]）
+合併：c-407c1436cdb0 不收　（r3-unit-positions.json ["pl-obrona-modlina", "1939-09-29"]）

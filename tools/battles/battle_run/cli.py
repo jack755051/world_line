@@ -138,7 +138,7 @@ def cmd_run(args):
 
 def cmd_verify(args):
     repo, battle, stage = resolve(args)
-    _rep, summary = verify.run(repo, battle, stage)
+    _rep, summary = verify.run(repo, battle, stage, only=args.only)
     print(summary)
     return summary
 
@@ -291,6 +291,7 @@ def build_parser():
     sp.set_defaults(func=cmd_run)
 
     sp = base("verify", "驗收 staging/out 候選，印一行摘要")
+    sp.add_argument("--only", default=None, help="只驗收這幾個輸出（逗號分隔，例 b02-b10,b04-b11；各自連同 <名稱>-auto.json）。預設 out/ 全部")
     sp.set_defaults(func=cmd_verify)
 
     sp = base("context", "寫 discovery-context.json")

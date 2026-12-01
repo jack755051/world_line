@@ -2,17 +2,21 @@
  "summary": {
   "battle": "dunkirk_1940",
   "checkedOn": "2026-12-01",
-  "total": 618,
+  "total": 621,
   "byStatus": {
-   "verbatim": 617,
-   "failed": 1
+   "verbatim": 619,
+   "failed": 2
   },
   "facts": {
-   "verbatim": 617,
-   "failed": 1
+   "verbatim": 619,
+   "failed": 2
   },
-  "over80": 0,
+  "over80": 1,
   "byFile": {
+   "battle.config.json": {
+    "verbatim": 2,
+    "failed": 1
+   },
    "name.json": {
     "verbatim": 5
    },
@@ -48,6 +52,17 @@
  },
  "failures": [
   {
+   "file": "battle.config.json",
+   "path": ".campaign.totals.sources[0]",
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-16.html",
+   "locator": null,
+   "quote": "When the operation ended 338,226 had been evacuated—308,888 of them in the ships under Admiral Ramsay's orders.",
+   "isLead": false,
+   "status": "failed",
+   "why": "引文 111 字，超過 80 字（§2b）",
+   "long": 111
+  },
+  {
    "file": "r3-unit-positions.json",
    "path": ".positions[235].citationsDropped[0]",
    "url": "https://archive.org/download/DTIC_ADB125547/DTIC_ADB125547_djvu.txt",
@@ -59,6 +74,27 @@
   }
  ],
  "checked": [
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-12.html",
+   "quoteSha": "5662422e15927d67",
+   "status": "verbatim",
+   "file": "battle.config.json",
+   "path": ".campaign.date_sources[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-16.html",
+   "quoteSha": "188655fa2e088f36",
+   "status": "verbatim",
+   "file": "battle.config.json",
+   "path": ".campaign.date_sources[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-16.html",
+   "quoteSha": "1da96fa755c14b30",
+   "status": "failed",
+   "file": "battle.config.json",
+   "path": ".campaign.totals.sources[0]"
+  },
   {
    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-15.html",
    "quoteSha": "afd462ded1eaf6be",

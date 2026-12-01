@@ -70,8 +70,10 @@ def check_quote(repo, battle, stage, c, src, existing, seen, grades_ok, gid=None
         # C 級只在來源標為非正式（sources-candidates-informal.json）時收，併入時標「非正式」（憲法 Decision 5）
         if s.get("grade") not in grades_ok and not (s.get("grade") == "C" and s.get("informal")):
             why.append(f"來源等級 {s.get('grade')} 不是 A/B")
-        if c.get("grade") != s.get("grade"):
-            why.append(f"引文等級 {c.get('grade')} ≠ 登記 {s.get('grade')}")
+        if c.get("grade") != s.get("grade") and s.get("grade"):
+            # 等級是來源登記的事實，不由模型決定：以登記為準改寫，原值留在 gradeNote（2026-12-01：sources.json 改 B 後，先前的輸出仍抄 A）
+            c["gradeNote"] = f"抄錄時記 {c.get('grade')}；照登記改 {s.get('grade')}（battle_run verify）"
+            c["grade"] = s["grade"]
     status = None
     if url and not paths.banned(url):
         texts, is_pdf = paths.verify_texts(url, repo, battle, stage)
@@ -132,7 +134,7 @@ def write_wl_candidates(repo, battle, stage, buckets, nofind):
     return d / f"{run_id}.json"
 
 
-def run(repo, battle, stage):
+def run(repo, battle, stage, only=None):
     stage = Path(stage)
     cfg = paths.load_battle(repo, battle, "battle.config.json", {}) or {}
     mp = cfg.get("mainPhase") or {}
@@ -155,6 +157,10 @@ def run(repo, battle, stage):
     out_dir = stage / "out"
     if out_dir.is_dir():
         files = sorted(out_dir.glob("*.json"))
+        if only:   # 只驗收這次跑的輸出（2026-12-01：舊的 full*/pilot 輸出已處理過，混進來會重複交）
+            names = set(only.split(",")) | {n + "-auto" for n in only.split(",")}
+            names |= {f"{b}-auto" for n in only.split(",") for b in n.split("-")}
+            files = [f for f in files if f.stem in names]
     else:
         files = []
     for f in files:

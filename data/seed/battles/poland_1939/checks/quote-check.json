@@ -2,15 +2,21 @@
  "summary": {
   "battle": "poland_1939",
   "checkedOn": "2026-12-01",
-  "total": 402,
+  "total": 413,
   "byStatus": {
-   "verbatim": 402
+   "failed": 1,
+   "verbatim": 412
   },
   "facts": {
-   "verbatim": 402
+   "failed": 1,
+   "verbatim": 412
   },
   "over80": 0,
   "byFile": {
+   "battle.config.json": {
+    "failed": 1,
+    "verbatim": 1
+   },
    "gaps.json": {
     "verbatim": 1
    },
@@ -24,13 +30,13 @@
     "verbatim": 106
    },
    "r3-unit-positions.json": {
-    "verbatim": 46
+    "verbatim": 53
    },
    "r4-fronts.json": {
     "verbatim": 21
    },
    "r4-text-vertices.json": {
-    "verbatim": 21
+    "verbatim": 23
    },
    "r5-engagements.json": {
     "verbatim": 60
@@ -49,8 +55,33 @@
    }
   }
  },
- "failures": [],
+ "failures": [
+  {
+   "file": "battle.config.json",
+   "path": ".campaign.date_sources[0]",
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
+   "locator": null,
+   "quote": "1 Sep — Wehrmacht crosses Polish frontier",
+   "isLead": false,
+   "status": "failed",
+   "why": "原文找不到逐字相同字串"
+  }
+ ],
  "checked": [
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
+   "quoteSha": "4e9a28a6dd6ee6bb",
+   "status": "failed",
+   "file": "battle.config.json",
+   "path": ".campaign.date_sources[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "970bab5767760e81",
+   "status": "verbatim",
+   "file": "battle.config.json",
+   "path": ".campaign.date_sources[1]"
+  },
   {
    "url": "https://istmat.org/files/uploads/50942/0002-otchet_shtaba_bovo._rgfa-f37977-op1-d408-l6-48_podlinnik.pdf",
    "quoteSha": "5b25c81870e1d536",
@@ -1256,6 +1287,55 @@
    "path": ".positions[31].citations[1]"
   },
   {
+   "url": "https://archive.org/download/HalderWarJournal/Halder%20War%20Journal_djvu.txt",
+   "quoteSha": "3637b7538f5cb5be",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[32].citations[0]"
+  },
+  {
+   "url": "https://archive.org/download/HalderWarJournal/Halder%20War%20Journal_djvu.txt",
+   "quoteSha": "1a924ac7a24d217e",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[32].citations[1]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "2b281f54881e1a91",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[33].citations[0]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "400805519d35ebcd",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[34].citations[0]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "66ffbf6c18f5e3f6",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[34].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "2b1950a46c42e130",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[35].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "513813548cf2f195",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[35].citations[1]"
+  },
+  {
    "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
    "quoteSha": "0ebb34f7f45cfa31",
    "status": "verbatim",
@@ -1548,6 +1628,20 @@
    "status": "verbatim",
    "file": "r4-text-vertices.json",
    "path": ".fronts[8].citations[1]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "16d36753e1dcc231",
+   "status": "verbatim",
+   "file": "r4-text-vertices.json",
+   "path": ".fronts[9].citations[0]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "9ef94f2a5e61ab8e",
+   "status": "verbatim",
+   "file": "r4-text-vertices.json",
+   "path": ".fronts[9].citations[1]"
   },
   {
    "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",

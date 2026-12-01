@@ -78,7 +78,7 @@ CJK_SPACE = re.compile(rf"(?<=[{CJK}]) | (?=[{CJK}])")   # 中日韓文字與任
 def norm(s, pdf=False):
     s = unicodedata.normalize("NFC", s).translate(TR)
     if pdf:
-        s = re.sub(r"(\w)-[ \t]*\n[ \t]*(\w)", r"\1\2", s)   # PDF 換行斷開的連字號接回原字
+        s = re.sub(r"([^\W\d_])-[ \t]*\n[ \t]*([^\W\d_])", r"\1\2", s)   # PDF 換行斷開的連字號接回原字；兩邊都是字母才接（年份範圍「1924-／1925」不接，2026-12-01 生平 session 回報）
     s = re.sub(r"\s+", " ", s).strip()
     return CJK_SPACE.sub("", s)   # 緊鄰中日韓文字的空白不計（§2b，Tai 2026-11-30「好」）
 

@@ -304,3 +304,49 @@ L221: continue  # Tai 2026-11-18 已裁示：自成 us-wd-g2-1942
 - 影響：`r4-fronts.json`。
 
 合併：c-2e9e204170e7 收
+
+
+### D-008　示意圖形 schematic.json 建立（2026-12-01）
+
+- 日期：2026-12-01
+- Tai 原話：「繼續」（三項照建議）
+- 決定：由 data/campaigns/poland_1939.json 的 attack_arrows 與 front_lines 轉換（tools/battles/convert_schematic.py，§6b E3）；5 筆引文換成原文逐字片段（requote）。
+
+合併：c-8b3a79205be9 收　（schematic.json ["poland_1939_p1_arrow1"]）
+合併：c-c42f9d062e3f 收　（schematic.json ["poland_1939_p2_arrow1"]）
+合併：c-7e7294ba7cf6 收　（schematic.json ["poland_1939_p2_arrow2"]）
+合併：c-291b0f599f87 收　（schematic.json ["poland_1939_p2_arrow3"]）
+合併：c-f0ecc1c48144 收　（schematic.json ["poland_1939_p2_line1"]）
+合併：c-b01030745154 收　（schematic.json ["poland_1939_p3_line1"]）
+合併：c-8f88a8b19fe6 收　（schematic.json ["poland_1939_p3_line2"]）
+
+
+### D-009　DATA-REQUESTS 對照與裁示紀錄（照抄原 `DATA-REQUESTS-crosswalk.md`，2026-12-01）
+
+- 日期：2026-12-01（搬移日；內容是原檔記錄當時的裁示）
+- Tai 原話：「繼續」（(c) 照建議：筆記併進 decisions.md／PLAN.md，抄完刪原檔）
+- 說明：下面是原檔全文照抄，只把標題降兩級；內容沒有改寫。原檔已刪除（G2、G8）。
+
+### DATA-REQUESTS 對照與裁示紀錄（波蘭 1939）
+
+對照：展示 worktree `demos/battle-v2.5/DATA-REQUESTS.md` 波蘭一節（唯讀）與主管 2026-11-13 14:15 指示。有出入時以本檔為準。
+
+#### 與需求清單不同之處（以本檔為準）
+
+| 項目 | DATA-REQUESTS 原寫 | 本專案執行 | 依據 |
+|---|---|---|---|
+| 主期 | 未明定（舊檔 9/1–10/7） | 1939-09-01 至 10-06，含 9/17 蘇聯入侵；不設前段 | 主管 14:15 |
+| 疆界切片 | 9/1 | 9/1 ＋ 主權資料實際有變的日期 | 主管 14:15 |
+| 來源等級 | A／B | A／B 才當戰役事實；C 只當候選；單一來源降一級，降到 C 不當事實 | 主管 14:03 |
+| 獨立來源 | 未定 | 依來源家族計算（`battle.config.json`）；至少一個德方、一個波方家族 | 主管 14:15 |
+| 地圖精度 | 「誤差中位數約 10 公里」 | 留一法 P95 ≤ 2 km 才可用於位置／前線；否則僅參考 | 主管 12:05 |
+| 地點 | 出處地名＋OSM 物件，不給推估座標 | 同；地圖數位化座標另存並標「推估」與精度 | PLAN §3 |
+| 西點圖集 | 「第 6 圖、第 7 圖」 | 數位版檔名 WWIIEurope04–07；圖號與圖題以讀圖為準 | R2 |
+| 舊考證檔／展示頁 | 部分當來源 | 只當候選線索 | 主管 14:15 |
+| 人物 | 38 位全補 | 只對既有生平主檔；缺者列清單，本輪不補 | 主管 14:15 |
+| 工具 | 展示頁 tools | 只用主專案 `tools/battles/`；本資料夾只放設定 | 主管 14:15 |
+
+#### 來源取得紀錄
+- 波方官方戰史 PSZ t. I：無合法線上全文 → gaps。
+- WBH《Przegląd Historyczno-Wojskowy》（phw.wp.mil.pl）與 BazHum：站方反爬蟲（Incapsula／HTTP 403），依規不繞 → gaps；改用 IPN（可取得）。
+- 德方官方戰史 DRZW Bd. 2：無線上全文 → 德方家族以 bpb（Vogel、Lieb，ZMSBw）與 DHM LeMO（Scriba）代之。

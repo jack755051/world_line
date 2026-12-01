@@ -61,7 +61,7 @@ ARRAY_TARGETS = {**TEXT_TARGETS,
 SOURCE_NEED = ["sourceKey", "title", "grade", "gradeBasis", "family"]
 MAP_NEED = ["mapKey", "mapDate", "source", "control_points", "features"]
 # 推導檔（整個檔一筆，由 seed 既有資料算出；E3）：(必要欄位)。一律列給 Tai。
-DERIVED_TARGETS = {"r4-fronts.json": ["fronts", "gapsByDate"]}
+DERIVED_TARGETS = {"r4-fronts.json": ["fronts", "gapsByDate"], "map-catalog.json": ["maps"]}
 REG_TARGET = "source-registry"   # data/source-registry.jsonl（docs/source-registry.md）
 MAP_TARGET = re.compile(r"^digitized/[A-Za-z0-9_.-]+\.json$")
 DERIVED = ("confidence",)   # 由檢查算出、不屬於紀錄本身的欄位：比對重複時忽略
@@ -310,8 +310,9 @@ class Merge:
         elif target in DERIVED_TARGETS and op != "retract":
             if cont is not None and strip_file(cont) == strip_file(rec):
                 return {**r, "result": "duplicate", "why": ["seed 現有的檔相同（不計 confidence 等計算欄）"]}
-            old = len((cont or {}).get("fronts") or [])
-            tai.append(f"推導檔（整個檔一筆）一律列給 Tai：fronts {len(rec.get('fronts') or [])} 條（seed 現有 {old} 條）、日期缺口 {len(rec.get('gapsByDate') or [])}")
+            arr0 = DERIVED_TARGETS[target][0]
+            tai.append(f"推導檔（整個檔一筆）一律列給 Tai：{arr0} {len(rec.get(arr0) or [])} 筆（seed 現有 {len((cont or {}).get(arr0) or [])} 筆）"
+                       + (f"、日期缺口 {len(rec.get('gapsByDate') or [])}" if "gapsByDate" in rec else ""))
         elif MAP_TARGET.match(target) and op != "retract":
             R, R2, out, summary = self._map_build(rec)
             if out is None:

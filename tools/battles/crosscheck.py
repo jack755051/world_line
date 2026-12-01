@@ -140,6 +140,7 @@ def evaluate(docs, fact_grades):
         d = docs.get(fn)
         if d is None: continue
         for i, r in enumerate(d.get(arr, [])):
+            if r.get("retracted"): continue   # 合併工具撤掉的紀錄不判定（2026-11-30）
             j = judge(r, fact_grades, (r.get("side") or UNIT_SIDE.get(r.get("unitKey"))) if fn in SIDED else None); k = f"{fn}:{keyf(r, i)}"
             if j["bestGrade"] and not j["battleFact"]:
                 below.append((k, j))

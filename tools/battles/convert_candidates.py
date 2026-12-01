@@ -50,6 +50,31 @@ def to_candidate(battle, c, stage, r4_target):
         raw = paths.find_raw(cit.get("url", ""), REPO, battle, stage)
         if raw: cit["rawSha256"] = M.raw_sha(raw)
         else: missing += 1
+    if op == "change":
+        # 舊流程的 R5／R6／R7 只帶「要補的欄位」：和既有紀錄合併成完整的一筆（候選紀錄要和 seed 同格式，docs/candidate-format.md）。
+        # 找不到既有紀錄就照原樣交出，合併工具會退件。
+        D = REPO / "data/seed/battles" / battle
+        arr = M.ARRAY_TARGETS.get(target, (None,))[0]
+        doc = json.loads((D / target).read_text()) if arr and (D / target).exists() else {}
+        ident = M.identity(target, rec)
+        old = next((x for x in doc.get(arr, []) if M.identity(target, x) == ident), None)
+        if old is not None:
+            merged = json.loads(json.dumps(old))
+            for k, v in rec.items():
+                if k == "citations":
+                    have = {(x.get("url"), x.get("quote")) for x in merged.get("citations") or []}
+                    merged["citations"] = (merged.get("citations") or []) + [x for x in v if (x.get("url"), x.get("quote")) not in have]
+                elif isinstance(v, dict) and isinstance(merged.get(k), dict):
+                    merged[k] = {**merged[k], **v}
+                else:
+                    merged[k] = v
+            merged.pop("confidence", None)
+            for cit in merged.get("citations") or []:   # 既有引文也補原文雜湊（合併工具會重新核對）
+                cit.pop("quoteCheck", None)
+                if not cit.get("rawSha256"):
+                    raw = paths.find_raw(cit.get("url", ""), REPO, battle, stage)
+                    if raw: cit["rawSha256"] = M.raw_sha(raw)
+            rec = merged
     v = c.get("verify")
     return {"cid": M.make_cid("battle", battle, target, rec), "target": target, "op": op,
             "replaces": M.identity(target, rec) if op == "change" else None, "gapId": c.get("gapId"), "record": rec,

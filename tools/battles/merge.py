@@ -9,6 +9,11 @@
 每筆候選照順序判斷，結果是四種之一：
   merged     自動合併：op＝add、目標是第 6 節的文字紀錄檔、格式完整、每筆引文過 §2b、來源已登記且等級一致、
              和 seed 既有紀錄不衝突、不是這場戰役的第一筆非正式資料。
+  merged-by-tai／rejected-by-tai
+             列給 Tai 的，Tai 決定後在 decisions.md 記一行「合併：<cid> 收」或「合併：<cid> 不收」（歸在上方最近的 ### D-NNN），
+             再跑一次就照決定寫入或退件。修改：換掉同一識別的紀錄，原本的內容記進 merge-log 的 previous；
+             撤掉：不刪，紀錄加 retracted {on, decision, reason}，crosscheck、check_launch、匯入程式都跳過。
+             目標可以是文字紀錄檔、phases.json、schematic.json、sources.json、digitized/<mapKey>.json（整張圖）。
   to-tai     列給 Tai：change／retract、說法衝突、來源未登記或等級不一致、第一筆非正式資料、
              最小版不自動處理的目標（來源、讀圖、階段、示意圖形）、舊格式轉換來的候選（run.legacy）。
   rejected   退件：格式不完整、編號不符、禁用網域、引文沒過核對、沒有原文雜湊、沒有任何可用出處。
@@ -16,7 +21,7 @@
 規則不在這裡另寫：引文核對用 verify_quotes.check_quote（§2b），可信程度用 crosscheck.judge（§5）。
 不連網、不查 OSM、不改來源登記、不寫資料庫。
 """
-import collections, datetime, hashlib, json, sys, unicodedata
+import collections, datetime, hashlib, json, re, sys, unicodedata
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -40,6 +45,12 @@ TEXT_TARGETS = {
     "r6-site-control.json": ("sites", lambda r: [r.get("placeAsInSource"), r.get("date")], ["placeAsInSource", "place", "date", "controllerAfter", "citations"]),
     "r7-commanders.json": ("commanders", lambda r: [r.get("unitKey"), r.get("personKey") or r.get("name")], ["unitKey", "name", "citations"]),
 }
+ARRAY_TARGETS = {**TEXT_TARGETS,
+                 "phases.json": ("phases", lambda r: [r.get("key")], ["key", "nameZh", "start", "end", "citations"]),
+                 "schematic.json": ("shapes", lambda r: [r.get("key")], ["key", "kind", "citations"])}
+SOURCE_NEED = ["sourceKey", "title", "grade", "gradeBasis", "family"]
+MAP_NEED = ["mapKey", "mapDate", "source", "control_points", "features"]
+MAP_TARGET = re.compile(r"^digitized/[A-Za-z0-9_.-]+\.json$")
 DERIVED = ("confidence",)   # 由檢查算出、不屬於紀錄本身的欄位：比對重複時忽略
 
 
@@ -48,9 +59,13 @@ def quote_sha(q):
 
 
 def identity(target, record):
-    spec = TEXT_TARGETS.get(target)
+    spec = ARRAY_TARGETS.get(target)
     if spec:
         return spec[1](record)
+    if target == "sources.json":
+        return [record.get("sourceKey")]
+    if MAP_TARGET.match(target or ""):
+        return [record.get("mapKey") or target]
     for k in ("key", "sourceKey", "mapKey", "unitKey", "lineKey"):
         if record.get(k):
             return [record[k]]
@@ -110,11 +125,13 @@ class Merge:
         self.D = REPO / "data/seed/battles" / self.battle
         if not self.D.is_dir():
             raise SystemExit(f"找不到戰役資料夾：{self.D}")
-        src = load(self.D / "sources.json", {}); self.sources = src.get("sources", src)
+        self.src_doc = load(self.D / "sources.json", {}); self.sources = self.src_doc.get("sources", self.src_doc)
+        self.map_writes = {}
         self.docs = {t: load(self.D / t) for t in TEXT_TARGETS if (self.D / t).exists()}
         self.log = [json.loads(l) for l in (self.D / "merge-log.jsonl").read_text().splitlines() if l.strip()] if (self.D / "merge-log.jsonl").exists() else []
         self.merged_cids = {x["cid"] for x in self.log if x.get("result") == "merged"}
         self.results = []
+        self.approvals = self._load_approvals()
         self._init_judge()
 
     def _init_judge(self):
@@ -130,7 +147,8 @@ class Merge:
         if qp.exists():
             CC.QC_REPORT.update({(x["url"], x["quoteSha"]): x["status"] for x in load(qp).get("checked", [])})
         self.has_informal = False
-        for t, d in self.docs.items():
+        for t, d in list(self.docs.items()):
+            if t not in TEXT_TARGETS: continue
             arr = TEXT_TARGETS[t][0]
             for r in d.get(arr, []):
                 if r.get("informal") or CC.judge(r, self.fact_grades)["bestGrade"] == "C":
@@ -164,53 +182,143 @@ class Merge:
             CC.QC_REPORT[(url, quote_sha(c["quote"]))] = "verbatim"
         return rej, tai
 
+    # ---------- Tai 的決定（decisions.md） ----------
+    def _load_approvals(self):
+        """decisions.md 裡寫成「合併：c-xxxxxxxxxxxx 收」或「合併：c-xxxxxxxxxxxx 不收」的行，屬於它上方最近的 ### D-NNN。
+        列給 Tai 的候選，Tai 決定後照這個格式記進 decisions.md（G8），合併工具再依編號寫入或退件。"""
+        out, cur = {}, None
+        p = self.D / "decisions.md"
+        if not p.exists(): return out
+        for line in p.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"#+\s*(D-\d+)", line)
+            if m: cur = m.group(1); continue
+            for cid, verdict in re.findall(r"合併[:：]\s*(c-[0-9a-f]{12})\s*(不收|收)", line):
+                out[cid] = (verdict, cur)
+        return out
+
+    def _existing(self, target):
+        """回傳 (容器, 陣列欄位或 None)。sources.json 是字典；digitized/*.json 是整個檔。"""
+        if target in ARRAY_TARGETS:
+            if target not in self.docs:
+                d = load(self.D / target)
+                if d is None: return None, None
+                self.docs[target] = d
+            return self.docs[target], ARRAY_TARGETS[target][0]
+        if target == "sources.json":
+            return self.src_doc, None
+        if MAP_TARGET.match(target):
+            return load(self.D / target), None
+        return None, None
+
+    def _format(self, target, rec):
+        need = (ARRAY_TARGETS.get(target) or (None, None, []))[2] if target in ARRAY_TARGETS else \
+               SOURCE_NEED if target == "sources.json" else MAP_NEED if MAP_TARGET.match(target) else None
+        if need is None:
+            return [f"{target} 不在固定檔清單（DATA-WORKFLOW 第 6 節）"]
+        miss = [k for k in need if k not in rec]
+        return [f"缺必要欄位：{'、'.join(miss)}（5a）"] if miss else []
+
     def decide(self, cand, seen):
         cid, target, op, rec = cand.get("cid"), cand.get("target"), cand.get("op", "add"), cand.get("record") or {}
-        r = {"cid": cid, "target": target, "op": op, "identity": identity(target, rec) if target else None}
-        if not cid or not target or not rec:
-            return {**r, "result": "rejected", "why": ["缺 cid／target／record"]}
+        r = {"cid": cid, "target": target, "op": op, "identity": identity(target, rec) if target else None, "replaces": cand.get("replaces")}
+        if not cid or not target or not rec or op not in ("add", "change", "retract"):
+            return {**r, "result": "rejected", "why": ["缺 cid／target／record，或 op 不是 add／change／retract"]}
         want = make_cid("battle", self.battle, target, rec)
         if cid != want:
             return {**r, "result": "rejected", "why": [f"編號不符（應為 {want}）"]}
         if cid in self.merged_cids:
             return {**r, "result": "duplicate", "why": ["這個編號已經合併過（merge-log.jsonl）"]}
-        if op != "add":
-            return {**r, "result": "to-tai", "why": [f"op＝{op}：修改或撤掉既有紀錄一律列給 Tai"]}
-        if target not in TEXT_TARGETS:
-            return {**r, "result": "to-tai", "why": [f"{target}：最小版不自動合併（來源、讀圖、階段、示意圖形都列給 Tai）"]}
-        if target not in self.docs:
-            return {**r, "result": "rejected", "why": [f"這場戰役沒有 {target}（照 G2 固定檔清單）"]}
-        arr, idf, need = TEXT_TARGETS[target]
-        miss = [k for k in need if rec.get(k) in (None, "", [])]
-        if miss:
-            return {**r, "result": "rejected", "why": [f"缺必要欄位：{'、'.join(miss)}（5a）"]}
-        rej, tai = self.check_citations(rec)
+        bad = self._format(target, rec) if op != "retract" else []
+        if bad:
+            return {**r, "result": "rejected", "why": bad}
+        rej, tai = self.check_citations(rec) if op != "retract" else ([], [])
         if rej:
             return {**r, "result": "rejected", "why": rej + tai}
-        j = CC.judge(rec, self.fact_grades, (rec.get("side") or CC.UNIT_SIDE.get(rec.get("unitKey"))) if target in CC.SIDED else None)
-        r["level"] = j["level"]
-        if not j["bestGrade"]:
-            return {**r, "result": "rejected", "why": ["沒有任何可用的出處（§5 查無）"]}
-        ident = json.dumps(idf(rec), ensure_ascii=False)
-        same = [x for x in self.docs[target].get(arr, []) if json.dumps(idf(x), ensure_ascii=False) == ident]
-        if any(strip(x) == strip(rec) for x in same):
-            return {**r, "result": "duplicate", "why": ["seed 已有完全相同的紀錄"]}
-        if same:
-            tai.append(f"說法衝突：seed 已有同一識別（{ident}）但內容不同的紀錄（不自己選）")
-        if ident in seen:
-            tai.append(f"同一批裡有兩筆同一識別（{ident}）")
-        if j["bestGrade"] == "C" and not self.has_informal:
-            tai.append("這場戰役的第一筆非正式資料（只有 C 級，§6b E1）")
+        cont, arr = self._existing(target)
+        if op != "add":
+            tai.append(f"op＝{op}：修改或撤掉既有紀錄一律列給 Tai")
+            if self._find(target, cont, arr, cand.get("replaces") or r["identity"]) is None:
+                return {**r, "result": "rejected", "why": [f"要{('修改' if op == 'change' else '撤掉')}的既有紀錄找不到（{cand.get('replaces')}）"]}
+        if target in TEXT_TARGETS and op == "add":
+            j = CC.judge(rec, self.fact_grades, (rec.get("side") or CC.UNIT_SIDE.get(rec.get("unitKey"))) if target in CC.SIDED else None)
+            r["level"] = j["level"]
+            if not j["bestGrade"]:
+                return {**r, "result": "rejected", "why": ["沒有任何可用的出處（§5 查無）"]}
+            idf = TEXT_TARGETS[target][1]
+            ident = json.dumps(idf(rec), ensure_ascii=False)
+            same = [x for x in (cont or {}).get(arr, []) if json.dumps(idf(x), ensure_ascii=False) == ident]
+            if any(strip(x) == strip(rec) for x in same):
+                return {**r, "result": "duplicate", "why": ["seed 已有完全相同的紀錄"]}
+            if same:
+                tai.append(f"說法衝突：seed 已有同一識別（{ident}）但內容不同的紀錄（不自己選）")
+            if ident in seen:
+                tai.append(f"同一批裡有兩筆同一識別（{ident}）")
+            if j["bestGrade"] == "C" and not self.has_informal:
+                tai.append("這場戰役的第一筆非正式資料（只有 C 級，§6b E1）")
+            seen.add(ident)
+        elif target not in TEXT_TARGETS:
+            tai.append(f"{target}：來源、讀圖、階段、示意圖形一律列給 Tai")
         if self.run.get("legacy"):
-            # 舊候選檔轉換來的：當時的人工判讀（usability-review）、Tai 裁示（MERGE-NOTES）、建置程式的改名都不在候選檔裡，
-            # 自動合併可能繞過那些決定或重複寫入（2026-11-30 試跑波蘭：r4 前線的 side／lineKey 在併入時被改過名）。一律列給 Tai。
+            # 舊候選檔轉換來的：當時的人工判讀、Tai 裁示、建置程式的改名都不在候選檔裡（2026-11-30 試跑波蘭）。一律列給 Tai。
             tai.append("舊格式轉換：先前的人工判讀與 Tai 裁示不在候選檔裡，不自動合併")
         if tai:
+            ap = self.approvals.get(cid)
+            if ap and ap[0] == "收":
+                return {**r, "result": "merged-by-tai", "why": tai + [f"Tai 決定收（decisions.md {ap[1]}）"], "decision": ap[1], "_cand": cand}
+            if ap and ap[0] == "不收":
+                return {**r, "result": "rejected-by-tai", "why": tai + [f"Tai 決定不收（decisions.md {ap[1]}）"], "decision": ap[1]}
             return {**r, "result": "to-tai", "why": tai}
-        seen.add(ident)
-        if j["bestGrade"] == "C":
+        if target in TEXT_TARGETS and CC.judge(rec, self.fact_grades)["bestGrade"] == "C":
             self.has_informal = True
-        return {**r, "result": "merged", "why": [f"可信程度 {CC.ZH[j['level']]}（{j['why']}）"], "_record": rec, "_arr": arr}
+        return {**r, "result": "merged", "why": [f"可信程度 {CC.ZH[r['level']]}"] if r.get("level") else [], "_cand": cand}
+
+    @staticmethod
+    def _find(target, cont, arr, ident):
+        """依識別欄位找既有紀錄：回傳 (索引或鍵) 或 None。"""
+        if cont is None: return None
+        ident = ident if isinstance(ident, list) else [ident]
+        if arr is not None:
+            for k, x in enumerate(cont.get(arr, [])):
+                if identity(target, x) == ident: return k
+            return None
+        if target == "sources.json":
+            key = ident[0]
+            return key if key in (cont.get("sources", cont)) else None
+        return target   # 讀圖：整張圖
+
+    def _apply(self, r):
+        """把一筆合併結果寫進記憶體裡的 seed（--apply 時才存檔）。回傳 (改了哪個檔, 原本的內容)。
+        修改：換掉同一識別的紀錄，原本的內容記進 merge-log（只新增，等於留下修改前版本）。
+        撤掉：不刪，紀錄加 retracted {on, decision, reason}（I5 精神）。"""
+        cand = r["_cand"]; target, op, rec = cand["target"], cand["op"], cand["record"]
+        cont, arr = self._existing(target)
+        stamp = {"on": TODAY, "decision": r.get("decision"), "reason": cand.get("note") or "；".join(r["why"])}
+        if MAP_TARGET.match(target):
+            prev = cont
+            if op == "retract":
+                cont = dict(cont or {}); cont["retracted"] = stamp; self.map_writes[target] = cont
+            else:
+                self.map_writes[target] = rec
+            return target, prev
+        if target == "sources.json":
+            table = cont.get("sources", cont)
+            key = (cand.get("replaces") or [rec.get("sourceKey")])[0] if op != "add" else rec["sourceKey"]
+            prev = table.get(key)
+            if op == "retract":
+                table[key] = {**(prev or {}), "retracted": stamp}
+            else:
+                table[key] = {k: v for k, v in rec.items() if k != "sourceKey"}
+            return target, prev
+        lst = cont.setdefault(arr, [])
+        if op == "add":
+            lst.append(rec); return target, None
+        k = self._find(target, cont, arr, cand.get("replaces") or identity(target, rec))
+        prev = lst[k]
+        if op == "change":
+            lst[k] = rec
+        else:
+            lst[k] = {**prev, "retracted": stamp}
+        return target, prev
 
     def run_all(self):
         seen = set()
@@ -218,12 +326,19 @@ class Merge:
             self.results.append(self.decide(cand, seen))
         changed = set()
         for r in self.results:
-            if r["result"] == "merged":
-                self.docs[r["target"]].setdefault(r["_arr"], []).append(r["_record"]); changed.add(r["target"])
+            if r["result"] in ("merged", "merged-by-tai"):
+                t, prev = self._apply(r); changed.add(t)
+                if prev is not None: r["previous"] = prev
         nf = self.env.get("notFound") or []
         if self.apply:
             for t in changed:
-                dump_like(self.D / t, self.docs[t])
+                if MAP_TARGET.match(t):
+                    (self.D / t).parent.mkdir(parents=True, exist_ok=True)
+                    (self.D / t).write_text(json.dumps(self.map_writes[t], ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+                elif t == "sources.json":
+                    dump_like(self.D / t, self.src_doc)
+                else:
+                    dump_like(self.D / t, self.docs[t])
             if nf:
                 G = self.D / "gaps.json"; g = load(G, {"gaps": []}); known = {(x.get("target"), x.get("kind")) for x in g["gaps"]}
                 for x in nf:
@@ -234,20 +349,25 @@ class Merge:
                 dump_like(G, g)
             with (self.D / "merge-log.jsonl").open("a", encoding="utf-8") as f:
                 for r in self.results:
-                    f.write(json.dumps({"cid": r["cid"], "runId": self.run_id, "target": r["target"], "result": r["result"], "why": r["why"], "date": TODAY}, ensure_ascii=False) + "\n")
+                    res = "merged" if r["result"] == "merged-by-tai" else r["result"]
+                    f.write(json.dumps({"cid": r["cid"], "runId": self.run_id, "target": r["target"], "op": r["op"], "result": res, "why": r["why"],
+                                        **({"decision": r["decision"]} if r.get("decision") else {}),
+                                        **({"previous": r["previous"]} if "previous" in r else {}), "date": TODAY}, ensure_ascii=False) + "\n")
         return self.report(len(nf))
 
     def report(self, n_nf):
         c = collections.Counter(r["result"] for r in self.results)
-        zh = {"merged": "自動合併", "to-tai": "列給 Tai", "rejected": "退件", "duplicate": "已存在"}
+        zh = {"merged": "自動合併", "merged-by-tai": "依 Tai 決定寫入", "to-tai": "列給 Tai", "rejected": "退件", "rejected-by-tai": "Tai 決定不收", "duplicate": "已存在"}
         md = [f"# 合併報告：{self.battle} {self.run_id}", "",
               f"{'已寫入' if self.apply else '預演（未寫入）'}，{TODAY}，`{TOOL}`。候選檔：`{self.cand_path}`（{self.env.get('stage')}，{self.run.get('tool')}）。", "",
               "| 結果 | 筆數 |", "|---|---|"] + [f"| {zh[k]} | {c.get(k, 0)} |" for k in zh] + [f"| 查無（寫進 gaps.json） | {n_nf} |", ""]
-        for k in ("to-tai", "rejected", "merged", "duplicate"):
+        if c.get("to-tai"):
+            md += ["列給 Tai 的，決定後在 `decisions.md` 記一行「合併：<編號> 收」或「合併：<編號> 不收」，再跑一次合併工具。", ""]
+        for k in ("to-tai", "merged-by-tai", "rejected-by-tai", "rejected", "merged", "duplicate"):
             rs = [r for r in self.results if r["result"] == k]
             if not rs: continue
             md += [f"## {zh[k]}（{len(rs)}）", ""]
-            md += [f"- `{r['cid']}` {r['target']} {json.dumps(r['identity'], ensure_ascii=False)}：{'；'.join(r['why'])}" for r in rs] + [""]
+            md += [f"- `{r['cid']}` {r['op']} {r['target']} {json.dumps(r['identity'], ensure_ascii=False)}：{'；'.join(r['why'])}" for r in rs] + [""]
         out = (self.D / "checks" / f"merge-{self.run_id}.md") if self.apply else self.cand_path.with_name(self.run_id + ".merge-preview.md")
         out.parent.mkdir(parents=True, exist_ok=True); out.write_text("\n".join(md) + "\n", encoding="utf-8")
         line = "、".join(f"{zh[k]} {c.get(k, 0)}" for k in zh) + f"、查無 {n_nf}"

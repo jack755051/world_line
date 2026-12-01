@@ -35,15 +35,16 @@ def plus(s, n): return (day(s) + datetime.timedelta(days=n)).isoformat()
 
 VIEW = json.load(open(OUT + 'view.json'))
 SOURCES = L('sources.json')
-R1 = L('r1-units.json')['units']
-R3 = L('r3-unit-positions.json', {'positions': []})['positions'] + L('r3-leadin-positions.json', {'positions': []})['positions']   # 後者＝前段（5/10–5/25）集團軍／軍層級的文字位置
+def live(xs): return [x for x in xs if not x.get('retracted')]   # 合併工具撤掉的紀錄（retracted）不用（2026-11-30）
+R1 = live(L('r1-units.json')['units'])
+R3 = live(L('r3-unit-positions.json', {'positions': []})['positions'] + L('r3-leadin-positions.json', {'positions': []})['positions'])   # 後者＝前段（5/10–5/25）集團軍／軍層級的文字位置
 R4 = L('r4-fronts.json', {'fronts': []})
-R4L = L('r4-leadin-fronts.json', {'fronts': []})['fronts']
-R4T = L('r4-text-fronts.json', {'fronts': []})['fronts']   # 主期沒有態勢圖的日子，文字出處點名的城鎮連成的線（只畫當天）
-R5 = L('r5-engagements.json', {'engagements': []})['engagements']
-R6 = L('r6-site-control.json', {'sites': []})['sites']
-R7 = L('r7-commanders.json', {'commanders': []})['commanders']
-LEAD = L('phase-leadin.json', {'phases': []})['phases']
+R4L = live(L('r4-leadin-fronts.json', {'fronts': []})['fronts'])
+R4T = live(L('r4-text-fronts.json', {'fronts': []})['fronts'])   # 主期沒有態勢圖的日子，文字出處點名的城鎮連成的線（只畫當天）
+R5 = live(L('r5-engagements.json', {'engagements': []})['engagements'])
+R6 = live(L('r6-site-control.json', {'sites': []})['sites'])
+R7 = live(L('r7-commanders.json', {'commanders': []})['commanders'])
+LEAD = live(L('phase-leadin.json', {'phases': []})['phases'])
 L('r4-text-vertices.json', {'fronts': []}); L('r7-missing-people.json', {'people': []})
 # 可信程度與引文核對結果即時算（2026-11-30，工具整合第 4 步）：crosscheck 不再用 --apply 寫回 seed，
 # 這裡依最新的 checks/quote-check.json 在記憶體裡填 confidence 與 quoteCheck，規則照 tools/battles/crosscheck.py。

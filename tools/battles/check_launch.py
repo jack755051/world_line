@@ -73,13 +73,14 @@ def main():
     keys = sorted({d for _, s, e in ph for d in (s, e)} | set(moments))
     keys = [d for d in keys if (not b_start or d >= b_start) and (not b_end or d <= b_end)]
 
-    units = [u for u in load(D / "r1-units.json", {}).get("units", []) if u.get("echelon") in COUNTED and not u.get("informal")]
+    units = [u for u in load(D / "r1-units.json", {}).get("units", []) if u.get("echelon") in COUNTED and not u.get("informal") and not u.get("retracted")]
 
     # 文字位置：依 crosscheck 判定（最新核對報告），只收 A／B、非查無、非非正式
     fact_grades = CC.load_context(D)
     text_pos = collections.defaultdict(set)
     for fn in ("r3-unit-positions.json", "r3-leadin-positions.json"):
         for r in load(D / fn, {}).get("positions", []):
+            if r.get("retracted"): continue
             j = CC.judge(r, fact_grades, r.get("side") or CC.UNIT_SIDE.get(r.get("unitKey")))
             if j["bestGrade"] in ("A", "B") and j["level"] != "not-found" and not r.get("informal") and r.get("date"):
                 text_pos[(r["unitKey"], r["date"][:10])].add(fn)

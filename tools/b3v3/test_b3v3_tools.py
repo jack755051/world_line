@@ -35,13 +35,43 @@ check_min = load("check_min", REPO / "data/seed/leaders/b3-trial/full/v3/check_m
 verify = load("b3_verify", REPO / "data/seed/leaders/b3-trial/verify.py")
 
 
+class QuoteNormTests(unittest.TestCase):
+    """§2b：生平核對與戰役共用 verify_quotes.norm；不可跨頁；PDF 斷字接回（2026-12-01）。"""
+
+    def test_same_page_cross_page_and_pdf_hyphen(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = Path(tmp)
+            (raw / "a.txt").write_text("He became minister of\n\x0cwar in 1907. He was “honest” — and left.", encoding="utf-8")
+            (raw / "b.txt").write_text("He was ap-\npointed in 1909.", encoding="utf-8")
+            (raw / "b.pdf").write_bytes(b"%PDF-1.4")
+            texts, _h, missing = verify.load_raw_texts(raw, {"a": "a.txt", "b": "b.txt"})
+            self.assertFalse(missing)
+            self.assertIsNone(verify.quote_hit(texts["a"], "minister of war"))           # 跨頁
+            self.assertIsNotNone(verify.quote_hit(texts["a"], 'He was "honest" - and left.'))  # 引號破折號統一
+            self.assertIsNotNone(verify.quote_hit(texts["b"], "He was appointed in 1909"))     # PDF 斷字接回
+
+
+class RegistryCheckTests(unittest.TestCase):
+    def test_grade_conflict_with_registered_source_is_listed(self):
+        spec = importlib.util.spec_from_file_location("write_full_t", REPO / "data/seed/leaders/b3-trial/full/write_full.py")
+        wf = importlib.util.module_from_spec(spec); spec.loader.exec_module(wf)
+        url = "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html"
+        out = wf.registry_conflicts([("b", {"sources": {"k": {"url": url, "grade": "A"}}})])
+        self.assertTrue(out and out[0]["registered"])
+        self.assertEqual(wf.registry_conflicts([("b", {"sources": {"k": {"url": url, "grade": "B"}}})]), [])
+
+
 class FetchTests(unittest.TestCase):
-    def test_curl_command_has_no_insecure_flag(self):
-        cmd = fetch.build_curl_command("https://example.test/a", "/tmp/out")
-        self.assertNotIn("-k", cmd)
-        self.assertNotIn("--insecure", cmd)
-        self.assertIn("Mozilla/5.0", cmd)
-        self.assertEqual(cmd[cmd.index("-A") + 1], "Mozilla/5.0")
+    def test_fetch_goes_through_shared_fetcher(self):
+        """§2a：不再自己用 curl／瀏覽器字串；研究用 User-Agent 與禁用網域都由 tools/source_fetch.py 處理。"""
+        src = (TOOLS / "fetch_source.py").read_text(encoding="utf-8")
+        self.assertNotIn("Mozilla", src)
+        self.assertNotIn('"curl"', src)
+        self.assertTrue(fetch.SF.UA.startswith("WorldLine-research"))
+        with tempfile.TemporaryDirectory() as tmp:
+            out = fetch.cmd_fetch(Path(tmp), Path(tmp) / "rawmap.json", "wp", "https://en.wikipedia.org/wiki/X", [], 800)
+            self.assertIn("RESULT=banned", out)
+            self.assertFalse((Path(tmp) / "wp.txt").exists())
 
     def test_html_keywords_are_capped(self):
         page = "<html><style>body{}</style><p>" + ("雜訊 " * 5000) + "Johannes Schober Bundeskanzler 1921</p></html>"
@@ -119,6 +149,9 @@ class FetchTests(unittest.TestCase):
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
         port = server.server_address[1]
+        old_store, old_index = fetch.SF.STORE, fetch.SF._index
+        store = tempfile.TemporaryDirectory()
+        fetch.SF.STORE, fetch.SF._index = Path(store.name), None
         try:
             with tempfile.TemporaryDirectory() as tmp:
                 raw = Path(tmp)
@@ -131,6 +164,9 @@ class FetchTests(unittest.TestCase):
                 self.assertLessEqual(len(out), 800)
                 self.assertTrue((raw / "kung.txt").exists())
                 self.assertIn("kung.txt", rawmap.read_text(encoding="utf-8"))
+                meta = json.loads((raw / "kung.meta.json").read_text(encoding="utf-8"))
+                self.assertEqual(meta["url"], f"http://127.0.0.1:{port}/bio")
+                self.assertTrue(Path(meta["store"]).exists() and len(meta["sha256"]) == 64 and meta["fetchedAt"])
                 again = fetch.cmd_fetch(
                     raw, rawmap, "kung", f"http://127.0.0.1:{port}/bio", ["Kung"], 800,
                 )
@@ -142,6 +178,8 @@ class FetchTests(unittest.TestCase):
                 self.assertIn("RESULT=blocked_403", blocked)
                 self.assertFalse((raw / "nope.txt").exists())
         finally:
+            fetch.SF.STORE, fetch.SF._index = old_store, old_index
+            store.cleanup()
             server.shutdown()
             server.server_close()
 

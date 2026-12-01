@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""瀏覽器補抓（2026-11-20 pilot，Tai 核准 t87s346）：curl 被擋（403／Imperva／Anubis／Cloudflare）的 A／B 白名單網址，
+"""【已停用，2026-11-29，source-rules §2a：程式不呼叫本檔；run_session 直接停】
+瀏覽器補抓（2026-11-20 pilot，Tai 核准 t87s346）：curl 被擋（403／Imperva／Anubis／Cloudflare）的 A／B 白名單網址，
 用 Claude in Chrome 以真瀏覽器正常開一次、取頁面文字（get_page_text，不截圖）。
 規則：只開新分頁、只關自己開的分頁；遇到 captcha／要解的挑戰／登入／付費牆就停、記 blocked；不點擊、不填表、不跑 JS、
 不用 Wayback。原文存進 raw 快取，另寫 <key>.meta.json 記來源網址與「via browser」。"""
@@ -173,6 +174,7 @@ def device_problem(log_path, debug_path, device):
 
 
 def run_session(urls, log_path, max_turns=None, runner=subprocess.run, budget=0.5, device=None, debug_file=None):
+    raise SystemExit("browser_fetch 已停用（docs/source-rules.md §2a，2026-11-29）：程式不繞過存取防線；被擋的頁面列給 Tai 人工取得。")
     cmd = session_command(urls, max_turns, budget, device, debug_file)
     started = time.time()
     with open(log_path, "w", encoding="utf-8") as out:

@@ -47,6 +47,8 @@ import sys as _sys
 from pathlib import Path as _Path
 _sys.path.insert(0, str(next(p for p in _Path(__file__).resolve().parents if (p / "data" / "source-policy.json").exists()) / "tools"))
 import source_policy as _sp  # 全專案唯一的來源政策：data/source-policy.json
+_sys.path.insert(0, str(next(p for p in _Path(__file__).resolve().parents if (p / "data" / "source-policy.json").exists()) / "tools" / "battles"))
+import verify_quotes as _vq  # 逐字核對的正規化：全專案同一套（source-rules §2b；2026-12-01 起生平也用）
 import c_rules as _cr  # C 級補充區：A／B 為準、引文支撐（tools/c_rules.py，與 tools/b3v3/tiers.py 共用）
 _DATED = _sp.POLICY["bannedSince"]
 # 後來才禁用的網域由 DATED_BANNED_HOSTS 依生效時間處理，所以不放進一律擋的清單
@@ -92,8 +94,23 @@ except Exception as _e:  # noqa
     _TO_TRAD, _TRAD_ERR = None, repr(_e)
 
 
+PAGE_SEP = " \ue000 "   # 換頁處放一個引文裡不會有的字元：引文跨頁就比對不到（§2b 不可跨頁）
+
+
 def norm(s):
-    return re.sub(r"\s+", " ", unicodedata.normalize("NFC", s)).strip()
+    """引文那一側：照 tools/battles/verify_quotes.norm（NFC、引號破折號統一、空白合併、緊鄰中日韓文字的空白不計）。"""
+    return _vq.norm(s or "")
+
+
+def norm_text(raw, pdf=False):
+    """原文那一側：逐頁正規化；PDF／掃描 OCR 文字層另把換行斷開的連字號接回（§2b）。"""
+    return PAGE_SEP.join(_vq.norm(pg, pdf) for pg in _vq.pages(raw))
+
+
+def hyphen_join(path):
+    """這份 .txt 是 PDF 抽出的（同名 .pdf 在旁邊）或掃描 OCR 文字層（_djvu）→ 換行斷字要接回。"""
+    path = Path(path)
+    return path.with_suffix(".pdf").exists() or "_djvu" in path.name
 
 
 def quote_hit(text_norm, quote):
@@ -115,7 +132,7 @@ def load_raw_texts(raw_dir, rawmap):
             missing.append((k, p))
             continue
         b = p.read_bytes()
-        texts[k] = norm(b.decode("utf-8", errors="replace"))
+        texts[k] = norm_text(b.decode("utf-8", errors="replace"), hyphen_join(p))
         hashes[k] = {"file": f, "sha256": hashlib.sha256(b).hexdigest()}
     return texts, hashes, missing
 
@@ -143,7 +160,7 @@ def _c_text(raw_dir, texts, key):
     if raw_dir:
         path = Path(raw_dir) / f"{key}.txt"
         if path.is_file():
-            return norm(path.read_bytes().decode("utf-8", errors="replace"))
+            return norm_text(path.read_bytes().decode("utf-8", errors="replace"), hyphen_join(path))
     return None
 
 

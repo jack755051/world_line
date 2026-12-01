@@ -30,6 +30,9 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import quote, urlparse
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import source_policy  # noqa: E402  全專案禁用網域、封存網站清單（data/source-policy.json）
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 OUT_ROOT = REPO / "data" / "seed" / "leaders" / "b3-trial" / "full" / "v3"
@@ -861,6 +864,8 @@ def harvest_host(url):
     host = (urlparse(url).hostname or "").lower()
     if not host or WIKI_LIKE_RE.search(host) or WIKI_LIKE_RE.search(url):
         return None
+    if source_policy.banned(url):                     # 禁用網域只看 data/source-policy.json（全專案唯一清單）
+        return None
     for suffix, kind, grade, label in sorted(HARVEST_EXTRA + list(pre.HOSTS), key=lambda h: -len(h[0])):
         if host == suffix or host.endswith("." + suffix):
             if kind == "authority":
@@ -1625,8 +1630,7 @@ class Runner:
             res["stage2"] = {"verdict": row["verdict"], "paragraphs": row["paragraphs"], "zhChars": row["zhChars"],
                              "verifyErrors": len(errors), "needs": needs_of(row)}
             self.journal.log("stage2_end", id=bio, verdict=row["verdict"], zh=row["zhChars"], errors=len(errors))
-            if getattr(self.args, "browser", False) and any(".end" in n.split("（")[0] for n in needs_of(row)):
-                doc, errors, c_errors, row = self.browser_fallback(base, res, doc, row)
+            # 瀏覽器補抓已停用（docs/source-rules.md §2a，2026-11-29）：被擋的頁面列給 Tai 人工取得，程式不呼叫 browser_fetch.py
         if res.get("outcome") != "stage1":
             if not skip_deep and not stage2_needs(needs_of(row)):
                 res["outcome"] = "stage2"
@@ -1937,6 +1941,7 @@ class BrowserPilot:
 
 
 def cmd_browser_pilot(args):
+    raise SystemExit("browser-pilot 已停用（docs/source-rules.md §2a，2026-11-29）：程式不繞過存取防線；被擋的頁面列給 Tai 人工取得。")
     pilot = BrowserPilot(args)
     out = Path(args.log_dir) / "browser-results.json"
     results = load(out) if out.exists() else []
@@ -1956,6 +1961,8 @@ def cmd_browser_pilot(args):
 
 
 def cmd_run(args):
+    if getattr(args, "browser", False):
+        raise SystemExit("--browser 已停用（docs/source-rules.md §2a，2026-11-29）：被擋的頁面列給 Tai 人工取得。")
     people = [p.strip() for p in args.people.split(",") if p.strip()]
     results = Runner(args).run(people)
     for r in results:
@@ -1981,7 +1988,7 @@ def main(argv=None):
     r.add_argument("--work-root", default=str(WORK_ROOT))
     r.add_argument("--log-dir", default=str(Path.home() / "wl-b3v3-runs" / "tiers"))
     r.add_argument("--no-c", action="store_true")
-    r.add_argument("--browser", action="store_true", help="第二階段後仍缺迄日時，被擋的 A／B 網頁用 Claude in Chrome 補抓")
+    r.add_argument("--browser", action="store_true", help="已停用（§2a，2026-11-29）；給了就直接停")
     r.add_argument("--browser-device", default="44c34180-5202-4f69-9685-907c6a3ea7e2",
                    help="釘選的 bridge deviceId（jack755051 Mac 使用者的 Chrome）；不在清單上就整輪停")
     r.add_argument("--max-browser-cost", type=float, default=0.5)

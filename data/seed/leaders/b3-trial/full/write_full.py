@@ -15,6 +15,34 @@ spec = importlib.util.spec_from_file_location("w3", HERE.parent / "run100" / "wr
 w3 = importlib.util.module_from_spec(spec); spec.loader.exec_module(w3)
 
 
+def registry_conflicts(batches):
+    """§2：同一版本的來源全專案只評一次。寫庫前查登記簿（data/source-registry.jsonl）與戰役 sources.json，
+    同網址已登記而等級不同 → 回傳清單（列給 Tai，不自己選）。"""
+    sys.path.insert(0, str(REPO / "tools"))
+    import source_registry as SR
+    norm = SR.norm_url
+    battle = {}
+    for f in (REPO / "data/seed/battles").glob("*/sources.json"):
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for k, v in (d.items() if isinstance(d, dict) else []):
+            if isinstance(v, dict) and v.get("url") and v.get("grade"):
+                battle.setdefault(norm(v["url"]), []).append((f"{f.parent.name}:{k}", v["grade"]))
+    out = []
+    for name, d in batches:
+        for key, src in (d.get("sources") or {}).items():
+            url, grade = src.get("url"), src.get("grade")
+            if not url or not grade:
+                continue
+            seen = [(r["key"], r.get("grade")) for r in SR.by_url(url)] + battle.get(norm(url), [])
+            diff = [x for x in seen if x[1] and x[1] != grade]
+            if diff:
+                out.append({"batch": name, "sourceKey": key, "url": url, "grade": grade, "registered": diff})
+    return out
+
+
 def main():
     names = [a for a in sys.argv[1:] if not a.startswith("--")]
     send, allow = "--send" in sys.argv, "--allow-write" in sys.argv
@@ -30,6 +58,10 @@ def main():
         d["people"] = [p for p in d["people"] if p["key"] not in exclude]
     if exclude:
         print("排除：" + "、".join(sorted(exclude)))
+    conflicts = registry_conflicts(batches)
+    if conflicts:
+        raise SystemExit("來源等級和登記簿／戰役 sources.json 不一致，列給 Tai 決定（§2 每份來源只評一次）：\n"
+                         + json.dumps(conflicts, ensure_ascii=False, indent=1))
     overrides = json.load(open(w3.OVERRIDES)) if os.path.exists(w3.OVERRIDES) else {}
     st = w3.db_state(None)
     for k in ("paragraphs", "positions", "roles"):  # 要取代的人：視為庫內沒有，讓 plan 產出全部新列

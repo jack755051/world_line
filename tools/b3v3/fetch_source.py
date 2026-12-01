@@ -7,8 +7,10 @@
     python3 -I tools/b3v3/fetch_source.py lookup --rawdir RAW --rawmap OUT/rawmap.json \\
         --source-key KEY --keywords '原文片段'
 
-curl 不加 -k／--insecure，User-Agent 為 Mozilla/5.0（與研究提示相同）。
-已有的 sourceKey（rawmap 或 <key>.txt）不重抓。Cloudflare／Anubis／403 放棄，不寫成來源。
+抓取一律經全專案共用的 tools/source_fetch.py（docs/source-rules.md §2a；2026-12-01 起）：
+研究用 User-Agent、查禁用網域、同站間隔、被擋（401／403／429／451／503、Cloudflare、Anubis、驗證碼、登入頁）記 blocked 不繞過；
+原文存進 ~/wl-source-cache/store（SHA-256），本批 RAWDIR 另放一份並寫 <key>.meta.json（網址、SHA-256、取得日期）。
+已有的 sourceKey（rawmap 或 <key>.txt）不重抓。
 印出的字元數有硬上限（預設 4000）。關鍵字用 | 分隔，當字面字串比對，不是正規表示式。
 lookup 的 offset 是 .txt 檔內的字元位置。
 """
@@ -22,7 +24,9 @@ import sys
 import zlib
 from pathlib import Path
 
-USER_AGENT = "Mozilla/5.0"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import source_fetch as SF  # noqa: E402
+
 DEFAULT_MAX_CHARS = 4000
 KEY_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,80}$")
 CHALLENGE_MARKERS = (
@@ -52,17 +56,6 @@ def cap_text(text, max_chars):
     note = "\n…[truncated printed output]\n"
     keep = max(0, max_chars - len(note))
     return text[:keep] + note
-
-
-def build_curl_command(url, dest):
-    """與研究提示相同的抓法：-sS -L、60 秒、UA Mozilla/5.0，沒有 -k。"""
-    return [
-        "curl", "-sS", "-L", "--compressed", "--proto", "=http,https", "--max-time", "60",
-        "-A", USER_AGENT,
-        "-o", str(dest),
-        "-w", "%{http_code}\t%{content_type}",
-        url,
-    ]
 
 
 def html_to_text(data, content_type=""):
@@ -441,40 +434,27 @@ def cmd_fetch(rawdir, rawmap_path, source_key, url, keywords, max_chars):
         ]
         return format_report(header, snippets, max_chars, lead)
 
-    part = rawdir / f".{source_key}.fetch-part"
-    cmd = build_curl_command(url, part)
-    try:
-        proc = subprocess.run(cmd, capture_output=True)
-    except FileNotFoundError:
-        return "RESULT=error\nnote=找不到 curl\n"
-    if proc.returncode != 0:
-        part.unlink(missing_ok=True)
-        err = proc.stderr.decode("utf-8", errors="replace").strip().splitlines()
-        note = err[-1] if err else f"curl exit {proc.returncode}"
-        return cap_text(f"RESULT=error\nsourceKey={source_key}\nnote={note}\n", max_chars)
-    body = decompress(part.read_bytes()) if part.exists() else b""
+    res = SF.get(url, refresh=refetch, who="tools/b3v3/fetch_source.py")
+    if res["status"] in ("blocked", "banned"):
+        label = res["status"] if res["status"] == "banned" or not res.get("http") else f"blocked_{res['http']}"
+        return cap_text(
+            f"RESULT={label}\nsourceKey={source_key}\nhttp={res.get('http') or ''}\nwhy={res.get('why') or ''}\n"
+            "note=放棄，不繞過（§2a）：被擋的頁面列給 Tai 人工取得；Wayback 不能代替被擋的頁面。\n", max_chars)
+    if res["status"] != "fetched" and res["status"] != "cached":
+        return cap_text(f"RESULT=error\nsourceKey={source_key}\nhttp={res.get('http') or ''}\nnote={res.get('why') or res['status']}\n", max_chars)
+    body = Path(res["path"]).read_bytes()
+    rec = SF.latest(url) or {}
+    content_type = res.get("contentType") or rec.get("contentType") or ""
+    status = res.get("http") or rec.get("http") or 200
     if not body.strip():
-        part.unlink(missing_ok=True)
         return f"RESULT=error\nsourceKey={source_key}\nnote=空內容，未存成來源\n"
-    write_out = proc.stdout.decode("utf-8", errors="replace").strip()
-    status_text, _, content_type = write_out.partition("\t")
-    try:
-        status = int(status_text or "0")
-    except ValueError:
-        status = 0
-    reason = challenge_reason(status, body, content_type)
-    if reason or status != 200:
-        part.unlink(missing_ok=True)
-        label = reason or f"http_{status}"
-        return (
-            f"RESULT={label}\nsourceKey={source_key}\nhttp={status}\n"
-            "note=放棄（403／挑戰頁／非 200）。不要加 -k，不要改抓 Wayback。\n"
-        )
     kind = sniff_kind(url, content_type, body)
     ext = {"pdf": "pdf", "json": "json", "html": "html", "bin": "bin"}[kind]
     original = rawdir / f"{source_key}.{ext}"
     original.write_bytes(body)
-    part.unlink(missing_ok=True)
+    (rawdir / f"{source_key}.meta.json").write_text(json.dumps({          # §2a：原文存檔附網址、SHA-256、取得日期
+        "url": url, "sha256": res["sha256"], "fetchedAt": res.get("fetchedAt") or rec.get("fetchedAt"),
+        "store": str(res["path"]), "http": status, "contentType": content_type}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     text = to_plain_text(body, kind, content_type)
     text_path = rawdir / f"{source_key}.txt"
     text_path.write_text(text, encoding="utf-8")
@@ -490,6 +470,7 @@ def cmd_fetch(rawdir, rawmap_path, source_key, url, keywords, max_chars):
         f"saved={original.name}",
         f"text={text_path.name}",
         f"bytes={len(body)}",
+        f"sha256={res['sha256']}",
         f"textChars={len(text)}",
         "rawmap=" + ("updated" if rawmap_path else "skipped"),
     ]

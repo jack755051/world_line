@@ -32,7 +32,7 @@ def fetch_section(rawdir, outdir):
         "**禁止** Read／cat／head／sed 整份 raw 檔，**禁止**把整頁貼進上下文或工具參數。\n"
         f"- 先看已抓過的來源，已有的 sourceKey **不要重抓**："
         f"`python3 -I tools/b3v3/fetch_source.py status --rawdir {rawdir} --rawmap {outdir}/rawmap.json`\n"
-        "- 抓新頁（工具內建 curl、不加 -k、UA 為 Mozilla/5.0；只印短摘要與關鍵字命中的段落）："
+        "- 抓新頁（經共用抓取程式：研究用 User-Agent、禁用網域不抓；回 RESULT=blocked／banned 就放棄、記下網址列給 Tai，不改抓 Wayback、不繞過；只印短摘要與關鍵字命中的段落）："
         f"`python3 -I tools/b3v3/fetch_source.py fetch --rawdir {rawdir} --rawmap {outdir}/rawmap.json "
         "--source-key <sourceKey> --url <url> --keywords '<姓名|原文姓名|生卒年|職稱>'`\n"
         "- 抄 quote 前只用 lookup，不要打開整檔："

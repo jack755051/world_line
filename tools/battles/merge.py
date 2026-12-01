@@ -13,13 +13,15 @@
              列給 Tai 的，Tai 決定後在 decisions.md 記一行「合併：<cid> 收」或「合併：<cid> 不收」（歸在上方最近的 ### D-NNN），
              再跑一次就照決定寫入或退件。修改：換掉同一識別的紀錄，原本的內容記進 merge-log 的 previous；
              撤掉：不刪，紀錄加 retracted {on, decision, reason}，crosscheck、check_launch、匯入程式都跳過。
-             目標可以是文字紀錄檔、phases.json、schematic.json、sources.json、digitized/<mapKey>.json（整張圖）。
+             目標可以是文字紀錄檔、phases.json、schematic.json、source-registry（全專案來源登記簿）、sources.json（舊的戰役登記）、
+             digitized/<mapKey>.json（整張圖）。
   to-tai     列給 Tai：change／retract、說法衝突、來源未登記或等級不一致、第一筆非正式資料、
              最小版不自動處理的目標（來源、讀圖、階段、示意圖形）、舊格式轉換來的候選（run.legacy）。
   rejected   退件：格式不完整、編號不符、禁用網域、引文沒過核對、沒有原文雜湊、沒有任何可用出處。
   duplicate  seed 已經有完全相同的紀錄，不再寫。
 規則不在這裡另寫：引文核對用 verify_quotes.check_quote（§2b），可信程度用 crosscheck.judge（§5）。
-不連網、不查 OSM、不改來源登記、不寫資料庫。
+來源登記：引文的 sourceKey 先查全專案登記簿（tools/source_registry.py），沒有再查戰役 sources.json（搬進登記簿之前兩邊都讀）。
+不連網、不查 OSM、不寫資料庫。
 """
 import collections, datetime, hashlib, json, re, sys, unicodedata
 from pathlib import Path
@@ -30,6 +32,7 @@ import verify_quotes as VQ  # noqa: E402
 import crosscheck as CC  # noqa: E402
 from source_policy import banned  # noqa: E402
 from battle_run import paths  # noqa: E402
+import source_registry as SR  # noqa: E402
 
 TODAY = datetime.date.today().isoformat()
 TOOL = "tools/battles/merge.py"
@@ -50,6 +53,7 @@ ARRAY_TARGETS = {**TEXT_TARGETS,
                  "schematic.json": ("shapes", lambda r: [r.get("key")], ["key", "kind", "citations"])}
 SOURCE_NEED = ["sourceKey", "title", "grade", "gradeBasis", "family"]
 MAP_NEED = ["mapKey", "mapDate", "source", "control_points", "features"]
+REG_TARGET = "source-registry"   # data/source-registry.jsonl（docs/source-registry.md）
 MAP_TARGET = re.compile(r"^digitized/[A-Za-z0-9_.-]+\.json$")
 DERIVED = ("confidence",)   # 由檢查算出、不屬於紀錄本身的欄位：比對重複時忽略
 
@@ -64,6 +68,8 @@ def identity(target, record):
         return spec[1](record)
     if target == "sources.json":
         return [record.get("sourceKey")]
+    if target == REG_TARGET:
+        return [record.get("key")]
     if MAP_TARGET.match(target or ""):
         return [record.get("mapKey") or target]
     for k in ("key", "sourceKey", "mapKey", "unitKey", "lineKey"):
@@ -72,10 +78,12 @@ def identity(target, record):
     return [json.dumps(record, ensure_ascii=False, sort_keys=True)]
 
 
-def make_cid(domain, key, target, record):
-    """固定編號（docs/candidate-format.md 第 4 節）：domain＋key＋target＋識別欄位＋每筆引文的「網址＋引文雜湊」。產出端與轉換程式也用這個函式。"""
+def make_cid(domain, key, target, record, op="add"):
+    """固定編號（docs/candidate-format.md 第 4 節）：domain＋key＋target＋op＋識別欄位＋每筆引文的「網址＋引文雜湊」＋紀錄內容雜湊。
+    內容相同、重跑得到同一個編號；內容改了（修改、登記簿這類沒有引文的紀錄）或 op 不同（撤掉）就是新編號。產出端與轉換程式也用這個函式。"""
     cites = sorted(((c.get("url") or "").split("#")[0], quote_sha(c["quote"])) for c in record.get("citations") or [] if isinstance(c, dict) and c.get("quote"))
-    blob = json.dumps([domain, key, target, identity(target, record), cites], ensure_ascii=False, sort_keys=True)
+    body = hashlib.sha256(json.dumps(strip(record), ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+    blob = json.dumps([domain, key, target, op, identity(target, record), cites, body], ensure_ascii=False, sort_keys=True)
     return "c-" + hashlib.sha256(blob.encode()).hexdigest()[:12]
 
 
@@ -126,7 +134,7 @@ class Merge:
         if not self.D.is_dir():
             raise SystemExit(f"找不到戰役資料夾：{self.D}")
         self.src_doc = load(self.D / "sources.json", {}); self.sources = self.src_doc.get("sources", self.src_doc)
-        self.map_writes = {}
+        self.map_writes = {}; self.reg_writes = []
         self.docs = {t: load(self.D / t) for t in TEXT_TARGETS if (self.D / t).exists()}
         self.log = [json.loads(l) for l in (self.D / "merge-log.jsonl").read_text().splitlines() if l.strip()] if (self.D / "merge-log.jsonl").exists() else []
         self.merged_cids = {x["cid"] for x in self.log if x.get("result") == "merged"}
@@ -165,9 +173,9 @@ class Merge:
             hit = banned(url)
             if hit:
                 rej.append(f"{tag} 禁用網域 {hit}"); continue
-            s = self.sources.get(c["sourceKey"])
+            s = SR.get(c["sourceKey"]) or self.sources.get(c["sourceKey"])
             if not s:
-                tai.append(f"{tag} 來源 {c['sourceKey']} 未登記（新來源要 Tai 決定等級與家族）")
+                tai.append(f"{tag} 來源 {c['sourceKey']} 未登記（登記簿和 sources.json 都沒有；新來源要 Tai 決定等級與家族）")
             elif s.get("grade") != c.get("grade"):
                 tai.append(f"{tag} 等級 {c.get('grade')} 和登記的 {s.get('grade')} 不同（§2）")
             if not c.get("rawSha256"):
@@ -206,11 +214,15 @@ class Merge:
             return self.docs[target], ARRAY_TARGETS[target][0]
         if target == "sources.json":
             return self.src_doc, None
+        if target == REG_TARGET:
+            return SR.load(live_only=False), None
         if MAP_TARGET.match(target):
             return load(self.D / target), None
         return None, None
 
     def _format(self, target, rec):
+        if target == REG_TARGET:
+            return [f"登記簿格式：{p}" for p in SR.problems(rec)]
         need = (ARRAY_TARGETS.get(target) or (None, None, []))[2] if target in ARRAY_TARGETS else \
                SOURCE_NEED if target == "sources.json" else MAP_NEED if MAP_TARGET.match(target) else None
         if need is None:
@@ -223,7 +235,7 @@ class Merge:
         r = {"cid": cid, "target": target, "op": op, "identity": identity(target, rec) if target else None, "replaces": cand.get("replaces")}
         if not cid or not target or not rec or op not in ("add", "change", "retract"):
             return {**r, "result": "rejected", "why": ["缺 cid／target／record，或 op 不是 add／change／retract"]}
-        want = make_cid("battle", self.battle, target, rec)
+        want = make_cid("battle", self.battle, target, rec, op)
         if cid != want:
             return {**r, "result": "rejected", "why": [f"編號不符（應為 {want}）"]}
         if cid in self.merged_cids:
@@ -256,6 +268,20 @@ class Merge:
             if j["bestGrade"] == "C" and not self.has_informal:
                 tai.append("這場戰役的第一筆非正式資料（只有 C 級，§6b E1）")
             seen.add(ident)
+        elif target == REG_TARGET:
+            old = (cont or {}).get(rec.get("key"))
+            if op == "add" and old is not None:
+                if {k: v for k, v in old.items() if k != "retracted"} == rec and not old.get("retracted"):
+                    return {**r, "result": "duplicate", "why": ["登記簿已有完全相同的一筆"]}
+                return {**r, "result": "rejected", "why": [f"代碼 {rec.get('key')} 已登記；要改請交 op＝change"]}
+            same = [x["key"] for x in SR.by_url(rec.get("url")) if x["key"] != rec.get("key") and x.get("version") == rec.get("version")] if rec.get("url") else []
+            if same:
+                tai.append(f"同一網址、同一版本已登記為 {'、'.join(same)}（§2 每份來源只評一次）")
+            uv = ("reg", SR.norm_url(rec.get("url")), rec.get("version"))
+            if rec.get("url") and op == "add" and uv in seen:
+                tai.append("同一批裡有兩筆同一網址、同一版本（§2 每份來源只評一次）")
+            seen.add(uv)
+            tai.append("來源登記簿：新來源、改等級、改家族一律列給 Tai（§2）")
         elif target not in TEXT_TARGETS:
             tai.append(f"{target}：來源、讀圖、階段、示意圖形一律列給 Tai")
         if self.run.get("legacy"):
@@ -281,6 +307,8 @@ class Merge:
             for k, x in enumerate(cont.get(arr, [])):
                 if identity(target, x) == ident: return k
             return None
+        if target == REG_TARGET:
+            return ident[0] if ident[0] in cont else None
         if target == "sources.json":
             key = ident[0]
             return key if key in (cont.get("sources", cont)) else None
@@ -299,6 +327,12 @@ class Merge:
                 cont = dict(cont or {}); cont["retracted"] = stamp; self.map_writes[target] = cont
             else:
                 self.map_writes[target] = rec
+            return target, prev
+        if target == REG_TARGET:
+            key = (cand.get("replaces") or [rec.get("key")])[0] if op != "add" else rec["key"]
+            prev = cont.get(key)
+            new = {**(prev or {}), "retracted": stamp} if op == "retract" else rec
+            self.reg_writes.append((new, None if op == "add" else key))
             return target, prev
         if target == "sources.json":
             table = cont.get("sources", cont)
@@ -335,6 +369,9 @@ class Merge:
                 if MAP_TARGET.match(t):
                     (self.D / t).parent.mkdir(parents=True, exist_ok=True)
                     (self.D / t).write_text(json.dumps(self.map_writes[t], ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+                elif t == REG_TARGET:
+                    for new, key in self.reg_writes:
+                        SR.write_record(new, replace_key=key)
                 elif t == "sources.json":
                     dump_like(self.D / t, self.src_doc)
                 else:

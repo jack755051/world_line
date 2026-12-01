@@ -76,7 +76,7 @@ def to_candidate(battle, c, stage, r4_target):
                     if raw: cit["rawSha256"] = M.raw_sha(raw)
             rec = merged
     v = c.get("verify")
-    return {"cid": M.make_cid("battle", battle, target, rec), "target": target, "op": op,
+    return {"cid": M.make_cid("battle", battle, target, rec, op), "target": target, "op": op,
             "replaces": M.identity(target, rec) if op == "change" else None, "gapId": c.get("gapId"), "record": rec,
             "producerCheck": {"status": v.get("status") if isinstance(v, dict) else v, "why": (v or {}).get("why") if isinstance(v, dict) else None, "tool": "battle_run verify"},
             "note": c.get("note")}, missing

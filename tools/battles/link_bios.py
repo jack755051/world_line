@@ -233,7 +233,7 @@ def main(argv):
         n = 1
         while (stage / f"{TODAY}-text-bios-{n:02d}.json").exists(): n += 1
         run_id = f"{TODAY}-text-bios-{n:02d}"
-        cands_out = [{"cid": M.make_cid("battle", battle, "r7-commanders.json", r), "target": "r7-commanders.json", "op": "change",
+        cands_out = [{"cid": M.make_cid("battle", battle, "r7-commanders.json", r, "change"), "target": "r7-commanders.json", "op": "change",
                       "replaces": M.identity("r7-commanders.json", r), "gapId": None, "record": r,
                       "producerCheck": {"status": "pass", "tool": "tools/battles/link_bios.py", "why": ["全名在開發庫 leader_bios 恰好對上一個候選"]}, "note": None} for r in changed]
         (stage / f"{run_id}.json").write_text(json.dumps({"schema": M.SCHEMA, "domain": "battle", "key": battle, "stage": "text",

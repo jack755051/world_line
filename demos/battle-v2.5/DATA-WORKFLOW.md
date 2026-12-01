@@ -112,7 +112,7 @@
 | `PLAN.md` | 範圍與來源計畫、進度（不放決定） |
 | `decisions.md` | 這場戰役的決定：編號（`D-001` 起）、日期、Tai 原話、內容、影響哪些檔案。只新增不刪改；改決定就新增一筆，註明取代哪一筆。設定檔和程式只寫編號 |
 | `battle.config.json` | 這場戰役的資料判斷（家族、主期、半徑、放寬條件），附 `decisions.md` 編號 |
-| `sources.json` | 來源登記（以後接全專案共用的來源登記簿，`source-rules.md` §2） |
+| `sources.json` | 舊的戰役來源登記。新登記改進全專案登記簿 `data/source-registry.jsonl`（`docs/source-registry.md`）；這個檔在套用既有資料時搬進登記簿，之前工具兩邊都讀 |
 | `phases.json` | 階段：名稱、起訖、摘要、引文（G3） |
 | `schematic.json` | 示意圖形，每個都掛在有出處的敘述上；沒有就放空清單 |
 | `map-catalog.json` | 地圖清單；沒有就放空清單 |

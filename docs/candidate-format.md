@@ -98,7 +98,7 @@
 
 | 欄位 | 意思 |
 |---|---|
-| `cid` | 固定編號：`domain`＋`key`＋`target`＋紀錄的識別欄位＋每筆引文的「網址＋引文雜湊」，算 SHA-256 取前 12 碼 |
+| `cid` | 固定編號：`domain`＋`key`＋`target`＋`op`＋紀錄的識別欄位＋每筆引文的「網址＋引文雜湊」＋整筆紀錄內容的雜湊，算 SHA-256 取前 12 碼。內容相同重跑得到同一個編號；內容改了或 op 不同就是新編號（2026-12-01：來源登記這類沒有引文的紀錄，原本修改後編號不變，會被當成已合併） |
 | `target` | 要寫進 seed 的哪個檔，必須在該類資料的固定清單裡 |
 | `op` | `add` 新增；`change` 修改既有紀錄；`retract` 撤掉既有紀錄。後兩種一律列給 Tai |
 | `replaces` | `change`、`retract` 時，指向既有紀錄的識別欄位 |
@@ -115,7 +115,7 @@
 
 | 段 | `stage` | `record` 是什麼 |
 |---|---|---|
-| 找來源 | `source` | 一份來源：`sourceKey`、書目、網址、版本、`grade`、`gradeBasis`、`family`、`side`、`rawSha256`。新家族、新等級一律列給 Tai。來源登記簿建好後，`target` 改成登記簿 |
+| 找來源 | `source` | 一份來源：`sourceKey`、書目、網址、版本、`grade`、`gradeBasis`、`family`、`side`、`rawSha256`。格式照 `docs/source-registry.md`，`target` 是 `source-registry`。新來源、改等級、改家族一律列給 Tai |
 | 抄文字 | `text` | 一筆紀錄 |
 | 讀圖 | `map` | **一整張圖**的讀圖結果（控制點、配準、標註、線）。配準是整張圖一起算的，拆成單筆就失去精度依據（Tai 2026-11-30）。第二次讀圖另交一個檔，`run.reading` 記 `2`；合併工具比對兩次的位置差 |
 

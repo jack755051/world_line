@@ -170,16 +170,15 @@
   {
    "unitKey": "jp-10-army",
    "role": "commander",
-   "name": "Heisuke Yanagawa",
+   "name": "柳川平助",
    "nameZh": "柳川平助",
-   "personKey": null,
+   "personKey": "Heisuke Yanagawa",
    "bioId": "01a1edaf-2a1d-70b8-9947-5dcd3b066c05",
    "tenure": {
-    "start": null,
+    "start": "1937-10-20",
     "end": null,
     "precision": {
-     "start": null,
-     "end": null
+     "start": "day"
     },
     "startBasis": "empty-no-source",
     "endBasis": "empty-no-source"
@@ -193,11 +192,7 @@
      "url": "https://www.ibiblio.org/hyperwar/Japan/Monos/pdfs/JM-179/JM-179.pdf",
      "accessedOn": "2026-11-13",
      "grade": "B",
-     "quoteCheck": {
-      "status": "verbatim",
-      "checkedOn": "2026-11-13",
-      "tool": "tools/battles/verify_quotes.py"
-     }
+     "rawSha256": "3594dc4e8b5eea21f6c481811e0044f237cdf01789b47f41d54bb75c0542abe3"
     },
     {
      "sourceKey": "chang2016",
@@ -207,15 +202,21 @@
      "url": "https://www.drnh.gov.tw/var/file/3/1003/img/33/43.pdf",
      "accessedOn": "2026-11-13",
      "grade": "B",
-     "quoteCheck": {
-      "status": "verbatim",
-      "checkedOn": "2026-11-13",
-      "tool": "tools/battles/verify_quotes.py"
-     }
+     "rawSha256": "287480692c4fd3a888b54eb8d7dd9d434cc2e6dfa4c15d371605d96cb8160b17"
+    },
+    {
+     "sourceKey": "chang2016",
+     "locator": "張鑄勳，《國史館館刊》50，PDF 第 30 頁",
+     "quote": "20 日下達臨參命令第 119 號，命編組第十軍增援上海",
+     "quoteLang": "zh-Hant",
+     "url": "https://www.drnh.gov.tw/var/file/3/1003/img/33/43.pdf",
+     "accessedOn": "2026-12-01",
+     "grade": "B",
+     "rawSha256": "287480692c4fd3a888b54eb8d7dd9d434cc2e6dfa4c15d371605d96cb8160b17"
     }
    ],
    "bioStatus": "has_bio",
-   "note": "生平：link_bios.py 2026-11-28 依全名回填（Heisuke Yanagawa）",
+   "note": "原文為 10 月段落中「20 日」下達命令編組第十軍，並寫司令官由柳川平助出任；日期是命令下達日，未明寫就任日，僅供參考。",
    "field_sources": {
     "nameZh": {
      "basis": "source-text",
@@ -223,20 +224,7 @@
      "asInSource": "柳川平助"
     }
    },
-   "nameZhStatus": "from-source",
-   "confidence": {
-    "level": "verified",
-    "why": "2 個獨立 A/B 來源家族（jp-monographs、tw-roc）",
-    "singleSource": false,
-    "opposingOnly": false,
-    "sourceFamilies": [
-     "jp-monographs",
-     "tw-roc"
-    ],
-    "effectiveGrade": "B",
-    "battleFact": true,
-    "tool": "tools/battles/crosscheck.py"
-   }
+   "nameZhStatus": "from-source"
   },
   {
    "unitKey": "jp-shigeto-det",

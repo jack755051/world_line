@@ -330,3 +330,13 @@ L28: "set": {"conflict": "止日：FRUS 1937 Vol. III Doc. 709（11/1 電）稱 
 
 合併：c-33620dddfac8 收　（schematic.json ["shanghai_1937_p4_arrow1"]）
 合併：c-fe432d211913 收　（phases.json ["shanghai_1937_p5"]）
+
+### D-016　抄文字一輪（2026-12-01）
+
+- 日期：2026-12-01
+- Tai 原話：「好」（4 次 Sonnet，實際約 13 萬 token、0.60 美元；寫入自動合併 2 筆與查無 50；修改先收來源都已登記的 3 筆）
+- 決定：`battle_run run` 4 次（sh-1～sh-4）：58 個缺口抄到 8 筆、查無 50（寫進 gaps.json）。自動合併：jp-10-army 1937-11-08 得勝口（mnd2017）、jp-shigeto-det 1937-11-13 Paimaokou（JM-70）。修改收 3 筆：白茆口登陸、蘇州河交戰、第十軍司令官柳川平助加引文。第三戰區馮玉祥、顧祝同兩筆用到未登記的 lin2016-nccu，等登記決定後再合併。白茆口 11/13 易手一筆缺 place，退件。
+
+合併：c-df54f330a3ae 收　（r5-engagements.json ["baimao-landing"]）
+合併：c-0b64fd8c2f90 收　（r5-engagements.json ["suzhou-creek"]）
+合併：c-2b3e7bb34140 收　（r7-commanders.json ["jp-10-army", "Heisuke Yanagawa"]）

@@ -92,13 +92,15 @@ public sealed class EventCitationAppendTests(PostGisFixture fx)
         await ApiTestKit.Expect(await Append(k, Guid.CreateVersion7(), src), HttpStatusCode.NotFound);
         await ApiTestKit.Expect(await Append(k, ev, Guid.CreateVersion7()), HttpStatusCode.BadRequest);
         await ApiTestKit.Expect(await Append(k, ev, null), HttpStatusCode.BadRequest);
-        await ApiTestKit.Expect(await Append(k, ev, closed), HttpStatusCode.BadRequest); // 授權不在允許清單
+        await ApiTestKit.Expect(await Append(k, ev, closed, locator: " "), HttpStatusCode.BadRequest); // 缺 locator
         await ApiTestKit.Expect(await Append(k, ev, src, locator: " "), HttpStatusCode.BadRequest);
         await ApiTestKit.Expect(await Append(k, ev, src, evidence: null), HttpStatusCode.BadRequest);
         await ApiTestKit.Expect(await Append(k, ev, src, note: false), HttpStatusCode.BadRequest);
         await ApiTestKit.Expect(await Append(k, ev, src), HttpStatusCode.Created);
         await ApiTestKit.Expect(await Append(k, ev, src), HttpStatusCode.Conflict);
         await ApiTestKit.Expect(await Append(k, ev, src, locator: "  No. 118, p. 175 "), HttpStatusCode.Conflict); // trim 後相同
+        // 授權不在允許清單的來源也可以引用事實（source-rules §3；Tai 2026-12-01）
+        await ApiTestKit.Expect(await Append(k, ev, closed), HttpStatusCode.Created);
         // 同一來源不同 locator 可以
         await ApiTestKit.Expect(await Append(k, ev, src, locator: "No. 120, p. 178"), HttpStatusCode.Created);
 

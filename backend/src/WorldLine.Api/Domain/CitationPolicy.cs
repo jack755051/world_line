@@ -43,4 +43,17 @@ public static class CitationPolicy
             return $"來源「{source.Title}」的授權（{source.LicenseCode ?? "未標示"}）不在允許清單（{string.Join(", ", PrimaryLicenseAllowlist)}）。";
         return null;
     }
+
+    /// <summary>
+    /// 事件引文（source-rules §3「引用事實、抄錄短引文（80 字以內）不受此限」；Tai 2026-12-01 選「照規則改」）：
+    /// 只要求 locator（頁碼／文件號）。授權只管圖形與圖片能不能放進產品，不管能不能引用事實，所以事件不檢查授權；
+    /// 控制紀錄（WhyNotQualifiedPrimary）、陣營（WhyNotQualifiedAlignmentPrimary）照舊。
+    /// </summary>
+    public static string? WhyNotQualifiedEventCitation(Source source, string locator)
+    {
+        _ = source;
+        if (string.IsNullOrWhiteSpace(locator))
+            return "引用必須標出頁碼、文件號或條文（locator）。";
+        return null;
+    }
 }

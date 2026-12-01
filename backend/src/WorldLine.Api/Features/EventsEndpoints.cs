@@ -88,7 +88,7 @@ public static class EventsEndpoints
             var f = $"citations[{i}]";
             if (c.SourceId is not { } sid || !sources.TryGetValue(sid, out var source))
                 throw ApiError.BadRequest(ErrorCodes.CitationRequired, "引用的來源不存在。", $"{f}.sourceId");
-            if (CitationPolicy.WhyNotQualifiedAlignmentPrimary(source, c.Locator ?? "") is { } why)
+            if (CitationPolicy.WhyNotQualifiedEventCitation(source, c.Locator ?? "") is { } why)
                 throw ApiError.BadRequest(ErrorCodes.SourceNotQualified, why, $"{f}.sourceId");
             cites.Add(new EventCitation { EventId = e.Id, SourceId = sid, Locator = c.Locator!.Trim(), EvidenceNote = Mapping.RequireText(c.EvidenceNote, $"{f}.evidenceNote") });
             if (!string.IsNullOrWhiteSpace(c.Grade))
@@ -140,7 +140,7 @@ public static class EventsEndpoints
 
     /// <summary>
     /// 事後追加引用（Tai 2026-11-25，比照 AppendParticipant）：事件存在且未撤回、來源存在、
-    /// locator 必填且授權在允許清單（CitationPolicy.WhyNotQualifiedAlignmentPrimary）、evidenceNote 必填、理由必填；
+    /// locator 必填（CitationPolicy.WhyNotQualifiedEventCitation；不檢查授權，source-rules §3，Tai 2026-12-01）、evidenceNote 必填、理由必填；
     /// grade 選填（A｜B｜C，填了 gradeBasis 必填，另寫 event_citation_grades）。
     /// 同一來源＋locator 已存在 → 409（不重複、不覆蓋）。原有引用、參與方、事件欄位都不動（I5）。
     /// </summary>
@@ -151,7 +151,7 @@ public static class EventsEndpoints
         var source = req.SourceId is { } sid ? await db.Sources.AsNoTracking().FirstOrDefaultAsync(s => s.Id == sid, ct) : null;
         if (source is null)
             throw ApiError.BadRequest(ErrorCodes.CitationRequired, "引用的來源不存在。", "sourceId");
-        if (CitationPolicy.WhyNotQualifiedAlignmentPrimary(source, req.Locator ?? "") is { } why)
+        if (CitationPolicy.WhyNotQualifiedEventCitation(source, req.Locator ?? "") is { } why)
             throw ApiError.BadRequest(ErrorCodes.SourceNotQualified, why, "sourceId");
         var locator = req.Locator!.Trim();
         var evidence = Mapping.RequireText(req.EvidenceNote, "evidenceNote");

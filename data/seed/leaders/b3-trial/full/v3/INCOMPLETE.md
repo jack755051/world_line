@@ -1,6 +1,6 @@
 # 人物生平：資料不完整總表
 
-由 `tools/b3v3/incomplete_report.py` 從開發庫 5442 產出（重跑即更新）。全部 1288 人中，1232 人至少有一項不完整。逐人明細（含每個缺口已試過的來源與被擋的網站）在 `incomplete.json`。
+由 `tools/b3v3/incomplete_report.py` 從開發庫 5442 產出（重跑即更新）。全部 1288 人中，1231 人至少有一項不完整。逐人明細（含每個缺口已試過的來源與被擋的網站）在 `incomplete.json`。
 
 重找時的建議：先看缺口說明裡記的「已查」「被擋（403／Cloudflare）」——被擋的官方頁可請 Tai 人工取得（§2a）；只靠 Wikipedia 線索的日期要另找 A／B。2026-12 實測：自動上網補卸任日命中率很低（部長職 3/21、其他職位 0/10），人工取得官方頁才有收穫。
 
@@ -11,7 +11,7 @@
 - 審查退回、未寫庫：29 人
 - 待決：1 人
 - 職位／角色缺起迄日：937 人
-- 基本欄位待查證：633 人
+- 基本欄位待查證：607 人
 - 其他缺口：609 人
 
 ## 缺口種類（筆數）
@@ -20,11 +20,11 @@
 - `paragraph`：625
 - `role`：353
 - `field:party`：346
-- `field:birthDate`：235
 - `field:portrait`：221
 - `identity`：193
-- `field:deathDate`：185
 - `field:birthPlace`：179
+- `field:birthDate`：160
+- `field:deathDate`：108
 - `field:summary`：25
 - `field:deathPlace`：12
 - `field:nameZh`：8

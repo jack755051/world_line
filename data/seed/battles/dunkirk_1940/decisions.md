@@ -745,3 +745,22 @@ HyperWar 封面頁的 1954 視為再印或轉錄差異，不採。只改 sources
 - 影響：`compare_readings.py` 第一次能比對這張圖的兩次讀圖（57 筆：一致 45、標字不同 7、第二次沒找到 4、只有第二次有 6），未逐筆處理。
 
 合併：c-08279b0eba77 收　（map-catalog.json）
+
+### D-014　D-006 漏改的 HyperWar 轉錄本引文補改 B（2026-12-01）
+
+- 日期：2026-12-01
+- Tai 原話：「好」（照建議 (a) 照 D-006 改；12 筆 收）
+- 決定：D-006 當時合併工具不認得的位置——`name.json`（3 句）、r3 衝突對照 `conflictsWith`（1 句）、r3 `unmatchedUnits`（9 句）——裡的 HyperWar 轉錄本引文照 source-rules §2「轉錄本記 B」改 B（`gradeNote` 記原等級），缺原文雜湊的補上。由 `tools/battles/regrade.py` 產生；`merge.py` 增加 `name.json`（整個檔一筆）與「檔名#欄位」目標。
+- 沒改的：uk-bef 1940-05-26 那筆的說明仍寫「Ellis（A）…以 A 為準」；改 B 後結論不變（B 仍高於 C），說明文字未改。
+
+合併：c-afed0555ffa1 收　（r3-unit-positions.json ["uk-bef", "1940-05-26"]）
+合併：c-a566fd6eccb3 收　（r3-unit-positions.json#unmatchedUnits ["23rd Division (British)", "1940-05-27", "behind the 46th/48th Divisions"]）
+合併：c-7e44d3ea3478 收　（r3-unit-positions.json#unmatchedUnits ["1st Light Armoured Reconnaissance Brigade (Brig. C. W. Norman)", "1940-05-27", "Cassel / Hondegham"]）
+合併：c-931fb8e31d98 收　（r3-unit-positions.json#unmatchedUnits ["12th Lancers", "1940-05-26", "Ypres"]）
+合併：c-f87df014e5da 收　（r3-unit-positions.json#unmatchedUnits ["Usherforce", "1940-05-26", "Bergues"]）
+合併：c-9d5ce9ea59b3 收　（r3-unit-positions.json#unmatchedUnits ["1st Army Tank Brigade (remnant, GHQ reserve)", "1940-05-27", "GHQ reserve"]）
+合併：c-890caede6774 收　（r3-unit-positions.json#unmatchedUnits ["Regiment Grossdeutschland (motorised)", "1940-05-29", "Bergues area"]）
+合併：c-087fe0c1ea3e 收　（r3-unit-positions.json#unmatchedUnits ["S.S. Adolf Hitler Regiment", "1940-05-29", "Bergues area"]）
+合併：c-1ebd46518e70 收　（r3-unit-positions.json#unmatchedUnits ["9th and 11th Motorised Brigades (German)", "1940-05-31", "Dunkirk (under Eighteenth Army)"]）
+合併：c-3b706f05b0b7 收　（r3-unit-positions.json#unmatchedUnits ["French V Corps", "1940-05-28", "Lille area"]）
+合併：c-b2d01b545943 收　（name.json ["name.json"]）

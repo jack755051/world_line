@@ -365,3 +365,11 @@ L221: continue  # Tai 2026-11-18 已裁示：自成 us-wd-g2-1942
 合併：c-78d76ced292a 收　（schematic.json poland_1939_p3_line1：kind front→line）
 合併：c-f8b956bceeaf 收　（schematic.json poland_1939_p3_line2：kind front→line）
 合併：c-99b3c25b53e0 收　（schematic.json poland_1939_p2_arrow3：撤掉）
+
+### D-011　D-006 漏改的 HyperWar 轉錄本引文補改 B（2026-12-01）
+
+- 日期：2026-12-01
+- Tai 原話：「好」（照建議 (a) 照 D-006 改；12 筆 收）
+- 決定：D-006 當時合併工具不認得的位置——`name.json`（1 句）——裡的 HyperWar 轉錄本引文照 source-rules §2「轉錄本記 B」改 B（`gradeNote` 記原等級），缺原文雜湊的補上。由 `tools/battles/regrade.py` 產生；`merge.py` 增加 `name.json`（整個檔一筆）與「檔名#欄位」目標。
+
+合併：c-b2ad38e46e0b 收　（name.json ["name.json"]）

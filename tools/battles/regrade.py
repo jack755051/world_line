@@ -3,7 +3,7 @@
 用法：python3 -I tools/battles/regrade.py <battle> --keys k1,k2 --url-part <網址片段> --to B --why "<依據>" [--stage DIR]
   符合的引文：sourceKey 在 --keys 裡，或網址含 --url-part。
 寫  <stage>/candidates/<日期>-text-regrade-NN.json。不改 seed。
-- 範圍：合併工具認得的陣列目標（merge.ARRAY_TARGETS）。其他檔列在報告，不處理。
+- 範圍：合併工具認得的陣列目標（merge.ARRAY_TARGETS，含「檔名#欄位」）與整個檔一筆的目標（merge.DERIVED_TARGETS，如 name.json）；紀錄裡巢狀的引文（conflictsWith）也改。其他檔列在報告，不處理。
 - 只改符合的引文的 grade，加 gradeNote；並補 rawSha256（共用快取），讓合併工具能重新核對。其他欄位原樣。
 - 同一檔裡同一識別有兩筆以上的（說法衝突兩筆都留），合併工具分不出換哪一筆，跳過並列出。
 - 引文沒過 §2b 的，之後用 tools/battles/requote.py 修，再合併。
@@ -30,13 +30,31 @@ def main():
     keys = {k for k in a.keys.split(",") if k}
     hit = lambda c: isinstance(c, dict) and (c.get("sourceKey") in keys or (a.url_part and a.url_part in (c.get("url") or "")))
     cands, skipped, other = [], [], collections.Counter()
+
+    def cites(o):
+        """紀錄裡所有引文，含巢狀的（例：conflictsWith 裡的對照引文；2026-12-01）。"""
+        out = []
+        if isinstance(o, dict):
+            if "quote" in o and "url" in o: out.append(o)
+            for v in o.values(): out += cites(v)
+        elif isinstance(o, list):
+            for v in o: out += cites(v)
+        return out
+
+    def fix(rec):
+        for c in cites(rec):
+            if hit(c) and c.get("grade") != a.to:
+                c["gradeNote"] = f"原記 {c.get('grade')}；{a.why}"; c["grade"] = a.to
+            if c.get("url") and not c.get("rawSha256"):
+                rr = SF.latest(c["url"]); pp = SF.find(c["url"]) if not rr else None
+                if rr or pp: c["rawSha256"] = rr["sha256"] if rr else pp.stem
     for t, (arr, idf, _) in MG.ARRAY_TARGETS.items():
-        d = paths.load_json(D / t)
+        d = paths.load_json(D / t.split("#")[0])   # 「檔名#欄位」：同一個檔的第二個陣列
         if not d: continue
         rows = [r for r in d.get(arr, []) if isinstance(r, dict) and not r.get("retracted")]
         ids = collections.Counter(json.dumps(idf(r), ensure_ascii=False) for r in rows)
         for r in rows:
-            cs = [c for c in r.get("citations") or [] if hit(c) and c.get("grade") != a.to]
+            cs = [c for c in cites(r) if hit(c) and c.get("grade") != a.to]
             if not cs: continue
             ident = idf(r); match = None
             if ids[json.dumps(ident, ensure_ascii=False)] > 1:
@@ -46,17 +64,18 @@ def main():
                         and all(MG._field(x, f) == v for f, v in match.items())]
                 if len(same) != 1:
                     skipped.append({"target": t, "identity": ident, "why": "同一識別有兩筆以上，地點和第一筆引文也相同，分不出"}); continue
-            rec = copy.deepcopy(r)
-            for c in rec["citations"]:
-                if hit(c) and c.get("grade") != a.to:
-                    c["gradeNote"] = f"原記 {c.get('grade')}；{a.why}"; c["grade"] = a.to
-                if isinstance(c, dict) and c.get("url") and not c.get("rawSha256"):
-                    rr = SF.latest(c["url"]); pp = SF.find(c["url"]) if not rr else None
-                    if rr or pp: c["rawSha256"] = rr["sha256"] if rr else pp.stem
+            rec = copy.deepcopy(r); fix(rec)
             cands.append({"cid": MG.make_cid("battle", B, t, rec, "change"), "target": t, "op": "change", "replaces": ident, **({"replacesMatch": match} if match else {}),
                           "gapId": None, "record": rec, "producerCheck": {"status": "regrade", "tool": "tools/battles/regrade.py"}, "note": a.why})
+    for t in MG.DERIVED_TARGETS:   # 整個檔一筆的（name.json 等）：檔裡任何一處引文符合就交一筆整檔修改
+        d = paths.load_json(D / t)
+        if not d or not [c for c in cites(d) if hit(c) and c.get("grade") != a.to]: continue
+        rec = copy.deepcopy(d); fix(rec)
+        cands.append({"cid": MG.make_cid("battle", B, t, rec, "change"), "target": t, "op": "change", "replaces": [t],
+                      "gapId": None, "record": rec, "producerCheck": {"status": "regrade", "tool": "tools/battles/regrade.py"}, "note": a.why})
+    done = {t.split("#")[0] for t in MG.ARRAY_TARGETS} | set(MG.DERIVED_TARGETS)
     for p in sorted(D.glob("*.json")):
-        if p.name in MG.ARRAY_TARGETS: continue
+        if p.name in done: continue
         n = 0
         def walk(o):
             nonlocal n

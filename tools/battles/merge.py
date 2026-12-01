@@ -57,11 +57,15 @@ TEXT_TARGETS = {
 }
 ARRAY_TARGETS = {**TEXT_TARGETS,
                  "phases.json": ("phases", lambda r: [r.get("key")], ["key", "nameZh", "start", "end", "citations"]),
-                 "schematic.json": ("shapes", lambda r: [r.get("key")], ["key", "kind", "citations"])}
+                 "schematic.json": ("shapes", lambda r: [r.get("key")], ["key", "kind", "citations"]),
+                 # 檔內第二個陣列：「檔名#欄位」，和主檔共用同一份內容（2026-12-01：r3 沒對上名冊的部隊也要能改等級）。不在 TEXT_TARGETS，一律列給 Tai
+                 "r3-unit-positions.json#unmatchedUnits": ("unmatchedUnits", lambda r: [r.get("nameAsInSource"), r.get("date"), r.get("placeAsInSource")],
+                                                           ["nameAsInSource", "date", "citations"])}
 SOURCE_NEED = ["sourceKey", "title", "grade", "gradeBasis", "family"]
 MAP_NEED = ["mapKey", "mapDate", "source", "control_points", "features"]
 # 推導檔（整個檔一筆，由 seed 既有資料算出；E3）：(必要欄位)。一律列給 Tai。
-DERIVED_TARGETS = {"r4-fronts.json": ["fronts", "gapsByDate"], "map-catalog.json": ["maps"]}
+DERIVED_TARGETS = {"r4-fronts.json": ["fronts", "gapsByDate"], "map-catalog.json": ["maps"],
+                   "name.json": ["nameEn", "nameZh", "citations"]}   # name.json 不是推導檔，但同樣整個檔一筆、一律列給 Tai（2026-12-01）
 REG_TARGET = "source-registry"   # data/source-registry.jsonl（docs/source-registry.md）
 MAP_TARGET = re.compile(r"^digitized/[A-Za-z0-9_.-]+\.json$")
 DERIVED = ("confidence",)   # 由檢查算出、不屬於紀錄本身的欄位：比對重複時忽略
@@ -231,8 +235,10 @@ class Merge:
     def _existing(self, target):
         """回傳 (容器, 陣列欄位或 None)。sources.json 是字典；digitized/*.json 是整個檔。"""
         if target in ARRAY_TARGETS:
+            if target not in self.docs and "#" in target and target.split("#")[0] in self.docs:
+                self.docs[target] = self.docs[target.split("#")[0]]   # 同一個檔：共用同一份內容，寫回時才不會互相蓋掉
             if target not in self.docs:
-                d = load(self.D / target)
+                d = load(self.D / target.split("#")[0])
                 if d is None:
                     # 固定清單上的檔還沒建立（例：phases.json 第一次寫入）：從空的陣列開始（2026-12-01）
                     d = {ARRAY_TARGETS[target][0]: []}
@@ -311,7 +317,9 @@ class Merge:
             if cont is not None and strip_file(cont) == strip_file(rec):
                 return {**r, "result": "duplicate", "why": ["seed 現有的檔相同（不計 confidence 等計算欄）"]}
             arr0 = DERIVED_TARGETS[target][0]
-            tai.append(f"推導檔（整個檔一筆）一律列給 Tai：{arr0} {len(rec.get(arr0) or [])} 筆（seed 現有 {len((cont or {}).get(arr0) or [])} 筆）"
+            cnt = (f"{arr0} {len(rec.get(arr0) or [])} 筆（seed 現有 {len((cont or {}).get(arr0) or [])} 筆）" if isinstance(rec.get(arr0), list)
+                   else f"改了 {'、'.join(k for k in sorted(set(rec) | set(cont or {})) if (rec.get(k) != (cont or {}).get(k))) or '（無）'}")
+            tai.append(f"整個檔一筆，一律列給 Tai：{cnt}"
                        + (f"、日期缺口 {len(rec.get('gapsByDate') or [])}" if "gapsByDate" in rec else ""))
         elif MAP_TARGET.match(target) and op != "retract":
             R, R2, out, summary = self._map_build(rec)
@@ -473,7 +481,7 @@ class Merge:
                 elif t == "sources.json":
                     dump_like(self.D / t, self.src_doc)
                 else:
-                    dump_like(self.D / t, self.docs[t])
+                    dump_like(self.D / t.split("#")[0], self.docs[t])   # 「檔名#欄位」寫回同一個檔
             if nf:
                 G = self.D / "gaps.json"; g = load(G, {"gaps": []}); known = {(x.get("target"), x.get("kind"), x.get("note")) for x in g["gaps"]}   # 同一缺口可有幾筆不同說明（2026-12-01）
                 for x in nf:

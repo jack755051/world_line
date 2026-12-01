@@ -1,6 +1,6 @@
 """地圖部隊標註 ↔ R1 部隊名冊對應，填 unitKey（共用工具；Tai 2026-11-13 13:39 流程修正第 3 項）。
 
-用法：python3 -I tools/battles/match_units.py <battle> [--apply]
+用法：python3 -I tools/battles/match_units.py <battle>（--apply 已於 2026-12-01 拿掉：對名冊改在讀圖段 map_run 做，結果跟整張圖一起交候選檔）
 讀  data/seed/battles/<battle>/r1-units.json、digitized/*.readings.json、data/seed/battles/<battle>/unit-label-aliases.json（名稱別名設定）
 寫  checks/unitkey-match.json（逐筆與總表）；--apply：把 unitKey／unitKeyStatus／unitKeyBasis 寫回 readings（再跑 georef.py 帶到輸出），
     未對上的標註依（標註, 陣營）彙整成 gaps.json 的 unit_label_unmatched 條目。
@@ -161,14 +161,25 @@ def classify_low(f, units, aliases, lm=None):
     return k, st, why
 
 
-def main():
-    battle = sys.argv[1]; apply = "--apply" in sys.argv
-    D = REPO / "data" / "seed" / "battles" / battle
+def context(D):
+    """(名冊, 別名, labelMatch 設定)：map_run 也呼叫這個，再對每筆標註呼叫 classify_low。"""
     units = json.loads((D / "r1-units.json").read_text())["units"]
     ap = D / "unit-label-aliases.json"
     aliases = {f"{a['sideGuess']}|{norm(a['label'])}" + (f"|{a['echelon']}" if a.get("echelon") else ""): a for a in json.loads(ap.read_text())["aliases"]} if ap.exists() else {}
     cfgp = D / "battle.config.json"
     lm = json.loads(cfgp.read_text()).get("labelMatch") if cfgp.exists() else None
+    return units, aliases, lm
+
+
+STATUS = {"matched": "matched", "candidate": "待查證", "unmatched": "unmatched"}
+
+
+def main():
+    battle = sys.argv[1]; apply = False
+    if "--apply" in sys.argv:
+        raise SystemExit("--apply 已拿掉（2026-12-01）：只有合併工具寫 seed；對名冊在 tools/battles/map_run 做，跟整張圖一起交候選檔。")
+    D = REPO / "data" / "seed" / "battles" / battle
+    units, aliases, lm = context(D)
     rows, cnt, unmatched = [], collections.Counter(), collections.defaultdict(list)
     for p in sorted((D / "digitized").glob("*.readings.json")):
         R = json.loads(p.read_text()); mk = p.name[:-len(".readings.json")]

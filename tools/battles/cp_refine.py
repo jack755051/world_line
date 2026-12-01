@@ -21,8 +21,20 @@ def main():
     R = json.loads(out.read_text()) if out.exists() else {"mapKey": S["mapKey"], "features": [], "lines": []}
     R.update(S.get("meta", {}))
     req = "--require-ring" in sys.argv
+    cps, moved, dropped = refine(S["points"], rings, osm, win, req)
+    R["control_points"] = cps
+    if dropped: R["control_points_dropped"] = {"names": dropped, "reason": f"--require-ring：種子 ±{win:g} px 內無偵測圓（本圖可能未繪此城鎮），不作控制點"}
+    elif "control_points_dropped" in R: R.pop("control_points_dropped")
+    out.write_text(json.dumps(R, ensure_ascii=False, indent=1) + "\n")
+    moved.sort()
+    print(f"{S['mapKey']}: 控制點 {len(cps)}；精修 {len(moved)}；人工與精修位移中位 {moved[len(moved)//2] if moved else 0:.1f} px，最大 {max(moved) if moved else 0:.1f} px；捨棄 {len(dropped)} {dropped}")
+
+
+def refine(points, rings, osm, win=7.0, req=False):
+    """純計算：種子 {圖上地名: {px, osm(osm-places 的鍵), note?}}＋偵測圓＋osm-places results → (control_points, 位移清單, 捨棄的地名)。
+    map_run 也呼叫這個。"""
     cps, moved, dropped = {}, [], []
-    for name, s in S["points"].items():
+    for name, s in points.items():
         sx, sy = s["px"]
         near = [r for r in rings if abs(r["px"][0] - sx) <= win and abs(r["px"][1] - sy) <= win]
         res = osm.get(s["osm"]) or []
@@ -43,12 +55,7 @@ def main():
             cp["note"] = f"圖上地名 {name}；ringfind 在 ±{win:g} px 內未找到圓，保留人工判讀像素；lonlat 取 OSM Nominatim「{s['osm'][3:]}」"
         if s.get("note"): cp["note"] += "；" + s["note"]
         cps[name] = cp
-    R["control_points"] = cps
-    if dropped: R["control_points_dropped"] = {"names": dropped, "reason": f"--require-ring：種子 ±{win:g} px 內無偵測圓（本圖可能未繪此城鎮），不作控制點"}
-    elif "control_points_dropped" in R: R.pop("control_points_dropped")
-    out.write_text(json.dumps(R, ensure_ascii=False, indent=1) + "\n")
-    moved.sort()
-    print(f"{S['mapKey']}: 控制點 {len(cps)}；精修 {len(moved)}；人工與精修位移中位 {moved[len(moved)//2] if moved else 0:.1f} px，最大 {max(moved) if moved else 0:.1f} px；捨棄 {len(dropped)} {dropped}")
+    return cps, moved, dropped
 
 
 if __name__ == "__main__":

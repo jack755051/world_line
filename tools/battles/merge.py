@@ -30,6 +30,8 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "tools" / "battles")); sys.path.insert(0, str(REPO / "tools"))
 import verify_quotes as VQ  # noqa: E402
 import crosscheck as CC  # noqa: E402
+import compare_readings as CR  # noqa: E402
+import georef as GEO  # noqa: E402
 from source_policy import banned  # noqa: E402
 from battle_run import paths  # noqa: E402
 import source_registry as SR  # noqa: E402
@@ -228,7 +230,15 @@ class Merge:
         if need is None:
             return [f"{target} 不在固定檔清單（DATA-WORKFLOW 第 6 節）"]
         miss = [k for k in need if k not in rec]
-        return [f"缺必要欄位：{'、'.join(miss)}（5a）"] if miss else []
+        if miss:
+            return [f"缺必要欄位：{'、'.join(miss)}（5a）"]
+        if MAP_TARGET.match(target):
+            bad = [f"標註 {i + 1} 缺 label 或 px" for i, f in enumerate(rec.get("features") or []) if not f.get("label") or not f.get("px")]
+            bad += [f"控制點 {n} 缺 px 或 lonlat" for n, c in (rec.get("control_points") or {}).items() if not c.get("px") or not c.get("lonlat")]
+            if target != f"digitized/{rec.get('mapKey')}.json":
+                bad.append(f"target 和 mapKey 不一致（{rec.get('mapKey')}）")
+            return bad[:10]
+        return []
 
     def decide(self, cand, seen):
         cid, target, op, rec = cand.get("cid"), cand.get("target"), cand.get("op", "add"), cand.get("record") or {}
@@ -268,6 +278,11 @@ class Merge:
             if j["bestGrade"] == "C" and not self.has_informal:
                 tai.append("這場戰役的第一筆非正式資料（只有 C 級，§6b E1）")
             seen.add(ident)
+        elif MAP_TARGET.match(target) and op != "retract":
+            R, R2, out, summary = self._map_build(rec)
+            if out is None:
+                return {**r, "result": "rejected", "why": [summary]}
+            tai.append(f"讀圖（整張圖一律列給 Tai）：{summary}")
         elif target == REG_TARGET:
             old = (cont or {}).get(rec.get("key"))
             if op == "add" and old is not None:
@@ -298,6 +313,31 @@ class Merge:
             self.has_informal = True
         return {**r, "result": "merged", "why": [f"可信程度 {CC.ZH[r['level']]}"] if r.get("level") else [], "_cand": cand}
 
+    def _map_build(self, rec):
+        """讀圖候選（整張圖的讀圖結果）→ seed 的三個檔：digitized/<mk>.readings.json、digitized/<mk>.json（配準）、
+        checks/label-reading2/<mk>.json（第二次讀圖）。比對兩次、配準都在這裡重算，不採信產出端的預覽（candidate-format 第 2 節）。
+        回傳 (readings, 第二次讀圖或 None, 配準結果或 None, 摘要)。"""
+        mk = rec["mapKey"]
+        R = json.loads(json.dumps({k: v for k, v in rec.items() if k != "secondReading"}))
+        R2 = json.loads(json.dumps(rec["secondReading"])) if rec.get("secondReading") else None
+        tot, gaps = collections.Counter(), []
+        if R2:
+            tol = ((rec.get("image") or {}).get("size") or [1200])[0] * 0.015
+            CR.compare_one(R, R2, tol, mk, tot, gaps, mark=True)
+            R["labelCheckMethod"] = f"兩次獨立判讀比對：compare_readings.compare_one（合併工具 {TODAY} 重算）；第二次判讀檔 checks/label-reading2/{mk}.json"
+            cmp = (f"兩次比對：一致 {tot['agree']}、文字不同 {tot['labelDiffers']}、第二次附近沒讀到 {tot['notFoundInReading2']}、"
+                   f"只有第二次讀到 {tot['reading2Only']}、位置差超過容差 {tot['pxDiffers']}")
+        else:
+            for f in R.get("features", []):
+                f["labelCheck"] = {"status": "待查證", "reading2Label": None, "reason": "尚無第二次判讀"}
+            cmp = "只讀一次（單次讀圖，上線標準不算，Q13）"
+        if len(R.get("control_points") or {}) < 6:
+            return R, R2, None, f"控制點只有 {len(R.get('control_points') or {})} 個，不到 6 個無法配準"
+        cfg = load(self.D / "georef.config.json", {}) or {}
+        out, line = GEO.compute(json.loads(json.dumps(R)), float(cfg.get("maps", {}).get(mk, {}).get("frameKm", cfg.get("defaultFrameKm", 3.0))),
+                                cfg.get("thresholdP95Km"), cfg.get("thresholdRule"))
+        return R, R2, json.loads(json.dumps(out)), f"配準 {line}；{cmp}"
+
     @staticmethod
     def _find(target, cont, arr, ident):
         """依識別欄位找既有紀錄：回傳 (索引或鍵) 或 None。"""
@@ -322,11 +362,16 @@ class Merge:
         cont, arr = self._existing(target)
         stamp = {"on": TODAY, "decision": r.get("decision"), "reason": cand.get("note") or "；".join(r["why"])}
         if MAP_TARGET.match(target):
-            prev = cont
+            mk = Path(target).stem
+            prev = None if cont is None else {"digitized": cont, "readings": load(self.D / "digitized" / f"{mk}.readings.json"),
+                                              "labelReading2": load(self.D / "checks" / "label-reading2" / f"{mk}.json")}
             if op == "retract":
-                cont = dict(cont or {}); cont["retracted"] = stamp; self.map_writes[target] = cont
+                readings = load(self.D / "digitized" / f"{mk}.readings.json")
+                self.map_writes[target] = {"out": {**(cont or {}), "retracted": stamp},
+                                           "readings": {**readings, "retracted": stamp} if readings else None, "reading2": None}
             else:
-                self.map_writes[target] = rec
+                R, R2, out, _ = self._map_build(rec)
+                self.map_writes[target] = {"out": out, "readings": R, "reading2": R2}
             return target, prev
         if target == REG_TARGET:
             key = (cand.get("replaces") or [rec.get("key")])[0] if op != "add" else rec["key"]
@@ -367,8 +412,13 @@ class Merge:
         if self.apply:
             for t in changed:
                 if MAP_TARGET.match(t):
-                    (self.D / t).parent.mkdir(parents=True, exist_ok=True)
-                    (self.D / t).write_text(json.dumps(self.map_writes[t], ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+                    w, mk = self.map_writes[t], Path(t).stem
+                    files = [(self.D / t, w["out"]), (self.D / "digitized" / f"{mk}.readings.json", w["readings"]),
+                             (self.D / "checks" / "label-reading2" / f"{mk}.json", w["reading2"])]
+                    for fp, obj in files:
+                        if obj is None: continue
+                        fp.parent.mkdir(parents=True, exist_ok=True)
+                        fp.write_text(json.dumps(obj, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
                 elif t == REG_TARGET:
                     for new, key in self.reg_writes:
                         SR.write_record(new, replace_key=key)

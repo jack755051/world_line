@@ -86,8 +86,16 @@ def pct(v, q):
 
 
 def run(path, frame_km, threshold_km=None, rule=None):
+    """讀 <mapKey>.readings.json，寫同資料夾的 <mapKey>.json。"""
+    out, line = compute(json.loads(path.read_text()), frame_km, threshold_km, rule)
+    path.with_name(path.name.replace(".readings.json", ".json")).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(line)
+    return out
+
+
+def compute(R, frame_km, threshold_km=None, rule=None):
+    """純計算：readings（dict）→ (配準結果 dict, 一行摘要)。不讀寫檔；合併工具與 map_run 也呼叫這個。"""
     threshold_km = THRESHOLD_P95_KM if threshold_km is None else threshold_km; rule = rule or THRESHOLD_RULE
-    R = json.loads(path.read_text())
     global ORDER
     sc = R.get("scaleClass") or {}
     theatre = sc.get("class") == "theatre"
@@ -136,9 +144,8 @@ def run(path, frame_km, threshold_km=None, rule=None):
            "precisionNote": f"留一法 95 百分位 {p95:.1f} km ＋ 標註框誤差 {frame_km:g} km；位置為部隊符號／標註框中心，非司令部精確位置",
            "control_points": {n: {**R["control_points"][n], "loo_km": round(loo[i], 2)} for i, n in enumerate(names)},
            "features": feats, "lines": lines, "unresolved": R.get("unresolved", [])}
-    path.with_name(path.name.replace(".readings.json", ".json")).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"控制點 {len(P)}｜殘差中位數 {pct(res, .5):.2f} km｜留一中位數 {med:.2f} km、95% {p95:.2f} km、最大 {max(loo):.2f} km｜可疑 {bad}｜部隊 {len(feats)}｜precision_m {out['precision_m']}｜門檻 {threshold_km:g} km：{'通過' if passes else ('P95 達標但強制僅參考：' + '；'.join(ref_only) if p95_ok else '未通過（僅參考）')}")
-    return out
+    line = (f"控制點 {len(P)}｜殘差中位數 {pct(res, .5):.2f} km｜留一中位數 {med:.2f} km、95% {p95:.2f} km、最大 {max(loo):.2f} km｜可疑 {bad}｜部隊 {len(feats)}｜precision_m {out['precision_m']}｜門檻 {threshold_km:g} km：{'通過' if passes else ('P95 達標但強制僅參考：' + '；'.join(ref_only) if p95_ok else '未通過（僅參考）')}")
+    return out, line
 
 
 def main(argv):

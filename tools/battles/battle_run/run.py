@@ -87,6 +87,13 @@ def run(repo, battle, stage, batches, model="sonnet", name=None, accessed=None, 
     except (ValueError, json.JSONDecodeError) as e:
         (stage / "out-raw").mkdir(exist_ok=True)
         (stage / "out-raw" / f"{name}.txt").write_text(res.get("result") or "", encoding="utf-8")
+        u = res.get("usage") or {}   # 解析失敗也記用量（2026-12-01：discover-pl-opmaps 失敗時用量漏記）
+        bad = {"name": name, "model": model, "promptChars": len(prompt), "input": u.get("input_tokens", 0),
+               "cacheCreate": u.get("cache_creation_input_tokens", 0), "cacheRead": u.get("cache_read_input_tokens", 0),
+               "output": u.get("output_tokens", 0), "costUsd": res.get("total_cost_usd"), "parseError": str(e)}
+        bad["tokens"] = bad["input"] + bad["cacheCreate"] + bad["cacheRead"] + bad["output"]
+        with (stage / "usage.jsonl").open("a", encoding="utf-8") as f:
+            f.write(json.dumps(bad, ensure_ascii=False) + "\n")
         raise SystemExit(f"{name}：回覆不是 JSON（{e}），原樣存在 out-raw/{name}.txt")
     out["battle"], out["batch"] = battle, name
     out.setdefault("candidates", [])

@@ -37,6 +37,8 @@ BLOCK_MARKERS = [
     ("anubis", r"anubis|Making sure you(&#39;|')re not a bot"),
     ("captcha", r"g-recaptcha|hcaptcha|captcha-delivery|px-captcha|Incapsula|_Incapsula_Resource|distil_r_captcha"),
     ("login", r"<form[^>]+(login|signin|sign-in)[^>]*>.*?type=.password"),
+    # 前端框架的登入頁沒有 <form>，只有標題（2026-12-01：repozytorium.amu.edu.pl 回「AMUR Repository :: Login」被當成原文）
+    ("login", r"<title>[^<]{0,80}(::|\||-|–)\s*(Login|Log in|Sign in|Logowanie|Anmelden)\s*</title>"),
 ]
 _last = {}
 _index = None

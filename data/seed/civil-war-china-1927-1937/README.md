@@ -113,6 +113,10 @@ python3 -I send_seed.py --send                       # 只由 Tai 執行
     已產出候選檔 `~/wl-staging/event/civil-war-china-1927-1937/candidates/2026-12-01-source-01.json`（`build/make_registry_candidates.py`，12 筆，含既有 FRUS 1937 v3 帶 `dbId`）。合併工具目前只收 domain＝battle，事件類整合好才能合併；不直接寫登記簿。
 13. **事件寫庫路線。** 候選檔格式（`docs/candidate-format.md`）寫明事件類「等工具整合輪到時」再定，合併工具目前只做戰役。建議這批維持 `send_seed.py` 直接走 API；事件類整合做好後，再看要不要改成候選檔＋合併。
 
+2026-12-01 事件工具第二次驗收發現：
+
+14. **EV_XIAN_1936 的頁碼抄錯。** 「Early in the morning of December 12」實際在 *Chinese Year Book 1937* **p. 129**（archive.org 掃描頁 159，頁尾印 129），本稿 `events.json` 與已寫入開發庫的引文 locator 寫成「History, p. 128」。`tools/events/pages.py` 以頁索引核對其他 16 筆 OCR 引文頁碼都相符，只有這筆不符。建議：照方案 §5 用撤回＋新增修正（和 E6 用詞修正一起做），`events.json` 同時改成 p. 129。
+
 ## 缺口（已試的來源與卡住的地方）
 
 - **1927-04-12 上海清黨、1931-11-07 中華蘇維埃成立、1937-09-22 宣言發表的日期**：FRUS 1927–1937 中國相關各卷全文搜尋無；李頓報告書無；兩本年鑑 OCR 無。

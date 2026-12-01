@@ -14,12 +14,13 @@ import datetime, json, os, re, subprocess, sys, unicodedata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from events import snippets as S, texts as T  # noqa: E402
+from events import pages as P, snippets as S, texts as T  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 SYSTEM = "你是資料抄錄程式。只根據使用者給的片段輸出一個 JSON 物件，不輸出其他文字。"
 TODAY = datetime.date.today().isoformat()
-MAX_PROMPT = 60000
+MAX_PROMPT = 60000   # 單批硬上限
+BATCH = 30000        # 分批目標：2026-12-01 一批 5.8 萬字時模型只答了 11 個缺口中的 1 個
 
 
 def args():
@@ -35,7 +36,7 @@ def args():
 def prep(subj, stage):
     events, cfg, smap = S.load_subject(subj)
     gaps = S.plan(events, cfg)
-    snips = S.extract(gaps, S.corpus(smap))
+    snips = S.extract(gaps, S.corpus(smap, stage / "corpus-cache"))
     stage.mkdir(parents=True, exist_ok=True)
     (stage / "prep.json").write_text(json.dumps({"gaps": gaps, "snippets": snips}, ensure_ascii=False, indent=1), encoding="utf-8")
     chars = sum(len(s["text"]) for v in snips.values() for s in v)
@@ -49,34 +50,98 @@ def run(subj, stage, model, dry):
              "snippets": [{"sid": s["sid"], "sourceKey": s["sourceKey"], "text": s["text"]} for s in p["snippets"][g["id"]]]}
             for g in p["gaps"] if p["snippets"][g["id"]]]
     tpl = (HERE / "prompts" / "extract.md").read_text(encoding="utf-8")
-    prompt = tpl.replace("{KEY}", subj.name).replace("{DATA}", json.dumps(data, ensure_ascii=False))
-    (stage / "prompt.txt").write_text(prompt, encoding="utf-8")
-    print(f"提示詞 {len(prompt)} 字（上限 {MAX_PROMPT}）")
+    mk = lambda part: tpl.replace("{KEY}", subj.name).replace("{DATA}", json.dumps(part, ensure_ascii=False))  # noqa: E731
+    batches, cur = [], []
+    for d in data:   # 超過上限就分批（一批一次 claude -p），缺口不拆
+        if cur and len(mk(cur + [d])) > BATCH:
+            batches.append(cur); cur = []
+        cur.append(d)
+    if cur:
+        batches.append(cur)
+    prompts = [mk(b) for b in batches]
+    if any(len(x) > MAX_PROMPT for x in prompts):
+        sys.exit("單一缺口的片段就超過提示詞上限：減少片段（snippets.MAX）")
+    (stage / "prompt.txt").write_text("\n\n=====\n\n".join(prompts), encoding="utf-8")
+    print(f"提示詞 {len(prompts)} 批：{[len(x) for x in prompts]} 字（每批上限 {MAX_PROMPT}）")
     if dry:
         return
-    if len(prompt) > MAX_PROMPT:
-        sys.exit("提示詞超過上限：減少缺口或片段（acquire.json 的 events），或分批")
     cmd = ["claude", "-p", "--model", model, "--tools", "", "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}',
            "--disable-slash-commands", "--setting-sources", "", "--system-prompt", SYSTEM, "--output-format", "json"]
-    r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, cwd=str(stage))
-    if r.returncode != 0:
-        sys.exit(f"claude -p 失敗（{r.returncode}）：{(r.stderr or r.stdout)[:300]}")
-    out = json.loads(r.stdout)
-    text = out.get("result", "")
-    a, b = text.find("{"), text.rfind("}")
-    body = json.loads(text[a:b + 1])
+    body, tok, cost, usage, raw = {"findings": [], "names": [], "noFind": []}, 0, 0.0, [], []
+
+    def call(prompt):
+        nonlocal tok, cost
+        r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, cwd=str(stage))
+        if r.returncode != 0:
+            sys.exit(f"claude -p 失敗（{r.returncode}）：{(r.stderr or r.stdout)[:300]}")   # 中斷就不留產出（source-rules）
+        out = json.loads(r.stdout)
+        text = out.get("result", "")
+        raw.append(text)
+        u = out.get("usage", {})
+        usage.append(u)
+        tok += sum(u.get(k, 0) or 0 for k in ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"))
+        cost += out.get("total_cost_usd") or 0
+        return _last_json(text)
+
+    retried = 0
+    for part_data in batches:
+        part = call(mk(part_data))
+        answered = {x.get("gapId") for k in ("findings", "noFind") for x in part.get(k, [])}
+        miss = [d for d in part_data if d["gapId"] not in answered]
+        if miss:   # 模型漏答的缺口重問一次
+            retried += len(miss)
+            again = call(mk(miss))
+            answered |= {x.get("gapId") for k in ("findings", "noFind") for x in again.get(k, [])}
+            for k in body:
+                body[k] += again.get(k, [])
+            miss = [d for d in miss if d["gapId"] not in answered]
+        for k in body:
+            body[k] += part.get(k, [])
+        body["noFind"] += [{"gapId": d["gapId"], "why": "模型兩次都沒有回覆這個缺口（不是查無）", "unanswered": True} for d in miss]
     n = 1
     (stage / "out").mkdir(exist_ok=True)
     while (stage / "out" / f"{TODAY}-text-{n:02d}.json").exists():
         n += 1
     run_id = f"{TODAY}-text-{n:02d}"
     (stage / "out" / f"{run_id}.json").write_text(json.dumps(body, ensure_ascii=False, indent=1), encoding="utf-8")
-    u = out.get("usage", {})
-    tok = sum(u.get(k, 0) or 0 for k in ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"))
+    (stage / "out" / f"{run_id}.raw.txt").write_text("\n\n=====\n\n".join(raw), encoding="utf-8")
     with open(stage / "usage.jsonl", "a", encoding="utf-8") as f:
-        f.write(json.dumps({"runId": run_id, "model": model, "tokens": tok, "costUsd": out.get("total_cost_usd"), "usage": u}) + "\n")
-    print(f"{run_id}：findings {len(body.get('findings', []))}、names {len(body.get('names', []))}、noFind {len(body.get('noFind', []))}；"
-          f"tokens {tok}、US${out.get('total_cost_usd')}")
+        f.write(json.dumps({"runId": run_id, "model": model, "batches": len(prompts), "retriedGaps": retried, "tokens": tok, "costUsd": round(cost, 4), "usage": usage}) + "\n")
+    print(f"{run_id}：findings {len(body['findings'])}、names {len(body['names'])}、noFind {len(body['noFind'])}；"
+          f"{len(prompts)} 批、重問缺口 {retried}、沒回覆 {sum(1 for x in body['noFind'] if x.get('unanswered'))}；tokens {tok}、US${cost:.3f}")
+
+
+def _last_json(text):
+    """回覆裡最後一個完整、含 findings 或 noFind 的 JSON 物件（2026-12-01：模型曾在 JSON 後加「Correction:」再給一份）。"""
+    dec, i, last = json.JSONDecoder(), 0, {}
+    while (i := text.find("{", i)) >= 0:
+        try:
+            obj, j = dec.raw_decode(text, i)
+        except ValueError:
+            i += 1
+            continue
+        if isinstance(obj, dict) and ("findings" in obj or "noFind" in obj):
+            last = obj
+        i = j
+    return last
+
+
+MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+
+def _value_in_quote(value, quote):
+    """引文本身有沒有寫出這個日期（日要有日數、月要有月名或月份、年要有年）。不退件，只標給 Tai 看。"""
+    q = " ".join(quote.split())
+    parts = value.split("-")
+    if len(parts) >= 2:
+        m = int(parts[1])
+        if not re.search(MONTH_NAMES[m - 1][:3], q, re.I) and not re.search(rf"\b0?{m}[/.]", q):
+            return False
+    if len(parts) == 3 and not re.search(rf"(?<!\d)0?{int(parts[2])}(?!\d)", q):
+        return False
+    if len(parts) == 1 and parts[0] not in q:
+        return False
+    return True
 
 
 def _nq(s):
@@ -90,7 +155,7 @@ def verify(subj, stage):
     p = json.loads((stage / "prep.json").read_text(encoding="utf-8"))
     sn = {s["sid"]: s for v in p["snippets"].values() for s in v}
     gaps = {g["id"]: g for g in p["gaps"]}
-    run_id = sorted((stage / "out").glob("*-text-*.json"))[-1].stem
+    run_id = sorted((stage / "out").glob("*-text-[0-9][0-9].json"))[-1].stem
     body = json.loads((stage / "out" / f"{run_id}.json").read_text(encoding="utf-8"))
     ok, rejected, known, new = [], [], 0, 0
     for f in body.get("findings", []):
@@ -103,14 +168,16 @@ def verify(subj, stage):
         else:
             st, w = T.check(f["quote"], s["rawUrl"], s["docId"])
             why = None if st == "verbatim" else w
+            if not why and not s["docId"] and (P.locate(s["rawUrl"], f["quote"]) or {}).get("cross"):
+                why = "引文跨頁（§2b 不可跨頁）"
         if why:
             rejected.append({**f, "why": why}); continue
         ev = events.get(g["event"]) if g.get("event") else None
         have = {_nq(c["quote"]) for c in (ev or {}).get("citations", [])}
         is_known = any(_nq(f["quote"]) in h or h in _nq(f["quote"]) for h in have)
         known += is_known; new += not is_known
-        loc = (f"Doc. {s['docId'][1:]}" + (f", p. {s['page']}" if s["page"] else "")) if s["docId"] else None
-        ok.append({**f, "sourceKey": s["sourceKey"], "docId": s["docId"], "locator": loc, "rawUrl": s["rawUrl"],
+        loc = (f"Doc. {s['docId'][1:]}" + (f", p. {s['page']}" if s["page"] else "")) if s["docId"] else P.locator(s["rawUrl"], f["quote"])
+        ok.append({**f, "valueInQuote": _value_in_quote(f["value"], f["quote"]), "sourceKey": s["sourceKey"], "docId": s["docId"], "locator": loc, "rawUrl": s["rawUrl"],
                    "rawSha256": T.raw_sha(s["rawUrl"]), "alreadyCited": is_known})
     # 候選：每個事件一筆 op＝change，record＝既有事件加上新引文（一律列給 Tai）；wanted 沒有事件的另列 notFound 以外的 findings
     cands = []
@@ -121,18 +188,19 @@ def verify(subj, stage):
         rec = json.loads(json.dumps(ev))
         for x in add:
             rec["citations"].append({"sourceKey": x["sourceKey"], "docId": x["docId"], "locator": x["locator"] or "（待補頁碼）",
-                                     "quote": x["quote"], "note": f"——{x['gapId']}：{x['value']}（{x['precision']}）。{x.get('note') or ''}",
+                                     "quote": x["quote"], "note": f"——{x['gapId']}：{x['value']}（{x['precision']}）。{x.get('note') or ''}"
+                                     + ("" if x["valueInQuote"] else "【引文本身沒寫出這個日期，日期取自片段上下文或推得，需 Tai 看】"),
                                      "grade": None, "gradeBasis": None, "rawSha256": x["rawSha256"]})
         cands.append({"cid": make_cid("event", subj.name, "events.json", rec, "change"), "target": "events.json", "op": "change",
                       "replaces": key, "gapId": None, "record": rec, "producerCheck": {"status": "pass", "tool": "tools/events/cli.py verify"},
-                      "note": "新引文的 grade 照來源登記抄（合併工具填）；locator 為「（待補頁碼）」的要人工補頁碼（OCR 原文沒有換頁符）"})
+                      "note": "新引文的 grade 照來源登記抄（合併工具填）；OCR 來源的頁碼由 tools/events/pages.py 從 archive.org 頁索引算出；仍為「（待補頁碼）」的是該項目沒有頁索引，要人工補"})
     env = {"schema": "wl-candidates/1", "domain": "event", "key": subj.name, "stage": "text",
            "run": {"runId": run_id, "tool": "tools/events/cli.py", "model": None, "producedOn": TODAY, "reading": None, "usage": None},
            "candidates": cands, "notFound": body.get("noFind", []), "rejected": rejected,
            "findings": ok, "names": body.get("names", [])}
     (stage / "candidates").mkdir(exist_ok=True)
     (stage / "candidates" / f"{run_id}.json").write_text(json.dumps(env, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"{run_id}：findings 通過 {len(ok)}（已在事件裡 {known}、新的 {new}）、退件 {len(rejected)}、"
+    print(f"{run_id}：findings 通過 {len(ok)}（已在事件裡 {known}、新的 {new}；引文沒寫出日期 {sum(not x['valueInQuote'] for x in ok)}）、退件 {len(rejected)}、"
           f"noFind {len(body.get('noFind', []))}、names {len(body.get('names', []))}；候選 {len(cands)} 筆（op＝change，列給 Tai）")
 
 

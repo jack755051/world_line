@@ -9,7 +9,7 @@
 - 原文中的用語（Communist-bandits、Red Army、赤匪、紅軍等）照錄，不改寫。
 - 若片段同時記載另一方對此事的稱呼（例如「so-called ...」），可另寫 names：{"name":"原文稱呼","sideOfUser":"誰的用語（例如 KMT／CCP／第三方記某方）","snippet":"sid","quote":"..."}。
 
-輸出一個 JSON 物件，不要其他文字或 markdown：
+輸出一個 JSON 物件，不要其他文字或 markdown。不要在 JSON 後面加更正或補充；要更正就整份重寫，程式只讀最後一份：
 {"findings":[{"gapId":"","value":"YYYY-MM-DD|YYYY-MM|YYYY","precision":"day|month|year","snippet":"sid","quote":"","note":""}],
  "names":[],
  "noFind":[{"gapId":"","why":""}]}

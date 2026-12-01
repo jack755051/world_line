@@ -521,3 +521,13 @@ HyperWar 封面頁的 1954 視為再印或轉錄差異，不採。只改 sources
 合併：c-897cf7ed69f7 收　（schematic.json ["route-y"]）
 合併：c-a02f509fee56 收　（schematic.json ["country-netherlands"]）
 合併：c-9fdf540cbe05 收　（schematic.json ["country-belgium"]）
+
+
+### D-007　r4-fronts.json 重推（2026-12-01）
+
+- 日期：2026-12-01
+- Tai 原話：「好」（照建議：波蘭收、敦克爾克不收）
+- 決定：`tools/battles/build_r4.py` 重推的 `r4-fronts.json`：只差精度說明少「約 1.5–3 km」，保留原本較詳細的說明。
+- 影響：`r4-fronts.json`。
+
+合併：c-23ef371100ff 不收

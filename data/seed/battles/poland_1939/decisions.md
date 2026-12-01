@@ -294,3 +294,13 @@ L221: continue  # Tai 2026-11-18 已裁示：自成 us-wd-g2-1942
 合併：c-7862ce0de297 收　（r7-missing-people.json ["Józef Unrug"]）
 合併：c-9b8c57f023d8 收　（r7-missing-people.json ["Stanisław Dąbek"]）
 合併：c-2bd738afff65 收　（r7-missing-people.json ["Kovalev"]）
+
+
+### D-007　r4-fronts.json 重推（2026-12-01）
+
+- 日期：2026-12-01
+- Tai 原話：「好」（照建議：波蘭收、敦克爾克不收）
+- 決定：`tools/battles/build_r4.py` 重推的 `r4-fronts.json`：照新等級重推，前線文字頂點引文等級改 B。
+- 影響：`r4-fronts.json`。
+
+合併：c-2e9e204170e7 收

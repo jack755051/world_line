@@ -50,6 +50,7 @@ public static class BioSourcePolicy
         "erenow.org",
         "victoriacrossonline.co.uk",
         "liquisearch.com",
+        "wikiwand.com",
     ];
 
     /// <summary>出版者名稱含這些字（不分大小寫）即排除：避免以 Wikipedia／Wikidata／百度百科當出處但沒附網址。</summary>

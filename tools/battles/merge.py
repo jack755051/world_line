@@ -1,6 +1,9 @@
 """合併工具（最小版）：把候選檔（docs/candidate-format.md，wl-candidates/1）寫進戰役 seed。
 
-第 4 段，seed 唯一的寫入口（DATA-WORKFLOW.md 第 2 節；G1、G5，Tai 2026-11-30）。目前只做 domain＝battle。
+第 4 段，seed 唯一的寫入口（DATA-WORKFLOW.md 第 2 節；G1、G5，Tai 2026-11-30）。domain＝battle（data/seed/battles/<key>/）
+與 domain＝event（data/seed/<key>/，docs/event-acquisition-plan.md 第 3–4 節，E2：Tai 2026-12-01 全專案只留這一支合併工具）。
+事件類：target 只能是 events.json、regimes.json、source-registry；引文（含 names 底下的）一律查登記簿；
+新增事件和 seed 不衝突、引文都過才自動合併，政權一律列給 Tai，其餘分流照共通規則。
 
 用法：python3 -I tools/battles/merge.py <候選檔.json> [--apply]
   預設只預演：不改 repo，預覽報告寫在候選檔旁邊（<runId>.merge-preview.md）。
@@ -64,6 +67,10 @@ ARRAY_TARGETS = {**TEXT_TARGETS,
 SOURCE_NEED = ["sourceKey", "title", "grade", "gradeBasis", "family"]
 MAP_NEED = ["mapKey", "mapDate", "source", "control_points", "features"]
 # 推導檔（整個檔一筆，由 seed 既有資料算出；E3）：(必要欄位)。一律列給 Tai。
+# 事件類（domain＝event）的陣列目標：檔可以是頂層陣列或 {欄位: [...]}；識別是 key（政權沒有 key 時用 slug）
+EVENT_TARGETS = {"events.json": ("events", lambda r: [r.get("key")], ["key"]),
+                 "regimes.json": ("regimes", lambda r: [r.get("key") or r.get("slug")], [])}
+DOMAIN_TARGETS = {"event": set(EVENT_TARGETS) | {"source-registry"}}   # battle 不限（照固定檔清單）
 DERIVED_TARGETS = {"r4-fronts.json": ["fronts", "gapsByDate"], "map-catalog.json": ["maps"],
                    "name.json": ["nameEn", "nameZh", "citations"]}   # name.json 不是推導檔，但同樣整個檔一筆、一律列給 Tai（2026-12-01）
 REG_TARGET = "source-registry"   # data/source-registry.jsonl（docs/source-registry.md）
@@ -76,7 +83,7 @@ def quote_sha(q):
 
 
 def identity(target, record):
-    spec = ARRAY_TARGETS.get(target)
+    spec = ARRAY_TARGETS.get(target) or EVENT_TARGETS.get(target)
     if spec:
         return spec[1](record)
     if target == "sources.json":
@@ -137,6 +144,17 @@ def strip_file(doc):
     return {k: ([strip(x) if isinstance(x, dict) else x for x in v] if isinstance(v, list) else v) for k, v in (doc or {}).items()}
 
 
+def all_citations(o):
+    """紀錄裡所有引文（含 names 底下等巢狀的）：有 quote 和 url 的字典。事件類用。"""
+    out = []
+    if isinstance(o, dict):
+        if "quote" in o and "url" in o: out.append(o)
+        for v in o.values(): out += all_citations(v)
+    elif isinstance(o, list):
+        for v in o: out += all_citations(v)
+    return out
+
+
 def load(p, default=None):
     p = Path(p)
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else default
@@ -155,12 +173,14 @@ class Merge:
         self.env = load(self.cand_path)
         if not self.env or self.env.get("schema") != SCHEMA:
             raise SystemExit(f"不是 {SCHEMA} 候選檔：{cand_path}")
-        if self.env.get("domain") != "battle":
-            raise SystemExit(f"最小版只做 domain＝battle（這個檔是 {self.env.get('domain')}）")
+        self.domain = self.env.get("domain")
+        if self.domain not in ("battle", "event"):
+            raise SystemExit(f"只做 domain＝battle／event（這個檔是 {self.domain}）")
         self.battle = self.env["key"]; self.run = self.env.get("run") or {}; self.run_id = self.run.get("runId") or self.cand_path.stem
-        self.D = REPO / "data/seed/battles" / self.battle
+        self.D = REPO / ("data/seed/battles" if self.domain == "battle" else "data/seed") / self.battle
         if not self.D.is_dir():
-            raise SystemExit(f"找不到戰役資料夾：{self.D}")
+            raise SystemExit(f"找不到{'戰役' if self.domain == 'battle' else '主體'}資料夾：{self.D}")
+        self.list_form = set()   # 原檔是頂層陣列的事件類目標，寫回時照原樣
         self.src_doc = load(self.D / "sources.json", {}); self.sources = self.src_doc.get("sources", self.src_doc)
         self.map_writes = {}; self.reg_writes = []
         self.docs = {t: load(self.D / t) for t in TEXT_TARGETS if (self.D / t).exists()}
@@ -193,7 +213,8 @@ class Merge:
     def check_citations(self, record):
         """§2a、§2b、§2：每筆引文。回傳 (退件理由, 列給 Tai 的理由)。"""
         rej, tai = [], []
-        for i, c in enumerate(record.get("citations") or []):
+        cits = all_citations(record) if self.domain == "event" else (record.get("citations") or [])
+        for i, c in enumerate(cits):
             tag = f"引文 {i + 1}"
             if not isinstance(c, dict) or not c.get("quote") or not c.get("url") or not c.get("sourceKey"):
                 rej.append(f"{tag} 缺 quote／url／sourceKey"); continue
@@ -201,9 +222,9 @@ class Merge:
             hit = banned(url)
             if hit:
                 rej.append(f"{tag} 禁用網域 {hit}"); continue
-            s = SR.get(c["sourceKey"]) or self.sources.get(c["sourceKey"])
+            s = SR.get(c["sourceKey"]) or (self.sources.get(c["sourceKey"]) if self.domain == "battle" else None)   # 事件類沒有 sources.json，只查登記簿
             if not s:
-                tai.append(f"{tag} 來源 {c['sourceKey']} 未登記（登記簿和 sources.json 都沒有；新來源要 Tai 決定等級與家族）")
+                tai.append(f"{tag} 來源 {c['sourceKey']} 未登記（{'登記簿和 sources.json 都沒有' if self.domain == 'battle' else '登記簿沒有'}；新來源要 Tai 決定等級與家族）")
             elif s.get("grade") != c.get("grade"):
                 tai.append(f"{tag} 等級 {c.get('grade')} 和登記的 {s.get('grade')} 不同（§2）")
             if not c.get("rawSha256"):
@@ -234,6 +255,13 @@ class Merge:
 
     def _existing(self, target):
         """回傳 (容器, 陣列欄位或 None)。sources.json 是字典；digitized/*.json 是整個檔。"""
+        if target in EVENT_TARGETS:
+            if target not in self.docs:
+                arr = EVENT_TARGETS[target][0]; d = load(self.D / target)
+                if isinstance(d, list) or d is None:   # 事件類的檔是頂層陣列（event-acquisition-plan 第 3 節）；新建的也一樣
+                    self.list_form.add(target); d = {arr: d or []}
+                self.docs[target] = d if d is not None else {arr: []}
+            return self.docs[target], EVENT_TARGETS[target][0]
         if target in ARRAY_TARGETS:
             if target not in self.docs and "#" in target and target.split("#")[0] in self.docs:
                 self.docs[target] = self.docs[target.split("#")[0]]   # 同一個檔：共用同一份內容，寫回時才不會互相蓋掉
@@ -260,6 +288,13 @@ class Merge:
         if target in DERIVED_TARGETS:
             miss = [k for k in DERIVED_TARGETS[target] if k not in rec]
             return [f"缺必要欄位：{'、'.join(miss)}（5a）"] if miss else []
+        if self.domain in DOMAIN_TARGETS and target not in DOMAIN_TARGETS[self.domain]:
+            return [f"domain＝{self.domain} 的 target 只能是 {'、'.join(sorted(DOMAIN_TARGETS[self.domain]))}"]
+        if self.domain == "battle" and target in EVENT_TARGETS:
+            return [f"{target} 是事件類的目標，不屬於戰役"]
+        if target in EVENT_TARGETS:
+            miss = [k for k in EVENT_TARGETS[target][2] if k not in rec]
+            return [f"缺必要欄位：{'、'.join(miss)}"] if miss else []
         need = (ARRAY_TARGETS.get(target) or (None, None, []))[2] if target in ARRAY_TARGETS else \
                SOURCE_NEED if target == "sources.json" else MAP_NEED if MAP_TARGET.match(target) else None
         if need is None:
@@ -280,7 +315,7 @@ class Merge:
         r = {"cid": cid, "target": target, "op": op, "identity": identity(target, rec) if target else None, "replaces": cand.get("replaces")}
         if not cid or not target or not rec or op not in ("add", "change", "retract"):
             return {**r, "result": "rejected", "why": ["缺 cid／target／record，或 op 不是 add／change／retract"]}
-        want = make_cid("battle", self.battle, target, rec, op)
+        want = make_cid(self.domain, self.battle, target, rec, op)
         if cid != want:
             return {**r, "result": "rejected", "why": [f"編號不符（應為 {want}）"]}
         if cid in self.merged_cids:
@@ -296,7 +331,25 @@ class Merge:
             tai.append(f"op＝{op}：修改或撤掉既有紀錄一律列給 Tai")
             if self._find(target, cont, arr, cand.get("replaces") or r["identity"], cand.get("replacesMatch")) is None:
                 return {**r, "result": "rejected", "why": [f"要{('修改' if op == 'change' else '撤掉')}的既有紀錄找不到（{cand.get('replaces')}）"]}
-        if target in TEXT_TARGETS and op == "add":
+        if target in EVENT_TARGETS:
+            if target == "regimes.json":
+                tai.append("政權：新建或修改一律列給 Tai")
+            if op == "add":
+                ident = json.dumps(identity(target, rec), ensure_ascii=False)
+                same = [x for x in (cont or {}).get(arr, []) if json.dumps(identity(target, x), ensure_ascii=False) == ident]
+                if any(strip(x) == strip(rec) for x in same):
+                    return {**r, "result": "duplicate", "why": ["seed 已有完全相同的紀錄"]}
+                if same:
+                    tai.append(f"說法衝突：seed 已有同一識別（{ident}）但內容不同的紀錄（不自己選）")
+                if ident in seen:
+                    tai.append(f"同一批裡有兩筆同一識別（{ident}）")
+                if not all_citations(rec):
+                    if target == "regimes.json":   # 政權紀錄沒有引文：列給 Tai，不退件（Tai 2026-12-01「列給我」）
+                        tai.append("政權紀錄沒有引文")
+                    else:
+                        return {**r, "result": "rejected", "why": ["沒有任何出處（§5 查無）"]}
+                seen.add(ident)
+        elif target in TEXT_TARGETS and op == "add":
             j = CC.judge(rec, self.fact_grades, (rec.get("side") or CC.UNIT_SIDE.get(rec.get("unitKey"))) if target in CC.SIDED else None)
             r["level"] = j["level"]
             if not j["bestGrade"]:
@@ -340,7 +393,7 @@ class Merge:
                 tai.append("同一批裡有兩筆同一網址、同一版本（§2 每份來源只評一次）")
             seen.add(uv)
             tai.append("來源登記簿：新來源、改等級、改家族一律列給 Tai（§2）")
-        elif target not in TEXT_TARGETS:
+        elif target not in TEXT_TARGETS and target not in EVENT_TARGETS:
             tai.append(f"{target}：來源、讀圖、階段、示意圖形一律列給 Tai")
         if self.run.get("legacy"):
             # 舊候選檔轉換來的：當時的人工判讀、Tai 裁示、建置程式的改名都不在候選檔裡（2026-11-30 試跑波蘭）。一律列給 Tai。
@@ -480,6 +533,8 @@ class Merge:
                         SR.write_record(new, replace_key=key)
                 elif t == "sources.json":
                     dump_like(self.D / t, self.src_doc)
+                elif t in self.list_form:
+                    dump_like(self.D / t, self.docs[t][EVENT_TARGETS[t][0]])   # 原檔是頂層陣列
                 else:
                     dump_like(self.D / t.split("#")[0], self.docs[t])   # 「檔名#欄位」寫回同一個檔
             if nf:

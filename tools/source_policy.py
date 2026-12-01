@@ -17,6 +17,13 @@ def host(url):
 
 
 FILE_HOSTS = tuple(POLICY["fileHostsNotSources"])
+ARCHIVE_HOSTS = tuple(POLICY.get("archiveHosts", ()))
+
+
+def archive_host(url):
+    """封存網站（§2a）：命中回傳網域，否則 None。只有原站已失效、呼叫端明說要用快照時才可抓。"""
+    h = host(url or "")
+    return next((a for a in ARCHIVE_HOSTS if h == a or h.endswith("." + a)), None)
 
 
 def banned(url, as_fact_source=True):

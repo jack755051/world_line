@@ -25,7 +25,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "tools"))
-from source_policy import banned  # noqa: E402
+from source_policy import banned, archive_host  # noqa: E402
 
 STORE = Path(os.environ.get("WL_SOURCE_STORE", Path.home() / "wl-source-cache" / "store"))
 UA = "WorldLine-research/0.1 (historical source verification; non-commercial)"
@@ -38,7 +38,6 @@ BLOCK_MARKERS = [
     ("captcha", r"g-recaptcha|hcaptcha|captcha-delivery|px-captcha|Incapsula|_Incapsula_Resource|distil_r_captcha"),
     ("login", r"<form[^>]+(login|signin|sign-in)[^>]*>.*?type=.password"),
 ]
-ARCHIVE_HOSTS = ("web.archive.org", "archive.today", "archive.ph", "archive.is")
 _last = {}
 _index = None
 
@@ -154,7 +153,7 @@ def get(url, *, network=True, refresh=False, archive_snapshot=False, who=None):
     if hit:
         return {"status": "banned", "url": url, "why": f"禁用網域 {hit}"}
     host = urllib.parse.urlparse(url).hostname or ""
-    if any(host == h or host.endswith("." + h) for h in ARCHIVE_HOSTS) and not archive_snapshot:
+    if archive_host(url) and not archive_snapshot:
         return {"status": "banned", "url": url, "why": "封存網站只能用來代替原站已失效的頁面，要明說 archive_snapshot=True（§2a）"}
     if not refresh:
         p = find(url)

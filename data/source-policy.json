@@ -1,5 +1,5 @@
 {
- "version": "source-2026-11-13",
+ "version": "source-2026-12-01",
  "rules": "docs/source-rules.md",
  "note": "全專案唯一的來源政策資料檔。檢查程式一律讀這一份，不要各自維護清單。改這份檔案前先改 docs/source-rules.md。",
  "grades": [
@@ -22,7 +22,8 @@
   "beachesofnormandy.com",
   "erenow.org",
   "victoriacrossonline.co.uk",
-  "liquisearch.com"
+  "liquisearch.com",
+  "wikiwand.com"
  ],
  "fileHostsNotSources": [
   "wikimedia.org"
@@ -32,6 +33,15 @@
   "wikisource.org"
  ],
  "transcriptionHostsNote": "第三方逐字轉錄官方文件或原始文獻的網站：可以當出處，但原件是 A 的一律記 B。Wikisource 另須附原書掃描（Index 頁）可對照才收。Wikipedia、Wikidata 不在此列（只准在 C 級補充區，見 supplementCOnlyHosts）。",
+ "archiveHosts": [
+  "web.archive.org",
+  "archive.today",
+  "archive.ph",
+  "archive.is"
+ ],
+ "archiveHostsNote": "封存網站：不可拿來代替被擋的頁面（等於繞過防線）。原站已失效（404、網域消失）時才可用快照，登記簿另記一筆「封存快照＋快照日期」，抓取時呼叫端要明說（tools/source_fetch.py 的 archive_snapshot=True）。docs/source-rules.md §2a，Tai 2026-11-30。",
+ "sourceRegistry": "data/source-registry.jsonl",
+ "sourceRegistryNote": "全專案來源登記簿（正本），格式見 docs/source-registry.md；查詢與檢查用 tools/source_registry.py，寫入只經合併工具。docs/source-rules.md §2，Tai 2026-12-01。",
  "supplementCOnlyHosts": [
   "wikipedia.org",
   "wikidata.org"
@@ -127,6 +137,10 @@
   "liquisearch.com": {
    "since": "2026-11-13T11:31:00+08:00",
    "decision": "主管 2026-11-13 11:31"
+  },
+  "wikiwand.com": {
+   "since": "2026-12-01T00:00:00+08:00",
+   "decision": "Tai 2026-12-01「好」：維基百科鏡像，照維基百科處理（source-rules §2）"
   }
  },
  "bannedSinceNote": "這些網域是後來才禁用的。生效前已收的引文不當成錯誤擋下，但要列為待替換；生效後新增的一律擋。",

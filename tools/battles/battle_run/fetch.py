@@ -66,8 +66,8 @@ def fetch_one(repo, battle, stage, url, skey, st):
         rec.update(status="banned", why=f"禁用網域 {hit}")
         st[url] = rec
         return rec
-    if "web.archive.org" in url:
-        rec.update(status="banned", why="不用 Wayback（web.archive.org）")
+    if paths.archive_host(url):   # 清單在 data/source-policy.json（archiveHosts）；source_fetch.get 也會再擋一次
+        rec.update(status="banned", why=f"封存網站 {paths.archive_host(url)}：不可代替被擋的頁面（§2a）")
         st[url] = rec
         return rec
     # 2026-11-30：抓取一律經共用的 tools/source_fetch.py（§2a：如實身分、間隔、被擋不繞過、存共用快取附雜湊）

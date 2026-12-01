@@ -96,6 +96,12 @@ def banned(url: str):
     return _SP.banned(url)
 
 
+def archive_host(url: str):
+    """封存網站檢查，照 data/source-policy.json 的 archiveHosts（§2a）。"""
+    _ensure_tools()
+    return _SP.archive_host(url)
+
+
 def ukey(url: str) -> str:
     """與 verify_quotes.py 相同的快取鍵：sha256(url)[:24]（先去掉 fragment）。"""
     return hashlib.sha256(url.split("#")[0].encode()).hexdigest()[:24]

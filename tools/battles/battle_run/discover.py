@@ -26,7 +26,7 @@ SYSTEM = ("你是史料來源搜尋程式。只用 WebSearch 找候選網址，�
 # 禁用網域一律由 paths.banned（data/source-policy.json）判定，這裡不另列一份（T7，2026-11-30）。
 # 這裡只放「不是禁用、但找來源時不收」的：封存網站只能代替原站已失效的頁面（source-rules §2a），
 # 找新來源時不收；wikiwand.com 是 Wikipedia 的鏡像（§2 X 級），待併入 source-policy.json 的 bannedHosts。
-NEVER_HOSTS = ("web.archive.org", "archive.today", "archive.ph", "wikiwand.com")
+# 封存網站（archiveHosts）與禁用網域（含 wikiwand.com，2026-12-01）都在 data/source-policy.json，這裡不另寫清單
 
 GRADE_RULE = {
     False: ("只列 A 或 B：A＝當事機關原始作戰檔案或國家機構編的官方戰史；B＝具名學者／學術機構研究、"
@@ -113,8 +113,8 @@ def screen(out, informal, known_urls):
             hit = paths.banned(u)
             if hit:
                 why.append(f"{u} 禁用網域 {hit}")
-            elif any(host == h or host.endswith("." + h) for h in NEVER_HOSTS):
-                why.append(f"{u} 不收（封存網站或維基鏡像，source-rules §2、§2a）")
+            elif paths.archive_host(u):
+                why.append(f"{u} 不收（封存網站，source-rules §2a）")
             elif u in known_urls:
                 why.append(f"{u} 已在既有來源或候選")
             else:

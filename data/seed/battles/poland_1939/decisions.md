@@ -398,3 +398,15 @@ L221: continue  # Tai 2026-11-18 已裁示：自成 us-wd-g2-1942
 合併：c-d3fa4f629227 收　（r3-unit-positions.json ["de-ii-ak", "1939-09-08"]）
 合併：c-cc447a5154f9 收　（r3-unit-positions.json ["de-iii-ak", "1939-09-15"]）
 合併：c-87ac0ae413dd 收　（r3-unit-positions.json ["de-gruppe-falkenhorst", "1939-09-07"]）
+
+### D-014　波方新來源 4 筆登記（2026-12-01）
+
+- 日期：2026-12-01
+- Tai 原話：「繼續」（discover，實際約 2.8 萬 token、0.16 美元）；「好」（4 筆照建議登記 B；Kozłowski 拆兩筆）
+- 決定：discover（重點：波軍各集團軍、作戰群、步兵師逐日位置）找到 5 個、過濾 3 個；fetch 抓回 4 份、bazhum.muzhp.pl 兩篇 HTTP 403（不繞過）、波蘭軍事學院掃描超過 40MB 未存。登記：Majewski《Kresowa Brygada Kawalerii w kampanii 1939 roku》（IPN 2011）、Sztama〈Obrona Wizny〉（IPN 網站；發表年頁面沒寫，留空）、Kozłowski〈Niedoszła akcja Armii „Poznań"…〉（Folia Historica 3, 1981）與〈Wojskowe znaczenie ziemi łódzkiej w 1939 r.〉（Folia Historica 8, 1981）。作者、刊名、年份、DOI 取自原文首頁。同一份 register 候選檔其他 12 筆未列給 Tai，未登記。
+
+合併：c-21616a1efe80 收　（source-registry ["majewski-kresowa-bk-2011"]）
+合併：c-697cb35fd66a 收　（source-registry ["sztama-wizna-ipn"]）
+合併：c-f201c81fc18f 收　（source-registry ["kozlowski-folia-historica-3-1981"]）
+合併：c-ddb6600fda2f 收　（source-registry ["kozlowski-folia-historica-8-1981"]）
+- 抄文字（新來源，2026-12-01）：只搜上面 4 份新來源，`battle_run run` 2 次（約 5.2 萬 token、0.23 美元）：37 個有片段的缺口全部查無（片段多為書目、腳註；Majewski 逐日寫的是 Kresowa BK，不在名冊層級），查無寫進 gaps.json（Tai「好」）。Kresowa BK 先不加進名冊。

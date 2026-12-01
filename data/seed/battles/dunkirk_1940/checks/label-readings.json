@@ -1,17 +1,17 @@
 {
  "summary": {
   "reading1": 651,
-  "agree": 602,
-  "labelDiffers": 17,
-  "notFoundInReading2": 6,
-  "reading2Only": 25,
+  "agree": 605,
+  "labelDiffers": 15,
+  "notFoundInReading2": 5,
+  "reading2Only": 24,
   "mapsWithoutReading2": [
    "usma-13-4jun"
   ],
   "unchecked": 51,
-  "pxDiffers": 7,
+  "pxDiffers": 8,
   "importedFromReading2": 87,
-  "disagreements": 135
+  "disagreements": 131
  },
  "maps": {
   "ellis-sm-1jun": {
@@ -702,10 +702,11 @@
       378,
       560
      ],
-     "status": "待查證",
+     "status": "agree",
      "reading2Label": "XV",
-     "reason": "兩次判讀文字不同",
-     "distPx": 7.6
+     "reason": null,
+     "distPx": 7.6,
+     "note": "Tai 裁定「XVI」（D-016；map_run/adjudicate.py 第三次判讀（只看小塊、看不到前兩次讀法），~/wl-battle-staging/dunkirk_1940/maps/ellis-sm-24may/adjudicate/report.md）"
     },
     {
      "label": "XXXXII",
@@ -713,20 +714,25 @@
       750,
       654
      ],
-     "status": "待查證",
+     "status": "agree",
      "reading2Label": "XXXXII?",
-     "reason": "兩次判讀文字不同",
-     "distPx": 17.0
+     "reason": null,
+     "distPx": 17.0,
+     "note": "Tai 裁定「XXXXII」（D-016；map_run/adjudicate.py 第三次判讀（只看小塊、看不到前兩次讀法），~/wl-battle-staging/dunkirk_1940/maps/ellis-sm-24may/adjudicate/report.md）"
     },
     {
-     "label": "XXX?VIII",
+     "label": "XXXVIII",
      "px": [
       682,
       704
      ],
-     "status": "待查證",
-     "reading2Label": null,
-     "reason": "第二次判讀在附近沒有讀到標註"
+     "status": "agree",
+     "reading2Label": "XXXVIII",
+     "reason": null,
+     "distPx": 18.0,
+     "pxCheck": "待查證",
+     "pxNote": "兩次判讀位置差 18 px（> 容差 18 px）",
+     "note": "Tai 裁定「XXXVIII」（D-016；map_run/adjudicate.py 第三次判讀（只看小塊、看不到前兩次讀法），~/wl-battle-staging/dunkirk_1940/maps/ellis-sm-24may/adjudicate/report.md）"
     },
     {
      "label": "XIII",
@@ -1137,15 +1143,6 @@
     }
    ],
    "reading2Only": [
-    {
-     "label": "XXXVIII",
-     "px": [
-      700,
-      705
-     ],
-     "confidence": "high",
-     "why": "第一次判讀附近沒有（可能漏讀）"
-    },
     {
      "label": "XXXXIII?",
      "px": [

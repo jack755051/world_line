@@ -340,3 +340,13 @@ L28: "set": {"conflict": "止日：FRUS 1937 Vol. III Doc. 709（11/1 電）稱 
 合併：c-df54f330a3ae 收　（r5-engagements.json ["baimao-landing"]）
 合併：c-0b64fd8c2f90 收　（r5-engagements.json ["suzhou-creek"]）
 合併：c-2b3e7bb34140 收　（r7-commanders.json ["jp-10-army", "Heisuke Yanagawa"]）
+
+### D-017　登記 lin2016-nccu（2026-12-01）
+
+- 日期：2026-12-01
+- Tai 原話：「好」
+- 決定：林桶法〈淞滬會戰期間的決策與指揮權之問題〉，《政大歷史學報》第 45 期（2016 年 5 月），頁 165–192（取自原文首頁）登記為 B、家族 tw-roc（Tai 2026-11-18 裁示）。登記後合併 D-016 擱著的兩筆（第三戰區馮玉祥、顧祝同加引文）。
+
+合併：c-efb309e763d8 收　（source-registry ["lin2016-nccu"]）
+合併：c-d6f123967964 收　（r7-commanders.json ["cn-3rd-war-zone", "fengyuxiang"]）
+合併：c-904a85554bfa 收　（r7-commanders.json ["cn-3rd-war-zone", "guzhutong"]）

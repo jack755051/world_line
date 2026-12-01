@@ -658,15 +658,22 @@
    ],
    "note": "右側字樣略糊，讀作「XVI」（V 後有一細筆，I 較確定）；在 Sch.Brig 下方",
    "timeState": "Evening May 24 (abds)",
-   "labelCheck": {
-    "status": "待查證",
-    "reading2Label": "XV",
-    "reason": "兩次判讀文字不同",
-    "distPx": 7.6
-   },
    "unitKey": "de-xvi-ak",
    "unitKeyStatus": "待查證",
-   "unitKeyBasis": "名稱別名：德軍軍 XVI（圖上只寫羅馬數字，讀圖判為軍層級；2026-11-24 為 Ellis 5/24 德軍態勢圖新增）；兩次判讀標註文字不一致，降為待查證"
+   "unitKeyBasis": "名稱別名：德軍軍 XVI（圖上只寫羅馬數字，讀圖判為軍層級；2026-11-24 為 Ellis 5/24 德軍態勢圖新增）；兩次判讀標註文字不一致，降為待查證",
+   "labelAsRead": "XVI",
+   "adjudication": {
+    "label": "XVI",
+    "decision": "D-016",
+    "basis": "map_run/adjudicate.py 第三次判讀（只看小塊、看不到前兩次讀法），~/wl-battle-staging/dunkirk_1940/maps/ellis-sm-24may/adjudicate/report.md"
+   },
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "XV",
+    "reason": null,
+    "distPx": 7.6,
+    "note": "Tai 裁定「XVI」（D-016；map_run/adjudicate.py 第三次判讀（只看小塊、看不到前兩次讀法），~/wl-battle-staging/dunkirk_1940/maps/ellis-sm-24may/adjudicate/report.md）"
+   }
   },
   {
    "label": "XXXXII",
@@ -679,18 +686,25 @@
    ],
    "note": "左側字樣「XXXXII.」，X 的個數（3 或 4）不能完全確定",
    "timeState": "Evening May 24 (abds)",
-   "labelCheck": {
-    "status": "待查證",
-    "reading2Label": "XXXXII?",
-    "reason": "兩次判讀文字不同",
-    "distPx": 17.0
-   },
    "unitKey": null,
    "unitKeyStatus": "unmatched",
-   "unitKeyBasis": "名冊無對應名稱"
+   "unitKeyBasis": "名冊無對應名稱",
+   "labelAsRead": "XXXXII",
+   "adjudication": {
+    "label": "XXXXII",
+    "decision": "D-016",
+    "basis": "map_run/adjudicate.py 第三次判讀（只看小塊、看不到前兩次讀法），~/wl-battle-staging/dunkirk_1940/maps/ellis-sm-24may/adjudicate/report.md"
+   },
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "XXXXII?",
+    "reason": null,
+    "distPx": 17.0,
+    "note": "Tai 裁定「XXXXII」（D-016；map_run/adjudicate.py 第三次判讀（只看小塊、看不到前兩次讀法），~/wl-battle-staging/dunkirk_1940/maps/ellis-sm-24may/adjudicate/report.md）"
+   }
   },
   {
-   "label": "XXX?VIII",
+   "label": "XXXVIII",
    "echelon": "corps",
    "sideGuess": "german",
    "sideNote": "圖例 Signs used on the German map：軍部（步兵／裝甲）為沙漏形符號加羅馬數字，屬德軍原圖符號，且位於德軍一側，故判為德軍",
@@ -700,14 +714,24 @@
    ],
    "note": "右側「XXXVIII」，X 的個數（3 或 4）不能確定，故以「?」標記",
    "timeState": "Evening May 24 (abds)",
-   "labelCheck": {
-    "status": "待查證",
-    "reading2Label": null,
-    "reason": "第二次判讀在附近沒有讀到標註"
-   },
    "unitKey": null,
    "unitKeyStatus": "unmatched",
-   "unitKeyBasis": "名冊無對應名稱"
+   "unitKeyBasis": "名冊無對應名稱",
+   "labelAsRead": "XXX?VIII",
+   "adjudication": {
+    "label": "XXXVIII",
+    "decision": "D-016",
+    "basis": "map_run/adjudicate.py 第三次判讀（只看小塊、看不到前兩次讀法），~/wl-battle-staging/dunkirk_1940/maps/ellis-sm-24may/adjudicate/report.md"
+   },
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "XXXVIII",
+    "reason": null,
+    "distPx": 18.0,
+    "pxCheck": "待查證",
+    "pxNote": "兩次判讀位置差 18 px（> 容差 18 px）",
+    "note": "Tai 裁定「XXXVIII」（D-016；map_run/adjudicate.py 第三次判讀（只看小塊、看不到前兩次讀法），~/wl-battle-staging/dunkirk_1940/maps/ellis-sm-24may/adjudicate/report.md）"
+   }
   },
   {
    "label": "XIII",
@@ -1537,5 +1561,5 @@
   "decision": "沿用 Tai 2026-11-17 全戰區圖規則：留一 95 百分位 ≤ 15 km，只用於集團軍群、集團軍、軍、裝甲師。",
   "caveat": "控制點的城鎮身分是判讀者先用 6 個明顯市區塊做仿射對照、再依預測位置確認其餘 6 個城鎮，後 6 個的殘差會偏樂觀；留一數字要保守看待。"
  },
- "labelCheckMethod": "兩次獨立判讀比對：tools/battles/compare_readings.py；第二次判讀檔 checks/label-reading2/ellis-sm-24may.json"
+ "labelCheckMethod": "兩次獨立判讀比對：compare_readings.compare_one（合併工具 2026-12-01 重算）；第二次判讀檔 checks/label-reading2/ellis-sm-24may.json"
 }

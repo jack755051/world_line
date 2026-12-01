@@ -772,3 +772,11 @@ HyperWar 封面頁的 1954 視為再印或轉錄差異，不採。只改 sources
 - 決定：D-006 只改了引文；戰役 `sources.json` 的 `ellis-war-in-france-flanders` 仍記 A，`battle_run verify` 照它標新引文等級，和登記簿（B）不一致。照 source-rules §2「轉錄本記 B」改 B（原等級與依據記在 gradeNote）；補上登記簿已有的家族 uk-army-official-bef（必要欄位）。
 
 合併：c-054aacae0a87 收　（sources.json ["ellis-war-in-france-flanders"]）
+
+### D-016　ellis-sm-24may 讀圖不一致處裁定（2026-12-01）
+
+- 日期：2026-12-01
+- Tai 原話：「好」（照建議：兩次以上一致且清楚的三處採用，其餘維持待查證）
+- 決定：兩次讀圖不一致 14 處，以 `tools/battles/map_run/adjudicate.py` 第三次判讀（只看小塊、看不到前兩次讀法；約 1.2 萬 token、0.07 美元）。採用：(378,560) XVI（第一次 XVI、第二次 XV、第三次 XVI）；(750,654) XXXXII（第二次帶 ?）；(682,704) XXXVIII（第一次 XXX?VIII、第二次在 (700,705) 讀到 XXXVIII、第三次 XXXVIII）。原讀法留在 labelAsRead，裁定記在 adjudication；compare_readings 視為一致。其餘（XXXXIII 的 X 數、三個淡字、XX?X、11. Sch.Brig 附近、50(?) DIV、旗形符號）維持待查證。
+
+合併：c-398637943468 收　（digitized/ellis-sm-24may.json）

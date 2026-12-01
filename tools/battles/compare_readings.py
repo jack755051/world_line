@@ -88,6 +88,11 @@ def compare_one(R, R2, tol, mk, tot, gaps, mark=False):
         else:
             lc = {"status": "待查證", "reading2Label": None, "reason": "第二次判讀在附近沒有讀到標註"}
             tot["notFoundInReading2"] += 1
+        adj = f.get("adjudication")   # Tai 依第三次判讀（map_run/adjudicate.py）裁定的讀法：算一致，原讀法留在 labelAsRead（2026-12-01）
+        if adj and adj.get("label") and f.get("label") == adj["label"]:
+            if lc["status"] != "agree":
+                tot["labelDiffers" if lc.get("reading2Label") else "notFoundInReading2"] -= 1; tot["agree"] += 1
+            lc = {**lc, "status": "agree", "reason": None, "note": f"Tai 裁定「{adj['label']}」（{adj.get('decision')}；{adj.get('basis')}）"}
         if mark: f["labelCheck"] = lc
         rows.append({"label": f["label"], "px": f["px"], **lc})
         if lc["status"] != "agree" and "未檢查" not in (lc["reason"] or ""):
@@ -97,13 +102,14 @@ def compare_one(R, R2, tol, mk, tot, gaps, mark=False):
     only2 = [F2[j] for j in range(len(F2)) if j not in used2]
     tot["reading2Only"] += len(only2)
     tot["pxDiffers"] = tot.get("pxDiffers", 0) + sum(1 for i in m if m[i][1] > tol)
-    for b in only2:
+    why2 = {}   # 不寫進 R2 的 features（2026-12-01：_why 曾隨合併寫回 seed 的第二次讀圖檔）
+    for k, b in enumerate(only2):
         u = next((x for x in unres if x.get("px") and math.dist(x["px"], b["px"]) <= 3 * tol), None)
-        b["_why"] = f"第一次判讀列為未解（unresolved：{u.get('label')}）" if u else "第一次判讀附近沒有（可能漏讀）"
+        why2[k] = f"第一次判讀列為未解（unresolved：{u.get('label')}）" if u else "第一次判讀附近沒有（可能漏讀）"
         gaps.append({"target": f"map-label:{mk}:{b['label']}@{b['px'][0]},{b['px'][1]}", "kind": "map_label_reading_mismatch",
-                     "note": f"{mk} 第二次判讀讀到「{b['label']}」，{b['_why']}，待查證", "checkedOn": TODAY, "tool": "tools/battles/compare_readings.py"})
+                     "note": f"{mk} 第二次判讀讀到「{b['label']}」，{why2[k]}，待查證", "checkedOn": TODAY, "tool": "tools/battles/compare_readings.py"})
     return {"tolerancePx": round(tol, 1), "reading1": len(F1), "reading2": len(F2), "rows": rows,
-    "reading2Only": [{"label": b["label"], "px": b["px"], "confidence": b.get("confidence"), "why": b["_why"]} for b in only2]}
+    "reading2Only": [{"label": b["label"], "px": b["px"], "confidence": b.get("confidence"), "why": why2[k]} for k, b in enumerate(only2)]}
 
 
 def main():

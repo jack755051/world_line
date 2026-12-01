@@ -13,6 +13,8 @@ import json, math, re, subprocess, sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "tools" / "battles"))
+import map_images as MI  # noqa: E402
 TODAY = __import__("datetime").date.today().isoformat()
 BELOW_DIV = ("other", "brigade", "regiment", "battalion", "group")  # 低於師級或非正規編組（第二次判讀 division-and-above 範圍外）
 
@@ -121,8 +123,8 @@ def main():
                 p.write_text(json.dumps(R, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             continue
         R2 = json.loads(q.read_text())
-        img = D / "maps" / Path(R2.get("image", "")).name
-        tol = width(img) * 0.015 if img.exists() else 18
+        img, _ = MI.find(D, R2.get("image") or f"{mk}.jpg")   # 原圖在 worktree 常常沒有，照共用的找法（2026-12-01）
+        tol = width(img) * 0.015 if img else 18
         rep[mk] = compare_one(R, R2, tol, mk, tot, gaps, mark=apply)
         if apply:
             R["labelCheckMethod"] = "兩次獨立判讀比對：tools/battles/compare_readings.py；第二次判讀檔 checks/label-reading2/" + mk + ".json"

@@ -47,7 +47,7 @@ def extract_texts(raw_p, url, txt_dir=None):
                 txt_p = txt_dir / txt_p.name
                 if not txt_p.exists():
                     txt_dir.mkdir(parents=True, exist_ok=True)
-                    subprocess.run(["pdftotext"] + ([mode] if mode else []) + [str(raw_p), str(txt_p)], check=True)
+                    subprocess.run(["pdftotext"] + ([mode] if mode else []) + [str(raw_p), str(txt_p)], check=True, stderr=subprocess.DEVNULL)   # PDF 結構警告不影響抽出的文字
             outs.append(txt_p.read_text(errors="replace"))
         return outs, True
     out = []

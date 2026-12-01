@@ -32,6 +32,7 @@ import verify_quotes as VQ  # noqa: E402
 import crosscheck as CC  # noqa: E402
 import compare_readings as CR  # noqa: E402
 import georef as GEO  # noqa: E402
+import map_images as MI  # noqa: E402
 from source_policy import banned  # noqa: E402
 from battle_run import paths  # noqa: E402
 import source_registry as SR  # noqa: E402
@@ -322,7 +323,11 @@ class Merge:
         R2 = json.loads(json.dumps(rec["secondReading"])) if rec.get("secondReading") else None
         tot, gaps = collections.Counter(), []
         if R2:
-            tol = ((rec.get("image") or {}).get("size") or [1200])[0] * 0.015
+            w = ((rec.get("image") or {}).get("size") or [None])[0]
+            if not w:   # 舊格式沒有 image.size：照 compare_readings 的找法量原圖寬度
+                img, _ = MI.find(self.D, (R2.get("image") or f"{mk}.jpg"))
+                w = MI.size(img)[0] if img else 1200
+            tol = w * 0.015
             CR.compare_one(R, R2, tol, mk, tot, gaps, mark=True)
             R["labelCheckMethod"] = f"兩次獨立判讀比對：compare_readings.compare_one（合併工具 {TODAY} 重算）；第二次判讀檔 checks/label-reading2/{mk}.json"
             cmp = (f"兩次比對：一致 {tot['agree']}、文字不同 {tot['labelDiffers']}、第二次附近沒讀到 {tot['notFoundInReading2']}、"

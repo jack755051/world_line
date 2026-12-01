@@ -30,6 +30,7 @@ import georef as GEO  # noqa: E402
 import cp_refine as CPR  # noqa: E402
 import match_units as MU  # noqa: E402
 import merge as MG  # noqa: E402
+import map_images as MI  # noqa: E402
 from battle_run import paths  # noqa: E402
 
 TOOL = "tools/battles/map_run/cli.py"
@@ -91,25 +92,11 @@ def catalog_entry(D, mk):
 
 
 def find_image(D, entry):
-    """原圖：seed maps/（gitignore，不進 repo）→ 主 checkout 的同一路徑 → 共用快取（依 SHA256SUMS 的雜湊）。雜湊要相符。"""
-    rel = entry.get("file") or f"maps/{entry['mapKey']}.jpg"
-    name = Path(rel).name
-    sums = {}
-    sp = D / "maps" / "SHA256SUMS.txt"
-    if sp.exists():
-        for line in sp.read_text().splitlines():
-            parts = line.split()
-            if len(parts) == 2: sums[parts[1]] = parts[0]
-    want = sums.get(name)
-    cands = [D / rel, Path.home() / "Project/private/world_line/data/seed/battles" / D.name / rel]
-    if want:
-        import source_fetch as SF
-        p = SF.by_sha(want)
-        if p: cands.append(p)
-    for p in cands:
-        if p.is_file() and (not want or sha_file(p) == want):
-            return p, sha_file(p)
-    raise SystemExit(f"找不到原圖 {name}（或雜湊和 SHA256SUMS 不符）；試過：{', '.join(map(str, cands))}")
+    """原圖：照 tools/battles/map_images.find（seed maps/ → 主 checkout → 共用快取，雜湊要和 SHA256SUMS 相符）。"""
+    p, h = MI.find(D, entry.get("file") or f"maps/{entry['mapKey']}.jpg")
+    if p is None:
+        raise SystemExit(f"找不到原圖（或雜湊和 SHA256SUMS 不符）；試過：{', '.join(map(str, h))}")
+    return p, h
 
 
 def img_size(p):

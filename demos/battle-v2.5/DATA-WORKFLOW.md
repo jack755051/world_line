@@ -153,4 +153,16 @@
    - 抓取與快取（2026-11-30，Tai「做」）：共用 `tools/source_fetch.py`＋`~/wl-source-cache/store/`；戰役的 `verify_quotes`、`battle_run`（fetch／find_raw／texts_for_url）、`merge`、`fetch_readable` 已改用；舊快取 216 檔＋人物清單 121 檔以硬連結接入。人物生平的 `tools/b3v3/fetch_source.py`（瀏覽器 User-Agent、不查禁用網域）與各批次資料夾屬另一個 session，已通知，由 Tai 決定何時改。
 6. 補齊：~~讀圖工具（G6）~~ `tools/battles/map_run/cli.py`（2026-12-01；prep 切圖、read 一次 `claude -p` 不給工具、assemble 控制點＋對名冊＋交候選檔；`match_units` 的 `--apply` 同時拿掉）、~~格式檢查（5a）~~ `tools/battles/check_format.py`、~~上線標準檢查（5d）~~ `tools/battles/check_launch.py`（2026-11-30）。
 
+7. 驗證（G10，2026-12-01，Tai「好」）：照 `battle` 技能對三場戰役跑開工前檢查與自檢（只跑工具、看報告，報告跑完還原，不改資料、不花模型費用），並用波蘭的舊候選檔走一次轉換→合併預演。
+   - 工具都跑得完。修了兩個工具問題：`compare_readings` 在 worktree 找不到原圖時容差退成 18 px（大圖應是 76.5 px），波蘭因此多報 110 筆位置差——原圖查找改成共用的 `tools/battles/map_images.py`（seed → 主 checkout → 共用快取），修後波蘭、淞滬的比對報告和已提交的完全相同；`verify_quotes` 不再印 pdftotext 的 PDF 結構警告。
+   - 轉換→合併預演（波蘭）：25 筆舊候選，列給 Tai 22（舊格式一律列；其中 6 筆和 seed 說法衝突、3 筆修改），退件 3（1 筆引文 89 字超過 80）。
+   - 留到套用既有資料時處理的：
+     | 戰役 | 待處理 |
+     |---|---|
+     | 三場 | 沒有 `phases.json`，`decisions.md` 沒有關鍵時刻（上線標準檢查算不準）；`DATA-REQUESTS-crosswalk.md` 不在固定清單 |
+     | 敦克爾克 | 沒有 `map-catalog.json`（讀圖工具要先有圖目錄才能跑）；前導期三個檔要併進主檔；`tools/` 還有 `build_r8_manifest.py`；89 筆引文核對失敗（81 筆超過 80 字）；兩次讀圖比對報告沒含 `ellis-sm-24may`（報告比資料舊） |
+     | 波蘭 | 沒有 `schematic.json`；舊來源清單沒有 `version`，轉成來源登記候選時 14 筆都會退件 |
+     | 淞滬 | 沒有 `schematic.json`；`MANUAL-SOURCES.md`、`ONLINE-SOURCES-PROGRESS.md` 要併進 `PLAN.md` 或 `decisions.md` |
+   - 還沒改成交候選檔的推導工具：`build_r4.py`（直接寫 `r4-fronts.json`）。`build_r8.py` 要讀 5052 開發 API。用之前先問 Tai。
+
 之後才把三場戰役的既有資料照新標準整理（`decisions.md`、檔案合併、`data/campaigns/` 改由 seed 產生、重新判級）。戰役資料寫進資料庫的方式，等所有戰役做完第二輪再定（Q16）。

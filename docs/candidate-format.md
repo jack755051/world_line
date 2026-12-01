@@ -135,6 +135,22 @@
 - 修改：換掉同一識別的紀錄，原本的內容記進合併紀錄的 `previous`（合併紀錄只新增，等於留下修改前版本）。
 - 撤掉：不刪，紀錄加 `retracted`（日期、決定編號、理由）；讀資料的程式一律跳過。
 
+### 6a. 事件類（`domain`＝`event`，2026-12-01）
+
+同一支合併工具 `tools/battles/merge.py`（`docs/event-acquisition-plan.md` E2：全專案只留一支）。和戰役不同的地方：
+
+| 項目 | 事件類 |
+|---|---|
+| 主體資料夾 | `data/seed/<key>/`（例：`civil-war-china-1927-1937/`），內有 `events.json`、`regimes.json`、`gaps.json`、`decisions.md`、`merge-log.jsonl` |
+| 合法的 `target` | 只有 `events.json`、`regimes.json`、`source-registry`；其他一律退件 |
+| 檔案格式 | `events.json`、`regimes.json` 是頂層陣列；`record` 和 seed 那一筆同格式（送 API 的 body＋`key`＋`names`） |
+| 識別欄位 | 事件用 `key`；政權用 `key`，沒有才用 `slug` |
+| 引文 | 紀錄裡所有引文都檢查，包括 `names` 底下的；`sourceKey` 一律查登記簿（事件類沒有 `sources.json`） |
+| 自動合併 | 只有新增事件、和 seed 不衝突、每筆引文都過 §2b 且來源已登記、等級一致 |
+| 一律列給 Tai | 政權（新建或修改；沒有引文也列給 Tai，Tai 2026-12-01）、`change`、`retract`、說法衝突、來源未登記或等級不一致、來源登記 |
+| 退件 | 事件沒有任何引文、`target` 不合法、格式或編號不符、引文沒過核對 |
+| 編號 | `make_cid("event", key, target, record, op)` |
+
 ## 7. 舊的候選檔
 
 已有的候選檔（例：`~/wl-battle-staging/` 下的 `r3-candidates.json` 等）照舊格式，不轉換。要合併時，用一次性的轉換程式轉成本格式，再走合併工具，不另寫建置程式（Tai 2026-11-30）。

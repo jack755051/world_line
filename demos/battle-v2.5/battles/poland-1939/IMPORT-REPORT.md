@@ -27,7 +27,7 @@
 ## 示意圖形
 
 示意箭頭與航線 3 個（取自 `data/campaigns/poland_1939.json` 的進攻箭頭與主線資料夾的 `schematic.json`，每個都掛在官方戰史引文上；只表示方向或走向，不是實際路線）。
-沒有畫的 1 支：Kraków→Lwów（終點已核實；起點 Kraków 為推定）。
+沒有畫的 3 支：poland_1939_p2_line1（示意線：german_planned_envelopment_line，不是接觸線，展示頁還沒有畫法）；poland_1939_p3_line1（示意線：german_halt_line_17sep，不是接觸線，展示頁還沒有畫法）；poland_1939_p3_line2（示意線：german_soviet_demarcation_20sep，不是接觸線，展示頁還沒有畫法）。
 
 ## 還缺什麼
 

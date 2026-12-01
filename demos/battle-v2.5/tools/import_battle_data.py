@@ -51,6 +51,7 @@ if not LEAD:   # phase-leadin.json 已由 phases.json 取代（2026-12-01）：�
     LEAD = [{'key': p['key'], 'nameZh': p.get('nameZh'), 'period': {'start': p['start'], 'end': p['end']}, 'summaryZh': p.get('summaryZh'),
              'citations': p.get('citations') or []} for p in live(L('phases.json', {'phases': []})['phases']) if p.get('part') == 'leadIn']
 L('r4-text-vertices.json', {'fronts': []}); L('r7-missing-people.json', {'people': []})
+L('schematic.json', {'shapes': []}); L('phases.json', {'phases': []})   # 要在 annotate 之前載入，引文才會填上核對結果（2026-12-01）
 # 可信程度與引文核對結果即時算（2026-11-30，工具整合第 4 步）：crosscheck 不再用 --apply 寫回 seed，
 # 這裡依最新的 checks/quote-check.json 在記憶體裡填 confidence 與 quoteCheck，規則照 tools/battles/crosscheck.py。
 sys.path.insert(0, os.path.abspath(os.path.join(SRC, '../../../../tools/battles')))
@@ -130,7 +131,7 @@ R4X = [f for f in R4['fronts'] if f.get('basis') == 'text']   # r4-fronts.json �
 # 有文字位置的日期也當關鍵日（否則 5/31、6/2 這些沒有態勢圖的日子，出處明明寫到部隊在哪，卻畫不出來）
 kdates = sorted({p['from'] for p in phases} | set(mark_map) | {D1} | {p['date'] for p in R3 if p.get('relation') in TEXT_REL and D0 <= (p.get('date') or '') <= D1}
                 | {f['date'] for f in R4L + R4T + R4X if D0 <= f['date'] <= D1}
-                | {x['from'] for x in L('schematic.json', {'shapes': []})['shapes'] if x['kind'] in ('country', 'arrow') and D0 <= x['from'] <= D1} | {x['to'] for x in L('schematic.json', {'shapes': []})['shapes'] if x['kind'] == 'arrow' and D0 <= x['to'] <= D1})   # 文字防線生效的日期也當關鍵日（示意領地要在那一天換線）
+                | {x['from'] for x in live(L('schematic.json', {'shapes': []})['shapes']) if x['kind'] in ('country', 'arrow') and D0 <= x['from'] <= D1} | {x['to'] for x in live(L('schematic.json', {'shapes': []})['shapes']) if x['kind'] == 'arrow' and D0 <= x['to'] <= D1})   # 文字防線生效的日期也當關鍵日（示意領地要在那一天換線）
 def cam(d):
     c = VIEW['camera_from'][0][1]
     for dd, name in VIEW['camera_from']:
@@ -393,7 +394,10 @@ def camp_src(c):
     key = 'campaign:' + slugify(c.get('citation') or c.get('url') or 'x')[:40]
     src_out.setdefault(key, {'type': 'official' if GRADE_OF.get(c.get('type')) == 'A' else 'study', 'grade': GRADE_OF.get(c.get('type')), 'citation': c.get('citation') or key, 'url': c.get('url')})
     return key
-if os.path.exists(CAMP):
+# G3（Tai 2026-11-30）：示意圖形由 seed 的 schematic.json 持有。已由 convert_schematic.py 轉入（key 以 <slug>_p 開頭）的戰役，
+# 不再讀 data/campaigns 的 attack_arrows，免得同一支箭頭畫兩次（2026-12-01）
+_CAMP_CONVERTED = any(str(x.get('key', '')).startswith(slug + '_p') for x in L('schematic.json', {'shapes': []})['shapes'])
+if os.path.exists(CAMP) and not _CAMP_CONVERTED:
     for p in json.load(open(CAMP)).get('phases', []):
         for a in p.get('attack_arrows', []):
             cits = [c for c in a.get('sources', []) if GRADE_OF.get(c.get('type')) and c.get('quote')]
@@ -404,9 +408,10 @@ if os.path.exists(CAMP):
                           'refs': [{'src': camp_src(c), 'quote': c['quote'], 'loc': None, 'url': c.get('url'), 'grade': GRADE_OF[c['type']], 'checked': None} for c in cits]})
 
 # 主線戰役資料夾裡的 schematic.json：示意箭頭與示意航線，每個都帶引文（引文由 tools/battles/verify_quotes.py 逐字核對）
-for sh in L('schematic.json', {'shapes': []})['shapes']:
+for sh in live(L('schematic.json', {'shapes': []})['shapes']):   # 撤掉的（retracted）不畫
     cits = [c for c in sh.get('citations', []) if c.get('grade') in ('A', 'B') and c.get('quote') and (c.get('quoteCheck') or {}).get('status', 'unchecked') in QC_OK]
     if not cits: schem_skip.append(f"{sh['key']}（沒有通過核對的 A／B 引文）"); continue
+    if sh['kind'] == 'line': schem_skip.append(f"{sh['key']}（示意線：{sh.get('lineLabel') or sh.get('labelZh')}，不是接觸線，展示頁還沒有畫法）"); continue
     if sh['kind'] == 'country': falls.append({'country': sh['country'], 'date': sh['from'], 'name': sh.get('labelZh'), 'note': sh.get('waypointNote'), 'refs': refs(cits)}); continue
     if sh['kind'] == 'front':   # 示意前線：放進戰線清單，示意領地會優先用它
         lines.append({'phase': ph_of(sh['from']), 'from': sh['from'], 'to': sh['to'], 'name': sh.get('labelZh'), 'side': sh.get('side'), 'kind': 'front', 'vertices': [q['place'] for q in sh['path']], 'path': [q['lonlat'] for q in sh['path']],

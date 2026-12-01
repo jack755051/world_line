@@ -350,3 +350,18 @@ L221: continue  # Tai 2026-11-18 已裁示：自成 us-wd-g2-1942
 - 波方官方戰史 PSZ t. I：無合法線上全文 → gaps。
 - WBH《Przegląd Historyczno-Wojskowy》（phw.wp.mil.pl）與 BazHum：站方反爬蟲（Incapsula／HTTP 403），依規不繞 → gaps；改用 IPN（可取得）。
 - 德方官方戰史 DRZW Bd. 2：無線上全文 → 德方家族以 bpb（Vogel、Lieb，ZMSBw）與 DHM LeMO（Scriba）代之。
+
+
+### D-010　示意圖形更正（2026-12-01）
+
+- 日期：2026-12-01
+- Tai 原話：「好」（三條線的種類更正收；克拉科夫→利沃夫箭頭選 (a) 撤掉）
+- 決定：
+  - D-008 轉入的三條 front_lines（德軍規劃包圍線、9/17 停止線、9/20 德蘇分界線）不是接觸線，`convert_schematic.py` 誤記成 front，改成 line；展示頁不當前線、不推算示意領地。
+  - poland_1939_p2_arrow3（德軍第14軍團 XVIII Corps，Kraków→Lwów）撤掉：起點 Kraków 為推定、只有終點有出處；data/campaigns 原標未核實不畫。撤掉只標 retracted，不刪。
+- 影響：`schematic.json`。
+
+合併：c-b1414b3eb0ab 收　（schematic.json poland_1939_p2_line1：kind front→line）
+合併：c-78d76ced292a 收　（schematic.json poland_1939_p3_line1：kind front→line）
+合併：c-f8b956bceeaf 收　（schematic.json poland_1939_p3_line2：kind front→line）
+合併：c-99b3c25b53e0 收　（schematic.json poland_1939_p2_arrow3：撤掉）

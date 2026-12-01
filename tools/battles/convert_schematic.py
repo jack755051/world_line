@@ -4,7 +4,7 @@ G3（Tai 2026-11-30：階段、敘事、示意箭頭由戰役資料夾持有；d
 用法：python3 -I tools/battles/convert_schematic.py <battle> [--stage DIR]
 寫  <stage>/candidates/<日期>-text-schematic-NN.json；不改 seed，之後走 merge.py（run.legacy，一律列給 Tai）。
 
-格式照敦克爾克 schematic.json（schematic-shapes/1）：key, kind（arrow／front）, side, from, to（掛的階段起訖，含當天）, labelZh,
+格式照敦克爾克 schematic.json（schematic-shapes/1）：key, kind（arrow；front_lines 轉成 line：規劃線、停止線、分界線等，不是接觸線）, side, from, to（掛的階段起訖，含當天）, labelZh,
 path[{place, lonlat, osm?}], citations, note?
 - 引文：sources 裡 type 不是 gazetteer 的，轉成 seed 引文格式（convert_phases.cite：sourceKey 依網址對、轉錄本記 B、補 rawSha256）。
 - gazetteer（OSM）來源：當作 path 端點的 osm 編號，不算引文。
@@ -73,7 +73,8 @@ def main():
             refs = osm_refs(x.get("sources"))
             path = [{"place": n, "lonlat": ll} for n, ll in zip(x.get("vertices") or [], x.get("polyline_lonlat") or [])]
             for k, ref in enumerate(refs[:len(path)]): path[k]["osm"] = ref
-            r = {"key": f"{B}_p{p['seq']}_line{i}", "kind": "front", "side": side_of(x.get("side")), "lineLabel": x.get("side"),
+            # front_lines 多半不是接觸線（規劃包圍線、停止線、分界線），種類記 line，不當前線用（2026-12-01 更正：原本誤記 front）
+            r = {"key": f"{B}_p{p['seq']}_line{i}", "kind": "line", "side": side_of(x.get("side")), "lineLabel": x.get("side"),
                  "from": start, "to": end, "labelZh": x.get("geometry_note"), "path": path, "precision": x.get("precision"),
                  "citations": [CP.cite(c, sources, missing) for c in x.get("sources") or [] if c.get("type") != "gazetteer"]}
             recs.append(r)
@@ -87,7 +88,7 @@ def main():
            "run": {"runId": run_id, "tool": "tools/battles/convert_schematic.py", "model": None, "producedOn": TODAY, "reading": None, "usage": None, "legacy": True},
            "candidates": cands, "notFound": [], "rejected": []}
     paths.write_json(C / f"{run_id}.json", env)
-    print(f"{B}：示意圖形 {len(recs)}（箭頭 {sum(r['kind'] == 'arrow' for r in recs)}、線 {sum(r['kind'] == 'front' for r in recs)}）、side 未判 {sum(r['side'] is None for r in recs)}、"
+    print(f"{B}：示意圖形 {len(recs)}（箭頭 {sum(r['kind'] == 'arrow' for r in recs)}、線 {sum(r['kind'] == 'line' for r in recs)}）、side 未判 {sum(r['side'] is None for r in recs)}、"
           f"沒有原文雜湊或 sourceKey {len(missing)} → {C / (run_id + '.json')}")
     for m in missing[:8]: print("  ", m)
 

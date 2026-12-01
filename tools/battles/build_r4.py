@@ -5,16 +5,22 @@
    "dateGapNotes": {"YYYY-MM-DD": "說明"}, "defaultGapNote": "說明"}
 輸入：digitized/<mapKey>.json（tools/battles/georef.py 輸出）＋ <mapKey>.readings.json；只收 threshold.passes 為 true 的圖。
      選用：r4-text-vertices.json（{"fronts":[...]}，文字出處推得的頂點，basis "text"，原樣併入並計入日期覆蓋）。
-輸出：r4-fronts.json（可重跑）。
+輸出：不寫 seed（2026-12-01，Tai「這兩個可以先做嗎？」）。整個 r4-fronts.json 寫到 <stage>/derived/r4-fronts.json，
+     並交候選檔 <stage>/candidates/<日期>-derived-r4-NN.json（target r4-fronts.json，整個檔一筆），由合併工具列給 Tai 後寫入。
+     和 seed 現有的完全相同時不交候選。
+用法：python3 -I tools/battles/build_r4.py <battle> [--stage DIR]（預設 ~/wl-battle-staging/<battle>）
 """
-import json, sys
+import datetime, json, sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "tools" / "battles")); sys.path.insert(0, str(REPO / "tools"))
+sys.dont_write_bytecode = True
 
 
 def main():
     battle = sys.argv[1]
+    stage = Path(sys.argv[sys.argv.index("--stage") + 1]) if "--stage" in sys.argv else Path.home() / "wl-battle-staging" / battle
     root = REPO / "data/seed/battles" / battle
     cfg = json.loads((root / "battle.config.json").read_text())["r4"]
     dig = root / "digitized"
@@ -66,7 +72,7 @@ def main():
         gaps.append({"date": d, "reason": why})
     out = {"schema": "battle-data/0.1 r4", "rule": "地圖頂點只取留一 95 百分位 ≤ 門檻的圖；文字頂點一律推估",
            "fronts": fronts, "excludedMaps": excluded, "gapsByDate": gaps}
-    (root / "r4-fronts.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    deliver(battle, root, stage, out)
     bad = 0
     for f in fronts:
         oob = [v for v in f["vertices"] if not (lon0 <= v["lonlat"][0] <= lon1 and lat0 <= v["lonlat"][1] <= lat1)]
@@ -77,6 +83,29 @@ def main():
     for f in fronts:
         k = (f.get("mapRef") or {}).get("mapKey") or f.get("basis", "?"); a = per.setdefault(k, [0, 0]); a[0] += 1; a[1] += len(f["vertices"])
     print(f"fronts {len(fronts)} 條；各來源（線,頂點）{per}；排除 {[e['mapKey'] for e in excluded]}；缺口 {len(gaps)} 天；自檢失敗 {bad}")
+
+
+def deliver(battle, root, stage, out):
+    """推導結果 → staging ＋ 候選檔（整個檔一筆）。和 seed 現有的相同就不交。"""
+    import merge as MG
+    (stage / "derived").mkdir(parents=True, exist_ok=True)
+    (stage / "derived" / "r4-fronts.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    cur = root / "r4-fronts.json"
+    if cur.exists() and MG.strip_file(json.loads(cur.read_text())) == MG.strip_file(out):
+        print("和 seed 現有的 r4-fronts.json 相同（不計 confidence 等計算欄），不交候選"); return
+    op = "change" if cur.exists() else "add"
+    today = datetime.date.today().isoformat(); C = stage / "candidates"; C.mkdir(parents=True, exist_ok=True)
+    n = 1
+    while (C / f"{today}-derived-r4-{n:02d}.json").exists(): n += 1
+    run_id = f"{today}-derived-r4-{n:02d}"
+    cand = {"cid": MG.make_cid("battle", battle, "r4-fronts.json", out, op), "target": "r4-fronts.json", "op": op,
+            "replaces": ["r4-fronts.json"] if op == "change" else None, "gapId": None, "record": out,
+            "producerCheck": {"status": "derived", "tool": "tools/battles/build_r4.py"}, "note": None}
+    env = {"schema": MG.SCHEMA, "domain": "battle", "key": battle, "stage": "derived",
+           "run": {"runId": run_id, "tool": "tools/battles/build_r4.py", "model": None, "producedOn": today, "reading": None, "usage": None},
+           "candidates": [cand], "notFound": [], "rejected": []}
+    (C / f"{run_id}.json").write_text(json.dumps(env, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"候選檔：{C / (run_id + '.json')}（op＝{op}）")
 
 
 if __name__ == "__main__":

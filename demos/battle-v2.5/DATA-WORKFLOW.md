@@ -163,6 +163,7 @@
      | 敦克爾克 | 沒有 `map-catalog.json`（讀圖工具要先有圖目錄才能跑）；前導期三個檔要併進主檔；`tools/` 還有 `build_r8_manifest.py`；89 筆引文核對失敗（81 筆超過 80 字）；兩次讀圖比對報告沒含 `ellis-sm-24may`（報告比資料舊） |
      | 波蘭 | 沒有 `schematic.json`；舊來源清單沒有 `version`，轉成來源登記候選時 14 筆都會退件 |
      | 淞滬 | 沒有 `schematic.json`；`MANUAL-SOURCES.md`、`ONLINE-SOURCES-PROGRESS.md` 要併進 `PLAN.md` 或 `decisions.md` |
-   - 還沒改成交候選檔的推導工具：`build_r4.py`（直接寫 `r4-fronts.json`）。`build_r8.py` 要讀 5052 開發 API。用之前先問 Tai。
+   - 推導工具：`build_r4.py` 改成交候選檔（2026-12-01，Tai「這兩個可以先做嗎？」），三場重跑：波蘭、淞滬和 seed 相同；敦克爾克只差精度說明少了「約 1.5–3 km」（舊的敦克爾克專用版寫死的換算，11-30 去重時沒比到說明文字）。`build_r8.py` 要讀 5052 開發 API，仍直接寫 seed，用之前先問 Tai。
+   - 一次性轉換：`tools/battles/convert_phases.py` 把 `data/campaigns/`、研究檔、前導期檔的階段轉成 `phases.json` 候選（2026-12-01）。
 
 之後才把三場戰役的既有資料照新標準整理（`decisions.md`、檔案合併、`data/campaigns/` 改由 seed 產生、重新判級）。戰役資料寫進資料庫的方式，等所有戰役做完第二輪再定（Q16）。

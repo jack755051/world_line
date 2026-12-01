@@ -56,6 +56,8 @@ ARRAY_TARGETS = {**TEXT_TARGETS,
                  "schematic.json": ("shapes", lambda r: [r.get("key")], ["key", "kind", "citations"])}
 SOURCE_NEED = ["sourceKey", "title", "grade", "gradeBasis", "family"]
 MAP_NEED = ["mapKey", "mapDate", "source", "control_points", "features"]
+# 推導檔（整個檔一筆，由 seed 既有資料算出；E3）：(必要欄位)。一律列給 Tai。
+DERIVED_TARGETS = {"r4-fronts.json": ["fronts", "gapsByDate"]}
 REG_TARGET = "source-registry"   # data/source-registry.jsonl（docs/source-registry.md）
 MAP_TARGET = re.compile(r"^digitized/[A-Za-z0-9_.-]+\.json$")
 DERIVED = ("confidence",)   # 由檢查算出、不屬於紀錄本身的欄位：比對重複時忽略
@@ -73,6 +75,8 @@ def identity(target, record):
         return [record.get("sourceKey")]
     if target == REG_TARGET:
         return [record.get("key")]
+    if target in DERIVED_TARGETS:
+        return [target]
     if MAP_TARGET.match(target or ""):
         return [record.get("mapKey") or target]
     for k in ("key", "sourceKey", "mapKey", "unitKey", "lineKey"):
@@ -110,6 +114,11 @@ def find_raw_with_sha(url, battle, want):
 
 def strip(record):
     return {k: v for k, v in record.items() if k not in DERIVED}
+
+
+def strip_file(doc):
+    """推導檔比對用：每筆紀錄去掉計算欄（confidence 等）。"""
+    return {k: ([strip(x) if isinstance(x, dict) else x for x in v] if isinstance(v, list) else v) for k, v in (doc or {}).items()}
 
 
 def load(p, default=None):
@@ -219,6 +228,8 @@ class Merge:
             return self.src_doc, None
         if target == REG_TARGET:
             return SR.load(live_only=False), None
+        if target in DERIVED_TARGETS:
+            return load(self.D / target), None
         if MAP_TARGET.match(target):
             return load(self.D / target), None
         return None, None
@@ -226,6 +237,9 @@ class Merge:
     def _format(self, target, rec):
         if target == REG_TARGET:
             return [f"登記簿格式：{p}" for p in SR.problems(rec)]
+        if target in DERIVED_TARGETS:
+            miss = [k for k in DERIVED_TARGETS[target] if k not in rec]
+            return [f"缺必要欄位：{'、'.join(miss)}（5a）"] if miss else []
         need = (ARRAY_TARGETS.get(target) or (None, None, []))[2] if target in ARRAY_TARGETS else \
                SOURCE_NEED if target == "sources.json" else MAP_NEED if MAP_TARGET.match(target) else None
         if need is None:
@@ -279,6 +293,11 @@ class Merge:
             if j["bestGrade"] == "C" and not self.has_informal:
                 tai.append("這場戰役的第一筆非正式資料（只有 C 級，§6b E1）")
             seen.add(ident)
+        elif target in DERIVED_TARGETS and op != "retract":
+            if cont is not None and strip_file(cont) == strip_file(rec):
+                return {**r, "result": "duplicate", "why": ["seed 現有的檔相同（不計 confidence 等計算欄）"]}
+            old = len((cont or {}).get("fronts") or [])
+            tai.append(f"推導檔（整個檔一筆）一律列給 Tai：fronts {len(rec.get('fronts') or [])} 條（seed 現有 {old} 條）、日期缺口 {len(rec.get('gapsByDate') or [])}")
         elif MAP_TARGET.match(target) and op != "retract":
             R, R2, out, summary = self._map_build(rec)
             if out is None:
@@ -354,6 +373,8 @@ class Merge:
             return None
         if target == REG_TARGET:
             return ident[0] if ident[0] in cont else None
+        if target in DERIVED_TARGETS:
+            return target
         if target == "sources.json":
             key = ident[0]
             return key if key in (cont.get("sources", cont)) else None
@@ -378,6 +399,9 @@ class Merge:
                 R, R2, out, _ = self._map_build(rec)
                 self.map_writes[target] = {"out": out, "readings": R, "reading2": R2}
             return target, prev
+        if target in DERIVED_TARGETS:
+            self.map_writes[target] = {**(cont or {}), "retracted": stamp} if op == "retract" else rec
+            return target, cont
         if target == REG_TARGET:
             key = (cand.get("replaces") or [rec.get("key")])[0] if op != "add" else rec["key"]
             prev = cont.get(key)
@@ -424,6 +448,8 @@ class Merge:
                         if obj is None: continue
                         fp.parent.mkdir(parents=True, exist_ok=True)
                         fp.write_text(json.dumps(obj, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+                elif t in DERIVED_TARGETS:
+                    dump_like(self.D / t, self.map_writes[t])
                 elif t == REG_TARGET:
                     for new, key in self.reg_writes:
                         SR.write_record(new, replace_key=key)

@@ -117,6 +117,7 @@
 |---|---|---|
 | 找來源 | `source` | 一份來源：`sourceKey`、書目、網址、版本、`grade`、`gradeBasis`、`family`、`side`、`rawSha256`。格式照 `docs/source-registry.md`，`target` 是 `source-registry`。新來源、改等級、改家族一律列給 Tai |
 | 抄文字 | `text` | 一筆紀錄 |
+| 推導 | `derived` | 由 seed 既有資料算出的**整個檔**（例：`build_r4.py` 推出的 `r4-fronts.json`），`target` 是那個檔，`op` 是 `add` 或 `change`。合併工具比對時不計 `confidence` 等計算欄；一律列給 Tai（2026-12-01） |
 | 讀圖 | `map` | **一整張圖**的讀圖結果（控制點、標註、線），格式同 seed 的 `digitized/<mapKey>.readings.json`；`target` 是 `digitized/<mapKey>.json`。配準是整張圖一起算的，拆成單筆就失去精度依據（Tai 2026-11-30）。讀兩次時 `run.reading` 記 `2`，`record.secondReading` 放第二次讀到的標註。比對兩次、配準都由合併工具重算（產出端只附預覽），寫進 seed 的 `readings.json`、`<mapKey>.json`、`checks/label-reading2/<mapKey>.json`。工具：`tools/battles/map_run/cli.py`（2026-12-01） |
 
 ## 6. 合併工具怎麼用這個格式

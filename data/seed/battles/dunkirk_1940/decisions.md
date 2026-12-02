@@ -780,3 +780,17 @@ HyperWar 封面頁的 1954 視為再印或轉錄差異，不採。只改 sources
 - 決定：兩次讀圖不一致 14 處，以 `tools/battles/map_run/adjudicate.py` 第三次判讀（只看小塊、看不到前兩次讀法；約 1.2 萬 token、0.07 美元）。採用：(378,560) XVI（第一次 XVI、第二次 XV、第三次 XVI）；(750,654) XXXXII（第二次帶 ?）；(682,704) XXXVIII（第一次 XXX?VIII、第二次在 (700,705) 讀到 XXXVIII、第三次 XXXVIII）。原讀法留在 labelAsRead，裁定記在 adjudication；compare_readings 視為一致。其餘（XXXXIII 的 X 數、三個淡字、XX?X、11. Sch.Brig 附近、50(?) DIV、旗形符號）維持待查證。
 
 合併：c-398637943468 收　（digitized/ellis-sm-24may.json）
+
+### D-017　上線比例推不動，敦克爾克等人工取得的來源（2026-12-02）
+
+- 日期：2026-12-02
+- Tai 原話：先「好」（原本照建議先停敦克爾克、做淞滬；人工取得與 SHD 數位圖書館記成待辦）；隨後改為「B」（敦克爾克要先達到上線門檻，各方 80%）、「兩個都做」（Tai 取得 Jacobsen／Frieser；開 SHD 數位圖書館看有沒有公開全文）。淞滬不做，敦克爾克先完成。
+- 現況：上線檢查 同盟國 55／183（30.1%）、軸心國 70／257（27.2%），門檻各 80%。空格 316 格：完全沒有紀錄 210、前後 1–2 天有位置但當天沒有 87（規則不內插）、圖有但不算 19。
+- 已做：已快取 49 份原文對 111 個缺口再抄一輪（4 次 Sonnet，約 10.4 萬 token、US$0.47），全部查無，63 個缺口寫進 gaps.json（merge-2026-12-02-text-01）；找新來源一次（約 7.1 萬 token、US$0.25），沒有可合法取得的新全文（比利時官方記述已在快取、Cut of the Scythe 是同一份文件換網址；Jacobsen 英譯本與 Frieser 付費；德國聯邦檔案館軍級 KTB 只有目錄；Guderian 回憶錄到不了 B）。
+- usma-13-4jun：Tai 同意補定全戰區圖，但分級在配準之後（decidedBeforeFit＝false）且只讀過一次，合併工具照規則只當參考；候選 ~/wl-battle-staging/dunkirk_1940/candidates/2026-12-02-map-theatre-01.json 不合併，擱著（最多 8 格，需 Tai 另准例外＋第二次讀圖）。
+- 待辦：
+  - (a) Tai 人工取得 Jacobsen《Dunkirk: German Operations in France 1940》或 Frieser《Blitzkrieg-Legende》後登記、抄錄。
+    - 要能讀出文字的檔案（PDF 或無 DRM 的 EPUB；紙本則拍或掃描相關章節，附頁碼）。Everand 只能線上看，不適用；不解除 DRM。
+    - 交檔時附取得日期與版本（出版社、年份、ISBN）；等級與來源家族列給 Tai 決定。
+    - source_fetch.py 目前只能從網址抓，收本機檔案進共用快取需加一個不連網的小功能，改之前先請 Tai 同意。
+  - (b) 法國國防部數位圖書館（bibliotheques-numeriques.defense.gouv.fr）：2026-12-02 程式連線被拒（ECONNREFUSED，文件頁與首頁都一樣），記為 blocked，不繞過。同日 Tai 同意（「兩個都做，2 設 0.5 美元上限」）另找 NARA 繳獲德軍文件膠捲（T-311～T-315）的公開掃描：一次 Sonnet 約 4 萬 token、US$0.18，只找到目錄（archives.gov 膠捲指南、聯邦檔案館條目），沒有可直接開的作戰日誌掃描。Tai 若用自己的瀏覽器打得開，有 1940 年 5–6 月法國北部的作戰文件全文，就存檔交來，登記為人工取得。

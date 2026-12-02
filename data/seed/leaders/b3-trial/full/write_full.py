@@ -70,6 +70,19 @@ def main():
     if P["unclassified"] or P["bad"] or P["bio_missing"]:
         raise SystemExit("有未歸類網域、驗證不過或庫內無 bio：%s" % json.dumps({"unclassified": list(P["unclassified"]), "bad": P["bad"], "bio_missing": P["bio_missing"]}, ensure_ascii=False))
     P["par"] = [r for r in P["par"] if r["cit"]]; P["pos"] = [r for r in P["pos"] if r["cit"]]; P["role_ok"] = [r for r in P["role_ok"] if r.get("cit")]
+    # 庫內已有同一人同 target 的缺口（未結案或已結案）就不再寫：避免重複，也避免把已結案的缺口重新打開（2026-12-02 修）。
+    # 要取代的人（--replace）照舊，因為他們的缺口會先被撤回。
+    keep_bios = sorted({g["bio"] for g in P["gaps"] if g["bio"] not in replace})
+    if keep_bios:
+        q = ("select coalesce(json_agg(json_build_object('b',bio_id,'t',target)),'[]') from leader_bio_gaps where retracted_at is null and bio_id in (%s);"
+             % ",".join(w3.sql_lit(b) for b in keep_bios))
+        r = subprocess.run(["docker", "exec", "-i", w3.CONTAINER, "psql", "-U", w3.DBUSER, "-d", w3.DBNAME, "-At", "-v", "ON_ERROR_STOP=1"],
+                           input=q, capture_output=True, text=True, check=True)
+        have = {(x["b"], x["t"]) for x in json.loads(r.stdout.strip() or "[]")}
+        before = len(P["gaps"])
+        P["gaps"] = [g for g in P["gaps"] if g["bio"] in replace or (g["bio"], g["target"]) not in have]
+        if before != len(P["gaps"]):
+            print(f"缺口：庫內已有同 target 的 {before - len(P['gaps'])} 筆略過")
     sql = w3.build_sql(P)
     lines = sql.split("\n"); assert lines[0] == "BEGIN;" and lines[-1] == "COMMIT;"
     if replace:

@@ -164,6 +164,7 @@ POLICY += [
     ('www.althingi.is', 'official_record', 'A', '冰島國會（Alþingi）官方議員傳記與議事紀錄', "非部長職卸任日試跑；網站對程式回 403，由 Tai 人工取得（§2a；Tai 2026-12-01）"),
     ('valtioneuvosto.fi', 'official_record', 'A', '芬蘭政府（Valtioneuvosto）官方歷任閣員資料庫', "非部長職卸任日試跑；網站對程式回 403，由 Tai 人工取得（§2a；Tai 2026-12-01）"),
     ('czasopisma.bg.ug.edu.pl', 'peer_reviewed', 'B', '格但斯克大學圖書館學術期刊平台（Argumenta Historica 等）具名論文', "格拉布斯基 1923–25 財政部長任期補建寫庫前未歸類網域，§16 T1 同一原則（Tai 2026-11-29「補」）"),
+    ('journal.ctbu.edu.cn', 'peer_reviewed', 'B', '重慶工商大學學報（社會科學版）具名論文', "林森等退回者重查後寫庫前未歸類網域，審查已評 B（具名學者論文），§16 T1 同一原則（Tai 2026-12-02「寫 A+B」）"),
     ('https://doi.org/10.4467/20844069PH.18.004.7566', 'peer_reviewed', 'B', 'Paweł Gofron 論文，雅蓋隆大學 Prace Historyczne 145/1（2018）', "格拉布斯基 1923–25 財政部長任期補建；DOI 解析器逐 URL 歸類，不歸整個 doi.org（Tai 2026-11-29「補」）"),
     ('wnus.usz.edu.pl', 'peer_reviewed', 'B', '什切青大學學術期刊（Studia Maritima）具名論文', "B3 v3 只查卸任日（部長職位）寫庫前未歸類網域，§16 T1 同一原則（Tai 2026-11-26「寫」）"),
     ('docta.ucm.es', 'peer_reviewed', 'B', '馬德里康普頓斯大學機構典藏之具名博士論文', "B3 v3 第二層補查第 3 組（batch229–267）寫庫前未歸類網域，§16 T1 同一原則（Tai 2026-11-26「寫」）"),

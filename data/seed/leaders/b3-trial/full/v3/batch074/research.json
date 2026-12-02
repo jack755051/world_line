@@ -158,7 +158,9 @@
        "accessedOn": "2026-11-15",
        "grade": "A",
        "datePrecision": null,
-       "claimSpan": null,
+       "claimSpan": [
+        1
+       ],
        "policyVersion": "bio-2026-11-v0"
       },
       {
@@ -170,7 +172,9 @@
        "accessedOn": "2026-11-15",
        "grade": "A",
        "datePrecision": null,
-       "claimSpan": null,
+       "claimSpan": [
+        1
+       ],
        "policyVersion": "bio-2026-11-v0"
       },
       {
@@ -182,7 +186,9 @@
        "accessedOn": "2026-11-15",
        "grade": "A",
        "datePrecision": null,
-       "claimSpan": null,
+       "claimSpan": [
+        1
+       ],
        "policyVersion": "bio-2026-11-v0"
       },
       {
@@ -378,7 +384,9 @@
        "accessedOn": "2026-11-15",
        "grade": "A",
        "datePrecision": "day",
-       "claimSpan": null,
+       "claimSpan": [
+        3
+       ],
        "policyVersion": "bio-2026-11-v0"
       },
       {
@@ -390,7 +398,9 @@
        "accessedOn": "2026-11-15",
        "grade": "A",
        "datePrecision": "day",
-       "claimSpan": null,
+       "claimSpan": [
+        4
+       ],
        "policyVersion": "bio-2026-11-v0"
       },
       {
@@ -402,7 +412,9 @@
        "accessedOn": "2026-11-15",
        "grade": "A",
        "datePrecision": null,
-       "claimSpan": null,
+       "claimSpan": [
+        4
+       ],
        "policyVersion": "bio-2026-11-v0"
       }
      ]
@@ -2408,64 +2420,143 @@
      "url": "https://www.britannica.com/topic/Civilista",
      "result": "fetched",
      "round": "stage2"
-    }
-   ],
-   "supplementC": {
-    "grade": "C",
-    "status": "A/B不足，已用C補",
-    "displayFlag": "未查證・維基百科補充",
-    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
-    "addedOn": "2026-11-20",
-    "sources": {
-     "c-wp-ja-f63f27": {
-      "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%82%BB%E3%83%BB%E3%83%91%E3%83%AB%E3%83%89%E3%83%BB%E3%82%A4%E3%83%BB%E3%83%90%E3%83%AC%E3%83%BC%E3%83%80",
-      "title": "ホセ・パルド・イ・バレーダ – Wikipedia（ja）",
-      "publisher": "Wikipedia",
-      "lang": "ja",
-      "grade": "C",
-      "accessedOn": "2026-11-20"
-     },
-     "c-wp-zh-a0e4da": {
-      "url": "https://zh.wikipedia.org/wiki/%E4%BD%95%E5%A1%9E%C2%B7%E5%B8%95%E7%88%BE%E5%A4%9A-%E5%B7%B4%E9%9B%B7%E9%81%94",
-      "title": "何塞·帕爾多-巴雷達 – Wikipedia（zh）",
-      "publisher": "Wikipedia",
-      "lang": "zh",
-      "grade": "C",
-      "accessedOn": "2026-11-20"
-     }
     },
-    "clauses": [
-     {
-      "target": "paragraph:length",
-      "cKey": "c-wp-ja-f63f27",
-      "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%82%BB%E3%83%BB%E3%83%91%E3%83%AB%E3%83%89%E3%83%BB%E3%82%A4%E3%83%BB%E3%83%90%E3%83%AC%E3%83%BC%E3%83%80",
-      "quote": "1900年 1月29日 、ホセ・パルドはカルメン・ヘーレン・イ・バレーダ（Carmen Heeren y Barreda）と結婚した",
-      "quoteLang": "ja",
-      "accessedOn": "2026-11-20",
-      "grade": "C",
-      "locator": "條目正文（正規化後字元位置 18589）",
-      "text": {
-       "zh-Hant": "1900年1月29日，帕爾多與Carmen Heeren y Barreda結婚。",
-       "en": "On 29 January 1900, Pardo married Carmen Heeren y Barreda."
-      }
-     },
-     {
-      "target": "paragraph:length",
-      "cKey": "c-wp-zh-a0e4da",
-      "url": "https://zh.wikipedia.org/wiki/%E4%BD%95%E5%A1%9E%C2%B7%E5%B8%95%E7%88%BE%E5%A4%9A-%E5%B7%B4%E9%9B%B7%E9%81%94",
-      "quote": "他流亡法國直到1944年返國",
-      "quoteLang": "zh",
-      "accessedOn": "2026-11-20",
-      "grade": "C",
-      "locator": "條目正文（正規化後字元位置 1108）",
-      "text": {
-       "zh-Hant": "他流亡法國直到1944年返國。",
-       "en": "He lived in exile in France until returning in 1944."
-      }
-     }
-    ],
-    "dates": []
-   }
+    {
+     "step": 52,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：José Pardo y Barreda",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 6 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 53,
+     "sourceType": "authority",
+     "query": "José Pardo y Barreda（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Jos%C3%A9%20Pardo%20y%20Barreda&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 54,
+     "sourceType": "authority",
+     "query": "José Pardo y Barreda（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Jos%C3%A9%20Pardo%20y%20Barreda&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "2 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 55,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/38212739",
+     "result": "not_relevant",
+     "note": "fetched；287 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 56,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/105669484X",
+     "result": "found_A",
+     "note": "fetched；1835 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 57,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n80052638",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 58,
+     "sourceType": "named_encyclopedia",
+     "query": "直接開啟候選頁（Britannica（須具名作者））",
+     "url": "https://www.britannica.com/biography/Jose-Pardo-y-Barreda",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 59,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000082197994",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 60,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd105669484X.html",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 61,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/136318802X.json",
+     "result": "found_A",
+     "note": "cached；3289 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 62,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd136318802X.html",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 63,
+     "query": "José Pardo y Barreda jefe del Partido Civil sucedió presidente del Partido Civil",
+     "result": "no A/B end date for party leadership",
+     "round": "stage2"
+    },
+    {
+     "step": 64,
+     "query": "José Pardo Partido Civilista leader until death 1947 party leadership",
+     "result": "no A/B end date",
+     "round": "stage2"
+    },
+    {
+     "step": 65,
+     "query": "\"José Pardo\" Partido Civil jefe 1919 1930 Civilismo dirigente",
+     "result": "no A/B end date",
+     "round": "stage2"
+    },
+    {
+     "step": 66,
+     "query": "Pardo y Barreda Partido Civil jefe sucesor (harvest)",
+     "result": "harvest: 2 A/B candidates both blocked",
+     "round": "stage2"
+    },
+    {
+     "step": 67,
+     "url": "https://www.britannica.com/topic/Civilista",
+     "result": "skipped:blocked_403",
+     "round": "stage2"
+    },
+    {
+     "step": 68,
+     "url": "https://www.britannica.com/biography/Jose-Pardo-y-Barreda",
+     "result": "skipped:blocked_403",
+     "round": "stage2"
+    }
+   ]
   }
  ]
 }

@@ -6,39 +6,37 @@
 
 ## 各類人數
 
-- 沒有任何段落：72 人
-- 段落未達最低標準（<3 段或 <300 字）：197 人
-- 審查退回、未寫庫：29 人
+- 沒有任何段落：61 人
+- 段落未達最低標準（<3 段或 <300 字）：194 人
+- 審查退回、未寫庫：7 人
 - 待決：1 人
-- 職位／角色缺起迄日：937 人
-- 基本欄位待查證：606 人
-- 其他缺口：609 人
+- 職位／角色缺起迄日：941 人
+- 基本欄位待查證：609 人
+- 其他缺口：611 人
 
 ## 缺口種類（筆數）
 
-- `position`：1646
-- `paragraph`：625
-- `role`：353
-- `field:party`：346
+- `position`：1653
+- `paragraph`：628
+- `role`：354
+- `field:party`：347
 - `field:portrait`：221
 - `identity`：193
 - `field:birthPlace`：179
-- `field:birthDate`：148
-- `field:deathDate`：102
+- `field:birthDate`：149
+- `field:deathDate`：103
 - `field:summary`：25
 - `field:deathPlace`：12
 - `field:nameZh`：8
 - `field:name`：3
 
-## 沒有任何段落（72）
+## 沒有任何段落（61）
 
 - Abelardo Montalvo（阿貝拉多·蒙塔爾沃）｜batch128｜0 段／0 字
-- Adolfo Díaz（阿道弗·迪亞斯）｜batch015｜0 段／0 字
 - Agustín Guillermo Ganoza y Cavero（奧古斯丁·吉列爾莫·加諾薩·卡韋羅）｜batch155｜0 段／0 字
 - Alberto Rey de Castro y Romaña（阿爾韋托·雷伊·德·卡斯特羅）｜batch192｜0 段／0 字
 - Alexander Khatisian（亞歷山大·哈蒂相）｜batch180｜0 段／0 字
 - Alexandros Othonaios (Αλέξανδρος Οθωναίος)（亞歷山德羅斯·奧索奈奧斯）｜batch263｜0 段／0 字
-- Alfredo Baquerizo Moreno（阿爾弗雷多·巴克里索·莫雷諾）｜batch027｜0 段／0 字
 - Aloys Van de Vyvere（阿洛伊斯·范德維弗）｜batch243｜0 段／0 字
 - Andrés Fernández de Córdova Nieto（安德烈斯·費爾南德斯·德科爾多瓦·涅托）｜batch145｜0 段／0 字
 - Antonio Beingolea Balarezo（安東尼奧·本戈萊亞）｜batch222｜0 段／0 字
@@ -55,39 +53,31 @@
 - Damaskinos (Dimitrios Papandreou), Archbishop of Athens（雅典大主教達瑪斯基諾斯）｜batch179｜0 段／0 字
 - Diego Euclides de Angulo Lemos（迪亞哥·安古洛）｜batch004｜0 段／0 字
 - Elías Malpartida Franco（埃利亞斯·馬爾帕蒂達）｜batch224｜0 段／0 字
-- Emperor Meiji (Mutsuhito)（明治天皇（睦仁））｜batch074｜0 段／0 字
 - Enrique Adolfo Jiménez Brin（恩里克·阿道弗·希門內斯）｜batch192｜0 段／0 字
 - Eulogio I. Romero y Salcedo（歐洛希奧·羅梅羅·薩爾塞多）｜batch184｜0 段／0 字
 - Federico Augusto Boyd López（費德里科·博伊德）｜batch257｜0 段／0 字
 - Federico Luna y Peralta（費德里科·盧納·佩拉爾塔）｜batch215｜0 段／0 字
 - Felipe Segundo Guzmán（費利佩·塞貢多·古斯曼）｜batch184｜0 段／0 字
 - Fernando Sarmiento Ramírez（費爾南多·薩缅托·拉米雷斯）｜batch267｜0 段／0 字
-- Ferruccio Parri（費魯喬·帕里）｜batch219｜0 段／0 字
 - Francisco R. Lanatta Ramírez（法蘭西斯科·拉納塔）｜batch227｜0 段／0 字
 - Germán Arenas y Loayza（赫爾曼·阿雷納斯·洛艾薩）｜batch200｜0 段／0 字
 - Germán Schreiber Waddington（赫爾曼·施賴伯·沃丁頓）｜無研究批次｜0 段／0 字
-- Ghazi I of Iraq（加齊一世）｜batch063｜0 段／0 字
 - Hernando Siles Reyes（埃爾南多·西萊斯·雷耶斯）｜batch032｜0 段／0 字
 - Ivar Lykke（伊瓦爾·呂克）｜無研究批次｜0 段／0 字
 - Jaan Teemant（揚·泰曼特）｜batch072｜0 段／0 字
 - Jesús Ramón Ayala（赫蘇斯·拉蒙·阿亞拉）｜batch244｜0 段／0 字
 - Jin Yunpeng（靳雲鵬）｜batch119｜0 段／0 字
 - Jonas Černius（約納斯·切爾紐斯）｜batch188｜0 段／0 字
-- José Gutiérrez Guerra（何塞·古鐵雷斯·格拉）｜batch061｜0 段／0 字
 - José Mendes Cabeçadas Júnior（若澤·門德斯·卡貝薩達斯）｜batch243｜0 段／0 字
 - José Vicente de Freitas（若澤·維森特·德弗雷塔斯）｜batch149｜0 段／0 字
-- Juan Campisteguy（胡安·坎皮斯特吉）｜batch045｜0 段／0 字
 - Juan Manuel Zuloaga Navarrete（胡安·曼努埃爾·蘇洛阿加）｜batch230｜0 段／0 字
 - Julio Luis East Treviño（胡利奧·伊斯特·特雷維紐）｜batch190｜0 段／0 字
 - Kǒng Xiángxī（孔祥熙）｜batch122｜0 段／0 字
-- Lín Sēn（林森）｜batch022｜0 段／0 字
 - Magnús Guðmundsson（馬格努斯·古德蒙德松）｜batch254｜0 段／0 字
 - Manuel Allendesalazar y Muñoz de Salazar（曼努埃爾·阿連德薩拉薩爾）｜無研究批次｜0 段／0 字
 - Manuel Maria Coelho（曼努埃爾·馬里亞·科埃略）｜batch254｜0 段／0 字
-- Manuel Prado y Ugarteche（曼努埃爾·普拉多）｜batch061｜0 段／0 字
 - Manuel Ugarteche Jiménez（曼努埃爾·烏加特切·希門尼斯）｜batch187｜0 段／0 字
 - Miguel Mariano Gómez y Arias（米格爾·馬里亞諾·戈麥斯）｜batch150｜0 段／0 字
-- Mohammad Nadir Shah（穆罕默德·納迪爾·沙阿）｜batch079｜0 段／0 字
 - Nasib bey Yusifbeyli（納西布·尤西夫貝伊利）｜batch157｜0 段／0 字
 - Navaandorjiin Jadambaa（納旺道爾吉·扎丹巴）｜batch267｜0 段／0 字
 - Olga Konstantinovna of Russia（奧爾加王后）｜batch246｜0 段／0 字
@@ -101,11 +91,10 @@
 - Salih Hulusi Paşa（薩利赫·胡魯西帕夏）｜batch250｜0 段／0 字
 - Shalva Zurabovich Eliava（沙爾瓦·埃利阿瓦）｜batch249｜0 段／0 字
 - Tomé José de Barros Queirós（托梅·若澤·德·巴羅斯·克羅斯）｜batch220｜0 段／0 字
-- Ugyen Wangchuck（烏顏·旺楚克）｜batch012｜0 段／0 字
 - Zhou Ziqi（周自齊）｜batch231｜0 段／0 字
 - 若槻禮次郎（若槻禮次郎（臨時兼任））｜batch123｜0 段／0 字
 
-## 段落未達最低標準（<3 段或 <300 字）（197）
+## 段落未達最低標準（<3 段或 <300 字）（194）
 
 - Adolf Galland（阿道夫·加蘭德）｜無研究批次｜1 段／117 字
 - Albert I, Prince of Monaco（阿爾貝一世）｜無研究批次｜1 段／100 字
@@ -189,7 +178,6 @@
 - Federico Páez（費德里科·派斯）｜無研究批次｜2 段／185 字
 - Fedir Lyzohub（費奧多爾·利佐胡布）｜無研究批次｜2 段／198 字
 - Ferenc Szálasi（薩拉希·費倫茨）｜無研究批次｜2 段／188 字
-- Fuʼād I, King of Egypt（福阿德一世）｜batch017｜2 段／158 字
 - Georges Leygues（喬治·萊格）｜無研究批次｜2 段／284 字
 - Jan Černý（揚·切爾尼）｜batch132｜2 段／98 字
 - Jaroslav Krejčí（雅羅斯拉夫·克雷伊奇）｜無研究批次｜2 段／177 字
@@ -202,7 +190,6 @@
 - Manuel Ávila Camacho（曼努埃爾·阿維拉·卡馬喬）｜無研究批次｜2 段／153 字
 - Marcel Pilet-Golaz（馬塞爾·皮萊-戈拉）｜無研究批次｜2 段／268 字
 - Michel Oreste（米歇爾·奧雷斯特）｜batch136｜2 段／77 字
-- Mihai I (Michael I of Romania)（米哈伊一世）｜batch045｜2 段／159 字
 - Mikhail Ivanovich Kalinin（米哈伊爾·加里寧）｜無研究批次｜2 段／233 字
 - Nikola Mushanov（尼古拉·穆沙諾夫）｜batch101｜2 段／246 字
 - Nikolaos Plastiras（尼古拉奧斯·普拉斯蒂拉斯）｜無研究批次｜2 段／189 字
@@ -291,7 +278,6 @@
 - Dámaso Berenguer y Fusté（達馬索·貝倫格爾）｜batch156｜4 段／294 字
 - Francisco Andrade Marín（弗朗西斯科·安德拉德·馬林）｜batch174｜4 段／219 字
 - Francisco Carvajal（弗朗西斯科·卡瓦哈爾）｜batch234｜4 段／258 字
-- Félix Paiva（費利克斯·派瓦）｜batch081｜4 段／253 字
 - Joaquim Pereira Pimenta de Castro（若阿金·皮門塔·德卡斯特羅）｜batch217｜4 段／256 字
 - Joseph Davilmar Théodore（約瑟夫·達維爾馬·泰奧多爾）｜batch186｜4 段／256 字
 - José Matías Manzanilla Barrientos（何塞·馬蒂亞斯·曼薩尼利亞）｜無研究批次｜4 段／264 字
@@ -305,37 +291,15 @@
 - ʿAlī Māhir Pasha（阿里·馬赫爾帕夏）｜batch256｜5 段／274 字
 - László Bárdossy（巴爾多希·拉斯洛）｜batch167｜6 段／219 字
 
-## 審查退回、未寫庫（29）
+## 審查退回、未寫庫（7）
 
-- Adolfo Díaz（阿道弗·迪亞斯）｜batch015｜0 段／0 字
-- Alfredo Baquerizo Moreno（阿爾弗雷多·巴克里索·莫雷諾）｜batch027｜0 段／0 字
 - Damaskinos (Dimitrios Papandreou), Archbishop of Athens（雅典大主教達瑪斯基諾斯）｜batch179｜0 段／0 字
 - Diego Euclides de Angulo Lemos（迪亞哥·安古洛）｜batch004｜0 段／0 字
-- Emperor Meiji (Mutsuhito)（明治天皇（睦仁））｜batch074｜0 段／0 字
-- Ghazi I of Iraq（加齊一世）｜batch063｜0 段／0 字
 - Hernando Siles Reyes（埃爾南多·西萊斯·雷耶斯）｜batch032｜0 段／0 字
-- José Gutiérrez Guerra（何塞·古鐵雷斯·格拉）｜batch061｜0 段／0 字
-- Juan Campisteguy（胡安·坎皮斯特吉）｜batch045｜0 段／0 字
-- Lín Sēn（林森）｜batch022｜0 段／0 字
-- Manuel Prado y Ugarteche（曼努埃爾·普拉多）｜batch061｜0 段／0 字
-- Mohammad Nadir Shah（穆罕默德·納迪爾·沙阿）｜batch079｜0 段／0 字
 - Nasib bey Yusifbeyli（納西布·尤西夫貝伊利）｜batch157｜0 段／0 字
 - Peljidiin Genden（佩勒吉德·根登）｜batch092｜0 段／0 字
-- Ugyen Wangchuck（烏顏·旺楚克）｜batch012｜0 段／0 字
 - Petar II Karađorđević（彼得二世）｜batch056｜1 段／59 字
-- Fuʼād I, King of Egypt（福阿德一世）｜batch017｜2 段／158 字
-- Mihai I (Michael I of Romania)（米哈伊一世）｜batch045｜2 段／159 字
-- Aimo Kaarlo Cajander（艾莫·卡揚德爾）｜batch085｜3 段／376 字
 - Alexander of Greece（亞歷山大一世）｜batch086｜3 段／286 字
-- Venustiano Carranza（貝努斯蒂亞諾·卡蘭薩）｜batch022｜3 段／309 字
-- Carol II（卡羅爾二世）｜batch025｜4 段／454 字
-- Félix Paiva（費利克斯·派瓦）｜batch081｜4 段／253 字
-- Georgi Kyoseivanov（格奧爾基·基謝伊瓦諾夫）｜batch076｜4 段／313 字
-- Mehmed V Reşad（穆罕默德五世）｜batch030｜4 段／351 字
-- Mohammad Zahir Shah（穆罕默德·查希爾·沙阿）｜batch021｜4 段／336 字
-- Tribhuvan Bir Bikram Shah（特里布萬）｜batch002｜4 段／716 字
-- Bautista Saavedra Mallea（包蒂斯塔·薩阿韋德拉）｜batch030｜6 段／388 字
-- José Pardo y Barreda（何塞·帕爾多）｜batch074｜6 段／361 字
 
 ## 待決（1）
 

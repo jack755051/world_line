@@ -29,7 +29,7 @@ REGIMES = json.load(open(os.path.join(OUT, 'regimes.json'), encoding='utf-8'))
 
 
 def q(source_key, doc, quote):
-    st, why = T.check(quote, SMAP[source_key]['rawUrl'], doc)
+    st, why = T.check(quote, T.url_for(SMAP[source_key], doc), doc)
     if st != 'verbatim':
         sys.exit(f'引文未通過 §2b（{source_key} {doc or ""}）：{why}：{quote}')
     return quote

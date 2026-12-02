@@ -47,7 +47,8 @@ def prep(subj, stage):
 def run(subj, stage, model, dry):
     p = json.loads((stage / "prep.json").read_text(encoding="utf-8"))
     data = [{"gapId": g["id"], "want": g["want"], "current": g["current"],
-             "snippets": [{"sid": s["sid"], "sourceKey": s["sourceKey"], "text": s["text"]} for s in p["snippets"][g["id"]]]}
+             "snippets": [{"sid": s["sid"], "sourceKey": s["sourceKey"], **({"doc": s["docId"]} if s["docId"] and not s["docId"].startswith("d") else {}),
+                           "text": s["text"]} for s in p["snippets"][g["id"]]]}
             for g in p["gaps"] if p["snippets"][g["id"]]]
     tpl = (HERE / "prompts" / "extract.md").read_text(encoding="utf-8")
     mk = lambda part: tpl.replace("{KEY}", subj.name).replace("{DATA}", json.dumps(part, ensure_ascii=False))  # noqa: E731
@@ -111,6 +112,10 @@ def run(subj, stage, model, dry):
           f"{len(prompts)} 批、重問缺口 {retried}、沒回覆 {sum(1 for x in body['noFind'] if x.get('unanswered'))}；tokens {tok}、US${cost:.3f}")
 
 
+def _prev_day(iso):
+    return (datetime.date.fromisoformat(iso) - datetime.timedelta(days=1)).isoformat()
+
+
 def _last_json(text):
     """回覆裡最後一個完整、含 findings 或 noFind 的 JSON 物件（2026-12-01：模型曾在 JSON 後加「Correction:」再給一份）。"""
     dec, i, last = json.JSONDecoder(), 0, {}
@@ -129,16 +134,28 @@ def _last_json(text):
 MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 
+CN = "〇一二三四五六七八九"
+
+
+def _cn(n):
+    """1–31 → 中文數字（十二、二十一、三十）。"""
+    t, o = divmod(n, 10)
+    return (("" if t < 2 else CN[t]) + "十" if t else "") + (CN[o] if o else "")
+
+
 def _value_in_quote(value, quote):
-    """引文本身有沒有寫出這個日期（日要有日數、月要有月名或月份、年要有年）。不退件，只標給 Tai 看。"""
+    """引文本身有沒有寫出這個日期（日要有日數、月要有月名或月份、年要有年；中文數字也算）。不退件，只標給 Tai 看。"""
     q = " ".join(quote.split())
     parts = value.split("-")
     if len(parts) >= 2:
         m = int(parts[1])
-        if not re.search(MONTH_NAMES[m - 1][:3], q, re.I) and not re.search(rf"\b0?{m}[/.]", q):
+        if (not re.search(MONTH_NAMES[m - 1][:3], q, re.I) and not re.search(rf"\b0?{m}[/.]", q)
+                and not re.search(rf"(?<![\d十]){m}月|(?<![一二三四五六七八九十]){_cn(m)}月", q)):
             return False
-    if len(parts) == 3 and not re.search(rf"(?<!\d)0?{int(parts[2])}(?!\d)", q):
-        return False
+    if len(parts) == 3:
+        d = int(parts[2])
+        if not re.search(rf"(?<!\d)0?{d}(?!\d)", q) and not re.search(rf"(?<![一二三四五六七八九十]){_cn(d)}日", q):
+            return False
     if len(parts) == 1 and parts[0] not in q:
         return False
     return True
@@ -152,6 +169,7 @@ def verify(subj, stage):
     sys.path.insert(0, str(T.REPO / "tools" / "battles"))
     from merge import make_cid
     events = {e["key"]: e for e in json.loads((subj / "events.json").read_text(encoding="utf-8"))}
+    smap = T.source_map(subj)
     p = json.loads((stage / "prep.json").read_text(encoding="utf-8"))
     sn = {s["sid"]: s for v in p["snippets"].values() for s in v}
     gaps = {g["id"]: g for g in p["gaps"]}
@@ -176,32 +194,53 @@ def verify(subj, stage):
         have = {_nq(c["quote"]) for c in (ev or {}).get("citations", [])}
         is_known = any(_nq(f["quote"]) in h or h in _nq(f["quote"]) for h in have)
         known += is_known; new += not is_known
-        loc = (f"Doc. {s['docId'][1:]}" + (f", p. {s['page']}" if s["page"] else "")) if s["docId"] else P.locator(s["rawUrl"], f["quote"])
-        ok.append({**f, "valueInQuote": _value_in_quote(f["value"], f["quote"]), "sourceKey": s["sourceKey"], "docId": s["docId"], "locator": loc, "rawUrl": s["rawUrl"],
+        loc = T.locator(smap[s["sourceKey"]], s["docId"], s["page"]) if s["docId"] else P.locator(s["rawUrl"], f["quote"])
+        if any(o["gapId"] == f["gapId"] and _nq(o["quote"]) == _nq(f["quote"]) and o["value"] == f["value"] for o in ok):
+            continue   # 模型重複抄同一句
+        viq = _value_in_quote(f["value"], f["quote"])
+        dd = s["docId"] if s["docId"] and re.fullmatch(r"\d{4}-\d{2}-\d{2}", s["docId"]) else None
+        if not viq and dd and (f["value"] == dd or (f["value"][:7] == dd[:7] and len(f["value"]) == 10
+                                                    and _value_in_quote("2000-01-" + f["value"][8:], "一月 " + f["quote"]))):
+            viq = "entryDate"   # 大事長編：日期是該條的標題（原書的日期），或同月、引文寫出日數
+        ok.append({**f, "valueInQuote": viq, "sourceKey": s["sourceKey"], "docId": s["docId"], "locator": loc, "rawUrl": s["rawUrl"],
                    "rawSha256": T.raw_sha(s["rawUrl"]), "alreadyCited": is_known})
-    # 候選：每個事件一筆 op＝change，record＝既有事件加上新引文（一律列給 Tai）；wanted 沒有事件的另列 notFound 以外的 findings
+    # 候選：一句新引文一筆 op＝change（Tai 2026-12-02 照 87 建議：混在同一筆裡無法逐句收／不收）。
+    # record＝目前 seed 的事件＋這一句。merge.py 的 change 是整筆取代：同一事件同一次合併只能收一筆，其餘下一輪重跑 verify 再列。
     cands = []
-    for key, ev in events.items():
-        add = [x for x in ok if gaps[x["gapId"]].get("event") == key and not x["alreadyCited"]]
-        if not add:
+    for x in ok:
+        key = gaps[x["gapId"]].get("event")
+        if not key or x["alreadyCited"]:
             continue
-        rec = json.loads(json.dumps(ev))
-        for x in add:
-            rec["citations"].append({"sourceKey": x["sourceKey"], "docId": x["docId"], "locator": x["locator"] or "（待補頁碼）",
-                                     "quote": x["quote"], "note": f"——{x['gapId']}：{x['value']}（{x['precision']}）。{x.get('note') or ''}"
-                                     + ("" if x["valueInQuote"] else "【引文本身沒寫出這個日期，日期取自片段上下文或推得，需 Tai 看】"),
-                                     "grade": None, "gradeBasis": None, "rawSha256": x["rawSha256"]})
+        rec = json.loads(json.dumps(events[key]))
+        rec["citations"].append({"sourceKey": x["sourceKey"], "docId": x["docId"], "locator": x["locator"] or "（待補頁碼）",
+                                 "quote": x["quote"], "note": f"——{x['gapId']}：{x['value']}（{x['precision']}）。{x.get('note') or ''}"
+                                 + ("" if x["valueInQuote"] else "【引文本身沒寫出這個日期，日期取自片段上下文或推得，需 Tai 看】"),
+                                 "grade": None, "gradeBasis": None, "rawSha256": x["rawSha256"]})
+        occ = events[key]["occurred"]
+        n = {"day": 10, "month": 7, "year": 4}.get(events[key]["datePrecision"], 10)   # 照 seed 的精度比
+        same = any(d[:n] == x["value"][:n] and len(x["value"]) >= n for d in (occ["start"], _prev_day(occ["end"])))
         cands.append({"cid": make_cid("event", subj.name, "events.json", rec, "change"), "target": "events.json", "op": "change",
-                      "replaces": key, "gapId": None, "record": rec, "producerCheck": {"status": "pass", "tool": "tools/events/cli.py verify"},
-                      "note": "新引文的 grade 照來源登記抄（合併工具填）；OCR 來源的頁碼由 tools/events/pages.py 從 archive.org 頁索引算出；仍為「（待補頁碼）」的是該項目沒有頁索引，要人工補"})
+                      "replaces": key, "gapId": x["gapId"], "record": rec,
+                      "producerCheck": {"status": "pass", "tool": "tools/events/cli.py verify", "valueInQuote": x["valueInQuote"],
+                                        "matchesSeedDate": same},
+                      "note": (f"只加一句引文：{x['value']}（{x['precision']}）" + ("，在 seed 的精度內和 seed 起或迄一致（不代表講的是同一件事，請看引文）" if same else "，和 seed 起迄都不同（說法衝突或另一件事）")
+                               + "。同一事件同一次合併只能收一筆（change 整筆取代）。grade 照來源登記抄（合併工具填）。")})
     env = {"schema": "wl-candidates/1", "domain": "event", "key": subj.name, "stage": "text",
            "run": {"runId": run_id, "tool": "tools/events/cli.py", "model": None, "producedOn": TODAY, "reading": None, "usage": None},
            "candidates": cands, "notFound": body.get("noFind", []), "rejected": rejected,
            "findings": ok, "names": body.get("names", [])}
     (stage / "candidates").mkdir(exist_ok=True)
-    (stage / "candidates" / f"{run_id}.json").write_text(json.dumps(env, ensure_ascii=False, indent=1), encoding="utf-8")
+    out_p = stage / "candidates" / f"{run_id}.json"
+    if out_p.exists():   # 已有（可能已合併過）：給新的 runId，合併報告才不會蓋掉前一次（87，2026-12-02）
+        n = 1
+        while any((stage / d / f"{TODAY}-text-{n:02d}.json").exists() for d in ("out", "candidates")):
+            n += 1
+        env["run"]["sourceRunId"], env["run"]["runId"] = run_id, f"{TODAY}-text-{n:02d}"
+        out_p = stage / "candidates" / f"{env['run']['runId']}.json"
+    env["run"]["candidateFile"] = out_p.name
+    out_p.write_text(json.dumps(env, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{run_id}：findings 通過 {len(ok)}（已在事件裡 {known}、新的 {new}；引文沒寫出日期 {sum(not x['valueInQuote'] for x in ok)}）、退件 {len(rejected)}、"
-          f"noFind {len(body.get('noFind', []))}、names {len(body.get('names', []))}；候選 {len(cands)} 筆（op＝change，列給 Tai）")
+          f"noFind {len(body.get('noFind', []))}、names {len(body.get('names', []))}；候選 {len(cands)} 筆（一句一筆 op＝change，列給 Tai）→ {out_p.name}")
 
 
 def main():

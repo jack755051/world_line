@@ -3,7 +3,7 @@
 用法：python3 -I tools/battles/verify_quotes.py <battle>            # 只檢查，寫報告
 
 範圍：data/seed/battles/<battle>/ 下所有 *.json 中帶 quote 與 url 的引文物件（含 leads；leads 不影響事實）。
-做法：依 url 抓原文（HTML 去標籤；PDF 用 pdftotext），以 utf-8 與 cp1252 兩種解碼；
+做法：依 url 抓原文（HTML 去標籤；PDF 用 pdftotext），以 utf-8 與 cp1252 兩種解碼（宣告 gb2312／gbk／gb18030 的另加 gb18030）；
       比對照 docs/source-rules.md §2b：NFC、引號破折號統一、連續空白視為一個空白、PDF 換行連字號接回；
       不可跨頁；超過 80 字判失敗（2026-11-30 起；以前會去除所有空白、另有寬鬆的去連字號比對，超過 80 字只標記）。
 結果：quoteCheck = {"status": "verbatim"|"verbatim-pdf-hyphen"|"failed"|"fetch_error", "checkedOn", "tool"}。
@@ -54,7 +54,11 @@ def extract_texts(raw_p, url, txt_dir=None):
     u = url.split("?")[0].lower()
     # 掃描的 OCR 文字層（archive.org 的 _djvu.txt）：§2b 比照 PDF 接回換行斷字（Tai 2026-12-01「依照建議」，source-rules commit 11a25624）
     ocr = u.endswith("_djvu.txt") or ("archive.org/" in u and u.endswith(".txt"))
-    for enc in ("utf-8", "cp1252"):
+    encs = ["utf-8", "cp1252"]
+    # 宣告 gb2312／gbk／gb18030 的中文網頁（例：marxists.org 中文庫）用 gb18030 解（gb18030 涵蓋前兩者；Tai 2026-12-02「依照建議執行」）
+    if re.search(rb"charset\s*=\s*[\"']?\s*(gb2312|gbk|gb18030)", raw[:4096], re.I):
+        encs.append("gb18030")
+    for enc in encs:
         t = raw.decode(enc, "replace")
         if u.endswith(".txt"):   # 純文字檔（例：archive.org 的 OCR 文字）：零散的 < > 不是標籤，不去標籤
             out.append(t); continue

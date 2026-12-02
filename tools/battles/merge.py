@@ -458,6 +458,23 @@ class Merge:
             return key if key in (cont.get("sources", cont)) else None
         return target   # 讀圖：整張圖
 
+    def _appendable(self, prev, rec):
+        """修改只是「既有紀錄＋新引文」時，回傳要追加的引文；否則回 None（照舊整筆取代）。
+        同一次合併收了同一筆的好幾個修改，各自追加，後收的不會蓋掉先收的（a7 2026-12-02 提出；Tai「依照建議執行」）。
+        條件：引文以外的欄位完全相同；seed 現有引文都在新紀錄裡，不在的只能是這次合併先追加的。"""
+        if not isinstance(prev, dict) or not isinstance(rec, dict):
+            return None
+        if {k: v for k, v in prev.items() if k != "citations"} != {k: v for k, v in rec.items() if k != "citations"}:
+            return None
+        key = lambda c: json.dumps(c, ensure_ascii=False, sort_keys=True)
+        done = self.__dict__.setdefault("_appended", set())
+        old, new = {key(c) for c in prev.get("citations") or []}, {key(c) for c in rec.get("citations") or []}
+        if not (old - new) <= done:
+            return None
+        add = [c for c in rec.get("citations") or [] if key(c) not in old]
+        done.update(key(c) for c in add)
+        return add
+
     def _apply(self, r):
         """把一筆合併結果寫進記憶體裡的 seed（--apply 時才存檔）。回傳 (改了哪個檔, 原本的內容)。
         修改：換掉同一識別的紀錄，原本的內容記進 merge-log（只新增，等於留下修改前版本）。
@@ -501,7 +518,8 @@ class Merge:
         k = self._find(target, cont, arr, cand.get("replaces") or identity(target, rec), cand.get("replacesMatch"))
         prev = lst[k]
         if op == "change":
-            lst[k] = rec
+            add = self._appendable(prev, rec)
+            lst[k] = {**prev, "citations": (prev.get("citations") or []) + add} if add is not None else rec
         else:
             lst[k] = {**prev, "retracted": stamp}
         return target, prev

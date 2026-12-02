@@ -268,11 +268,15 @@ def plan(send, allow):
         raise SystemExit("引文在存檔原文找不到：" + json.dumps(bad, ensure_ascii=False))
     urls = sorted({c["url"] for r in results for w in r["write"] for c in w["citations"]})
     existing = {}
-    if urls:
-        rows = psql("select json_agg(json_build_object('id',id,'url',url)) from sources where url in (%s) or url in (%s);" % (
-            ",".join(L(u) for u in urls), ",".join(L(u.replace("https://", "http://")) for u in urls))).strip()
-        for x in json.loads(rows or "[]") or []:
-            existing.setdefault(x["url"].replace("http://", "https://"), x["id"])
+    if urls:   # 同一筆權威紀錄的其他網址寫法（http、.html、無副檔名）也算已登記，沿用既有 sources 列
+        alias = {}
+        for u in urls:
+            base = u[:-5] if u.endswith(".json") else u
+            for v in {u, base, base + ".html"}:
+                alias[v] = u; alias[v.replace("https://", "http://")] = u
+        rows = psql("select json_agg(json_build_object('id',id,'url',url)) from sources where url in (%s);" % ",".join(L(v) for v in alias)).strip()
+        for x in sorted(json.loads(rows or "[]") or [], key=lambda x: x["url"] != alias[x["url"]]):
+            existing.setdefault(alias[x["url"]], x["id"])
     names = {r["bioId"]: r for r in results}
     sql = ["-- " + WHY, "BEGIN;"]
     gnd_name = {}
@@ -286,9 +290,14 @@ def plan(send, allow):
         sid = str(uuid.uuid4()); existing[u] = sid
         if "lobid" in u:
             t, pub, cat = f"{gnd_name.get(u) or ''} (GND {u.rsplit('/', 1)[1][:-5]})".strip(), "Deutsche Nationalbibliothek – GND（lobid.org, hbz）", "GND " + u.rsplit("/", 1)[1][:-5]
+        elif "id.loc.gov" in u:
+            t, pub, cat = gnd_name.get(u) or u.rsplit("/", 1)[1], "Library of Congress", "LCCN " + u.rsplit("/", 1)[1][:-5]
+        elif "id.ndl.go.jp" in u:
+            t, pub, cat = (gnd_name.get(u) or u.rsplit("/", 1)[1]) + " - Web NDL Authorities", "NDL 權威檔", "NDL " + u.rsplit("/", 1)[1][:-5]
         else:
             t, pub, cat = gnd_name.get(u) or u.rsplit("/", 1)[1], "Bibliothèque nationale de France, catalogue général (notice d'autorité)", None
-        sql.append("INSERT INTO sources (id,source_kind,title,publisher,url,catalog_id) VALUES (%s,'dataset',%s,%s,%s,%s);" % (L(sid), L(t), L(pub), L(u), L(cat)))
+        kind = "official_record" if "id.loc.gov" in u else "official_website" if "id.ndl.go.jp" in u else "dataset"   # 沿用 sources 表既有同網域列的類別
+        sql.append("INSERT INTO sources (id,source_kind,title,publisher,url,catalog_id) VALUES (%s,%s,%s,%s,%s,%s);" % (L(sid), L(kind), L(t), L(pub), L(u), L(cat)))
     for r in results:
         for w in r["write"]:
             for c in w["citations"]:
@@ -309,7 +318,7 @@ def plan(send, allow):
             "citations": sum(len(w["citations"]) for w in nw), "newSources": sum(1 for s in sql if s.startswith("INSERT INTO sources")),
             "julianConverted": sum(1 for w in nw if "新舊曆" in w["citations"][0]["note"]),
             "holds": sum(len(r["hold"]) for r in results), "noAuthority": sum(1 for r in results if r["notes"])}
-    out = OUT if not ONLY else OUT.with_name("authority-dates-followup.json")
+    out = OUT if not ONLY else OUT.with_name(OUT.stem + "-followup.json")
     out.write_text(json.dumps({"generatedBy": "tools/b3v3/authority_dates.py", "decision": WHY, "summary": summ, "people": results},
                               ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(summ, ensure_ascii=False, indent=1))

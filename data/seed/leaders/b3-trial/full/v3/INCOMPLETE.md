@@ -11,7 +11,7 @@
 - 審查退回、未寫庫：29 人
 - 待決：1 人
 - 職位／角色缺起迄日：937 人
-- 基本欄位待查證：607 人
+- 基本欄位待查證：606 人
 - 其他缺口：609 人
 
 ## 缺口種類（筆數）
@@ -23,8 +23,8 @@
 - `field:portrait`：221
 - `identity`：193
 - `field:birthPlace`：179
-- `field:birthDate`：160
-- `field:deathDate`：108
+- `field:birthDate`：148
+- `field:deathDate`：102
 - `field:summary`：25
 - `field:deathPlace`：12
 - `field:nameZh`：8

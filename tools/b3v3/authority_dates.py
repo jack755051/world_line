@@ -19,6 +19,7 @@ Wikidata 只當索引，取 GND（P227）、BnF（P268）編號，以及國籍�
   python3 -I tools/b3v3/authority_dates.py collect          # 上網查（可續跑，已抓過的走快取）→ .dev/b3v3/authority-dates-raw.json
   python3 -I tools/b3v3/authority_dates.py plan             # 判定 → v3/authority-dates.json、.dev/dbwrite/authority-dates.sql，ROLLBACK 演練
   python3 -I tools/b3v3/authority_dates.py plan --send --allow-write   # 備份、通知後才用
+  補寫：plan --only <bioId,...> [--confirm-identity <bioId,...>]  → 只處理這些人，結果寫 authority-dates-followup.json
 """
 import datetime, difflib, html, json, re, subprocess, sys, unicodedata, urllib.request, uuid
 from pathlib import Path
@@ -174,6 +175,9 @@ def db_value(p, fld):
     return v[:4] if pr == "year" else v[:7] if pr == "month" else v
 
 
+CONFIRMED = set()   # --confirm-identity：人工確認過身分的 bioId（姓名拼法不同，程式比對不出）
+
+
 def decide(p):
     auth = [a for a in p["auth"] if a.get("status") in ("fetched", "cached")]
     res = {"bioId": p["id"], "name": p["name"], "nameZh": p["name_zh"], "qid": p["q"], "write": [], "hold": [], "notes": []}
@@ -181,6 +185,8 @@ def decide(p):
         res["notes"].append("無權威檔編號或抓取失敗：" + "、".join(f"{a['src']} {a['status']}" for a in p["auth"]) if p["auth"] else "Wikidata 無 GND／BnF 編號")
         return res
     ok, score = name_ok([p["name"]], [n for a in auth for n in a.get("names") or []])
+    if p["id"] in CONFIRMED:
+        ok = True; res["notes"].append("身分經人工確認（--confirm-identity）")
     if not ok:
         res["hold"].append({"field": "*", "why": f"權威檔姓名和庫內姓名對不上（相似度 {score}）", "auth": [a.get("names", [])[:3] for a in auth]})
         return res
@@ -249,6 +255,8 @@ def L(s):
 
 def plan(send, allow):
     data = json.loads(RAW.read_text(encoding="utf-8"))
+    if ONLY:
+        data = [p for p in data if p["id"] in ONLY]
     results = [decide(p) for p in data]
     bad = []
     for r in results:
@@ -301,7 +309,8 @@ def plan(send, allow):
             "citations": sum(len(w["citations"]) for w in nw), "newSources": sum(1 for s in sql if s.startswith("INSERT INTO sources")),
             "julianConverted": sum(1 for w in nw if "新舊曆" in w["citations"][0]["note"]),
             "holds": sum(len(r["hold"]) for r in results), "noAuthority": sum(1 for r in results if r["notes"])}
-    OUT.write_text(json.dumps({"generatedBy": "tools/b3v3/authority_dates.py", "decision": WHY, "summary": summ, "people": results},
+    out = OUT if not ONLY else OUT.with_name("authority-dates-followup.json")
+    out.write_text(json.dumps({"generatedBy": "tools/b3v3/authority_dates.py", "decision": WHY, "summary": summ, "people": results},
                               ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(summ, ensure_ascii=False, indent=1))
     body = "\n".join(sql[:-1] + ["ROLLBACK;"]) + "\n"
@@ -318,7 +327,13 @@ def plan(send, allow):
         print("已寫入。")
 
 
+ONLY = set()
+
+
 if __name__ == "__main__":
+    opt = lambda k: next((sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == k and i + 1 < len(sys.argv)), "")
+    ONLY = set(opt("--only").split(",")) - {""}                 # 只處理這些 bioId（補寫用，避免重寫已寫入的人）
+    CONFIRMED.update(set(opt("--confirm-identity").split(",")) - {""})
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "collect":
         collect()

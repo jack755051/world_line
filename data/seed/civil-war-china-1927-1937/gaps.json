@@ -1,0 +1,196 @@
+{
+ "gaps": [
+  {
+   "target": "EV_CW:period",
+   "kind": "resolved",
+   "note": "片段中沒有 1937 年中共宣言取消蘇維埃的日期（s4 只有內容，未見日期），故 end 找不到",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02",
+   "resolvedOn": "2026-12-02",
+   "resolvedBy": "tools/battles/merge.py 2026-12-02-text-01：c-4f73c7c291af"
+  },
+  {
+   "target": "EV_PURGE_1927:period",
+   "kind": "resolved",
+   "note": "片段沒有明講上海清共（四一二）的日期，也沒有明確的鎮壓結束日期",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02",
+   "resolvedOn": "2026-12-02",
+   "resolvedBy": "tools/battles/merge.py 2026-12-01-text-03：c-0d724fd30704"
+  },
+  {
+   "target": "EV_CSR_FOUND:period",
+   "kind": "resolved",
+   "note": "end：片段無明講蘇維埃共和國結束日期；瑞金被攻佔（11月10日）的片段未標年份，故不填",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02",
+   "resolvedOn": "2026-12-02",
+   "resolvedBy": "tools/battles/merge.py 2026-12-02-text-01：c-ebc816988ff9"
+  },
+  {
+   "target": "EV_ENC_5:period",
+   "kind": "resolved",
+   "note": "end：片段只說11月10日攻佔瑞金，未標年份，無法直接得出完整日期",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02",
+   "resolvedOn": "2026-12-02",
+   "resolvedBy": "tools/battles/merge.py 2026-12-02-text-01：c-bac24a55c7ef"
+  },
+  {
+   "target": "EV_UF_1937:period",
+   "kind": "resolved",
+   "note": "s121 提到改編為第八路軍，但片段無日期；未見紅軍改編的明確日期",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02",
+   "resolvedOn": "2026-12-02",
+   "resolvedBy": "tools/battles/merge.py 2026-12-02-text-01：c-46a68bde0974"
+  },
+  {
+   "target": "W:purge-shanghai-0412",
+   "kind": "resolved",
+   "note": "片段沒有提到上海清黨或 4 月 12 日",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02",
+   "resolvedOn": "2026-12-02",
+   "resolvedBy": "手動（D-003）：2026-12-02-text-01 c-3fd26e9dd7ef 大事長編 1927-04-12「公令上海擧行清黨」（卷1 153-154頁）已合併"
+  },
+  {
+   "target": "W:csr-1107",
+   "kind": "resolved",
+   "note": "片段中的 11 月 7 日均與其他事件有關（各部組織法 1928-11-07、遼寧省自治辦公處 11 月 7 日改組、1934-11-07 保甲制動議、1915 年法律等），沒有任何一句提到中華蘇維埃共和國的成立日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02",
+   "resolvedOn": "2026-12-02",
+   "resolvedBy": "tools/battles/merge.py 2026-12-02-text-01：c-0bd586f397db"
+  },
+  {
+   "target": "W:manifesto-0922",
+   "kind": "not_found",
+   "note": "片段中的 9 月 22 日均為 1937 年美國駐華、駐日使館電報的收發日期，與中共宣言無關。其餘提到的 manifesto 為國民黨三中全會宣言（1937-02-22）、西南政務委員會宣言、蔣汪聯合宣言（11 月 27 日）、五中全會宣言（12 月 14 日）等，沒有任何一句記載中共宣言發表於 9 月 22 日。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "EV_CW:period",
+   "kind": "resolved",
+   "note": "end（中共宣言取消蘇維埃）：s6 只寫 Party declared ... abolished all existing Soviet governments，片段沒有日期；其他片段無 1937 年的日期。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01",
+   "resolvedOn": "2026-12-02",
+   "resolvedBy": "tools/battles/merge.py 2026-12-02-text-01：c-4f73c7c291af"
+  },
+  {
+   "target": "EV_PURGE_1927:period",
+   "kind": "resolved",
+   "note": "end：片段沒有明講鎮壓的結束日期。s5 的 5 月 17 日只是成立清黨委員會，並非終止。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01",
+   "resolvedOn": "2026-12-02",
+   "resolvedBy": "tools/battles/merge.py 2026-12-02-text-01：c-3fd26e9dd7ef"
+  },
+  {
+   "target": "EV_ENC_1_3:period",
+   "kind": "not_found",
+   "note": "end（第三次圍剿結束）：片段沒有明講結束日期。s68 只說 1931 年 7 月中旬重要根據地已被攻佔，s70 只是 9 月 20 日中共決議案宣稱已冲破第三次「圍剿」（文件日期，不是結束日），故不寫",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "W:manifesto-0922",
+   "kind": "not_found",
+   "note": "片段中沒有任何關於中共宣言發表的記載。9月22日只出現在美國外交電報（轟炸南京、日本大使照會等）；s156 的 February 22, 1937 是國民黨三中全會宣言，並非中共宣言；其餘片段（s155、s157、s158、s159、s160）也都沒有提到中共宣言於9月22日發表。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "EV_CW:period",
+   "kind": "resolved",
+   "note": "片段中沒有 1937 年中共宣言取消蘇維埃的日期（s4 只有內容，未見日期），故 end 找不到",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-03",
+   "resolvedOn": "2026-12-02",
+   "resolvedBy": "手動（D-003）：text-03 是 text-02 拆句重產，這筆查無是從 text-02 原樣帶來的重複，以 text-02 那筆為準"
+  },
+  {
+   "target": "EV_PURGE_1927:period",
+   "kind": "resolved",
+   "note": "片段沒有明講上海清共（四一二）的日期，也沒有明確的鎮壓結束日期",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-03",
+   "resolvedOn": "2026-12-02",
+   "resolvedBy": "tools/battles/merge.py 2026-12-01-text-03：c-0d724fd30704"
+  },
+  {
+   "target": "EV_CSR_FOUND:period",
+   "kind": "resolved",
+   "note": "end：片段無明講蘇維埃共和國結束日期；瑞金被攻佔（11月10日）的片段未標年份，故不填",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-03",
+   "resolvedOn": "2026-12-02",
+   "resolvedBy": "手動（D-003）：text-03 是 text-02 拆句重產，這筆查無是從 text-02 原樣帶來的重複，以 text-02 那筆為準"
+  },
+  {
+   "target": "EV_ENC_5:period",
+   "kind": "resolved",
+   "note": "end：片段只說11月10日攻佔瑞金，未標年份，無法直接得出完整日期",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-03",
+   "resolvedOn": "2026-12-02",
+   "resolvedBy": "手動（D-003）：text-03 是 text-02 拆句重產，這筆查無是從 text-02 原樣帶來的重複，以 text-02 那筆為準"
+  },
+  {
+   "target": "EV_UF_1937:period",
+   "kind": "resolved",
+   "note": "s121 提到改編為第八路軍，但片段無日期；未見紅軍改編的明確日期",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-03",
+   "resolvedOn": "2026-12-02",
+   "resolvedBy": "手動（D-003）：text-03 是 text-02 拆句重產，這筆查無是從 text-02 原樣帶來的重複，以 text-02 那筆為準"
+  },
+  {
+   "target": "W:csr-1107",
+   "kind": "resolved",
+   "note": "片段中的 11 月 7 日均與其他事件有關（各部組織法 1928-11-07、遼寧省自治辦公處 11 月 7 日改組、1934-11-07 保甲制動議、1915 年法律等），沒有任何一句提到中華蘇維埃共和國的成立日期。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-03",
+   "resolvedOn": "2026-12-02",
+   "resolvedBy": "手動（D-003）：text-03 是 text-02 拆句重產，這筆查無是從 text-02 原樣帶來的重複，以 text-02 那筆為準"
+  }
+ ]
+}

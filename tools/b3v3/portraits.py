@@ -256,6 +256,8 @@ def decide(p, cm):
         note += f"；Restrictions={restr}"
     if p.get("qidFromSearch"):
         note += f"；身分：{p.get('qidNote')}"
+    if p.get("imgVia"):
+        note += f"；圖檔經由 {p['imgVia']} 找到（Wikipedia 只當索引，授權以 Commons 檔案頁為準）"
     fname = f.replace(" ", "_")
     return {"status": "ok", "bioId": p["id"], "name": p["name"], "nameZh": p["name_zh"], "qid": p["q"], "qidFromSearch": p.get("qidFromSearch", False),
             "url": "https://commons.wikimedia.org/wiki/Special:FilePath/" + urllib.parse.quote(fname) + "?width=400",

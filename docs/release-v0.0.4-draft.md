@@ -87,6 +87,17 @@
 
 **對發佈步驟的影響**：開發庫多 5 個結構變更，正式庫換掉後 API 必須同時換成新映像（舊 API 不認得新欄位）。順序改為：先建置並推送映像 → VPS 的 `.env.prod` 先改成新映像標籤 → 跑 `release-db.sh`（腳本最後 `up -d api` 就會起新映像）→ 換 web。
 
+## 三之二、執行紀錄（2026-12-03，Tai「A，一路做完」）
+
+- 09:3x 映像：tag `v0.0.4`＝`70d9b807`，在乾淨 worktree `~/wl-release/v0.0.4/` 建置並推送 `ghcr.io/sanringtech/worldline-api:v0.0.4`、`jackdai850817/worldline-web:v0.0.4`（log `~/wl-release/v0.0.4-build.log`）。web 映像有 `releases.json`、沒有 `battle/`。
+- VPS `.env.prod` 先備份成 `.env.prod.bak-20261203-v0.0.2`，標籤改 v0.0.4，預先 pull。
+- 09:38–09:40 資料庫：`release-db.sh --yes --dump <09:12 發佈點>`。正式庫備份 VPS `backups/prod-20261203-093856.dump`、本機 `~/wl-db-backups/prod-20261203-093856.dump`；dump 上傳 sha256 相符；還原後與對調後筆數一致（leader_bios 1,288、段落 4,713、sources 4,929、主權 1,553）；API 健康。舊庫保留為 `<db>_prev_20261203_093856`（回滾指令在 `~/wl-release/v0.0.4-release-db.log` 結尾）。
+- web 換 v0.0.4。
+- 09:41 圖磚：overlay.json → `overlay-v39369ca20e0f.json`、boundaries → `boundaries-ve4549a0e7610.pmtiles`（overlay.pmtiles 沒變），sha256 相符，martin 重啟，經 nginx 檢查 200。舊檔保留（回滾：symlink 指回 `overlay-v54e27ac7d35f.json`、`boundaries-ved918bdf991d.pmtiles`）。
+- `version.json` 第一次寫入：0.0.4／v0.0.4／70d9b807／db 09:39／overlay、boundaries 09:41。
+- 上線檢查（ssh 通道到 VPS 的 web）：頁首 v0.0.4；`/version` 顯示版本紀錄與資料發佈時間；陣營檢視正常（二戰歐洲）；國民政府事件列表有清黨、長征、西安事變；人物生平 API 正常；`/battle/` 回主頁（沒有戰役頁）。手機寬度沒有實測（瀏覽器視窗沒有縮成功）。
+- 開發庫凍結解除。
+
 ## 五、待決
 
 1. 疆界圖磚要不要這版一起換（建議要：11/23 就留下來了）。

@@ -31,6 +31,7 @@ import {
   pickCapitalAnchorSide, pointInProjectedRing,
   type Box,
 } from './label-placement';
+import { startCamera } from '../../core/start-view';
 import { capitalLabelFilterExpr, clampMinZoom, labelFilterExpr, labelMinZoom, minZoomFromScreenWidth, NEVER_ZOOM } from './label-fit';
 import { geometryPieces, labelBoxPx, placeInViewport, toWorld, type Piece, type Rect } from './viewport-label';
 import { byIdExpr, dataDrivenPaint, overlayFilter, OVERLAY_CONTROL_LAYERS, OVERLAY_GAP_LAYERS, OVERLAY_KEEP_FILTER, OVERLAY_SOURCE } from './boundary-tiles';
@@ -981,12 +982,13 @@ export class AtlasMap {
       this.MarkerCtor = ml.Marker;
       this.ScaleCtor = ml.ScaleControl;
       ml.setWorkerUrl(MAPLIBRE_WORKER_URL);
+      const startCam = startCamera();
       const map = new ml.Map({
         container: this.canvas().nativeElement,
         style: buildBaseStyle({ bordersAttribution: this.boundarySource() !== 'tiles' }),
-        // 初始鏡頭：1941 年被佔領的波蘭置中（華沙一帶）（Tai 2026-11-05）
-        center: [21.0, 51.8],
-        zoom: 4.8,
+        // 初始鏡頭：依瀏覽器時區推估的地區，推不出用世界視角（Tai 2026-12-03，取代 2026-11-05 的波蘭）
+        center: startCam.center,
+        zoom: startCam.zoom,
         minZoom: 1.5,
         // 不畫世界副本：同一政權的候選點在副本上會再出現一次（一政權一名，Tai 2026-11-04）
         renderWorldCopies: false,

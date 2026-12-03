@@ -1,5 +1,6 @@
 import { effect, Injectable, signal } from '@angular/core';
 import { isIsoDate } from './dates';
+import { hundredYearsAgo, startCamera } from './start-view';
 import type { Lang } from './i18n';
 
 export type Axis = 'control' | 'sovereignty';
@@ -10,8 +11,8 @@ export type Axis = 'control' | 'sovereignty';
  */
 @Injectable({ providedIn: 'root' })
 export class AtlasState {
-  /** 預設日期：1941-06-01（波蘭，德蘇戰爭前夕；Tai 2026-11-05）。URL ?date= 優先。 */
-  static readonly defaultDate = '1941-06-01';
+  /** 預設日期：使用者當地的「100 年前的今天」，夾在第一階段範圍內（Tai 2026-12-03，取代 2026-11-05 的 1941-06-01）。URL ?date= 優先。 */
+  static readonly defaultDate = hundredYearsAgo();
 
   readonly date = signal(AtlasState.defaultDate);
   readonly axis = signal<Axis>('control');
@@ -22,7 +23,7 @@ export class AtlasState {
     effect(() => writeLegendOpen(this.legendOpen()));
   }
   /** 目前地圖縮放（由 AtlasMap zoomend 更新）；主權 API 依此選擇簡化容差。 */
-  readonly mapZoom = signal(4.8);
+  readonly mapZoom = signal(startCamera().zoom);
 
   setDate(value: string): boolean {
     if (!isIsoDate(value)) return false;

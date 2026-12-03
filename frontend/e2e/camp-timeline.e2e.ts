@@ -85,8 +85,8 @@ test.describe('陣營視角時間軸', () => {
     const min = Number(await handle(page).getAttribute('aria-valuemin'));
     expect(min).toBeLessThanOrEqual(Math.min(fullMin, day(landing(ww1))));
     expect(Number(await handle(page).getAttribute('aria-valuemax'))).toBeLessThan(day(ps.find((p) => p.system === 'ww2')!.end) + 85);
-    // 回到一般地圖：1937-07 以前的斜線底照畫
-    await expect(page.getByTestId('timeline-incomplete')).toBeVisible();
+    // 1937-07 以前的斜線底已拿掉（Tai 2026-12-03 選 A），一般地圖也不畫
+    await expect(page.getByTestId('timeline-incomplete')).toHaveCount(0);
   });
 
   test('戰爭期間外進入：選時間上最近的戰爭、跳到它的落地日', async ({ page, request }) => {

@@ -34,7 +34,7 @@ import { CAMP_SYSTEMS, campDomain, campEntry, campLandingDay, campPeriods, defau
 import { CAMP_FILL, campOf, campTonesFrom, controlLabels, darken, decorateFeatures, gapFeatures } from '../../shared/map/map-style';
 import { Timeline, type TimelineFocus } from '../../shared/timeline/timeline';
 import { WlSelect } from '../../shared/select/select';
-import { COMPLETE_FROM, nearestDate } from '../../shared/timeline/timeline-scale';
+import { nearestDate } from '../../shared/timeline/timeline-scale';
 import { ScanRevealComponent, type ScanPhase, type ScanSnapshot } from '../../shared/map/scan-reveal';
 
 interface SheetInfo {
@@ -342,7 +342,6 @@ export class AtlasPage {
   private readonly route = inject(ActivatedRoute);
   private readonly toast = inject(ToastService, { optional: true });
 
-  protected readonly completeFrom = COMPLETE_FROM;
   protected readonly lang = this.state.lang;
   protected readonly selected = signal<MapFeatureEvent | null>(null);
   protected readonly hover = signal<MapFeatureEvent | null>(null);
@@ -1061,16 +1060,6 @@ export class AtlasPage {
     effect(() => {
       if (this.data.controlStatus() === 'ok') untracked(() => this.everLoaded.set(true));
     });
-    // 資料不完整提示（M3-a 方案 A）：第一次進到 1937-07 以前的日期時顯示一次 toast，之後只留時間軸日期旁的 ⓘ
-    effect(() => {
-      // 陣營視角不提示（一戰時段整段都早於 1937-07；Tai 2026-11-25）；離開陣營視角後若仍在這段期間才提示
-      if (!this.everLoaded() || this.state.date() >= COMPLETE_FROM || (this.showCamps() && !this.campaignMode())) return;
-      untracked(() => {
-        if (incompleteToastSeen()) return;
-        markIncompleteToastSeen();
-        this.toast?.info(t('timeline.incomplete.toast', this.lang()));
-      });
-    });
     effect(() => {
       const dto = this.data.sovereignty();
       const want = this.pendingRegime();
@@ -1471,25 +1460,5 @@ export class AtlasPage {
 
   protected tr(key: I18nKey, vars?: Record<string, string | number>): string {
     return t(key, this.lang() as Lang, vars);
-  }
-}
-
-const INCOMPLETE_TOAST_KEY = 'wl.incompleteToastSeen';
-
-/** 首次造訪才顯示（localStorage；無法使用時視為本次已看過，不重複跳出）。 */
-let incompleteToastSeenFallback = false;
-function incompleteToastSeen(): boolean {
-  try {
-    return globalThis.localStorage?.getItem(INCOMPLETE_TOAST_KEY) === '1' || incompleteToastSeenFallback;
-  } catch {
-    return incompleteToastSeenFallback;
-  }
-}
-function markIncompleteToastSeen(): void {
-  incompleteToastSeenFallback = true;
-  try {
-    globalThis.localStorage?.setItem(INCOMPLETE_TOAST_KEY, '1');
-  } catch {
-    /* 無 localStorage：只在本次執行期間記住 */
   }
 }

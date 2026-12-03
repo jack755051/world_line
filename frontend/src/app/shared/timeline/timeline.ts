@@ -13,12 +13,12 @@ import {
   viewChild,
 } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
-import { LucideCalendar, LucideEllipsis, LucideInfo, LucidePause, LucidePlay } from '@lucide/angular';
+import { LucideCalendar, LucideEllipsis, LucidePause, LucidePlay } from '@lucide/angular';
 import type { TimelineSnapshotDto } from '../../core/api/api-types';
 import type { LoadStatus } from '../../core/atlas-data';
 import { addDays, addMonths, clampDate, isIsoDate, toDayNumber } from '../../core/dates';
 import { t, type I18nKey, type Lang } from '../../core/i18n';
-import { COMPLETE_FROM, dateAt, fraction, labelStep, monthTicks, nextSnapshotDate, prevSnapshotDate, rangeFor, yearTicks, type Range } from './timeline-scale';
+import { dateAt, fraction, labelStep, monthTicks, nextSnapshotDate, prevSnapshotDate, rangeFor, yearTicks, type Range } from './timeline-scale';
 import { timelineShortcut } from './timeline-keys';
 
 export type TimelineSpeed = 'day' | 'week' | 'month';
@@ -39,12 +39,10 @@ const SPEEDS: readonly TimelineSpeed[] = ['day', 'week', 'month'];
 @Component({
   selector: 'wl-timeline',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [LucidePlay, LucidePause, LucideCalendar, LucideInfo, LucideEllipsis],
+  imports: [LucidePlay, LucidePause, LucideCalendar, LucideEllipsis],
   host: { class: 'block h-full' },
   styles: `
     .rail { position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -8px; border-radius: 2px; background: var(--wl-color-surface-container-high); }
-    .rail-incomplete { position: absolute; left: 0; top: 50%; height: 4px; margin-top: -8px; border-radius: 2px 0 0 2px;
-      background: repeating-linear-gradient(135deg, var(--wl-color-surface-container-high) 0 3px, var(--wl-color-surface-dim) 3px 6px); }
     .dot { position: absolute; top: 50%; width: 3px; height: 3px; margin: 1px 0 0 -1.5px; border-radius: 9999px; background: var(--wl-color-outline-variant); }
     .dot.major { width: 1px; height: 5px; margin: 0 0 0 -0.5px; border-radius: 0; background: var(--wl-color-outline); }
     .dot.month { width: 1px; height: 3px; margin: 1px 0 0 -0.5px; border-radius: 0; }
@@ -72,10 +70,6 @@ const SPEEDS: readonly TimelineSpeed[] = ['day', 'week', 'month'];
               [class.w-[84px]]="!compact() || editing()" [class.w-[60px]]="compact() && !editing()" class="bg-transparent wl-text2 font-semibold text-wl-on-surface tabular-nums outline-none"
               [value]="inputValue()" (focus)="editing.set(true)" (keydown.enter)="commitInput($event)" (blur)="editing.set(false); commitInput($event)" (keydown.escape)="cancelInput($event)" />
           </label>
-          @if (incomplete()) {
-            <span data-testid="timeline-incomplete-info" tabindex="0" role="img" class="flex size-6 flex-none items-center justify-center rounded-full text-wl-on-surface-variant hover:bg-wl-surface-container focus-visible:outline-2 focus-visible:outline-wl-primary"
-              [attr.aria-label]="tr('map.incomplete')" [attr.title]="tr('map.incomplete')"><svg lucideInfo class="size-4" aria-hidden="true"></svg></span>
-          }
 
           <span class="flex-1"></span>
           <!-- ⋯ 選單 -->
@@ -109,9 +103,6 @@ const SPEEDS: readonly TimelineSpeed[] = ['day', 'week', 'month'];
           <!-- 全寬滑桿 -->
           <div #bar data-testid="timeline-slider" class="relative h-full min-w-0 flex-1 cursor-pointer select-none touch-none" [class.mx-2]="!compact()" [class.mx-4]="compact()" (pointerdown)="onPointerDown($event)">
             <div class="rail"></div>
-            @if (incompleteWidth() > 0) {
-              <div data-testid="timeline-incomplete" class="rail-incomplete" [style.width.%]="incompleteWidth() * 100"></div>
-            }
             @if (warBand(); as wb) {
               <div data-testid="timeline-war-band" class="war-band pointer-events-none" [style.left.%]="wb.from * 100" [style.width.%]="(wb.to - wb.from) * 100" [attr.title]="wb.bandTitle"></div>
               <div data-testid="timeline-war-start" class="war-mark pointer-events-none" [style.left.%]="wb.start * 100" [attr.title]="wb.startTitle"></div>
@@ -161,17 +152,10 @@ const SPEEDS: readonly TimelineSpeed[] = ['day', 'week', 'month'];
           [class.w-[84px]]="!compact() || editing()" [class.w-[60px]]="compact() && !editing()" class="bg-transparent wl-text2 font-semibold text-wl-on-surface tabular-nums outline-none"
           [value]="inputValue()" (focus)="editing.set(true)" (keydown.enter)="commitInput($event)" (blur)="editing.set(false); commitInput($event)" (keydown.escape)="cancelInput($event)" />
       </label>
-      @if (incomplete()) {
-        <span data-testid="timeline-incomplete-info" tabindex="0" role="img" class="flex size-6 flex-none items-center justify-center rounded-full text-wl-on-surface-variant hover:bg-wl-surface-container focus-visible:outline-2 focus-visible:outline-wl-primary"
-          [attr.aria-label]="tr('map.incomplete')" [attr.title]="tr('map.incomplete')"><svg lucideInfo class="size-4" aria-hidden="true"></svg></span>
-      }
 
       <!-- 全寬滑桿 -->
       <div #bar data-testid="timeline-slider" class="relative h-full min-w-0 flex-1 cursor-pointer select-none touch-none" [class.mx-2]="!compact()" [class.mx-4]="compact()" (pointerdown)="onPointerDown($event)">
         <div class="rail"></div>
-        @if (incompleteWidth() > 0) {
-          <div data-testid="timeline-incomplete" class="rail-incomplete" [style.width.%]="incompleteWidth() * 100"></div>
-        }
         @if (warBand(); as wb) {
           <div data-testid="timeline-war-band" class="war-band pointer-events-none" [style.left.%]="wb.from * 100" [style.width.%]="(wb.to - wb.from) * 100" [attr.title]="wb.bandTitle"></div>
           <div data-testid="timeline-war-start" class="war-mark pointer-events-none" [style.left.%]="wb.start * 100" [attr.title]="wb.startTitle"></div>
@@ -332,9 +316,6 @@ export class Timeline {
     return r.start.slice(0, 7);
   });
   protected readonly handleF = computed(() => fraction(this.date(), this.range()));
-  /** 1937-07 以前「資料不保證完整」的斜線底與 ⓘ：只在一般地圖；陣營視角（focus）不標（Tai 2026-11-25）。 */
-  protected readonly incompleteWidth = computed(() => (!this.focus() && this.range().start < COMPLETE_FROM ? fraction(COMPLETE_FROM, this.range()) : 0));
-  protected readonly incomplete = computed(() => !this.focus() && this.date() < COMPLETE_FROM);
   protected readonly dayMin = computed(() => toDayNumber(this.range().start));
   protected readonly dayMax = computed(() => toDayNumber(this.range().end));
   protected readonly dayNow = computed(() => toDayNumber(this.date()));

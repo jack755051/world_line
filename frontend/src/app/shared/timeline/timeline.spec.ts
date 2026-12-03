@@ -100,14 +100,11 @@ describe('Timeline 陣營視角：起點標籤與資料不完整標示（Tai 202
     expect(q('timeline-start-label')!.textContent?.trim()).toBe('1937-07');
   });
 
-  it('陣營視角不畫 1937-07 以前的「資料不保證完整」斜線底與 ⓘ；一般地圖照畫', async () => {
-    const camp = await setup('1916-06-01', WW1);
-    expect(camp.q('timeline-incomplete')).toBeNull();
-    expect(camp.q('timeline-incomplete-info')).toBeNull();
+  it('不再畫 1937-07 以前的「資料不保證完整」斜線底與 ⓘ（Tai 2026-12-03 選 A：這條線跟資料對不上）', async () => {
     const plain = await setup('1936-06-01', null);
     plain.fixture.componentRef.setInput('earliestData', '1914-01-01');
     await plain.fixture.whenStable();
-    expect(plain.q('timeline-incomplete')).not.toBeNull();
-    expect(plain.q('timeline-incomplete-info')).not.toBeNull();
+    expect(plain.q('timeline-incomplete')).toBeNull();
+    expect(plain.q('timeline-incomplete-info')).toBeNull();
   });
 });

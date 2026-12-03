@@ -55,6 +55,18 @@ ROMAN = {10: 'X', 11: 'XI', 12: 'XII', 13: 'XIII', 14: 'XIV', 15: 'XV', 16: 'XVI
 # 前端舊五段 → 考證六段。舊 P2（05-28–05-30）的圖形 citation 全出自 Ellis ch.XIII（28 May），歸新 P2；
 # 新 P3（05-29–05-30）沒有對應圖形。舊 P5 對應新 P6：P6 沒有戰線圖 → 不配地圖要素（Tai 2026-11-11 13:47），圖形移入 deferred。
 WEB_PHASE_TO_SEQ = {1: 1, 2: 2, 3: 4, 4: 5}
+# 2026-12-01 G3 起前端靜態檔改由 build_campaign.py 從 phases.json 產生：階段鍵 <slug>_main_N，六段與考證六段一一對應，
+# 直接 N → N；P6 照 2026-11-11 的規則仍不配地圖要素（移入 deferred）（Tai 2026-12-03 選 A：seed 跟新靜態檔同源）。
+MAIN_PHASE_KEY = re.compile(r'_main_(\d+)$')
+NO_MAP_SEQ = {6}
+
+
+def web_phase_to_seq(web):
+    """依前端靜態檔的階段格式回傳 web phase → seed seq 對照。"""
+    keys = [p.get('key') or '' for p in web.get('phases') or []]
+    if keys and all(MAIN_PHASE_KEY.search(k) for k in keys):
+        return {p['seq']: p['seq'] for p in web['phases'] if p['seq'] not in NO_MAP_SEQ}
+    return WEB_PHASE_TO_SEQ
 
 NAME = {'zh-Hant': '敦克爾克橋頭堡戰役', 'en': 'Battle of Dunkirk bridgehead'}
 UNIT_NOTE = '待查證：部隊番號沿用前端 JSON，未逐字對照出處（Tai 2026-11-11 13:47：保留、標待查證）'
@@ -188,7 +200,8 @@ class Cites:
         """前端 JSON 的舊 citation：Ellis 依 URL 章號對 raw；頁碼由 raw 推出。"""
         url = s.get('url') or ''
         m = ELLIS_URL.search(url)
-        if s.get('type') == 'official_history' and m:
+        # G3（2026-12-01）起前端靜態檔的 sources 不帶 type：Ellis 的 HyperWar 章節網址本身就認得出來源
+        if m and s.get('type') in (None, 'official_history'):
             ch = int(m.group(1))
             c = self.make('ellis', f'ellis-{ch}', url, None, s.get('quote'), accessed_on,
                           {'web_citation': s.get('citation')}, origin='web-json', prefer=prefer)
@@ -281,6 +294,7 @@ def convert(web, res, raw):
         })
     seq_ids = {p['seq']: p['id'] for p in phases}
 
+    phase_map = web_phase_to_seq(web)
     features, deferred_features = [], []
     for layer in ('fronts', 'arrows', 'sites'):
         for ft in web['layers'][layer]['features']:
@@ -298,7 +312,7 @@ def convert(web, res, raw):
                 props['unit_note'] = UNIT_NOTE
             hist = [cz.web(x, acc) for x in pr.get('sources') or [] if x.get('type') not in GEOMETRY_REF_TYPES]
             group = pr.get('group')
-            seq = WEB_PHASE_TO_SEQ.get(pr['phase'])
+            seq = phase_map.get(pr['phase'])
             row = {
                 'id': uid('feature', pr['id']),
                 'feature_key': pr['id'],

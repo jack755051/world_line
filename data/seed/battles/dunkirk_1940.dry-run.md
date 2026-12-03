@@ -1,6 +1,6 @@
 # 戰役 seed dry-run 報表：dunkirk_1940（敦克爾克橋頭堡戰役）
 
-- 圖形來源：`frontend/public/campaigns/dunkirk_1940.json`（sha256 `072f237476e8fb30…`）
+- 圖形來源：`frontend/public/campaigns/dunkirk_1940.json`（sha256 `779f19ae620689da…`）
 - 考證輸入：`data/seed/battles/dunkirk_1940.research.json`（dynamo-research/0.1（seed 提案，未入庫），sha256 `a7cc516f22a12671…`）
 - raw 原文 sha256：ellis-11 `7c67433e7839…`、ellis-12 `fd398b60d9fe…`、ellis-13 `35e6cac20855…`、ellis-14 `7c1b4e88eaa0…`、ellis-15 `19e3019011be…`、ellis-16 `fdd3b2ca3823…`、ramsay `e43d24cf35e3…`
 - 產生：`tools/battles/import_campaign_seed.py`（不連資料庫；不含時間戳，重跑逐位元相同）
@@ -12,22 +12,22 @@
 
 | 項目 | 數量 |
 |---|---|
-| citation 總數（含 deferred） | 67 |
-| 　A | 62 |
+| citation 總數（含 deferred） | 80 |
+| 　A | 73 |
 | 　B | 0 |
-| 　pending（無等級） | 5 |
-| 　其中截成逐字子句後標 A | 10 |
+| 　pending（無等級） | 7 |
+| 　其中截成逐字子句後標 A | 0 |
 | 　考證輸入引文（research） | 42（A 42） |
-| 　前端舊引文（web-json） | 25（A 20） |
-| 　quote 超過 80 字 | 5 |
+| 　前端舊引文（web-json） | 38（A 31） |
+| 　quote 超過 80 字 | 0 |
 | 　缺 accessed_on | 0 |
 | 階段 | 6 |
 | 圖形 front（已配階段） | 5 |
-| 圖形 arrow（已配階段） | 7 |
-| 圖形 site（已配階段） | 12 |
-| 圖形 deferred（P6 不配圖） | 2 |
-| geom_basis＝derived（推估幾何，pending） | 21 |
-| 無任何 citation 的圖形 | 2 |
+| 圖形 arrow（已配階段） | 3 |
+| 圖形 site（已配階段） | 13 |
+| 圖形 deferred（P6 不配圖） | 1 |
+| geom_basis＝derived（推估幾何，pending） | 17 |
+| 無任何 citation 的圖形 | 0 |
 | 來源（sources） | 2（publisher 已填） |
 
 ## 戰役主體（historical_events＋battle_profiles）
@@ -54,9 +54,9 @@
 | seq | 名稱 | 期間（半開） | 精度 | citation（A／全部） | 出處圖 | 圖形數 | 狀態 |
 |---|---|---|---|---|---|---|---|
 | P1 | 決定撤退、發電機行動啟動與周界編成 | 1940-05-26～1940-05-28 | day | 3／3 | Ellis Situation Map 'Situation on the evening of 26th May, 1940', facing p. 182；Ellis Situation Map 'Situation on the evening of 27th May, 1940', facing p. 200 | 8 | pending（門檻：是） |
-| P2 | 比軍投降後撤向海岸 | 1940-05-28～1940-05-29 | day | 1／1 | Ellis Situation Map 'The Withdrawal to the Coast', facing p. 202；Ellis Situation Map 'Situation on the evening of 28th May, 1940', facing p. 214 | 5 | pending（門檻：是） |
-| P3 | 最後撤入橋頭堡 | 1940-05-29～1940-05-30 | day | 1／1 | Ellis Situation Map 'Situation on the evening of 29th May, 1940', facing p. 224 | 0 | pending（門檻：是） |
-| P4 | 橋頭堡防禦 | 1940-05-30～1940-06-01 | day | 3／3 | Ellis Situation Map 'Situation on the evening of 30th May, 1940', facing p. 238 | 6 | pending（門檻：是） |
+| P2 | 比軍投降後撤向海岸 | 1940-05-28～1940-05-29 | day | 1／1 | Ellis Situation Map 'The Withdrawal to the Coast', facing p. 202；Ellis Situation Map 'Situation on the evening of 28th May, 1940', facing p. 214 | 3 | pending（門檻：是） |
+| P3 | 最後撤入橋頭堡 | 1940-05-29～1940-05-30 | day | 1／1 | Ellis Situation Map 'Situation on the evening of 29th May, 1940', facing p. 224 | 1 | pending（門檻：是） |
+| P4 | 橋頭堡防禦 | 1940-05-30～1940-06-01 | day | 3／3 | Ellis Situation Map 'Situation on the evening of 30th May, 1940', facing p. 238 | 4 | pending（門檻：是） |
 | P5 | 縮小周界與英軍最後撤離 | 1940-06-01～1940-06-03 | day | 3／3 | Ellis Situation Map 'Situation on the evening of 1st June, 1940', facing p. 244 | 5 | pending（門檻：是） |
 | P6 | 法軍後衛與敦克爾克陷落 | 1940-06-03～1940-06-05 | day | 3／3 | **pending**（待查證：Ellis 無 6/2–6/4 situation map；候選 USMA 'Campaign in the West, Situation 4 June 1940'（見 mapSources）） | 0 | pending（門檻：是） |
 
@@ -64,55 +64,43 @@
 
 | feature_key | 前端舊段→新段 | 種類 | 配色組 | geom_basis | citation（A／全部） | 部隊番號 | 狀態 |
 |---|---|---|---|---|---|---|---|
-| dunkirk_1940_p1-front-0 | P1→P1 | front | allied | source_text | 1／1 | — | pending |
-| dunkirk_1940_p2-front-0 | P2→P2 | front | allied | source_text | 1／1 | — | pending |
-| dunkirk_1940_p3-front-0 | P3→P4 | front | allied | source_text | 1／1 | — | pending |
-| dunkirk_1940_p4-front-0 | P4→P5 | front | allied | source_text | 1／1 | — | pending |
-| dunkirk_1940_p4-front-1 | P4→P5 | front | unknown | source_text | 1／1 | — | pending |
-| dunkirk_1940_p1-arrow-0 | P1→P1 | arrow | axis | derived | 1／1 | 德軍 A 集團軍群 Kleist 裝甲集群（待查證） | pending |
-| dunkirk_1940_p1-arrow-1 | P1→P1 | arrow | axis | derived | 1／1 | 德軍 B 集團軍群第6軍團（三個師）（待查證） | pending |
-| dunkirk_1940_p1-arrow-2 | P1→P1 | arrow | axis | derived | 0／1 | 德軍 Hoth 集群（待查證） | pending |
-| dunkirk_1940_p2-arrow-0 | P2→P2 | arrow | axis | derived | 0／1 | 德軍（比軍投降後沿海岸推進之部隊，番號待查）（待查證） | pending |
-| dunkirk_1940_p3-arrow-0 | P3→P4 | arrow | axis | derived | 1／1 | 德軍（番號待查）（待查證） | pending |
-| dunkirk_1940_p3-arrow-1 | P3→P4 | arrow | axis | derived | 1／1 | 德軍（番號待查）（待查證） | pending |
-| dunkirk_1940_p4-arrow-0 | P4→P5 | arrow | axis | derived | 0／1 | 德軍（番號待查）（待查證） | pending |
-| dunkirk_1940_p1-site-0 | P1→P1 | site | axis | derived | 1／1 | — | pending |
-| dunkirk_1940_p1-site-1 | P1→P1 | site | axis | derived | 1／1 | — | pending |
-| dunkirk_1940_p1-site-2 | P1→P1 | site | allied | derived | 1／1 | — | pending |
-| dunkirk_1940_p1-site-3 | P1→P1 | site | contested | derived | 1／1 | — | pending |
-| dunkirk_1940_p2-site-0 | P2→P2 | site | contested | derived | 0／1 | — | pending |
-| dunkirk_1940_p2-site-1 | P2→P2 | site | axis | derived | 1／1 | — | pending |
-| dunkirk_1940_p2-site-2 | P2→P2 | site | allied | derived | 1／1 | — | pending |
-| dunkirk_1940_p3-site-0 | P3→P4 | site | contested | derived | 0／1 | — | pending |
-| dunkirk_1940_p3-site-1 | P3→P4 | site | allied | derived | 1／1 | — | pending |
-| dunkirk_1940_p3-site-2 | P3→P4 | site | contested | derived | 1／1 | — | pending |
-| dunkirk_1940_p4-site-0 | P4→P5 | site | axis | derived | 0／0 | — | pending；**缺出處** |
-| dunkirk_1940_p4-site-1 | P4→P5 | site | axis | derived | 1／1 | — | pending |
-| dunkirk_1940_p5-site-0 | P5→不配（deferred） | site | axis | derived | 1／1 | — | pending |
-| dunkirk_1940_p5-site-1 | P5→不配（deferred） | site | axis | derived | 0／0 | — | pending；**缺出處** |
+| dunkirk_1940_main_1-front-0 | P1→P1 | front | allied | source_text | 1／1 | — | pending |
+| dunkirk_1940_main_2-front-0 | P2→P2 | front | allied | source_text | 3／3 | — | pending |
+| dunkirk_1940_main_4-front-0 | P4→P4 | front | allied | source_text | 2／2 | — | pending |
+| dunkirk_1940_main_5-front-0 | P5→P5 | front | allied | source_text | 1／2 | — | pending |
+| dunkirk_1940_main_5-front-1 | P5→P5 | front | unknown | source_text | 1／3 | — | pending |
+| dunkirk_1940_main_1-arrow-0 | P1→P1 | arrow | axis | derived | 1／2 | 德軍 A 集團軍群 Kleist 裝甲集群（待查證） | pending |
+| dunkirk_1940_main_1-arrow-1 | P1→P1 | arrow | axis | derived | 1／2 | 德軍 B 集團軍群第6軍團（三個師）（待查證） | pending |
+| dunkirk_1940_main_1-arrow-2 | P1→P1 | arrow | axis | derived | 0／2 | 德軍 Hoth 集群（待查證） | pending |
+| dunkirk_1940_main_1-site-0 | P1→P1 | site | axis | derived | 2／2 | — | pending |
+| dunkirk_1940_main_1-site-1 | P1→P1 | site | unknown | derived | 1／1 | — | pending |
+| dunkirk_1940_main_1-site-2 | P1→P1 | site | allied | derived | 1／1 | — | pending |
+| dunkirk_1940_main_1-site-3 | P1→P1 | site | unknown | derived | 1／1 | — | pending |
+| dunkirk_1940_main_2-site-0 | P2→P2 | site | unknown | derived | 1／1 | — | pending |
+| dunkirk_1940_main_2-site-1 | P2→P2 | site | allied | derived | 1／1 | — | pending |
+| dunkirk_1940_main_3-site-0 | P3→P3 | site | axis | derived | 2／2 | — | pending |
+| dunkirk_1940_main_4-site-0 | P4→P4 | site | allied | derived | 2／2 | — | pending |
+| dunkirk_1940_main_4-site-1 | P4→P4 | site | allied | derived | 1／1 | — | pending |
+| dunkirk_1940_main_4-site-2 | P4→P4 | site | unknown | derived | 2／2 | — | pending |
+| dunkirk_1940_main_5-site-0 | P5→P5 | site | unknown | derived | 2／2 | — | pending |
+| dunkirk_1940_main_5-site-1 | P5→P5 | site | allied | derived | 2／2 | — | pending |
+| dunkirk_1940_main_5-site-2 | P5→P5 | site | allied | derived | 1／1 | — | pending |
+| dunkirk_1940_main_6-site-0 | P6→不配（deferred） | site | axis | derived | 1／1 | — | pending |
 
 ## pending 引文明細
 
 | 所屬 | 引文（前 60 字） | 原因 |
 |---|---|---|
-| feature:dunkirk_1940_p1-arrow-2 | Hoth Group, starting from the Béthune–La Bassée area, also s… | 原引文 102 字超過 80，且 raw 原文中找不到逐字相符的子句 |
-| feature:dunkirk_1940_p2-arrow-0 | advanced troops of the enemy reached the perimeter between N… | 原引文 85 字超過 80，截不出 raw 逐字存在的子句 |
-| feature:dunkirk_1940_p4-arrow-0 | At Hoymille the attack penetrated the front held by a compan… | 原引文 85 字超過 80，截不出 raw 逐字存在的子句 |
-| feature:dunkirk_1940_p2-site-0 | capturing and holding an undestroyed bridge and a small brid… | 原引文 90 字超過 80，截不出 raw 逐字存在的子句 |
-| feature:dunkirk_1940_p3-site-0 | There had been fighting all day at Nieuport and while attack… | 原引文 106 字超過 80，截不出 raw 逐字存在的子句 |
+| feature:dunkirk_1940_main_5-front-0 | on the intermediate line behind the British defence of the B… | raw 原文中找不到逐字相符的句子 |
+| feature:dunkirk_1940_main_5-front-1 | there by the French frontier to the sea-which is called abov… | raw 原文中找不到逐字相符的句子 |
+| feature:dunkirk_1940_main_5-front-1 | by the French frontier to the sea-which is called above the … | raw 原文中找不到逐字相符的句子 |
+| feature:dunkirk_1940_main_1-arrow-0 | Robecq. There they sought to break through to the Poperinghe… | raw 原文中找不到逐字相符的句子 |
+| feature:dunkirk_1940_main_1-arrow-1 | three enemy divisions-the northern claw of the German pincer… | raw 原文中找不到逐字相符的句子 |
+| feature:dunkirk_1940_main_1-arrow-2 | Hoth Group, starting from the Béthune-La Bassée area, also s… | raw 原文中找不到逐字相符的句子 |
+| feature:dunkirk_1940_main_1-arrow-2 | the Béthune-La Bassée area, also struck north-east towards A… | raw 原文中找不到逐字相符的句子 |
 
 ## 截成逐字子句的引文
 
-- feature:dunkirk_1940_p2-front-0：「perimeter from Dunkirk through Bergues to Warhem」（ch. XIII, p. 211；原 149 字）
-- feature:dunkirk_1940_p3-front-0：「II Corps for the eastern half from the frontier to the sea at Nieuport.」（ch. XV, p. 225；原 120 字）
-- feature:dunkirk_1940_p4-front-0：「their forces joining up with the British on the Bergues Canal」（ch. XVI, p. 239；原 109 字）
-- feature:dunkirk_1940_p4-front-1：「which is called above the intermediate line.」（ch. XVI, p. 239；原 177 字）
-- feature:dunkirk_1940_p1-arrow-0：「There they sought to break through to the Poperinghe–Kemmel line」（ch. XII, p. 187；原 124 字）
-- feature:dunkirk_1940_p1-arrow-1：「three enemy divisions—the northern claw of the German pincer movement」（ch. XII, p. 194；原 104 字）
-- feature:dunkirk_1940_p1-site-3：「held out in a 'keep' in the centre of the town, isolated and surrounded」（ch. XII, p. 188；原 98 字）
-- feature:dunkirk_1940_p2-site-1：「the enemy was across their line of march」（ch. XIV, p. 215；原 82 字）
-- deferred:dunkirk_1940_p5-site-0：「the remaining French troops surrendered at nine o'clock that morning」（ch. XVI, p. 246；原 82 字）
-- deferred:totals：「When the operation ended 338,226 had been evacuated」（ch. XVI, p. 247；原 111 字）
 
 ## 來源與註記
 
@@ -120,7 +108,7 @@
   - 出版年分歧：1953 vs 1954——前端 JSON 作 1953（初版）；HyperWar 封面頁作 LONDON 1954。依考證輸入：出版年待核對，未決前不填。
 - `src-ramsay`（official_record，A）：Vice-Admiral Sir Bertram H. Ramsay, 'The Evacuation of the Allied Armies from Dunkirk and Neighbouring Beaches' (despatch dated 18 June 1940), Supplement to The London Gazette no. 38017, 17 July 1947；publisher＝The London Gazette。
 - 撤出人數 338,226：英方數字（英國官方戰史 Ellis 所載；非各方共同統計）；battle_figures 屬 C3；metric 值域目前沒有 evacuated，C3 時再議，不在 C1 入庫。
-- 部隊番號（箭頭文字，保留在 props，verification＝pending，未建 battle_units）：德軍 A 集團軍群 Kleist 裝甲集群；德軍 B 集團軍群第6軍團（三個師）；德軍 Hoth 集群；德軍（比軍投降後沿海岸推進之部隊，番號待查）；德軍（番號待查）
+- 部隊番號（箭頭文字，保留在 props，verification＝pending，未建 battle_units）：德軍 A 集團軍群 Kleist 裝甲集群；德軍 B 集團軍群第6軍團（三個師）；德軍 Hoth 集群
 
 ## 缺口（→ C3 event_gaps）
 

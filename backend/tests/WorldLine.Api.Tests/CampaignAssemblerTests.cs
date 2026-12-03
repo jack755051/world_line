@@ -104,8 +104,8 @@ public sealed class CampaignAssemblerTests
     [Fact]
     public void Dunkirk_seed_output_matches_seed_and_static_json_geometry()
     {
-        // C1b（Tai 2026-11-11 13:47）：戰役主體與六個階段改依考證輸入，不再等於前端舊五段；
-        // 圖形幾何仍取自前端 JSON，舊 P5 的圖形因新 P6 沒有戰線圖而移入 deferred、不輸出。
+        // C1b（Tai 2026-11-11 13:47）：戰役主體與六個階段改依考證輸入；圖形幾何仍取自前端 JSON，P6 沒有戰線圖 → 圖形移入 deferred、不輸出。
+        // G3（2026-12-01）起前端靜態檔改由 build_campaign.py 產生（階段鍵 _main_N，六段一一對應）；seed 用 import_campaign_seed.py 從同一份重產（Tai 2026-12-03 選 A）。
         var seed = Load("data", "seed", "battles", "dunkirk_1940.seed.json");
         var web = Load("frontend", "public", "campaigns", "dunkirk_1940.json");
         var api = Build(FromSeed());
@@ -131,7 +131,7 @@ public sealed class CampaignAssemblerTests
         var seqByKey = seed["features"]!.AsArray().ToDictionary(
             f => f!["feature_key"]!.GetValue<string>(), f => f!["phase_seq"]!.GetValue<int>());
         var deferred = seed["deferred"]!["features"]!.AsArray().Select(f => f!["feature_key"]!.GetValue<string>()).ToHashSet();
-        Assert.Equal(["dunkirk_1940_p5-site-0", "dunkirk_1940_p5-site-1"], deferred.Order(StringComparer.Ordinal));
+        Assert.Equal(["dunkirk_1940_main_6-site-0"], deferred.Order(StringComparer.Ordinal));
         foreach (var layer in new[] { "fronts", "arrows", "sites" })
         {
             var wf = web["layers"]![layer]!["features"]!.AsArray()
@@ -151,8 +151,8 @@ public sealed class CampaignAssemblerTests
                 Assert.Equal(w["properties"]!["group"]!.GetValue<string>(), f["properties"]!["group"]!.GetValue<string>());
             }
         }
-        // P3（無對應舊圖形）與 P6（無戰線圖）不配地圖要素。
-        Assert.DoesNotContain(seqByKey.Values, s => s is 3 or 6);
+        // P6（無戰線圖）不配地圖要素（Tai 2026-11-11 13:47）。P3 原本只是舊五段沒有對應圖形，G3 後有據點，照配。
+        Assert.DoesNotContain(seqByKey.Values, s => s is 6);
     }
 
     [Fact]

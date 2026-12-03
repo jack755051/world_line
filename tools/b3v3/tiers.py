@@ -1598,7 +1598,7 @@ class Runner:
         res["stage1"] = {"verdict": row["verdict"], "paragraphs": row["paragraphs"], "zhChars": row["zhChars"],
                          "needs": needs_of(row)}
         self.journal.log("tier_start", id=bio, batch=nn, verdict=row["verdict"], needs="；".join(needs_of(row)))
-        skip_deep = skips_stage2(self.args, needs_of(row))
+        skip_deep = skips_stage2(self.args, needs_of(row)) or getattr(self.args, "c_only", False)   # --c-only：第二階段先前已跑過且仍不足，直接進 C
         if not stage2_needs(needs_of(row)):
             res["outcome"] = "stage1"
         else:
@@ -1608,7 +1608,7 @@ class Runner:
         if res.get("outcome") == "stage1":
             pass
         elif skip_deep:
-            res["stage2"] = {"skipped": "只缺迄日（--skip-stage2-end-only）", "verdict": row["verdict"],
+            res["stage2"] = {"skipped": "第二階段先前已跑（--c-only）" if getattr(self.args, "c_only", False) else "只缺迄日（--skip-stage2-end-only）", "verdict": row["verdict"],
                              "paragraphs": row["paragraphs"], "zhChars": row["zhChars"], "needs": needs_of(row)}
             self.journal.log("stage2_skipped", id=bio, reason="end-only")
         else:
@@ -1994,6 +1994,7 @@ def main(argv=None):
     r.add_argument("--max-browser-cost", type=float, default=0.5)
     r.add_argument("--skip-stage2-end-only", action="store_true",
                    help="只缺迄日（篇幅已夠）的人跳過第二階段，直接進 C 補充")
+    r.add_argument("--c-only", action="store_true", help="第二階段先前已跑過仍不足的人：跳過第二階段，直接進 C 補充（Tai 2026-12-03）")
     k = sub.add_parser("check")
     k.add_argument("--spec", required=True)
     k.add_argument("--id", required=True)

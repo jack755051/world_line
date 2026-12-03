@@ -407,7 +407,7 @@ def cmd_lookup(rawdir, rawmap_path, source_key, keywords, max_chars):
     return format_report(header, snippets, max_chars, lead)
 
 
-def cmd_fetch(rawdir, rawmap_path, source_key, url, keywords, max_chars):
+def cmd_fetch(rawdir, rawmap_path, source_key, url, keywords, max_chars, supplement_c=False):
     check_source_key(source_key)
     check_url(url)
     rawdir = Path(rawdir)
@@ -434,7 +434,7 @@ def cmd_fetch(rawdir, rawmap_path, source_key, url, keywords, max_chars):
         ]
         return format_report(header, snippets, max_chars, lead)
 
-    res = SF.get(url, refresh=refetch, who="tools/b3v3/fetch_source.py")
+    res = SF.get(url, refresh=refetch, who="tools/b3v3/fetch_source.py", supplement_c=supplement_c)
     if res["status"] in ("blocked", "banned"):
         label = res["status"] if res["status"] == "banned" or not res.get("http") else f"blocked_{res['http']}"
         return cap_text(

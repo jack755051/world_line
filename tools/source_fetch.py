@@ -25,7 +25,8 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "tools"))
-from source_policy import banned, archive_host  # noqa: E402
+from source_policy import banned, archive_host, POLICY  # noqa: E402
+SUPPLEMENT_C_ONLY = tuple(POLICY.get("supplementCOnlyHosts") or ())
 
 STORE = Path(os.environ.get("WL_SOURCE_STORE", Path.home() / "wl-source-cache" / "store"))
 UA = "WorldLine-research/0.1 (historical source verification; non-commercial)"
@@ -148,10 +149,14 @@ def by_sha(sha):
     return p if p.exists() else None
 
 
-def get(url, *, network=True, refresh=False, archive_snapshot=False, who=None):
-    """取得原文。回傳 {status, url, sha256?, path?, http?, why?}。status：fetched／cached／blocked／banned／error／not_cached。"""
+def get(url, *, network=True, refresh=False, archive_snapshot=False, who=None, supplement_c=False):
+    """取得原文。回傳 {status, url, sha256?, path?, http?, why?}。status：fetched／cached／blocked／banned／error／not_cached。
+    supplement_c=True：呼叫端明說是人物生平 C 級補充區（person.supplementC）用；只放行 source-policy.json 的
+    supplementCOnlyHosts（Wikipedia、Wikidata），其餘禁用網域照擋（docs/source-rules.md §2「C 級補充區」，Tai 2026-11-18）。"""
     url = canon(url)
     hit = banned(url)
+    if hit and supplement_c and hit in SUPPLEMENT_C_ONLY:
+        hit = None
     if hit:
         return {"status": "banned", "url": url, "why": f"禁用網域 {hit}"}
     host = urllib.parse.urlparse(url).hostname or ""

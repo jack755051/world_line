@@ -20,6 +20,7 @@
 """
 import argparse
 import copy
+import functools
 import hashlib
 import importlib.util
 import json
@@ -696,7 +697,8 @@ def c_prefilter(agent, row, http=None, fetcher=None, max_pages=3, today=None):
     f = files(agent)
     info = pre.parse_line(agent.get("line") or agent.get("name") or "", agent["bioId"])
     http = http or pre.Http(Path(agent["rawDir"]).parents[1] / "_index")
-    fetcher = fetcher or fetch_source.cmd_fetch
+    # 只有 C 補充區放行 Wikipedia（supplementCOnlyHosts）；12-01 改用共用抓取器後漏了這個開關，第三階段全被當禁用網域（2026-12-03 修）
+    fetcher = fetcher or functools.partial(fetch_source.cmd_fetch, supplement_c=True)
     pre.LAST_ENTITY.clear()
     qid, aliases, _urls = pre.index_lookup(http, info)
     entity = pre.LAST_ENTITY.get("entity") or {}

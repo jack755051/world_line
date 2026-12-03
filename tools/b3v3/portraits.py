@@ -37,6 +37,8 @@ DECISION = "Tai 2026-12-03「好」：人物照片批次補齊（Wikidata P18 �
 UA = A.SF.UA + " (portrait license check)"
 COMMONS = "https://commons.wikimedia.org/w/api.php"
 
+# pd_other 不收的理由：上傳者自稱自己拍（歷史人物照多半不實）、Commons 標待查（Tai 2026-12-03「1.也做」）
+PD_DOUBT = re.compile(r"PD[- ]self|to be checked|own work|needing review|disputed", re.I)
 PD_FED = re.compile(r"PD[- ]?USGov|PD US Government|PD[- ]US[- ](Army|Navy|Air Force|Marines?|Coast Guard|Military|Congress|NARA|DOD|DoD|NOAA|NASA)", re.I)
 PD_EXPIRED = re.compile(r"PD[- ]old|PD Old|PD[- ]anon|expired|not[ _-]?renewed|PD[- ]?1996|PD China 1996|oldphoto|simple photos|"
                         r"PD[- ]US[- ](no[ _-]notice|19\d\d|pre|unpublished)|PD[- ]1923|PD[- ]Art|PD Sweden|PD[- ]Japan|PD Finland|"
@@ -218,7 +220,12 @@ def license_of(meta):
         hit = next((c for c in pdcats if PD_EXPIRED.search(c)), None)
         if hit:
             return "pd_expired", "https://commons.wikimedia.org/wiki/Category:" + urllib.parse.quote(hit.replace(" ", "_")), hit
-        return None, None, "待決：公有領域理由不是保護期已過或美國聯邦政府作品（" + ("、".join(pdcats[:4]) or "分類未標理由") + "），DB 沒有對應授權代碼"
+        if not pdcats:
+            return None, None, "待決：公有領域但分類未標理由"
+        bad = next((c for c in pdcats if PD_DOUBT.search(c)), None)
+        if bad:
+            return None, None, f"不收：公有領域理由存疑（{bad}）"
+        return "pd_other", "https://commons.wikimedia.org/wiki/Category:" + urllib.parse.quote(pdcats[0].replace(" ", "_")), pdcats[0]
     return None, None, f"不收：授權 {short or lic or '不明'} 不在允許清單"
 
 
@@ -238,7 +245,8 @@ def decide(p, cm):
     author = strip_html(meta.get("Artist")) or "Unknown author"
     credit = strip_html(meta.get("Credit"))
     attr = strip_html(meta.get("Attribution"))
-    lic_txt = {"cc0": "CC0", "cc_by": basis, "cc_by_sa": basis, "us_federal_pd": f"public domain ({basis})", "pd_expired": f"public domain ({basis})"}[code]
+    lic_txt = {"cc0": "CC0", "cc_by": basis, "cc_by_sa": basis, "us_federal_pd": f"public domain ({basis})", "pd_expired": f"public domain ({basis})",
+               "pd_other": f"public domain ({basis})"}[code]
     attribution = f"{attr or author}, {lic_txt}, via Wikimedia Commons"
     restr = meta.get("Restrictions") or ""
     note = f"Commons extmetadata：LicenseShortName={meta.get('LicenseShortName')}；License={meta.get('License')}；依據={basis}；Artist={author[:120]}"

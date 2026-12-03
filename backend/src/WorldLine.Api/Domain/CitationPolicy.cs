@@ -12,6 +12,14 @@ public static class CitationPolicy
     public static readonly IReadOnlySet<string> PrimaryLicenseAllowlist =
         new HashSet<string>(StringComparer.Ordinal) { "us_federal_pd", "pd_expired", "cc0", "cc_by", "cc_by_sa" };
 
+    /// <summary>
+    /// 人物照片允許的授權：<see cref="PrimaryLicenseAllowlist"/> 加 pd_other（公有領域，理由不是保護期已過或美國聯邦政府作品，
+    /// 例：各國政府作品豁免、無著作權標示；原始 Commons 授權標示記在 portrait_license_url／署名）。
+    /// docs/source-rules.md §3「只收公有領域或 CC」不限公有領域理由（Tai 2026-12-03「1.也做」）。地圖 primary citation 不適用。
+    /// </summary>
+    public static readonly IReadOnlySet<string> PortraitLicenseAllowlist =
+        new HashSet<string>(PrimaryLicenseAllowlist.Append("pd_other"), StringComparer.Ordinal);
+
     /// <summary>R7：只標「自製」的來源不採用。比對時忽略大小寫與前後空白（清單為實作提案，待拍板）。</summary>
     private static readonly HashSet<string> SelfMadePublishers =
         new(StringComparer.OrdinalIgnoreCase) { "自製", "自制", "self-made", "self made", "selfmade", "own work" };

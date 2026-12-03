@@ -521,7 +521,7 @@ public sealed class WorldLineDbContext(DbContextOptions<WorldLineDbContext> opti
                     "portrait_url IS NULL OR (portrait_source_url IS NOT NULL AND portrait_license_code IS NOT NULL " +
                     "AND portrait_attribution IS NOT NULL AND portrait_retrieved_on IS NOT NULL)");
                 t.HasCheckConstraint("ck_leader_bios_portrait_license",
-                    "portrait_license_code IS NULL OR " + InList("portrait_license_code", CitationPolicy.PrimaryLicenseAllowlist.Order()));
+                    "portrait_license_code IS NULL OR " + InList("portrait_license_code", CitationPolicy.PortraitLicenseAllowlist.Order()));
             });
             e.Property(x => x.Id).HasDefaultValueSql("gen_random_uuid()");
             e.Property(x => x.BirthDatePrecision).HasMaxLength(8);

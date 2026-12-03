@@ -1,3 +1,4 @@
+using WorldLine.Api.Domain;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
@@ -126,6 +127,16 @@ public sealed class PersonDetailTests(PostGisFixture fx)
         var k = new ApiTestKit(fx);
         var res = await k.W.PostAsJsonAsync("/api/v1/leader-bios", new { name = "Bad Portrait", isTest = true, portrait = Portrait(license, attribution) });
         await ApiTestKit.Expect(res, HttpStatusCode.BadRequest);
+    }
+
+    [Fact]
+    public async Task Portrait_accepts_pd_other_but_map_primary_allowlist_does_not()
+    {
+        // pd_other：公有領域、理由不是保護期已過或美國聯邦（Tai 2026-12-03）；只限照片，地圖 primary citation 清單不變
+        var k = new ApiTestKit(fx);
+        var res = await k.W.PostAsJsonAsync("/api/v1/leader-bios", new { name = "PD Other Portrait", isTest = true, portrait = Portrait("pd_other") });
+        await ApiTestKit.Expect(res, HttpStatusCode.Created);
+        Assert.DoesNotContain("pd_other", CitationPolicy.PrimaryLicenseAllowlist);
     }
 
     [Fact]

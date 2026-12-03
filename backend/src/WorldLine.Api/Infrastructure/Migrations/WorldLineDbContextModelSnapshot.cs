@@ -1718,7 +1718,7 @@ namespace WorldLine.Api.Infrastructure.Migrations
 
                             t.HasCheckConstraint("ck_leader_bios_portrait_complete", "portrait_url IS NULL OR (portrait_source_url IS NOT NULL AND portrait_license_code IS NOT NULL AND portrait_attribution IS NOT NULL AND portrait_retrieved_on IS NOT NULL)");
 
-                            t.HasCheckConstraint("ck_leader_bios_portrait_license", "portrait_license_code IS NULL OR portrait_license_code IN ('cc_by', 'cc_by_sa', 'cc0', 'pd_expired', 'us_federal_pd')");
+                            t.HasCheckConstraint("ck_leader_bios_portrait_license", "portrait_license_code IS NULL OR portrait_license_code IN ('cc_by', 'cc_by_sa', 'cc0', 'pd_expired', 'pd_other', 'us_federal_pd')");
 
                             t.HasCheckConstraint("ck_leader_bios_retraction_reason", "retracted_at IS NULL OR retraction_reason IS NOT NULL");
 

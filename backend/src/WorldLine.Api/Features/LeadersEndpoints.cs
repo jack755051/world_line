@@ -240,9 +240,9 @@ public static class LeadersEndpoints
     private static void ApplyPortrait(LeaderBio bio, CreateLeaderPortraitRequest p)
     {
         var license = Mapping.RequireText(p.LicenseCode, "portrait.licenseCode", 32);
-        if (!CitationPolicy.PrimaryLicenseAllowlist.Contains(license))
+        if (!CitationPolicy.PortraitLicenseAllowlist.Contains(license))
             throw ApiError.BadRequest(ErrorCodes.SourceNotQualified,
-                $"照片授權（{license}）不在允許清單（{string.Join(", ", CitationPolicy.PrimaryLicenseAllowlist)}）。", "portrait.licenseCode");
+                $"照片授權（{license}）不在允許清單（{string.Join(", ", CitationPolicy.PortraitLicenseAllowlist)}）。", "portrait.licenseCode");
         bio.PortraitUrl = RequireHttpsUrl(p.Url, "portrait.url");
         bio.PortraitSourceUrl = RequireHttpsUrl(p.SourceUrl, "portrait.sourceUrl");
         bio.PortraitAuthor = string.IsNullOrWhiteSpace(p.Author) ? null : p.Author.Trim();

@@ -52,7 +52,7 @@ import { ReleaseInfoService } from '../../core/release-info';
               <button type="button" role="menuitem" data-testid="topbar-menu-legend" class="flex min-h-12 items-center justify-between gap-3 px-3 text-left hover:bg-wl-surface-container"
                 (click)="menuOpen.set(false); legendToggle.emit()"><span>{{ tr('legend.title') }}</span><svg lucideBookOpen class="size-4 text-wl-on-surface-variant"></svg></button>
               <div class="my-1 h-px bg-wl-outline-variant" aria-hidden="true"></div>
-              <a href="version" role="menuitem" data-testid="topbar-menu-version" class="flex min-h-11 items-center justify-between gap-3 px-3 text-[12px] text-wl-on-surface-variant hover:bg-wl-surface-container"
+              <a [attr.href]="versionHref()" role="menuitem" data-testid="topbar-menu-version" class="flex min-h-11 items-center justify-between gap-3 px-3 text-[12px] text-wl-on-surface-variant hover:bg-wl-surface-container"
                 [attr.aria-label]="versionTitle()"><span>{{ lang() === 'en' ? 'Version' : '版本' }}</span><span class="font-mono">{{ versionText() }}</span></a>
               <div data-testid="topbar-menu-credit" class="px-3 pb-2 pt-1 text-[10px] leading-[16px] tracking-[0.04em] text-wl-on-surface-variant/75">{{ tr('app.copyright') }}<br />{{ tr('app.credit') }}</div>
             </div>
@@ -66,7 +66,7 @@ import { ReleaseInfoService } from '../../core/release-info';
         <span class="whitespace-nowrap font-wl-serif text-[17px] font-semibold tracking-wide text-wl-on-surface">Sanring World Line</span>
         <!-- 版本號（Tai 2026-11-15：一眼看得出目前版本）：只寫版本號，與 logo 同高置中；點了到「版本資訊」頁。平板寬度（md，768–1023px）頂列放不下，不顯示 -->
         @if (bp() !== 'md') {
-        <a href="version" data-testid="topbar-version" class="inline-flex h-7 items-center whitespace-nowrap font-mono text-[11px] leading-none text-wl-on-surface-variant hover:text-wl-on-surface hover:underline"
+        <a [attr.href]="versionHref()" data-testid="topbar-version" class="inline-flex h-7 items-center whitespace-nowrap font-mono text-[11px] leading-none text-wl-on-surface-variant hover:text-wl-on-surface hover:underline"
           [attr.title]="versionTitle()" [attr.aria-label]="versionTitle()">{{ versionText() }}</a>
         }
       </span>
@@ -116,6 +116,8 @@ export class TopBar {
   protected readonly versionTitle = this.release.title;
   readonly date = input.required<string>();
   readonly lang = input<Lang>('zh-Hant');
+  /** 版本頁連結（PRD §8.14）：英文介面帶 ?lang=en，版本紀錄跟著顯示英文。 */
+  protected readonly versionHref = computed(() => (this.lang() === 'en' ? 'version?lang=en' : 'version'));
   readonly loading = input(false);
   readonly legendOpen = input(true);
   readonly controlStatus = input<LoadStatus>('idle');

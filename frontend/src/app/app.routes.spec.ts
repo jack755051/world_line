@@ -28,4 +28,12 @@ describe('routes', () => {
     await harness.navigateByUrl('/version');
     expect(harness.routeNativeElement?.querySelector('[data-testid="version-page"]')).not.toBeNull();
   });
+
+  it('/version 的分頁標題跟著語言', async () => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/version?lang=en');
+    expect(document.title).toBe('Version｜Sanring World Line');
+    await harness.navigateByUrl('/version');
+    expect(document.title).toBe('版本｜Sanring World Line');
+  });
 });

@@ -1217,6 +1217,25 @@ erDiagram
 - **入口**：右側面板「事件」分頁的「戰役」標籤（8.3）。沒達到最低上線標準的戰役不作為正式入口（Decision 5）。
 - **四態、data-testid**：`TODO`，併入 Angular 時依 design.md 補齊。
 
+### 8.14 版本資訊與版本紀錄頁（`pages/version`，路由 `/version`）
+
+- **定位**（Tai 2026-12-03「3 要做，一起做」）：讓使用者看得到每一版改了什麼。路由沿用現有的 `/version`（頁首版本號、手機「⋯」選單的版本列已連到這裡），不另開路由。
+- **現況**：上半部列版本號、資料／圖磚／映像發佈時間、建置時間、commit；下半部「變更紀錄」直接以 `<pre>` 顯示整份 `CHANGELOG.md`。那份是寫給開發者的，大半是正式站看不到的東西（戰役頁、工具），且只有中文。
+- **改為**：
+  - 上半部（版本資訊）不變。
+  - 下半部改成「版本紀錄」：讀 `frontend/public/releases.json`（跟網頁一起建置），每一版一段，最新在上：版本號、日期、分類標題（例：人物、陣營、手機版、修正）、條列說明。
+  - 內容只寫正式站看得到的改動，用使用者看得懂的話；開發者版仍是 `CHANGELOG.md`，不在頁面顯示。
+  - 中英雙語（R4）：每一條都有 `zh-Hant`、`en`；介面語言切到 EN 時顯示英文，缺英文時顯示中文並照 8.10 標缺翻譯。
+  - 0.0.1–0.0.3 由 `CHANGELOG.md` 改寫成使用者版本補上。
+- **`releases.json` 形狀**：`{ "releases": [ { "version": "0.0.4", "date": "2026-12-0X", "sections": [ { "title": {"zh-Hant": "…", "en": "…"}, "items": [ {"zh-Hant": "…", "en": "…"} ] } ] } ] }`。版本號須為 x.y.z、日期 ISO；格式不對的那一版略過，不讓整頁壞掉。
+- **四態**：
+  - loading：版本紀錄區顯示「載入中…」，上半部照常。
+  - empty：`releases` 為空時顯示「尚無版本紀錄」。
+  - error：讀不到或不是 JSON 時顯示「無法載入版本紀錄」，上半部照常。
+  - success：完整列出。
+- **data-testid**：沿用 `version-page`、`version-number`、`version-data`、`version-build-time`、`version-commit`、`version-back`；新增 `release-list`、`release-entry`（每一版）、`release-error`。
+- **發佈流程**：每次發佈正式版時，`releases.json` 補一段與 `CHANGELOG.md` 的 `[x.y.z]` 同時提交；發佈檢查清單把它列為一步。
+
 ## 9. 風險與相依 (Risks & Dependencies)
 
 ### 風險
@@ -1343,6 +1362,12 @@ erDiagram
 ---
 
 ## 修訂紀錄
+
+### 2026-12-03：版本紀錄頁（8.14）
+
+- Tai 2026-12-03 要訂 v0.0.4、加版本紀錄頁（「1 先寫草稿，2. 你來執行，3 要做，一起做」「4. 好」先補 PRD 再實作）。
+- 新增 8.14：沿用 `/version`，下半部由整份 `CHANGELOG.md` 改成讀 `public/releases.json` 的使用者版本紀錄（中英雙語）。
+- 憲法 2026-12-02 新增的 R11（歷史分三層）尚未同步進本 PRD，另案處理。
 
 ### 2026-11-25（二）：Q0c、Q21、Q22、Q23 拍板
 

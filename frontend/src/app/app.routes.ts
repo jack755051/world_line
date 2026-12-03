@@ -18,7 +18,9 @@ export const routes: Routes = [
   },
   {
     path: 'version',
-    title: '版本｜Sanring World Line',
+    // 分頁標題跟著版本頁的語言（PRD §8.14；?lang=en 時英文）
+    title: (route) => (route.queryParamMap.get('lang') === 'en' ? 'Version｜Sanring World Line' : '版本｜Sanring World Line'),
+    runGuardsAndResolvers: 'paramsOrQueryParamsChange',
     loadComponent: () => import('./pages/version/version.page').then((m) => m.VersionPage),
   },
   {

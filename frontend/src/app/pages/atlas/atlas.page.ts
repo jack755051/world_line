@@ -127,7 +127,8 @@ battlePageMode(); // 開頁當下就記住（之後網址會被改寫）
                 (emptyClick)="clearSelection(); state.legendOpen.set(false)" (featureHover)="onFeatureHover($event)" />
 
 
-              @if (firstLoad()) {
+              <!-- 全畫面遮罩出現時由遮罩顯示同一句（含日期），這裡不再疊一個框 -->
+              @if (firstLoad() && !(busyVisible() || busyFading())) {
                 <div data-testid="map-loading" class="pointer-events-none absolute inset-0 flex items-center justify-center">
                   <span class="wl-paper flex items-center gap-2 px-4 py-2 wl-text1"><sanring-spinner size="sm" ariaLabel="loading" />{{ tr('map.loading', { date: state.date() }) }}</span>
                 </div>
@@ -307,7 +308,7 @@ battlePageMode(); // 開頁當下就記住（之後網址會被改寫）
               <div data-testid="map-busy" role="status" aria-live="polite"
                 class="wl-paper pointer-events-none flex items-center gap-2 px-4 py-2 wl-text1 shadow-[var(--wl-shadow-panel)]">
                 <sanring-spinner size="sm" speed="normal" [ariaLabel]="tr('map.busy')" />
-                <span>{{ tr('map.busy') }}</span>
+                <span>{{ firstLoad() ? tr('map.loading', { date: state.date() }) : tr('map.busy') }}</span>
               </div>
             </div>
           }

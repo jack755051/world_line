@@ -34,6 +34,55 @@ export function campOf(alignment: Pick<RegimeAlignmentDto, 'camp'> | null | unde
   return (alignment && API_CAMP[alignment.camp]) ?? null;
 }
 
+/** 共同交戰淺色的混白比例（Tai 2026-11-24：共同交戰用所站那一邊代表色的淺色）。 */
+const CO_BELLIGERENT_LIGHTEN = 0.45;
+
+/**
+ * 陣營切片的填色。共同交戰有 side（憲法 §6，Tai 2026-11-24）時取那一邊代表色的淺色；
+ * 沒有 side 的舊資料或一戰兩方（前端尚無一戰色系）退回共同交戰色。
+ */
+export function alignmentFill(alignment: Pick<RegimeAlignmentDto, 'camp' | 'side'> | null | undefined): string | null {
+  const camp = campOf(alignment);
+  if (!camp) return null;
+  if (camp === 'cobelligerent' && (alignment?.side === 'axis' || alignment?.side === 'allies'))
+    return lighten(CAMP_FILL[alignment.side], CO_BELLIGERENT_LIGHTEN);
+  return CAMP_FILL[camp];
+}
+
+/**
+ * 陣營視角專用色（Tai 2026-11-24「越衝突越好」）：對立兩方用藍 vs 橘紅（色盲安全的對立色相），
+ * 與紙灰底、彼此都拉開；不影響一般地圖與圖例用的 CAMP_FILL。共同交戰＝所站那一邊的淺色（FACTION_CO_LIGHTEN）。
+ * 一戰（協約國 entente vs 中歐同盟國 central）沿用同一組藍 vs 橘紅，資料建好後直接可用。
+ */
+export const FACTION_FILL = {
+  allies: '#1f5fbf',
+  axis: '#e4570f',
+  entente: '#1f5fbf',
+  central: '#e4570f',
+} as const;
+export type FactionSide = keyof typeof FACTION_FILL;
+/** 陣營視角的陣營鍵：四個對立方＋共同交戰。 */
+export type FactionCamp = FactionSide | 'cobelligerent';
+export const FACTION_CO_LIGHTEN = 0.5;
+
+/** API 的 camp 值 → 陣營視角的陣營鍵（中立與不認得的值回 null，不上色、不出卡）。 */
+const FACTION_API_CAMP: Record<string, FactionCamp> = {
+  axis: 'axis', allies: 'allies', entente: 'entente', central: 'central', central_powers: 'central', co_belligerent: 'cobelligerent',
+};
+export function factionCampOf(camp: string | null | undefined): FactionCamp | null {
+  return (camp && FACTION_API_CAMP[camp]) || null;
+}
+/** API 的 side 值 → 對立方（共同交戰用）。 */
+export function factionSideOf(side: string | null | undefined): FactionSide | null {
+  const c = factionCampOf(side);
+  return c && c !== 'cobelligerent' ? c : null;
+}
+/** 陣營視角色：正式成員＝該方色；共同交戰＝所站那一邊的淺色；共同交戰沒有 side 時用中性灰紫（不推定站哪邊）。 */
+export function factionColor(camp: FactionCamp, side: FactionSide | null): string {
+  if (camp !== 'cobelligerent') return FACTION_FILL[camp];
+  return side ? lighten(FACTION_FILL[side], FACTION_CO_LIGHTEN) : '#9c8fb0';
+}
+
 export interface CampTones {
   /** 政權 → 色；沒有陣營資料的政權回「陣營未建置」色 */
   toneFor: ToneFor;
@@ -56,18 +105,17 @@ export const CAMP_FILL: Record<Camp, string> = {
 /** 依 API 回傳的 `controllerAlignment` 決定每個控制方的陣營與填色（PRD §12 Q11：色系由 regime_alignments 決定）。 */
 export function campTonesFrom(dto: ControlMapDto | null | undefined): CampTones {
   const camps = new Map<string, Camp>();
+  const fills = new Map<string, string>();
   for (const f of dto?.featureCollection.features ?? []) {
     const id = f.properties.controllerRegimeId;
     if (camps.has(id)) continue;
     const camp = campOf(f.properties.controllerAlignment);
-    if (camp) camps.set(id, camp);
+    const fill = alignmentFill(f.properties.controllerAlignment);
+    if (camp && fill) { camps.set(id, camp); fills.set(id, fill); }
   }
   const campFor = (id: string | null | undefined): Camp | null => (id && camps.get(id)) || null;
   return {
-    toneFor: (id) => {
-      const c = campFor(id);
-      return c ? CAMP_FILL[c] : CAMP_UNASSIGNED_TONE;
-    },
+    toneFor: (id) => (id && fills.get(id)) || CAMP_UNASSIGNED_TONE,
     campFor,
   };
 }
@@ -75,6 +123,10 @@ export function campTonesFrom(dto: ControlMapDto | null | undefined): CampTones 
 /** 控制資料缺候選 A（DESIGN.md：紙底＋6px 網格細墨點 35%）。M1 實測前先用 A。 */
 export const GAP_STYLE = { dotColor: 'rgba(58,47,40,0.35)', grid: 6 } as const;
 export const GAP_IMAGE_ID = 'wl-gap-dots';
+
+/** 主權爭議範圍（憲法 R6、I3）：朱紅斜線＋點線外框，疊在各方的國界填色上；不與非主權（政權色斜線）、控制資料缺（墨點）共用樣式。 */
+export const DISPUTE_COLOR = '#b3261e';
+export const DISPUTE_IMAGE_ID = 'wl-hatch-partial-b3261e';
 
 export interface GapProps {
   gapId: string;
@@ -107,6 +159,13 @@ export function evidenceFor(theaterCode: string, theaters: readonly TheaterState
   const s = theaters?.find((x) => x.theaterCode === theaterCode)?.state;
   if (s === 'attested' || s === 'interpolated' || s === 'outside') return s;
   return 'unknown';
+}
+
+/** 與白色混合（amount 0–1）。 */
+export function lighten(hex: string, amount: number): string {
+  const n = parseInt(hex.slice(1), 16);
+  const f = (v: number) => Math.max(0, Math.min(255, Math.round(v + (255 - v) * amount)));
+  return `#${((1 << 24) | (f((n >> 16) & 255) << 16) | (f((n >> 8) & 255) << 8) | f(n & 255)).toString(16).slice(1)}`;
 }
 
 export function darken(hex: string, amount: number): string {

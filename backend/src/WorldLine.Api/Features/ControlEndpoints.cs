@@ -145,11 +145,15 @@ public static class ControlEndpoints
         return ApiResults.Created($"/api/v1/control-records/{record.Id}", new ControlRecordCreatedDto(record.Id, version.Id));
     }
 
-    /// <summary>GET /control?date=：指定日期的控制區（現行版本），並依戰區回報史料／推估狀態（PRD §6.7）。</summary>
-    public static async Task<IResult> GetControl(DateOnly? date, WorldLineDbContext db, CancellationToken ct)
+    /// <summary>
+    /// GET /control?date=&amp;system=：指定日期的控制區（現行版本），並依戰區回報史料／推估狀態（PRD §6.7）。
+    /// system（ww1｜ww2，選填，預設 ww2）決定 controllerAlignment 取哪個陣營體系。
+    /// </summary>
+    public static async Task<IResult> GetControl(DateOnly? date, string? system, WorldLineDbContext db, CancellationToken ct)
     {
         if (date is not { } d)
             throw ApiError.BadRequest(ErrorCodes.ValidationFailed, "date 為必填（YYYY-MM-DD）。", "date");
+        var campSystem = Mapping.RequireOneOf(system ?? CampSystems.Default, CampSystems.All, "system");
 
         var versions = await (
                 from v in db.ControlRecordVersions.AsNoTracking()
@@ -173,7 +177,7 @@ public static class ControlEndpoints
 
         // 憲法 §6「陣營」：控制方在該日的陣營切片（沒有就是 null＝陣營未建置，不推定）
         var controllers = versions.Select(x => x.ControllerRegimeId).Distinct().ToList();
-        var alignments = await RegimeAlignmentsEndpoints.ActiveOnAsync(db, controllers, d, ct);
+        var alignments = await RegimeAlignmentsEndpoints.ActiveOnAsync(db, controllers, d, campSystem, ct);
         // 使用者 2026-10-31 拍板：陣營以正式文件為主，其他有紀錄者（宣戰、承認等）作「補充」
         var supplements = await EventsEndpoints.SupplementsOnAsync(db, controllers, d, ct);
 

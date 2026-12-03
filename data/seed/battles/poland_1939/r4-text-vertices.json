@@ -1,0 +1,829 @@
+{
+ "schema": "battle-data/0.1 r4-text-vertices",
+ "researchedOn": "2026-11-13",
+ "note": "tools/battles/build_r4.py 讀入；文字推得的頂點一律推估",
+ "fronts": [
+  {
+   "date": "1939-10-01",
+   "dateNote": "Kennedy p.118–119：10/1 OKH 通知南方集團軍群分界線再次變更",
+   "lineKey": "de-su-demarcation-1939-10-01",
+   "lineKind": "boundary",
+   "side": "de|su",
+   "label": "德蘇分界線（10/1 變更後）",
+   "vertices": [
+    {
+     "lonlat": [
+      21.57484,
+      53.07796
+     ],
+     "px": null,
+     "nearPlace": "Ostrołęka",
+     "osm": {
+      "type": "relation",
+      "id": 3049008
+     },
+     "vertexNote": "原文 to Ostroleka；取 OSM 城鎮中心"
+    },
+    {
+     "lonlat": [
+      21.89764,
+      52.80004
+     ],
+     "px": null,
+     "nearPlace": "Ostrów Mazowiecka",
+     "osm": {
+      "type": "relation",
+      "id": 2995317
+     },
+     "vertexNote": "原文 past Ostrow Mazowiecka；取 OSM 城鎮中心"
+    }
+   ],
+   "basis": "text",
+   "estimate": "推估",
+   "method": "文字頂點：只取原文明確點名的城鎮（OSM Nominatim 中心點）；Pisa／Narew 河段、布格河、Tomaszów 以東某點、San 河至斯洛伐克邊界等河段未數位化",
+   "precision_m": null,
+   "precisionNote": "城鎮中心代替河線，誤差可達數公里；線段只覆蓋全線北端一小段",
+   "citations": [
+    {
+     "sourceKey": "kennedy-dapam-20-255",
+     "locator": "p. 119 (HyperWar Campaign-III.html)",
+     "quote": "Pisia and Narew Eivers to Ostroleka, thence past Ostrow Mazowiecka to the Bug",
+     "quoteLang": "en",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "accessedOn": "2026-11-13",
+     "grade": "B",
+     "quoteCheck": {
+      "status": "verbatim",
+      "checkedOn": "2026-11-13",
+      "tool": "tools/battles/verify_quotes.py"
+     },
+     "gradeNote": "原記 A；HyperWar 第三方轉錄本，照 source-rules §2「轉錄本記 B」（Tai 2026-11-29）；Tai 2026-12-01「好」整批改",
+     "rawSha256": "a43cfdfb7964062b0a6816c493a320b3ec66f6144fb7f68107a14da58ab24faa"
+    },
+    {
+     "sourceKey": "kennedy-dapam-20-255",
+     "locator": "p. 119 (HyperWar Campaign-III.html)",
+     "quote": "south along the latter to a point east of Tomaszow, west to the San",
+     "quoteLang": "en",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "accessedOn": "2026-11-13",
+     "grade": "B",
+     "quoteCheck": {
+      "status": "verbatim",
+      "checkedOn": "2026-11-13",
+      "tool": "tools/battles/verify_quotes.py"
+     },
+     "gradeNote": "原記 A；HyperWar 第三方轉錄本，照 source-rules §2「轉錄本記 B」（Tai 2026-11-29）；Tai 2026-12-01「好」整批改",
+     "rawSha256": "a43cfdfb7964062b0a6816c493a320b3ec66f6144fb7f68107a14da58ab24faa"
+    }
+   ],
+   "readNote": "Kennedy 原文 Eivers 為 Rivers 之掃描錯字，引文照錄"
+  },
+  {
+   "basis": "text",
+   "estimate": "推估",
+   "status": "待查證",
+   "inference": "文字推定",
+   "method": "文字推定（text-inferred）：只取原文點名的到達城鎮，取 OSM 城鎮中心，依北→南以直線相連；河名（無渡河點）不取點",
+   "precision_m": null,
+   "precisionNote": "點與點之間為直線，不代表實際戰線走向；誤差可達數十公里。僅供示意，待查證",
+   "date": "1939-09-05",
+   "dateNote": "9/5–9/6 原文到達點（±1 天）",
+   "lineKey": "de-advance-1939-09-05-text",
+   "lineKind": "front",
+   "side": "de",
+   "label": "德軍前鋒（9/5 前後，文字推定）",
+   "vertices": [
+    {
+     "lonlat": [
+      18.76189,
+      53.47251
+     ],
+     "px": null,
+     "nearPlace": "Grudziądz",
+     "osm": {
+      "type": "relation",
+      "id": 2723261
+     },
+     "vertexNote": "原文 southeast of Grudziadz on 6 September（第 3、4 軍團會合）"
+    },
+    {
+     "lonlat": [
+      19.99715,
+      50.04694
+     ],
+     "px": null,
+     "nearPlace": "Kraków",
+     "osm": {
+      "type": "relation",
+      "id": 2768921
+     },
+     "vertexNote": "原文 Cracow had been taken（9/6）"
+    }
+   ],
+   "citations": [
+    {
+     "sourceKey": "kennedy-dapam-20-255",
+     "locator": "p. 94 (HyperWar Campaign-III.html)",
+     "quote": "Fourth Armies southeast of Grudziadz on 6 September,",
+     "quoteLang": "en",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "accessedOn": "2026-11-13",
+     "grade": "B",
+     "quoteCheck": {
+      "status": "verbatim",
+      "checkedOn": "2026-11-13",
+      "tool": "tools/battles/verify_quotes.py"
+     },
+     "gradeNote": "原記 A；HyperWar 第三方轉錄本，照 source-rules §2「轉錄本記 B」（Tai 2026-11-29）；Tai 2026-12-01「好」整批改",
+     "rawSha256": "a43cfdfb7964062b0a6816c493a320b3ec66f6144fb7f68107a14da58ab24faa"
+    },
+    {
+     "sourceKey": "kennedy-dapam-20-255",
+     "locator": "p. 87 (HyperWar Campaign-III.html)",
+     "quote": "Cracow had been taken and remanants of the Cracow Army at Radom",
+     "quoteLang": "en",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "accessedOn": "2026-11-13",
+     "grade": "B",
+     "quoteCheck": {
+      "status": "verbatim",
+      "checkedOn": "2026-11-13",
+      "tool": "tools/battles/verify_quotes.py"
+     },
+     "gradeNote": "原記 A；HyperWar 第三方轉錄本，照 source-rules §2「轉錄本記 B」（Tai 2026-11-29）；Tai 2026-12-01「好」整批改",
+     "rawSha256": "a43cfdfb7964062b0a6816c493a320b3ec66f6144fb7f68107a14da58ab24faa"
+    }
+   ],
+   "readNote": "另 Tenth Army units were across the Pilica by 5 September（只有河名，未取點）"
+  },
+  {
+   "basis": "text",
+   "estimate": "推估",
+   "status": "待查證",
+   "inference": "文字推定",
+   "method": "文字推定（text-inferred）：只取原文點名的到達城鎮，取 OSM 城鎮中心，依北→南以直線相連；河名（無渡河點）不取點",
+   "precision_m": null,
+   "precisionNote": "點與點之間為直線，不代表實際戰線走向；誤差可達數十公里。僅供示意，待查證",
+   "date": "1939-09-10",
+   "dateNote": "9/10 原文到達點",
+   "lineKey": "de-advance-1939-09-10-text",
+   "lineKind": "front",
+   "side": "de",
+   "label": "德軍前鋒（9/10，文字推定）",
+   "vertices": [
+    {
+     "lonlat": [
+      22.24117,
+      52.98552
+     ],
+     "px": null,
+     "nearPlace": "Zambrów",
+     "osm": {
+      "type": "relation",
+      "id": 3091168
+     },
+     "vertexNote": "原文 of Zambrow on 10 September"
+    },
+    {
+     "lonlat": [
+      22.77497,
+      49.78227
+     ],
+     "px": null,
+     "nearPlace": "Przemyśl",
+     "osm": {
+      "type": "relation",
+      "id": 2632581
+     },
+     "vertexNote": "原文 crossed the San north and south of Przemysl（9/10）"
+    }
+   ],
+   "citations": [
+    {
+     "sourceKey": "kennedy-dapam-20-255",
+     "locator": "p. 95 (HyperWar Campaign-III.html)",
+     "quote": "of Zambrow on 10 September. Units of the 10th Panzer Division",
+     "quoteLang": "en",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "accessedOn": "2026-11-13",
+     "grade": "B",
+     "quoteCheck": {
+      "status": "verbatim",
+      "checkedOn": "2026-11-13",
+      "tool": "tools/battles/verify_quotes.py"
+     },
+     "gradeNote": "原記 A；HyperWar 第三方轉錄本，照 source-rules §2「轉錄本記 B」（Tai 2026-11-29）；Tai 2026-12-01「好」整批改",
+     "rawSha256": "a43cfdfb7964062b0a6816c493a320b3ec66f6144fb7f68107a14da58ab24faa"
+    },
+    {
+     "sourceKey": "kennedy-dapam-20-255",
+     "locator": "p. 106 (HyperWar Campaign-III.html)",
+     "quote": "Fourteenth Army right crossed the San north and south of Przemysl,",
+     "quoteLang": "en",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "accessedOn": "2026-11-13",
+     "grade": "B",
+     "quoteCheck": {
+      "status": "verbatim",
+      "checkedOn": "2026-11-13",
+      "tool": "tools/battles/verify_quotes.py"
+     },
+     "gradeNote": "原記 A；HyperWar 第三方轉錄本，照 source-rules §2「轉錄本記 B」（Tai 2026-11-29）；Tai 2026-12-01「好」整批改",
+     "rawSha256": "a43cfdfb7964062b0a6816c493a320b3ec66f6144fb7f68107a14da58ab24faa"
+    }
+   ],
+   "readNote": "兩端點之間（Vistula 中段、華沙周邊）原文無 9/10 具名點；Corps Wodrig 渡 Bug 河只有河名"
+  },
+  {
+   "basis": "text",
+   "estimate": "推估",
+   "status": "待查證",
+   "inference": "文字推定",
+   "method": "文字推定（text-inferred）：只取原文點名的到達城鎮，取 OSM 城鎮中心，依北→南以直線相連；河名（無渡河點）不取點",
+   "precision_m": null,
+   "precisionNote": "點與點之間為直線，不代表實際戰線走向；誤差可達數十公里。僅供示意，待查證",
+   "date": "1939-09-17",
+   "dateNote": "9/17 原文到達點",
+   "lineKey": "de-advance-1939-09-17-text",
+   "lineKind": "front",
+   "side": "de",
+   "label": "德軍前鋒（9/17，文字推定）",
+   "vertices": [
+    {
+     "lonlat": [
+      23.15917,
+      53.1324
+     ],
+     "px": null,
+     "nearPlace": "Białystok",
+     "osm": {
+      "type": "relation",
+      "id": 1429268
+     },
+     "vertexNote": "原文 XXI Corps in the Bialystok area"
+    },
+    {
+     "lonlat": [
+      23.68519,
+      52.09375
+     ],
+     "px": null,
+     "nearPlace": "Brześć",
+     "osm": {
+      "type": "relation",
+      "id": 72615
+     },
+     "vertexNote": "原文 XIX Corps in the Brzesc region"
+    },
+    {
+     "lonlat": [
+      22.5701,
+      51.25056
+     ],
+     "px": null,
+     "nearPlace": "Lublin",
+     "osm": {
+      "type": "relation",
+      "id": 2206549
+     },
+     "vertexNote": "原文 Lublin was entered on 17 September"
+    },
+    {
+     "lonlat": [
+      22.72093,
+      50.54248
+     ],
+     "px": null,
+     "nearPlace": "Biłgoraj",
+     "osm": {
+      "type": "relation",
+      "id": 2810391
+     },
+     "vertexNote": "原文 Bilgoraj was taken（同段，日期未單獨寫明）"
+    }
+   ],
+   "citations": [
+    {
+     "sourceKey": "kennedy-dapam-20-255",
+     "locator": "p. 99 (HyperWar Campaign-III.html)",
+     "quote": "Units of the XXI Corps in the Bialystok area and a motorized",
+     "quoteLang": "en",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "accessedOn": "2026-11-13",
+     "grade": "B",
+     "quoteCheck": {
+      "status": "verbatim",
+      "checkedOn": "2026-11-13",
+      "tool": "tools/battles/verify_quotes.py"
+     },
+     "gradeNote": "原記 A；HyperWar 第三方轉錄本，照 source-rules §2「轉錄本記 B」（Tai 2026-11-29）；Tai 2026-12-01「好」整批改",
+     "rawSha256": "a43cfdfb7964062b0a6816c493a320b3ec66f6144fb7f68107a14da58ab24faa"
+    },
+    {
+     "sourceKey": "kennedy-dapam-20-255",
+     "locator": "p. 99 (HyperWar Campaign-III.html)",
+     "quote": "division of XIX Corps in the Brzesc region had already advanced",
+     "quoteLang": "en",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "accessedOn": "2026-11-13",
+     "grade": "B",
+     "quoteCheck": {
+      "status": "verbatim",
+      "checkedOn": "2026-11-13",
+      "tool": "tools/battles/verify_quotes.py"
+     },
+     "gradeNote": "原記 A；HyperWar 第三方轉錄本，照 source-rules §2「轉錄本記 B」（Tai 2026-11-29）；Tai 2026-12-01「好」整批改",
+     "rawSha256": "a43cfdfb7964062b0a6816c493a320b3ec66f6144fb7f68107a14da58ab24faa"
+    },
+    {
+     "sourceKey": "kennedy-dapam-20-255",
+     "locator": "p. 106 (HyperWar Campaign-III.html)",
+     "quote": "though stiff fighting continued southeast of the city, and Lublin",
+     "quoteLang": "en",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "accessedOn": "2026-11-13",
+     "grade": "B",
+     "quoteCheck": {
+      "status": "verbatim",
+      "checkedOn": "2026-11-13",
+      "tool": "tools/battles/verify_quotes.py"
+     },
+     "gradeNote": "原記 A；HyperWar 第三方轉錄本，照 source-rules §2「轉錄本記 B」（Tai 2026-11-29）；Tai 2026-12-01「好」整批改",
+     "rawSha256": "a43cfdfb7964062b0a6816c493a320b3ec66f6144fb7f68107a14da58ab24faa"
+    },
+    {
+     "sourceKey": "kennedy-dapam-20-255",
+     "locator": "p. 106 (HyperWar Campaign-III.html)",
+     "quote": "On Tenth Army's eastern front, meanwhile, Bilgoraj was taken",
+     "quoteLang": "en",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "accessedOn": "2026-11-13",
+     "grade": "B",
+     "quoteCheck": {
+      "status": "verbatim",
+      "checkedOn": "2026-11-13",
+      "tool": "tools/battles/verify_quotes.py"
+     },
+     "gradeNote": "原記 A；HyperWar 第三方轉錄本，照 source-rules §2「轉錄本記 B」（Tai 2026-11-29）；Tai 2026-12-01「好」整批改",
+     "rawSha256": "a43cfdfb7964062b0a6816c493a320b3ec66f6144fb7f68107a14da58ab24faa"
+    }
+   ],
+   "readNote": "蘇軍 9/17 前鋒只有 IPN 圖說 Mołodeczno 一點，不成線；Kutno、Warsaw 為波軍被圍區，不列入前線"
+  },
+  {
+   "basis": "text",
+   "estimate": "推估",
+   "status": "待查證",
+   "inference": "文字推定",
+   "method": "文字推定（text-inferred）：只取原文點名的到達城鎮，取 OSM 城鎮中心，依原文順序以直線相連；河名（無渡河點）不取點",
+   "precision_m": null,
+   "precisionNote": "點與點之間為直線，不代表實際戰線走向；誤差可達數十公里。僅供示意，待查證",
+   "date": "1939-09-01",
+   "dateNote": "原文 September 1 晚間",
+   "lineKey": "de-front-1939-09-01-text",
+   "lineKind": "front",
+   "side": "de",
+   "label": "德第4集團軍9月1日晚推進至 Konitz–Nakel 一線",
+   "vertices": [
+    {
+     "lonlat": [
+      17.5615,
+      53.69529
+     ],
+     "px": null,
+     "nearPlace": "Chojnice",
+     "osm": {
+      "type": "relation",
+      "id": 2602348
+     },
+     "vertexNote": "原文 Konitz；取 OSM 城鎮中心"
+    },
+    {
+     "lonlat": [
+      17.59989,
+      53.13869
+     ],
+     "px": null,
+     "nearPlace": "Nakło nad Notecią",
+     "osm": {
+      "type": "relation",
+      "id": 2635001
+     },
+     "vertexNote": "原文 Nakel；取 OSM 城鎮中心"
+    }
+   ],
+   "citations": [
+    {
+     "sourceKey": "da-digests-poland-1942",
+     "locator": "The German Campaign in Poland: September 1 to October 5, 1939 (Digests and Lessons of Recent Military Operations)",
+     "quote": "Attacking at dawn on September 1",
+     "quoteLang": "en",
+     "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+     "accessedOn": "2026-11-18",
+     "grade": "B",
+     "quoteCheck": {
+      "status": "verbatim",
+      "checkedOn": "2026-11-18",
+      "tool": "~/wl-battle-tools/verify.py"
+     }
+    },
+    {
+     "sourceKey": "da-digests-poland-1942",
+     "locator": "The German Campaign in Poland: September 1 to October 5, 1939 (Digests and Lessons of Recent Military Operations)",
+     "quote": "Army had reached the line Konitz-Nakel by evening",
+     "quoteLang": "en",
+     "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+     "accessedOn": "2026-11-18",
+     "grade": "B",
+     "quoteCheck": {
+      "status": "verbatim",
+      "checkedOn": "2026-11-18",
+      "tool": "~/wl-battle-tools/verify.py"
+     }
+    }
+   ],
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）",
+   "taiRuling": {
+    "date": "2026-11-18",
+    "decision": "accept",
+    "note": "收 9/1 Konitz–Nakel 前線；推翻先前「9/1 起始態勢＝國界、不畫前線」裁定"
+   }
+  },
+  {
+   "basis": "text",
+   "estimate": "推估",
+   "status": "待查證",
+   "inference": "文字推定",
+   "method": "文字推定（text-inferred）：只取原文點名的到達城鎮，取 OSM 城鎮中心，依原文順序以直線相連；河名（無渡河點）不取點",
+   "precision_m": null,
+   "precisionNote": "點與點之間為直線，不代表實際戰線走向；誤差可達數十公里。僅供示意，待查證",
+   "date": "1939-09-14",
+   "dateNote": "原文明寫 evening of September 14",
+   "lineKey": "de-front-1939-09-14-text",
+   "lineKind": "front",
+   "side": "de",
+   "label": "9月14日傍晚德第14集團軍中央群在倫貝格（Lemberg）周圍建立前哨線，右翼停在桑博爾（Sambor）",
+   "vertices": [
+    {
+     "lonlat": [
+      24.03159,
+      49.84195
+     ],
+     "px": null,
+     "nearPlace": "Lwów",
+     "osm": {
+      "type": "relation",
+      "id": 2032280
+     },
+     "vertexNote": "原文 Lemberg；取 OSM 城鎮中心"
+    },
+    {
+     "lonlat": [
+      23.19704,
+      49.51822
+     ],
+     "px": null,
+     "nearPlace": "Sambor",
+     "osm": {
+      "type": "relation",
+      "id": 5680238
+     },
+     "vertexNote": "原文 Sambor；取 OSM 城鎮中心"
+    }
+   ],
+   "citations": [
+    {
+     "sourceKey": "da-digests-poland-1942",
+     "locator": "The German Campaign in Poland: September 1 to October 5, 1939 (Digests and Lessons of Recent Military Operations)",
+     "quote": "On the evening of\nSeptember 14 the center group of the Fourteenth Army",
+     "quoteLang": "en",
+     "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+     "accessedOn": "2026-11-18",
+     "grade": "B",
+     "quoteCheck": {
+      "status": "verbatim",
+      "checkedOn": "2026-11-18",
+      "tool": "~/wl-battle-tools/verify.py"
+     }
+    },
+    {
+     "sourceKey": "da-digests-poland-1942",
+     "locator": "The German Campaign in Poland: September 1 to October 5, 1939 (Digests and Lessons of Recent Military Operations)",
+     "quote": "line around three sides of the city of Lemberg-north, west, and south.",
+     "quoteLang": "en",
+     "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+     "accessedOn": "2026-11-18",
+     "grade": "B",
+     "quoteCheck": {
+      "status": "verbatim",
+      "checkedOn": "2026-11-18",
+      "tool": "~/wl-battle-tools/verify.py"
+     }
+    },
+    {
+     "sourceKey": "da-digests-poland-1942",
+     "locator": "The German Campaign in Poland: September 1 to October 5, 1939 (Digests and Lessons of Recent Military Operations)",
+     "quote": "right wing of the army still stood motionless around Sambor",
+     "quoteLang": "en",
+     "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+     "accessedOn": "2026-11-18",
+     "grade": "B",
+     "quoteCheck": {
+      "status": "verbatim",
+      "checkedOn": "2026-11-18",
+      "tool": "~/wl-battle-tools/verify.py"
+     }
+    }
+   ],
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "basis": "text",
+   "estimate": "推估",
+   "status": "待查證",
+   "inference": "文字推定",
+   "method": "文字推定（text-inferred）：只取原文點名的到達城鎮，取 OSM 城鎮中心，依原文順序以直線相連；河名（無渡河點）不取點",
+   "precision_m": null,
+   "precisionNote": "點與點之間為直線，不代表實際戰線走向；誤差可達數十公里。僅供示意，待查證",
+   "date": "1939-09-03",
+   "dateNote": "兩個城鎮皆明寫 9月3日",
+   "lineKey": "de-front-1939-09-03-text",
+   "lineKind": "front",
+   "side": "de",
+   "label": "第十集團軍前沿：Czestochowa 與 Radomsko 一帶（9月3日）",
+   "vertices": [
+    {
+     "lonlat": [
+      19.12441,
+      50.809
+     ],
+     "px": null,
+     "nearPlace": "Częstochowa",
+     "osm": {
+      "type": "relation",
+      "id": 2831099
+     },
+     "vertexNote": "原文 Czestochowa；取 OSM 城鎮中心"
+    },
+    {
+     "lonlat": [
+      19.44461,
+      51.06748
+     ],
+     "px": null,
+     "nearPlace": "Radomsko",
+     "osm": {
+      "type": "relation",
+      "id": 2424745
+     },
+     "vertexNote": "原文 Radomsko；取 OSM 城鎮中心"
+    }
+   ],
+   "citations": [
+    {
+     "sourceKey": "kennedy-dapam-20-255",
+     "locator": "p. 85 (HyperWar Campaign-III.html)",
+     "quote": "Czestochowa was taken on the morning of 3 September,",
+     "quoteLang": "en",
+     "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+     "accessedOn": "2026-11-18",
+     "grade": "B",
+     "quoteCheck": {
+      "status": "verbatim",
+      "checkedOn": "2026-11-18",
+      "tool": "~/wl-battle-tools/verify.py"
+     },
+     "gradeNote": "原記 A；HyperWar 第三方轉錄本，照 source-rules §2「轉錄本記 B」（Tai 2026-11-29）；Tai 2026-12-01「好」整批改",
+     "rawSha256": "a43cfdfb7964062b0a6816c493a320b3ec66f6144fb7f68107a14da58ab24faa"
+    },
+    {
+     "sourceKey": "da-digests-poland-1942",
+     "locator": "The German Campaign in Poland: September 1 to October 5, 1939 (Digests and Lessons of Recent Military Operations)",
+     "quote": "By September 3 this armored corps had hushed on to Radomsko,",
+     "quoteLang": "en",
+     "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+     "accessedOn": "2026-11-18",
+     "grade": "B",
+     "quoteCheck": {
+      "status": "verbatim",
+      "checkedOn": "2026-11-18",
+      "tool": "~/wl-battle-tools/verify.py"
+     },
+     "rawSha256": "d37fd5b25de727231d57a6b00b54e25c4e0cfaa8710b21ff29dc9484948d5029"
+    }
+   ],
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "basis": "text",
+   "estimate": "推估",
+   "status": "待查證",
+   "inference": "文字推定",
+   "method": "文字推定（text-inferred）：只取原文點名的到達城鎮，取 OSM 城鎮中心，依原文順序以直線相連；河名（無渡河點）不取點",
+   "precision_m": null,
+   "precisionNote": "點與點之間為直線，不代表實際戰線走向；誤差可達數十公里。僅供示意，待查證",
+   "date": "1939-09-06",
+   "dateNote": "Tomaszow Mazowieckie 為 9月6日；Rawa Mazowiecka 為 9月7日（後 1 日）",
+   "lineKey": "de-front-1939-09-06-text",
+   "lineKind": "front",
+   "side": "de",
+   "label": "第十集團軍裝甲軍前沿：Tomaszow Mazowieckie 至 Rawa Mazowiecka",
+   "vertices": [
+    {
+     "lonlat": [
+      20.00842,
+      51.53169
+     ],
+     "px": null,
+     "nearPlace": "Tomaszów Mazowiecki",
+     "osm": {
+      "type": "relation",
+      "id": 2921005
+     },
+     "vertexNote": "原文 Tomaszow Mazowieckie；取 OSM 城鎮中心"
+    },
+    {
+     "lonlat": [
+      20.25193,
+      51.76249
+     ],
+     "px": null,
+     "nearPlace": "Rawa Mazowiecka",
+     "osm": {
+      "type": "relation",
+      "id": 2925969
+     },
+     "vertexNote": "原文 Rawa Mazowiecka；取 OSM 城鎮中心"
+    }
+   ],
+   "citations": [
+    {
+     "sourceKey": "da-digests-poland-1942",
+     "locator": "The German Campaign in Poland: September 1 to October 5, 1939 (Digests and Lessons of Recent Military Operations)",
+     "quote": "reached Tomaszow Mazowieckie on September 6.",
+     "quoteLang": "en",
+     "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+     "accessedOn": "2026-11-18",
+     "grade": "B",
+     "quoteCheck": {
+      "status": "verbatim",
+      "checkedOn": "2026-11-18",
+      "tool": "~/wl-battle-tools/verify.py"
+     }
+    },
+    {
+     "sourceKey": "da-digests-poland-1942",
+     "locator": "The German Campaign in Poland: September 1 to October 5, 1939 (Digests and Lessons of Recent Military Operations)",
+     "quote": "captured Rawa Mazowiecka on the 7th",
+     "quoteLang": "en",
+     "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+     "accessedOn": "2026-11-18",
+     "grade": "B",
+     "quoteCheck": {
+      "status": "verbatim",
+      "checkedOn": "2026-11-18",
+      "tool": "~/wl-battle-tools/verify.py"
+     }
+    }
+   ],
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "basis": "text",
+   "estimate": "推估",
+   "status": "待查證",
+   "inference": "文字推定",
+   "method": "文字推定（text-inferred）：只取原文點名的到達城鎮，取 OSM 城鎮中心，依原文順序以直線相連；河名（無渡河點）不取點",
+   "precision_m": null,
+   "precisionNote": "點與點之間為直線，不代表實際戰線走向；誤差可達數十公里。僅供示意，待查證",
+   "date": "1939-09-08",
+   "dateNote": "9月8日晚第八集團軍抵達該線",
+   "lineKey": "de-front-1939-09-08-text",
+   "lineKind": "front",
+   "side": "de",
+   "label": "第八集團軍前沿：Ozorkow-Brzeziny-Lodz 一線（9月8日晚）",
+   "vertices": [
+    {
+     "lonlat": [
+      19.28931,
+      51.95877
+     ],
+     "px": null,
+     "nearPlace": "Ozorków",
+     "osm": {
+      "type": "relation",
+      "id": 2929570
+     },
+     "vertexNote": "原文 Ozorkow；取 OSM 城鎮中心"
+    },
+    {
+     "lonlat": [
+      19.75177,
+      51.80049
+     ],
+     "px": null,
+     "nearPlace": "Brzeziny",
+     "osm": {
+      "type": "relation",
+      "id": 2924825
+     },
+     "vertexNote": "原文 Brzeziny；取 OSM 城鎮中心"
+    },
+    {
+     "lonlat": [
+      19.45699,
+      51.76873
+     ],
+     "px": null,
+     "nearPlace": "Łódź",
+     "osm": {
+      "type": "relation",
+      "id": 2413295
+     },
+     "vertexNote": "原文 Lodz；取 OSM 城鎮中心"
+    }
+   ],
+   "citations": [
+    {
+     "sourceKey": "da-digests-poland-1942",
+     "locator": "The German Campaign in Poland: September 1 to October 5, 1939 (Digests and Lessons of Recent Military Operations)",
+     "quote": "evening of September 8 the Eighth Army had passed Lodz",
+     "quoteLang": "en",
+     "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+     "accessedOn": "2026-11-18",
+     "grade": "B",
+     "quoteCheck": {
+      "status": "verbatim",
+      "checkedOn": "2026-11-18",
+      "tool": "~/wl-battle-tools/verify.py"
+     }
+    },
+    {
+     "sourceKey": "da-digests-poland-1942",
+     "locator": "The German Campaign in Poland: September 1 to October 5, 1939 (Digests and Lessons of Recent Military Operations)",
+     "quote": "had reached the line Ozorkow-Brzeziny-Lodz",
+     "quoteLang": "en",
+     "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+     "accessedOn": "2026-11-18",
+     "grade": "B",
+     "quoteCheck": {
+      "status": "verbatim",
+      "checkedOn": "2026-11-18",
+      "tool": "~/wl-battle-tools/verify.py"
+     }
+    }
+   ],
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "date": "1939-09-08",
+   "dateNote": "Text: on the evening of September 8, Fourteenth Army troops had reached the general line Gorlice-Pilzno-Debica.",
+   "lineKey": "axis-front-1939-09-08-text",
+   "lineKind": "front",
+   "side": "axis",
+   "label": "Fourteenth Army leading troops on the line Gorlice-Pilzno-Debica, evening of 8 Sept",
+   "basis": "text",
+   "estimate": "推估",
+   "vertices": [
+    {
+     "nearPlace": "Gorlice",
+     "placeAsInSource": "Gorlice",
+     "osmNeeded": true
+    },
+    {
+     "nearPlace": "Pilzno",
+     "placeAsInSource": "Pilzno",
+     "osmNeeded": true
+    },
+    {
+     "nearPlace": "Debica",
+     "placeAsInSource": "Debica",
+     "osmNeeded": true
+    }
+   ],
+   "citations": [
+    {
+     "sourceKey": "da-digests-poland-1942",
+     "locator": "The German Campaign in Poland: September 1 to October 5, 1939 (Digests and Lessons of Recent Military Operations)，PDF 第 20 頁",
+     "quote": "On the evening of\nSeptember 8",
+     "quoteLang": null,
+     "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+     "accessedOn": "2026-12-01",
+     "grade": "B",
+     "rawSha256": "d37fd5b25de727231d57a6b00b54e25c4e0cfaa8710b21ff29dc9484948d5029"
+    },
+    {
+     "sourceKey": "da-digests-poland-1942",
+     "locator": "The German Campaign in Poland: September 1 to October 5, 1939 (Digests and Lessons of Recent Military Operations)，PDF 第 20 頁",
+     "quote": "Fourteenth Army had reached the general line\nGorlice-Pilzno-Debica.",
+     "quoteLang": null,
+     "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+     "accessedOn": "2026-12-01",
+     "grade": "B",
+     "rawSha256": "d37fd5b25de727231d57a6b00b54e25c4e0cfaa8710b21ff29dc9484948d5029"
+    }
+   ]
+  }
+ ]
+}

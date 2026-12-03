@@ -1,0 +1,114 @@
+{
+ "battle": "dunkirk_1940",
+ "mainPhase": {
+  "start": "1940-05-26",
+  "end": "1940-06-04",
+  "basis": "PLAN.md §0：主期依研究檔與 Ellis 7 張態勢圖"
+ },
+ "leadIn": {
+  "start": "1940-05-10",
+  "end": "1940-05-25"
+ },
+ "sourceFamilies": {
+  "rule": "主管 2026-11-13 14:03：同一來源家族只算一個獨立來源。Ellis 官方戰史與 Gort 報告不互相獨立（Ellis 部分取材自 Gort 報告）→ 同一家族；Ramsay 為海軍報告，獨立。",
+  "map": {
+   "ellis-war-in-france-flanders": "uk-army-official-bef",
+   "gort-gazette-35305": "uk-army-official-bef",
+   "ramsay-gazette-38017": "uk-navy-dover-ramsay",
+   "ndb-deutsche-biographie": "ndb",
+   "rothbrust-cut-of-the-scythe": "us-cgsc-rothbrust-xix-ktb",
+   "halder-war-journal-omgus": "de-okh-halder-journal",
+   "140fdreg-cassel-1940": "uk-140fdreg-memorial-site"
+  },
+  "sides": {
+   "uk-army-official-bef": "allied",
+   "uk-navy-dover-ramsay": "allied",
+   "ndb": "third",
+   "us-cgsc-rothbrust-xix-ktb": "third",
+   "de-okh-halder-journal": "axis",
+   "uk-140fdreg-memorial-site": "allied"
+  },
+  "sidesNote": "來源立場（docs/source-rules.md §4、§5）：家族是哪一方的說法；third＝第三方或戰後學術。2026-11-13 依各來源的出版者填入，待考證組複核。"
+ },
+ "battleFactGrades": [
+  "A",
+  "B"
+ ],
+ "r4": {
+  "maps": ["ellis-sm-26may", "ellis-sm-27may", "ellis-sm-withdrawal", "ellis-sm-28may", "ellis-sm-29may", "ellis-sm-30may", "ellis-sm-1jun", "usma-13-4jun"],
+  "box": [1.5, 50.4, 3.6, 51.4],
+  "dates": ["1940-05-26", "1940-05-27", "1940-05-28", "1940-05-29", "1940-05-30", "1940-05-31", "1940-06-01", "1940-06-02", "1940-06-03", "1940-06-04"],
+  "dateGapNotes": {"1940-05-31": "Ellis 7 張態勢圖無 31 May 一張"},
+  "defaultGapNote": "沒有通過門檻的態勢圖（usma-13-4jun 未通過，僅供參考）",
+  "note": "2026-11-30 由 dunkirk_1940/tools/build_r4.py 寫死的設定搬來（G2：戰役資料夾不放程式），共用 tools/battles/build_r4.py 讀這裡；門檻規則：主管 2026-11-13 12:05"
+ },
+ "r8": {
+  "box": [-6.0, 47.0, 10.0, 56.0],
+  "window": ["1940-05-10", "1940-06-04"],
+  "focusRegimes": ["deutsches-reich", "french-third-republic", "grand-duchy-of-luxembourg", "kingdom-of-belgium", "kingdom-of-the-netherlands", "united-kingdom"],
+  "decision": "主管 2026-11-13 11:38 Q7；R8 只用主專案主權資料（OpenHistoricalMap 來源），不手描",
+  "note": "2026-11-30 由 r8-borders.manifest.json 抄來，給共用 tools/battles/build_r8.py 用"
+ },
+ "campaign": {
+  "note": "G3（Tai 2026-12-01「好」）：data/campaigns/ 改由 seed 產生（tools/battles/build_campaign.py）；這些欄位 seed 原本沒有，照 data/campaigns/dunkirk_1940.json 原文照抄（2026-12-01）",
+  "milestone": "戰役模式第一批",
+  "module": "campaigns/dunkirk",
+  "schema_note": "ARCHITECTURE.md D13 戰役欄位仍為提案未決（schema 未動），本檔為暫定格式；end_date 為 exclusive，與 regimes 慣例一致",
+  "battle_scale": "short",
+  "belligerents": {
+   "allied": [
+    "英國",
+    "法國",
+    "比利時（至1940-05-28）"
+   ],
+   "axis": [
+    "德國"
+   ]
+  },
+  "date_sources": [
+   {
+    "type": "official_history",
+    "citation": "L.F. Ellis, The War in France and Flanders 1939–1940 (HMSO, 1953), ch. 12",
+    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-12.html",
+    "quote": "when Operation Dynamo was ordered"
+   },
+   {
+    "type": "official_history",
+    "citation": "L.F. Ellis, The War in France and Flanders 1939–1940 (HMSO, 1953), ch. 16",
+    "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-16.html",
+    "quote": "Operation Dynamo was officially ended by an Admiralty message timed 2.23 p.m."
+   }
+  ],
+  "totals": {
+   "evacuated_dynamo": 338226,
+   "verified": true,
+   "sources": [
+    {
+     "type": "official_history",
+     "citation": "L.F. Ellis, The War in France and Flanders 1939–1940 (HMSO, 1953), ch. 16",
+     "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/UK-NWE-Flanders-16.html",
+     "quote": "When the operation ended 338,226 had been evacuated",
+     "originalQuote": "When the operation ended 338,226 had been evacuated—308,888 of them in the ships under Admiral Ramsay's orders.",
+     "requoteNote": "2026-12-01 原引文 111 字超過 §2b 80 字上限，改取原文逐字片段（與 phases.json 第 6 段同一句）；Tai「好」"
+    }
+   ]
+  },
+  "strongpointsNote": "據點（Tai 2026-12-01「好」）：舊 data/campaigns 人工挑的據點，對得上 r6-site-control.json 的照 seed 紀錄；同地點但控制方或日期不同的改用 seed 紀錄；seed 沒有紀錄的先不放（波蘭 Częstochowa、Grudziądz、Radom、Kutno、Lwów 9/14；淞滬 川沙鎮、無錫）",
+  "strongpoints": [
+   {"placeAsInSource": "Calais", "date": "1940-05-26"},
+   {"placeAsInSource": "Cassel", "date": "1940-05-27"},
+   {"placeAsInSource": "Gravelines", "date": "1940-05-27"},
+   {"placeAsInSource": "Hazebrouck", "date": "1940-05-27"},
+   {"placeAsInSource": "La Panne", "date": "1940-05-28"},
+   {"placeAsInSource": "Nieuport", "date": "1940-05-28"},
+   {"placeAsInSource": "Cassel", "date": "1940-05-29"},
+   {"placeAsInSource": "Furnes", "date": "1940-05-31"},
+   {"placeAsInSource": "La Panne", "date": "1940-05-31"},
+   {"placeAsInSource": "Nieuport", "date": "1940-05-31"},
+   {"placeAsInSource": "Bergues", "date": "1940-06-01"},
+   {"placeAsInSource": "Hoymille", "date": "1940-06-01"},
+   {"placeAsInSource": "Malo-les-Bains (Male les Bains)", "date": "1940-06-01"},
+   {"placeAsInSource": "Dunkirk", "date": "1940-06-04"}
+  ]
+ }
+}

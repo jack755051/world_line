@@ -1,0 +1,31 @@
+{
+  "_placeholder": "AL1_CN_COBELL",
+  "_post": "/api/v1/regimes/{{REGIME_REPUBLIC_OF_CHINA_BEIYANG}}/alignments",
+  "body": {
+    "system": "ww1",
+    "camp": "co_belligerent",
+    "side": "entente",
+    "validPeriod": {
+      "start": "1917-08-14",
+      "end": null
+    },
+    "citations": [
+      {
+        "sourceId": "{{SRC_CN_MFA_1917}}",
+        "role": "primary",
+        "locator": "No. 12, pp. 13–15（大總統宣戰布告，1917-08-14）；No. 13, p. 15（大總統令）",
+        "evidenceNote": "布告（外交部英譯）：「Therefore, it is hereby declared, that a state of war exists」於中國與德、奧匈之間，「commencing from ten o'clock of this, the 14th day of」「the 8th month of the 6th year of the Republic of China.」；署「[August 14th 1917.]」。同日大總統令：「This country is now in a. state of war against Germany and」（a. 為 OCR 原樣）。"
+      },
+      {
+        "sourceId": "{{SRC_FRUS_1917S1}}",
+        "role": "date_check",
+        "locator": "Doc. 653, p. 456（美國公使逐字轉發中國外交部照會，1917-08-14）",
+        "evidenceNote": "照會本文：「the Chinese Government has therefore declared that a state of war exists」，時間為上午 10 時「of the 14th day, 8th month of the 6th year of the Republic of China」。美國公使轉發，第三方紀錄（B），只作日期核對。"
+      }
+    ],
+    "note": {
+      "zh-Hant": "憲法 §6 明列：中國只宣戰、未簽加入文件，歸共同交戰／合作，站協約國一方。起日＝對德、奧匈宣戰日 1917-08-14（民國六年八月十四日上午十時；中國外交部出版的大總統宣戰布告）。開發庫沒有這場宣戰的事件，basisEventId 留空。迄日未定（README 決定 9（Tai 2026-11-25 照建議））。",
+      "en": "Constitution §6 names China: declared war on Germany and Austria-Hungary on 1917-08-14 without an accession document → co-belligerent, Entente side. No matching event in the DB. End left open (pending decision 9)."
+    }
+  }
+}

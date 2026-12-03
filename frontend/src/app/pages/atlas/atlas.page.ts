@@ -1,5 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, Injector, afterNextRender, computed, effect, inject, linkedSignal, signal, untracked, viewChild, isDevMode } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import type { FeatureCollection, Geometry } from 'geojson';
 import { LucideCircleAlert, LucideCloudOff, LucideRotateCw } from '@lucide/angular';
@@ -7,9 +8,10 @@ import { SkeletonDirective } from '../../components/ui/skeleton';
 import { SpinnerComponent } from '../../components/ui/spinner';
 import { ToastService } from '../../components/ui/toast';
 import type { ConflictFeatureProperties, SovereigntyFeatureProperties } from '../../core/api/api-types';
-import { WorldLineApi } from '../../core/api/world-line-api';
+import { WorldLineApi, type LeaderRecord } from '../../core/api/world-line-api';
 import { AtlasData } from '../../core/atlas-data';
 import { AtlasState, parseAtlasQuery } from '../../core/atlas-state';
+import { CampaignReturn, RETURN_STATE_KEY, type ReturnSnapshot } from '../../core/campaign-return';
 import { t, type I18nKey, type Lang } from '../../core/i18n';
 import { regimeSelfName } from '../../core/regime-names';
 import { TopBar } from '../../layout/top-bar/top-bar';
@@ -25,10 +27,14 @@ import { decorateSovereignty, occupationTint, regimeColor, sovereigntyLabels } f
 import { DelayedFlag } from '../../core/delayed-flag';
 import { SovereigntyCard, type ControlZoneSection, type SovereigntyTab } from '../../shared/sovereignty-card/sovereignty-card';
 import { RegimeSheet } from '../../shared/regime-sheet/regime-sheet';
+import { PersonDialog, type PersonDialogState } from '../../shared/person-dialog/person-dialog';
+import { OverlayHistory } from '../../core/overlay-history';
 import { geometryBounds, nearestSnap, sheetLayout, type FocusInset, type LngLatBounds, type SheetSnap } from '../../shared/map/focus';
+import { CAMP_SYSTEMS, campDomain, campEntry, campLandingDay, campPeriods, defaultCampSystem, factionCards, factionFills, factionLegend, factionMembers, factionSupplementLabel, factionSupplementPatterns, factionSupplements, type CampSystem, type CampView, type FactionMember, type FactionSupplement } from '../../shared/map/faction-view';
 import { CAMP_FILL, campOf, campTonesFrom, controlLabels, darken, decorateFeatures, gapFeatures } from '../../shared/map/map-style';
-import { Timeline } from '../../shared/timeline/timeline';
-import { COMPLETE_FROM, nearestDate } from '../../shared/timeline/timeline-scale';
+import { Timeline, type TimelineFocus } from '../../shared/timeline/timeline';
+import { WlSelect } from '../../shared/select/select';
+import { nearestDate } from '../../shared/timeline/timeline-scale';
 import { ScanRevealComponent, type ScanPhase, type ScanSnapshot } from '../../shared/map/scan-reveal';
 
 interface SheetInfo {
@@ -46,11 +52,30 @@ interface SheetInfo {
  * 地圖只顯示後端 API 的資料；每個控制區都帶 API 回傳的引用（I6），點區塊 → 卡片 → 「來源」popover。
  */
 import { CampaignCard } from '../../shared/campaign-card/campaign-card';
-import { CampaignService, campaignsForConflict, campaignsForRegime, type CampaignIndexEntry } from '../../core/campaign';
+import { CampaignService, campaignsForConflict, campaignsForRegime, type CampaignIndexEntry, splitCampaignName } from '../../core/campaign';
+/**
+ * 新版戰役頁（/battle/）的戰役：主線戰役代號 → 戰役編號。
+ * 正式入口（NEW_BATTLE_PAGE）只放通過憲法 Decision 5「戰役頁的最低上線標準」與設計規則 R1–R7 的戰役；目前沒有。
+ * 還在補資料的放 PREVIEW_BATTLE_PAGE：開發環境的入口預設開新版；正式環境要網址加 ?battlePage=new（這個分頁之後都算）才會。
+ */
+const NEW_BATTLE_PAGE: Record<string, string> = {};
+const PREVIEW_BATTLE_PAGE: Record<string, string> = { dunkirk_1940: 'dunkirk-1940' };
+
+/** 網址帶 ?battlePage=classic｜new 時（這個分頁之後都算）：classic＝一律開原本的 /campaign/:slug；new＝還在補資料的戰役也開新版。 */
+function battlePageMode(): string | null {
+  try {
+    const q = new URLSearchParams(location.search).get('battlePage');
+    if (q) sessionStorage.setItem('wl.battlePage', q);
+    // 開發環境預設開新版（還在補資料，方便邊做邊看）；正式環境沒有指定時走原本的戰役頁
+    return sessionStorage.getItem('wl.battlePage') ?? (isDevMode() ? 'new' : null);
+  } catch { return null; }
+}
+battlePageMode(); // 開頁當下就記住（之後網址會被改寫）
+
 @Component({
   selector: 'wl-atlas-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgTemplateOutlet, TopBar, AtlasMap, ScanRevealComponent, Legend, Timeline, GapCard, SovereigntyCard, ConflictCard, RegimeSheet, CampaignCard, SkeletonDirective, SpinnerComponent, LucideCircleAlert, LucideRotateCw, LucideCloudOff],
+  imports: [NgTemplateOutlet, TopBar, AtlasMap, ScanRevealComponent, Legend, Timeline, GapCard, SovereigntyCard, ConflictCard, RegimeSheet, PersonDialog, CampaignCard, WlSelect, SkeletonDirective, SpinnerComponent, LucideCircleAlert, LucideRotateCw, LucideCloudOff],
   host: { class: 'block h-full' },
   template: `
     <main data-testid="atlas-page" class="relative h-full" [attr.lang]="lang()" aria-label="主地圖">
@@ -88,21 +113,22 @@ import { CampaignService, campaignsForConflict, campaignsForRegime, type Campaig
             <wl-top-bar [date]="state.date()" [lang]="lang()" [legendOpen]="state.legendOpen()" [controlStatus]="data.controlStatus()"
               [theaters]="data.control()?.theaters ?? null" [featureCount]="featureCount()" [axis]="state.axis()" (axisChange)="setAxis($event)"
               (langChange)="state.lang.set($event)" (legendToggle)="toggleLegend()" (jump)="setDate($event)"
-              [bp]="vp.bp()" [compact]="vp.compact()" [showCamps]="showCamps()" (campsToggle)="showCamps.set(!showCamps())" (datePick)="openDatePicker()" />
+              [bp]="vp.bp()" [compact]="vp.compact()" [showCamps]="showCamps()" (campsToggle)="toggleCamps()" (datePick)="openDatePicker()" />
             }
             <div #mapArea data-testid="map-area" [attr.data-ready-for]="mapReady() ? state.date() : null" class="relative flex-1 overflow-hidden bg-[#cfdbe0]">
-              <wl-atlas-map [collection]="collection()" [labels]="allLabels()" [gaps]="gaps()" [selectedVersionId]="selected()?.versionId ?? null" [engineErrorText]="tr('map.engineError')"
+              <wl-atlas-map [collection]="collection()" [labels]="allLabels()" [gaps]="gaps()" [disputeZones]="disputeZonesFc()" [selectedVersionId]="selected()?.versionId ?? null" [engineErrorText]="tr('map.engineError')"
  [axis]="state.axis()" [reducedMotion]="motion.reduced()"
                 [fadeArmed]="fadeArmed()" (fadeConsumed)="fadeArmed.set(false)" (renderBusy)="mapRenderBusy.set($event)" (userMove)="onMapUserMove()"
                 [conflicts]="conflictIcons()" [popupEl]="mobile() ? null : conflictPopEl()?.nativeElement ?? null" [popupLngLat]="conflictLngLat()" (conflictClick)="onConflictClick($event)"
                 [capitals]="capitalsGeoJson()"
-                [sovereignty]="sovereigntyFc()" [boundarySource]="data.boundarySource" [date]="state.date()" [changePoints]="data.changePoints()" [regimeColors]="tileRegimeColors()" [tileSovPaint]="tileSovPaint()" [regimeNames]="tileRegimeNames()" (tileRegimeIds)="data.loadRegimes($event)" [showCamps]="showCamps()" [selectedRecordId]="campaignMode() ? null : focusRecord()"
+                [sovereignty]="sovereigntyFc()" [boundarySource]="data.boundarySource" [date]="state.date()" [changePoints]="data.changePoints()" [regimeColors]="tileRegimeColors()" [tileSovPaint]="tileSovPaint()" [regimeNames]="tileRegimeNames()" (tileRegimeIds)="data.loadRegimes($event)" [showCamps]="showCamps()" [factionView]="showCamps() && !campaignMode()" [factionCards]="factionCardList()" [factionFills]="factionFillMap()" [factionSupplements]="factionSuppPatterns()" [factionPreset]="campView()" (factionCardClick)="onFactionCardClick($event)" [selectedRecordId]="campaignMode() ? null : focusRecord()"
                 [focusRecordId]="campaignMode() ? null : focusRecord()" [focusInset]="focusInset()" [uiPadding]="uiPadding()" [scalePos]="scalePos()" [campaign]="campaigns.campaign()" [campaignPhase]="campaigns.phase()" [campaignInset]="campaignInset()" [focusFitBounds]="focusFitBounds()"
                 (featureClick)="onFeatureClick($event)" (gapClick)="onGapClick($event)" (sovereigntyClick)="onSovereigntyClick($event)"
                 (emptyClick)="clearSelection(); state.legendOpen.set(false)" (featureHover)="onFeatureHover($event)" />
 
 
-              @if (firstLoad()) {
+              <!-- 全畫面遮罩出現時由遮罩顯示同一句（含日期），這裡不再疊一個框 -->
+              @if (firstLoad() && !(busyVisible() || busyFading())) {
                 <div data-testid="map-loading" class="pointer-events-none absolute inset-0 flex items-center justify-center">
                   <span class="wl-paper flex items-center gap-2 px-4 py-2 wl-text1"><sanring-spinner size="sm" ariaLabel="loading" />{{ tr('map.loading', { date: state.date() }) }}</span>
                 </div>
@@ -128,6 +154,26 @@ import { CampaignService, campaignsForConflict, campaignsForRegime, type Campaig
                 </div>
               }
 
+              <!-- 陣營面板（Tai 2026-11-24）：陣營視角的第二層控制——體系下拉、取景預設（歐洲｜太平洋｜全球）、無資料提示。
+                   桌機在地圖左上；手機是頂列下方一條精簡列。 -->
+              @if (showCamps() && !campaignMode()) {
+                <section data-testid="camp-panel" class="wl-paper absolute z-30 flex wl-text2" [attr.aria-label]="tr('camp.panel')"
+                  [class]="mobile() ? 'inset-x-2 top-2 flex-wrap items-center gap-x-2 gap-y-1 px-2 py-1.5' : 'left-4 top-4 w-[248px] flex-col gap-2 px-3 py-2.5'">
+                  @if (!mobile()) { <h2 class="wl-label">{{ tr('camp.panel') }}</h2> }
+                  <wl-select [class.flex-1]="mobile()" testId="camp-system-select" optionPrefix="camp-system-" [ariaLabel]="tr('camp.system')"
+                    [options]="campSystemOptions()" [value]="campSystem()" (valueChange)="setCampSystem($event)" />
+                  <div class="wl-seg flex-none" role="group" data-testid="camp-view-toggle" [attr.data-view]="campView()" [attr.aria-label]="tr('camp.view')">
+                    @for (v of campViews; track v) {
+                      <button type="button" class="whitespace-nowrap" [class.flex-1]="!mobile()" [attr.data-testid]="'camp-view-' + v" [attr.aria-pressed]="campView() === v" (click)="campView.set(v)">{{ tr(campViewKey(v)) }}</button>
+                    }
+                  </div>
+                  <!-- 當日該體系沒有陣營切片（一戰資料尚未建置）時的小提示 -->
+                  @if (factionEmptyNote(); as note) {
+                    <p data-testid="faction-empty" class="w-full text-wl-on-surface-variant">{{ note }}</p>
+                  }
+                </section>
+              }
+
               @if (isEmpty()) {
                 <div data-testid="map-empty" class="absolute inset-0 flex items-center justify-center">
                   <div class="wl-paper flex flex-col items-center gap-3 p-6">
@@ -150,7 +196,7 @@ import { CampaignService, campaignsForConflict, campaignsForRegime, type Campaig
               }
 
               <!-- 政權／衝突／控制區資訊：側邊滑出面板（桌面右側、窄螢幕底部；參考 sanring Sheet），衝突卡也在同一個面板內 -->
-              <wl-regime-sheet [open]="sheetOpen() && !campaignMode()" [side]="layout().side" [size]="layout().size" [lang]="lang()"
+              <wl-regime-sheet [open]="sheetOpen() && !campaignMode()" [suspended]="!!personId()" [side]="layout().side" [size]="layout().size" [lang]="lang()"
                 [snap]="sheetSnap()" [snapFor]="snapFor" (snapChange)="sheetSnap.set($event)"
                 [title]="sheetTitle()" [subtitle]="sheetCapital()" [description]="sheet()?.description ?? ''" [descriptionLang]="sheet()?.descriptionLang ?? ''"
                 [titleTestId]="sheet()?.kind === 'conflict' ? 'conflict-card-title' : sheet()?.kind === 'control' ? 'feature-card-title' : 'sovereignty-card-title'"
@@ -159,14 +205,33 @@ import { CampaignService, campaignsForConflict, campaignsForRegime, type Campaig
                 @if (sheet(); as sh) {
                   @if (sh.sov; as s) {
                     @for (cp of regimeCampaigns(); track cp.key) {
-                      <button type="button" data-testid="campaign-entry" class="mb-2 flex flex-none items-center gap-2 self-start rounded border border-wl-outline-variant px-3 py-1.5 wl-text2 font-semibold hover:bg-wl-surface-container" (click)="openCampaign(cp.key)">
-                        ⚔ 戰役簡報：{{ cp.name_zh }}<span class="font-normal text-wl-on-surface-variant">{{ cp.start }} – {{ cp.end }}</span></button>
+                      <!-- 戰役簡報入口：列點顯示戰役名稱／行動代號（有才列）／時間（Tai 2026-11-14） -->
+                      @if (mobile()) {
+                      <!-- 手機：縮成一行（戰役名稱＋時間），行動代號進戰役簡報頁再看 -->
+                      <button type="button" data-testid="campaign-entry" class="mb-2 flex min-h-11 flex-none items-center gap-2 self-stretch rounded border border-wl-outline-variant px-3 text-left wl-text2 hover:bg-wl-surface-container" (click)="openCampaign(cp.key)">
+                        <span class="flex-none font-semibold">⚔</span>
+                        <span data-testid="campaign-entry-name" class="min-w-0 flex-1 truncate font-semibold">{{ campaignName(cp.name_zh).name }}</span>
+                        <span data-testid="campaign-entry-dates" class="flex-none text-[12px] tabular-nums text-wl-on-surface-variant">{{ cp.start }} – {{ cp.end.slice(5) }}</span>
+                        <span class="flex-none text-wl-on-surface-variant" aria-hidden="true">›</span>
+                      </button>
+                      } @else {
+                      <button type="button" data-testid="campaign-entry" class="mb-2 flex flex-none flex-col items-start gap-0.5 self-stretch rounded border border-wl-outline-variant px-3 py-2 text-left wl-text2 hover:bg-wl-surface-container" (click)="openCampaign(cp.key)">
+                        <span class="font-semibold">⚔ {{ lang() === 'en' ? 'Battle briefing' : '戰役簡報' }}</span>
+                        <ul class="list-disc pl-5">
+                          <li data-testid="campaign-entry-name"><span class="text-wl-on-surface-variant">{{ lang() === 'en' ? 'Battle' : '戰役名稱' }}：</span>{{ campaignName(cp.name_zh).name }}</li>
+                          @if (campaignName(cp.name_zh).codename; as code) {
+                            <li data-testid="campaign-entry-codename"><span class="text-wl-on-surface-variant">{{ lang() === 'en' ? 'Codename' : '行動代號' }}：</span>{{ code }}</li>
+                          }
+                          <li data-testid="campaign-entry-dates"><span class="text-wl-on-surface-variant">{{ lang() === 'en' ? 'Dates' : '時間' }}：</span><span class="tabular-nums">{{ cp.start }} – {{ cp.end }}</span></li>
+                        </ul>
+                      </button>
+                      }
                     }
                     <!-- 主權卡（含控制區卡在概要頂部，若 sh.control 有值） -->
-                    <wl-sovereignty-card [embedded]="true" class="flex min-h-0 flex-1 flex-col" [props]="s.props" [regimeName]="s.name" [originalName]="s.original" [originalLang]="s.originalLang" [occupierName]="s.occupierName" [lang]="lang()"
+                    <wl-sovereignty-card [embedded]="true" class="flex min-h-0 flex-1 flex-col" [props]="s.props" [claimantNames]="regimeDisplayNames()" [regimeName]="s.name" [originalName]="s.original" [originalLang]="s.originalLang" [occupierName]="s.occupierName" [lang]="lang()"
                       [conflicts]="sovConflicts()" [regimeEvents]="data.regimeEvents()[s.props.regimeId] ?? null" [eventsStatus]="data.regimeEventsStatus()[s.props.regimeId] ?? 'loading'"
-                      [currentDate]="state.date()" [capital]="selectedCapital()" [leaders]="selectedLeaders()" [loadBio]="loadBioFn" [tab]="sovTab()" (tabChange)="sovTab.set($event)" (conflictSelect)="selectConflict($event)" (eventJump)="jumpToEvent($event)" [highlightEvent]="conflictHighlight()"
-                      [controlZone]="sh.control" />
+                      [currentDate]="state.date()" [capital]="selectedCapital()" [leaders]="selectedLeaders()" [inheritedLeaders]="inheritedLeaders().leaders" [inheritedFrom]="inheritedLeaders().from" (personOpen)="openPerson($event)" [tab]="sovTab()" (tabChange)="sovTab.set($event)" (conflictSelect)="selectConflict($event)" (eventJump)="jumpToEvent($event)" [highlightEvent]="conflictHighlight()"
+                      [controlZone]="sh.control" [factionSupplement]="selectedFactionSupp()" />
                   } @else if (sh.conflict; as c) {
                     @if (returnSov(); as back) {
                       <button type="button" data-testid="regime-sheet-back" class="mb-2 flex flex-none items-center gap-1 self-start wl-text2 text-wl-on-surface-variant hover:text-wl-on-surface" (click)="backToRegime()">
@@ -201,7 +266,7 @@ import { CampaignService, campaignsForConflict, campaignsForRegime, type Campaig
                 }
               }
               <ng-template #conflictTpl let-c>
-                <wl-conflict-card [props]="c.props" [nameA]="c.nameA" [nameB]="c.nameB" [lang]="lang()" [peek]="mobile() && !conflictHalf()" [inSheet]="mobile()"
+                <wl-conflict-card class="flex min-h-0 max-h-[inherit] flex-col" [props]="c.props" [nameA]="c.nameA" [nameB]="c.nameB" [lang]="lang()" [peek]="mobile() && !conflictHalf()" [inSheet]="mobile()"
                   [colorA]="tileRegimeColors()[c.props.regimeAId] ?? slugColor(c.props.regimeASlug)" [colorB]="tileRegimeColors()[c.props.regimeBId] ?? slugColor(c.props.regimeBSlug)"
                   [campaigns]="conflictCampaigns()" (closed)="closeConflict()" (regimeSelect)="openConflictRegime($event)"
                   (timelineShow)="showConflictInTimeline()" (campaignOpen)="closeConflict(); openCampaign($event)" />
@@ -216,20 +281,23 @@ import { CampaignService, campaignsForConflict, campaignsForRegime, type Campaig
               <!-- 圖例（§10-3）：時間軸上方 12px、距左邊 12px；§12 L1 手機：從頂列 ⋯ 選單打開的獨立 bottom sheet（ⓘ 不顯示） -->
               <div data-testid="legend-anchor" class="absolute z-30" [class.bottom-3]="!mobile()" [class.left-3]="!mobile()" [class.inset-x-0]="mobile()" [class.bottom-0]="mobile()">
                 <wl-legend [mode]="mobile() ? 'sheet' : 'floating'" [open]="state.legendOpen()" [lang]="lang()" [regimes]="legendRegimes()" [regimesStatus]="data.regimesStatus()"
-                  [axis]="state.axis()"
+                  [axis]="state.axis()" [faction]="factionLegendRows()"
                   (toggle)="toggleLegend()" />
               </div>
             </div>
             <div class="h-[var(--wl-timeline-height)] flex-none" [class.hidden]="campaignFull()" [class.pointer-events-none]="campaignMode()" [class.opacity-60]="campaignMode()" [attr.aria-disabled]="campaignMode() || null" data-testid="timeline-wrap">
-              <wl-timeline [compact]="vp.compact()" [date]="state.date()" [snapshots]="data.snapshots()" [earliestData]="data.earliestEvent()" [snapshotsStatus]="data.snapshotsStatus()" [lang]="lang()"
+              <wl-timeline [compact]="vp.compact()" [focus]="timelineFocus()" [date]="state.date()" [snapshots]="data.snapshots()" [earliestData]="data.earliestEvent()" [snapshotsStatus]="data.snapshotsStatus()" [lang]="lang()"
                 [ready]="mapReady()" (playingChange)="playing.set($event)"
                 (dateChange)="setDate($event)" (retry)="data.loadSnapshots()" (invalidInput)="onInvalidInput()" />
             </div>
             <!-- 署名列（Tai 2026-11-05）：時間軸正下方獨立一列，矮、低調；不疊在地圖、圖例、出處或面板上 -->
-            <footer data-testid="app-footer" class="flex h-[var(--wl-footer-height)] flex-none items-start justify-center gap-2 border-t border-wl-outline-variant/70 bg-wl-surface px-3 pb-[var(--wl-safe-bottom)] text-[10px] leading-[17px] tracking-[0.04em] whitespace-nowrap text-wl-on-surface-variant/75 select-none md:justify-between md:px-4 md:text-[10.5px] md:leading-[19px] md:tracking-[0.06em]" [class.hidden]="campaignFull()">
+            <footer data-testid="app-footer" class="flex h-[var(--wl-footer-height)] flex-none items-start justify-center gap-2 border-t border-wl-outline-variant/70 bg-wl-surface px-3 pb-[var(--wl-safe-bottom)] text-[10px] leading-[17px] tracking-[0.04em] whitespace-nowrap text-wl-on-surface-variant/75 select-none md:justify-between md:px-4 md:text-[10.5px] md:leading-[19px] md:tracking-[0.06em]" [class.hidden]="campaignFull()" [class.border-t-0]="vp.compact()">
+              <!-- 手機（精簡版）：這一列只剩底部安全區，署名在 ⋯ 選單底部 -->
+              @if (!vp.compact()) {
               <span data-testid="app-footer-copyright">{{ tr('app.copyright') }}</span>
               <span class="text-wl-outline-variant md:hidden" aria-hidden="true">·</span>
               <span data-testid="app-footer-credit">{{ tr('app.credit') }}</span>
+              }
             </footer>
           </div>
           <!-- 全畫面載入蒙版（Tai 2026-11-02）：蓋住整個視窗（含時間軸與側欄），擋住操作；資料就緒後淡出 -->
@@ -240,11 +308,16 @@ import { CampaignService, campaignsForConflict, campaignsForRegime, type Campaig
               <div data-testid="map-busy" role="status" aria-live="polite"
                 class="wl-paper pointer-events-none flex items-center gap-2 px-4 py-2 wl-text1 shadow-[var(--wl-shadow-panel)]">
                 <sanring-spinner size="sm" speed="normal" [ariaLabel]="tr('map.busy')" />
-                <span>{{ tr('map.busy') }}</span>
+                <span>{{ firstLoad() ? tr('map.loading', { date: state.date() }) : tr('map.busy') }}</span>
               </div>
             </div>
           }
         }
+      }
+      <!-- 人物閱讀對話框（設計 §3.1-2）：?person=<leader_bios.id>；開關不動底下面板的選取、分頁、捲動，也不動地圖日期與鏡頭 -->
+      <!-- §17 P1：關閉時先播退場（open=false），播完 hidden 才卸載；換另一人則以 track 立即換掉舊實例 -->
+      @for (pid of personMounted(); track pid) {
+        <wl-person-dialog [open]="personId() === pid" [state]="personState()" [lang]="lang()" (closed)="closePerson()" (hidden)="onPersonHidden(pid)" />
       }
     </main>
   `,
@@ -253,12 +326,22 @@ export class AtlasPage {
   protected readonly state = inject(AtlasState);
   protected readonly data = inject(AtlasData);
   private readonly api = inject(WorldLineApi);
-  protected readonly loadBioFn = (id: string) => this.api.getLeaderBio(id);
+  private readonly overlay = inject(OverlayHistory);
+  private readonly personInjector = inject(Injector);
+  /** 人物對話框：由 URL `person` 參數決定（上一頁／下一頁會開關對話框）。 */
+  protected readonly personId = signal<string | null>(null);
+  protected readonly personState = signal<PersonDialogState>({ status: 'loading' });
+  /** 目前掛載的對話框（0 或 1 個）：personId 變 null 時保留到退場動畫結束（onPersonHidden）。 */
+  protected readonly personMounted = linkedSignal<string | null, string[]>({
+    source: this.personId,
+    computation: (id, prev) => (id ? [id] : (prev?.value ?? [])),
+  });
+  /** 開對話框前記下：觸發元素（關閉後還原焦點）、面板捲動位置。 */
+  private personReturn: { trigger: HTMLElement | null; personId: string; scroll: number | null } | null = null;
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly toast = inject(ToastService, { optional: true });
 
-  protected readonly completeFrom = COMPLETE_FROM;
   protected readonly lang = this.state.lang;
   protected readonly selected = signal<MapFeatureEvent | null>(null);
   protected readonly hover = signal<MapFeatureEvent | null>(null);
@@ -278,7 +361,50 @@ export class AtlasPage {
     const { w, h } = this.areaSize();
     return placeCard(x, y, w || window.innerWidth, h || window.innerHeight, cardW);
   }
+  /** 陣營視角開關（頂列「地圖｜陣營」）。 */
   protected readonly showCamps = signal(false);
+  /** 陣營視角的體系（陣營面板下拉）：進入陣營視角時依日期預設，之後可自己切換。 */
+  protected readonly campSystem = signal<CampSystem>('ww2');
+  protected readonly campSystemOptions = computed(() => CAMP_SYSTEMS.map((s) => ({ id: s.id, label: this.lang() === 'en' ? s.en : s.zh })));
+  /** 陣營視角的取景預設（陣營面板「歐洲｜太平洋｜全球」）：進入陣營視角時一律從歐洲開始。 */
+  protected readonly campView = signal<CampView>('europe');
+  protected readonly campViews: readonly CampView[] = ['europe', 'pacific', 'global'];
+  protected campViewKey(v: CampView): I18nKey {
+    return `camp.view.${v}` as I18nKey;
+  }
+  /** 陣營體系的戰爭期間（GET /alignments/systems，開頁就預先取一次）。 */
+  private readonly campPeriodList = computed(() => campPeriods(this.data.campSystems()));
+  private readonly campPeriod = computed(() => this.campPeriodList().find((p) => p.system === this.campSystem()) ?? null);
+  /** 陣營視角時時間軸縮到那場戰爭（Tai 2026-11-25 規則 3）；離開陣營視角回完整時間軸、日期不動。 */
+  protected readonly timelineFocus = computed<TimelineFocus | null>(() => {
+    const p = this.showCamps() && !this.campaignMode() ? this.campPeriod() : null;
+    return p ? { domain: campDomain(p), war: { start: p.start, end: p.end }, shadeFrom: campLandingDay(p) } : null;
+  });
+  /** 規則 2：用下拉切換體系 → 日期跳到該體系的落地日（兩方陣營都正式存在的起日；沒有就用開戰日）。 */
+  protected setCampSystem(id: string): void {
+    const sys = CAMP_SYSTEMS.find((x) => x.id === id);
+    if (!sys || sys.id === this.campSystem()) return;
+    this.campSystem.set(sys.id);
+    const p = this.campPeriod();
+    if (p && this.state.date() !== campLandingDay(p)) this.setDate(campLandingDay(p));
+  }
+  /**
+   * 規則 1：進入陣營視角時依日期選體系——在某場戰爭期間內就選它、日期不動；都不在就選最近的戰爭、日期跳到它的落地日。
+   * 體系起訖還沒取到時先等它（已預先載入，通常立即可用）；取不到則退回 defaultCampSystem、不跳日期。
+   */
+  protected async toggleCamps(): Promise<void> {
+    if (this.showCamps()) {
+      this.showCamps.set(false);
+      return;
+    }
+    const list = campPeriods(await this.data.loadCampSystems());
+    if (this.showCamps()) return; // 等待期間已被別的操作打開
+    const entry = campEntry(this.state.date(), list);
+    this.campSystem.set(entry?.system ?? defaultCampSystem(this.state.date()));
+    this.campView.set('europe');
+    if (entry && entry.date !== this.state.date()) this.setDate(entry.date);
+    this.showCamps.set(true);
+  }
   protected readonly vp = inject(ViewportService);
   /** §12 L1：手機開頁時圖例 sheet 一律關著（桌機記住的開關狀態不套用）。 */
   private readonly phoneLegendReset = this.vp.phone() ? this.state.legendOpen.set(false) : undefined;
@@ -291,6 +417,17 @@ export class AtlasPage {
   protected readonly motion = inject(MotionService);
   /** 主權圖層（國界）：填色依政權；陣營只作補充。 */
   protected readonly sovereigntyFc = computed(() => decorateSovereignty(this.data.sovereignty()));
+  /** 已載入政權的顯示名稱（regimeId → 自稱，依語系）；爭議各方的名稱用。沒載入的政權卡片上顯示代號。 */
+  protected readonly regimeDisplayNames = computed(() => {
+    const out: Record<string, string> = {};
+    for (const [id, r] of Object.entries(this.data.regimes())) {
+      const n = regimeSelfName(r, this.lang())?.display;
+      if (n) out[id] = n;
+    }
+    return out;
+  });
+  /** 主權爭議範圍（憲法 R6、I3）：API 給什麼畫什麼，前端不推導。 */
+  protected readonly disputeZonesFc = computed(() => (this.data.disputeZones()?.featureCollection ?? null) as unknown as FeatureCollection<Geometry> | null);
   /** tiles 模式（§9 步驟 4）：已載入政權的填色（依 slug 用與 geojson 模式相同的 regimeColor）。 */
   protected readonly tileRegimeColors = computed(() => {
     if (this.data.boundarySource !== 'tiles') return {};
@@ -397,6 +534,19 @@ export class AtlasPage {
     const lea = this.data.leaders();
     if (!s || !lea) return [];
     return lea.features.filter((f) => f.regimeId === s.props.regimeId);
+  });
+  /**
+   * 併入地沿用主要政權的人物（ARCHITECTURE §14.8）：依主權紀錄既有的 occupation 歸屬（occupation_attributions；
+   * controlKind = 'annexed'、occupierRegimeId）判斷，不比對名稱。只在該地自己沒有領導人時沿用；佔領區（民政／軍事管理）不沿用。
+   */
+  protected readonly inheritedLeaders = computed((): { leaders: LeaderRecord[]; from: string } => {
+    const none = { leaders: [], from: '' };
+    const s = this.selectedSovInfo() ?? this.selectedControlSovInfo();
+    const o = s?.props.occupation;
+    const lea = this.data.leaders();
+    if (!s || !o || o.controlKind !== 'annexed' || !lea || this.selectedLeaders().length > 0) return none;
+    const leaders = lea.features.filter((f) => f.regimeId === o.occupierRegimeId);
+    return leaders.length ? { leaders, from: this.regimeName(o.occupierRegimeId, o.occupierSlug) } : none;
   });
   protected readonly focusedConflicts = computed(() => {
     const focus = this.focusRegimeId();
@@ -548,11 +698,34 @@ export class AtlasPage {
     const y = Number(this.state.date().slice(0, 4));
     return campaignsForRegime(this.campaigns.index(), slug).filter((c) => Math.abs(Number(c.start.slice(0, 4)) - y) <= 1);
   });
+  protected campaignName(name: string) { return splitCampaignName(name); }
   private campaignSaved: { date: string } | null = null;
+  private readonly returns = inject(CampaignReturn);
+  /** §19.2.5：從 URL（regime／tab）或返回快照還原時，等政權選上後再套分頁與面板捲動。 */
+  private pendingTab: SovereigntyTab | null = null;
+  private pendingScroll: number | null = null;
+  /** C2：入口改連獨立頁 /campaign/:slug。離開前存 ReturnSnapshot（記憶體＋本頁 history.state），再 push 戰役頁。 */
   protected openCampaign(key: string): void {
     if (!this.campaigns.enabled) return;
-    if (!this.campaignSaved) this.campaignSaved = { date: this.state.date() };
-    void this.campaigns.open(key);
+    const snap: ReturnSnapshot = {
+      route: 'atlas', date: this.state.date(), lang: this.state.lang(), axis: this.state.axis(),
+      camera: this.atlasMapComponent()?.camera() ?? null,
+      regimeId: this.sheetNow()?.sov?.props.regimeId ?? null,
+      sheetTab: this.sheetNow()?.sov ? this.sovTab() : null,
+      sheetScrollTop: this.sheetBody()?.scrollTop ?? null,
+      personId: this.personId(),
+    };
+    this.returns.save(snap);
+    if (typeof history !== 'undefined') history.replaceState({ ...(history.state ?? {}), [RETURN_STATE_KEY]: snap }, '');
+    // 新版戰役頁（Tai 2026-11-15）：資料已全部改由主線匯入的戰役，改開 /battle/ 的動態地圖；其餘仍用原本的 /campaign/:slug
+    const mode = battlePageMode();
+    const battleId = mode === 'classic' ? undefined : NEW_BATTLE_PAGE[key] ?? (mode === 'new' ? PREVIEW_BATTLE_PAGE[key] : undefined);
+    if (battleId && typeof location !== 'undefined') {
+      const back = location.pathname + location.search;
+      location.assign(new URL(`battle/index.html?battle=${battleId}&app=1&back=${encodeURIComponent(back)}`, document.baseURI).href);
+      return;
+    }
+    void this.router.navigate(['/campaign', key], { state: { [RETURN_STATE_KEY]: snap } });
   }
   protected closeCampaign(): void {
     if (!this.campaignMode()) return;
@@ -644,6 +817,57 @@ export class AtlasPage {
   /** 載入失敗而顯示舊日期資料時，不沿用舊的史料判斷：一律以推估（不明）樣式呈現（PRD §8.5 error 保守原則）。 */
   /** 陣營色（憲法 §6「陣營」）：只依 API 回傳的 controllerAlignment；沒有就是「陣營未建置」色，不推定。 */
   private readonly campTones = computed(() => campTonesFrom(this.data.control()));
+  /** 陣營視角的成員（Decision 6）：取自 GET /alignments?date=&system=（不取自控制區資料）；只用與目前日期、體系相符的那一份。 */
+  private readonly factionMemberMap = computed<Map<string, FactionMember>>(() => {
+    const a = this.data.alignments();
+    if (!this.showCamps() || !a || a.date !== this.state.date() || a.system !== this.campSystem()) return new Map();
+    return factionMembers(a.slices);
+  });
+  protected readonly factionFillMap = computed(() => factionFills(this.factionMemberMap()));
+  /** 「2b」補充（已參戰、未簽宣言／未簽約）：與切片同一份回應（同日同體系）；不是成員，不出卡、不算成員數。 */
+  private readonly factionSuppMap = computed<Map<string, FactionSupplement>>(() => {
+    const a = this.data.alignments();
+    if (!this.showCamps() || !a || a.date !== this.state.date() || a.system !== this.campSystem()) return new Map();
+    return factionSupplements(a.supplements, this.factionMemberMap(), this.campSystem());
+  });
+  protected readonly factionSuppPatterns = computed(() => factionSupplementPatterns(this.factionSuppMap()));
+  /** 陣營視角時圖例改列該體系的陣營（陣營視角色＋當日成員數）；不在陣營視角時為 null（顯示原本的圖例）。 */
+  protected readonly factionLegendRows = computed(() =>
+    this.showCamps() && !this.campaignMode() ? factionLegend(this.factionMemberMap(), this.campSystem(), this.lang(), this.factionSuppMap()) : null);
+  /** 政權面板（陣營視角）：被選政權的「2b」補充——標示、交戰對象、依據事件（摘要、日期、引用）。 */
+  protected readonly selectedFactionSupp = computed(() => {
+    const id = this.selectedSovInfo()?.props.regimeId;
+    const s = id && !this.campaignMode() ? this.factionSuppMap().get(id) : undefined;
+    if (!id || !s) return null;
+    const names = this.regimeDisplayNames();
+    const against = [...new Set(s.events.flatMap((e) => e.participants.filter((p) => p.role === 'belligerent' && p.regimeId !== id).map((p) => p.regimeId)))];
+    return {
+      label: factionSupplementLabel(this.campSystem(), this.lang()),
+      side: s.side,
+      color: s.color,
+      against: against.map((x) => names[x] ?? '').filter(Boolean),
+      events: s.events,
+    };
+  });
+  /** 當日該體系沒有任何陣營切片時的提示（一戰資料尚未建置）。 */
+  protected readonly factionEmptyNote = computed(() => {
+    const a = this.data.alignments();
+    if (!this.showCamps() || this.campaignMode() || this.data.alignmentsStatus() !== 'ok' || !a) return null;
+    if (a.date !== this.state.date() || a.system !== this.campSystem() || this.factionMemberMap().size > 0) return null;
+    return this.tr(a.system === 'ww1' ? 'camp.ww1Empty' : 'camp.empty');
+  });
+  /** 陣營視角的首都人物卡（Decision 6）：陣營與加入日取自陣營切片，人物取自當日 leaders。 */
+  protected readonly factionCardList = computed(() => {
+    const members = this.factionMemberMap();
+    if (members.size === 0) return [];
+    return factionCards({
+      members,
+      capitals: this.data.capitals()?.features ?? [],
+      leaders: this.data.leaders()?.features ?? [],
+      regimeName: (id) => regimeSelfName(this.data.regimes()[id], this.lang())?.display ?? '',
+      lang: this.lang(),
+    });
+  });
   protected readonly collection = computed(() => {
     const dto = this.data.control();
     const { toneFor } = this.campTones();
@@ -743,6 +967,26 @@ export class AtlasPage {
 
   constructor() {
     void this.campaigns.loadIndex();
+    void this.data.loadCampSystems();
+    // 規則 4：陣營視角中日期被其他途徑（網址、跳到事件…）改到這場戰爭的時間軸範圍外 → 夾回範圍內（不換體系）
+    effect(() => {
+      const f = this.timelineFocus();
+      const d = this.state.date();
+      if (!f || (d >= f.domain.start && d <= f.domain.end)) return;
+      untracked(() => this.state.setDate(d < f.domain.start ? f.domain.start : f.domain.end));
+    });
+    // 「2b」補充的交戰對象名稱（可能不在畫面上，先載入政權名）
+    effect(() => {
+      const ids = [...new Set([...this.factionSuppMap().values()].flatMap((s) => s.events.flatMap((e) => e.participants.map((p) => p.regimeId))))];
+      if (ids.length) untracked(() => void this.data.loadRegimes(ids));
+    });
+    // 陣營視角：開著時才取當日、該體系的陣營切片（依「體系:日期」快取）
+    effect(() => {
+      if (!this.showCamps() || this.campaignMode()) return;
+      const date = this.state.date();
+      const system = this.campSystem();
+      untracked(() => void this.data.loadAlignments(date, system));
+    });
     // 戰役階段變動 → 地圖日期跟到該階段起日（不清除選取，關閉時面板原樣恢復）
     effect(() => {
       const p = this.campaigns.current();
@@ -750,7 +994,8 @@ export class AtlasPage {
     });
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
-      if (this.campaignMode()) { e.stopPropagation(); this.closeCampaign(); }
+      if (this.personId()) { e.stopPropagation(); e.preventDefault(); this.closePerson(); }
+      else if (this.campaignMode()) { e.stopPropagation(); this.closeCampaign(); }
       else if (this.selectedConflict()) { e.stopPropagation(); this.closeConflict(); }
     };
     // §13：日期改到衝突期間外 → 小卡關閉（圖示消失時 selectedConflictInfo 也會變 null）
@@ -765,23 +1010,55 @@ export class AtlasPage {
     effect(() => { if (!this.selectedConflict()) untracked(() => this.conflictHighlight.set(null)); });
     if (typeof window !== 'undefined') { window.addEventListener('keydown', onKey, true); inject(DestroyRef).onDestroy(() => window.removeEventListener('keydown', onKey, true)); }
 
+    // 人物對話框跟著 URL `person` 參數開關（只處理 person；date 仍只在初始化讀一次，設計 §4.2）
+    this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe((m) => {
+      const id = m.get('person');
+      const next = id && /^[0-9a-f-]{36}$/i.test(id) ? id : null;
+      if (id && !next) { queueMicrotask(() => this.personNotFound()); return; }
+      if (next === this.personId()) return;
+      const wasOpen = !!this.personId();
+      this.personId.set(next);
+      if (next) void this.loadPerson(next);
+      else if (wasOpen) this.restoreAfterPerson();
+    });
+
     const q = parseAtlasQuery(this.route.snapshot.queryParams as Record<string, string | undefined>);
     this.state.date.set(q.date);
     this.state.lang.set(q.lang);
     this.state.axis.set(q.axis);
+    // §19.2.5：從戰役頁返回（「返回」鈕或瀏覽器上一頁）→ 還原選取政權、分頁、面板捲動、鏡頭；日期等仍以 URL 為準
+    const back = this.returns.takeRestore();
+    const restore = back && back.date === q.date ? back : null;
+    const regime = restore ? restore.regimeId : q.regime;
+    if (regime) {
+      this.pendingRegime.set(regime);
+      this.pendingTab = (restore ? (restore.sheetTab as SovereigntyTab | null) : q.tab) ?? null;
+      this.pendingScroll = restore?.sheetScrollTop ?? null;
+      if (this.data.boundarySource === 'tiles') void this.data.loadRegimeSovereignty(regime, q.date);
+    }
+    if (restore?.camera) {
+      // 地圖元件要等健康檢查通過才建立：出現後立刻釘住鏡頭（聚焦還原的政權時不再飛鏡頭）
+      const cam = restore.camera;
+      const pin = effect(() => {
+        const m = this.atlasMapComponent();
+        if (m) { untracked(() => m.pinCamera(cam)); pin.destroy(); }
+      });
+    }
+    // Q4＝b：選取政權與分頁寫回 URL（replaceUrl；捲動位置不存）
+    effect(() => {
+      const sel = this.sheetNow()?.sov?.props.regimeId ?? null;
+      const tab = this.sovTab();
+      untracked(() => {
+        const pend = sel ? null : this.pendingRegime();
+        const regimeQ = sel ?? pend;
+        const tabQ = sel ? (tab !== 'overview' ? tab : null) : pend ? this.pendingTab : null;
+        void this.router.navigate([], { relativeTo: this.route, queryParams: { regime: regimeQ, tab: tabQ }, queryParamsHandling: 'merge', replaceUrl: true });
+      });
+    });
     if (q.invalidDate) queueMicrotask(() => this.toast?.info(t('toast.invalidDate', q.lang)));
 
     effect(() => {
       if (this.data.controlStatus() === 'ok') untracked(() => this.everLoaded.set(true));
-    });
-    // 資料不完整提示（M3-a 方案 A）：第一次進到 1937-07 以前的日期時顯示一次 toast，之後只留時間軸日期旁的 ⓘ
-    effect(() => {
-      if (!this.everLoaded() || this.state.date() >= COMPLETE_FROM) return;
-      untracked(() => {
-        if (incompleteToastSeen()) return;
-        markIncompleteToastSeen();
-        this.toast?.info(t('timeline.incomplete.toast', this.lang()));
-      });
     });
     effect(() => {
       const dto = this.data.sovereignty();
@@ -791,6 +1068,12 @@ export class AtlasPage {
         this.pendingRegime.set(null);
         const f = dto.featureCollection.features.find((x) => x.properties.regimeId === want);
         if (f) this.onSovereigntyClick({ recordId: f.properties.recordId, x: 0, y: 0 });
+        const tab = this.pendingTab;
+        this.pendingTab = null;
+        if (f && tab) this.sovTab.set(tab);
+        const scroll = this.pendingScroll;
+        this.pendingScroll = null;
+        if (f && scroll) this.restoreSheetScroll(scroll);
       });
     });
     effect(() => {
@@ -900,6 +1183,7 @@ export class AtlasPage {
     void this.data.loadControl(date);
     void this.data.loadCapitals(date);
     void this.data.loadLeaders(date);
+    void this.data.loadDisputeZones(date);
     const playing = this.playing();
     void Promise.all([this.data.loadSovereignty(date), this.data.loadConflicts(date)]).then(() => {
       if (this.state.date() === date) void this.data.prefetch(date, 4, !playing);
@@ -975,6 +1259,11 @@ export class AtlasPage {
     }
   }
 
+  /** 陣營視角的首都人物卡：等同點該政權的主權範圍（打開政權面板，人物在面板內）。 */
+  protected onFactionCardClick(regimeId: string): void {
+    const f = this.data.sovereignty()?.featureCollection.features.find((x) => x.properties.regimeId === regimeId);
+    this.onSovereigntyClick({ recordId: f?.properties.recordId ?? '', regimeId, x: 0, y: 0 });
+  }
   protected onSovereigntyClick(e: MapSovereigntyEvent): void {
     if (this.mobile()) this.state.legendOpen.set(false); // §12 L1：點地圖關閉圖例 sheet
     if (this.mobile() && this.sheetNow() === null) this.sheetSnap.set('peek'); // §12：點國家開到 peek
@@ -1013,6 +1302,78 @@ export class AtlasPage {
     const back = this.returnSov();
     if (!back) return;
     this.onSovereigntyClick(back.e);
+  }
+
+  /** 面板內容（事件、人物）是非同步載入的：等到可以捲到目標位置（最多 5 秒）。 */
+  private restoreSheetScroll(top: number): void {
+    const t0 = performance.now();
+    const tick = () => {
+      const body = this.sheetBody();
+      if (body && body.scrollHeight - body.clientHeight >= top) { body.scrollTop = top; if (body.scrollTop === top) return; }
+      if (performance.now() - t0 < 5000) setTimeout(tick, 100);
+      else if (body) body.scrollTop = top;
+    };
+    setTimeout(tick, 0);
+  }
+
+  // ── 人物對話框 ──────────────────────────────────────────────────────────────
+  private sheetBody(): HTMLElement | null {
+    return document.querySelector<HTMLElement>('[data-testid="regime-sheet"] [data-testid="sovereignty-card-body"]');
+  }
+
+  /** 人物卡「查看詳情」：記下觸發元素與面板捲動位置，push `?person=`。 */
+  protected openPerson(e: { personId: string; trigger: HTMLElement }): void {
+    this.personReturn = { trigger: e.trigger, personId: e.personId, scroll: this.sheetBody()?.scrollTop ?? null };
+    this.overlay.open(this.route, e.personId, !!this.personId());
+  }
+
+  /** 對話框退場動畫結束：若期間沒有重新打開同一人就卸載。 */
+  protected onPersonHidden(pid: string): void {
+    if (this.personId() !== pid && this.personMounted()[0] === pid) this.personMounted.set([]);
+  }
+
+  /** ×、Esc、背景點擊、手機關閉鈕共用：依設計 §4.3 決定 back 或 replace。 */
+  protected closePerson(): void {
+    if (!this.personId()) return;
+    this.overlay.close(this.route);
+  }
+
+  private async loadPerson(id: string): Promise<void> {
+    this.personState.set({ status: 'loading' });
+    try {
+      const bio = await this.api.getLeaderBio(id);
+      if (this.personId() !== id) return;
+      if (bio.retractedAt) {
+        // 撤回重寫過：改指向新版本（不新增 history）；否則視為找不到
+        if (bio.supersededBy) this.overlay.replacePerson(this.route, bio.supersededBy);
+        else this.personNotFound();
+        return;
+      }
+      this.personState.set({ status: 'ok', data: bio });
+    } catch (err) {
+      if (this.personId() !== id) return;
+      if ((err as { status?: number })?.status === 404) this.personNotFound();
+      else this.personState.set({ status: 'error' });
+    }
+  }
+
+  /** person 參數指向不存在／已撤回的生平：toast，並 replace 移除 person（設計 §4.5）。 */
+  private personNotFound(): void {
+    this.toast?.warning(this.lang() === 'en' ? 'This person could not be found.' : '找不到這位人物的資料');
+    this.overlay.replacePerson(this.route, null);
+  }
+
+  /** 對話框關閉後：還原面板捲動位置，焦點回到觸發的「查看詳情」按鈕（找不到就找同一人的按鈕）。 */
+  private restoreAfterPerson(): void {
+    const ret = this.personReturn;
+    this.personReturn = null;
+    afterNextRender(() => {
+      const body = this.sheetBody();
+      if (ret?.scroll != null && body && body.scrollTop !== ret.scroll) body.scrollTop = ret.scroll;
+      const target = ret?.trigger?.isConnected ? ret.trigger
+        : ret ? document.querySelector<HTMLElement>(`[data-person-trigger="${ret.personId}"]`) : null;
+      target?.focus({ preventScroll: true });
+    }, { injector: this.personInjector });
   }
 
   /** 時間線點事件：跳到該日期；新日期資料載入後，若此政權仍有國界紀錄就重新聚焦。 */
@@ -1099,25 +1460,5 @@ export class AtlasPage {
 
   protected tr(key: I18nKey, vars?: Record<string, string | number>): string {
     return t(key, this.lang() as Lang, vars);
-  }
-}
-
-const INCOMPLETE_TOAST_KEY = 'wl.incompleteToastSeen';
-
-/** 首次造訪才顯示（localStorage；無法使用時視為本次已看過，不重複跳出）。 */
-let incompleteToastSeenFallback = false;
-function incompleteToastSeen(): boolean {
-  try {
-    return globalThis.localStorage?.getItem(INCOMPLETE_TOAST_KEY) === '1' || incompleteToastSeenFallback;
-  } catch {
-    return incompleteToastSeenFallback;
-  }
-}
-function markIncompleteToastSeen(): void {
-  incompleteToastSeenFallback = true;
-  try {
-    globalThis.localStorage?.setItem(INCOMPLETE_TOAST_KEY, '1');
-  } catch {
-    /* 無 localStorage：只在本次執行期間記住 */
   }
 }

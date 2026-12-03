@@ -1,0 +1,2003 @@
+{
+ "source": {
+  "type": "official_history",
+  "grade": "A",
+  "citation": "L. F. Ellis, The War in France and Flanders 1939–1940 (HMSO), Situation Map 'German Situation Map—24th May, 1940'（德軍總司令部外軍處 GenStdH–Fremde Heere West「Lage West am 24.5.40 abds」底圖，Ellis 疊印盟軍位置）",
+  "url": "https://www.ibiblio.org/hyperwar/UN/UK/UK-NWE-Flanders/maps/UK-NWE-Flanders-14.jpg",
+  "license": "UK 皇家版權，出版逾 50 年（HMSO 出版品），公有領域依據待主管確認"
+ },
+ "mapKey": "ellis-sm-24may",
+ "mapDate": "1940-05-24",
+ "method": "用 tools/battles/mapgrid.swift 將 1200×919 灰階原圖切成 3×3 共 9 塊（約 460×350，水平方向重疊約 80 px、垂直約 60 px）放大約 3.9–4.1 倍、疊 20 px 原圖像素格線逐塊目視讀圖；城鎮控制點與擁擠處（Calais、Dunkirk、Lille、Amiens、Ghent、Brussels、Bruges、Cambrai、Valenciennes、Mons、Laon、Abbeville，以及西部與中部的軍部符號、英軍師標字、Lille 旁旗號）另切 70–190 px 寬小塊放大約 5–13 倍、10 px 格線複讀。座標為原圖像素（原點左上）；軍、集團軍取符號中心，盟軍取標字中心，城鎮取灰色市區塊／道路輻射中心；讀圖誤差約 ±3 px（Lille 這類大塊約 ±5 px）。底圖為德軍原圖、無可讀的城鎮名，控制點的城鎮身分是用 Calais、Dunkirk、Lille、Amiens、Ghent、Brussels 六個最明顯的市區塊與 OSM 經緯度做簡單仿射對照（殘差 ≤ 5 px）後，再對其他城鎮的預測位置逐一目視確認有無市區塊來判定；判不出的記入 controlPointExclusions。經緯度取自 OSM Nominatim search（format=jsonv2，皆為市鎮行政區 relation 的 lat/lon，請求間隔 ≥ 1.5 秒）。箭頭、界線（粗藍線）、橋梁記號不列為 feature。德軍符號字樣有多處因掃描過糊，看不清的字以「?」標記，不猜。",
+ "threshold": {
+  "rule": "全戰區圖：留一法 95 百分位 ≤ 15 km，只用於集團軍群、集團軍、軍、裝甲師（Tai 2026-11-17）",
+  "loo_p95_km": 4.68,
+  "p95Passes": true,
+  "passes": true,
+  "referenceOnly": false,
+  "referenceOnlyReasons": [],
+  "controlPointExclusions": [
+   {
+    "name": "Boulogne-sur-Mer",
+    "reason": "預測位置約 (65,314)，圖上該處被 2. Pz 弧形符號與沿海細線遮蓋，沒有可獨立辨認的市區塊",
+    "decidedBeforeResiduals": true,
+    "note": "判讀時決定（被符號遮住或沒有獨立市區塊），尚未跑 georef.py"
+   },
+   {
+    "name": "Arras",
+    "reason": "預測位置約 (375,502)，被 11. Sch.Brig 與 5. Pz 符號、字樣壓住，看不到市區塊",
+    "decidedBeforeResiduals": true,
+    "note": "判讀時決定（被符號遮住或沒有獨立市區塊），尚未跑 georef.py"
+   },
+   {
+    "name": "Antwerpen",
+    "reason": "預測位置約 (821,118)，被 18 集團軍旗號與數字壓住",
+    "decidedBeforeResiduals": true,
+    "note": "判讀時決定（被符號遮住或沒有獨立市區塊），尚未跑 georef.py"
+   },
+   {
+    "name": "Saint-Omer",
+    "reason": "預測位置約 (238,308)，被盟軍 8. Pz 弧、虛線界線與小標記壓住",
+    "decidedBeforeResiduals": true,
+    "note": "判讀時決定（被符號遮住或沒有獨立市區塊），尚未跑 georef.py"
+   },
+   {
+    "name": "Douai",
+    "reason": "預測位置約 (457,470)，只見道路交會與粗虛線，無明顯市區塊",
+    "decidedBeforeResiduals": true,
+    "note": "判讀時決定（被符號遮住或沒有獨立市區塊），尚未跑 georef.py"
+   },
+   {
+    "name": "Charleroi",
+    "reason": "預測位置約 (823,458)，有灰塊但被軍部符號（字糊）、粗界線與橋梁記號重疊，不能獨立確定中心",
+    "decidedBeforeResiduals": true,
+    "note": "判讀時決定（被符號遮住或沒有獨立市區塊），尚未跑 georef.py"
+   },
+   {
+    "name": "Saint-Quentin",
+    "reason": "預測位置約 (508,689)，只有極淡灰塊，被 57. 圈與 27. 弧線貼近，中心不可靠",
+    "decidedBeforeResiduals": true,
+    "note": "判讀時決定（被符號遮住或沒有獨立市區塊），尚未跑 georef.py"
+   },
+   {
+    "name": "Namur",
+    "reason": "預測位置約 (940,434)，無可辨認市區塊（粗界線的蜿蜒段）",
+    "decidedBeforeResiduals": true,
+    "note": "判讀時決定（被符號遮住或沒有獨立市區塊），尚未跑 georef.py"
+   },
+   {
+    "name": "Tournai/Kortrijk/Ypres/Péronne",
+    "reason": "預測位置各處均只見道路網，無獨立市區塊（或被符號壓住）",
+    "decidedBeforeResiduals": true,
+    "note": "判讀時決定（被符號遮住或沒有獨立市區塊），尚未跑 georef.py"
+   }
+  ],
+  "use": "只可用於集團軍群、集團軍、軍、裝甲師的位置；不得用於前線頂點，不得用來推算領地"
+ },
+ "georef": {
+  "tool": "tools/battles/georef.py",
+  "model": "二次多項式（經、緯度各一）",
+  "control_points": 13,
+  "residual_median_km": 0.55,
+  "loo_median_km": 1.26,
+  "loo_p95_km": 4.68,
+  "loo_max_km": 5.54,
+  "suspect_control_points": [
+   [
+    "Liège",
+    5.54
+   ]
+  ],
+  "frame_km": 10.0
+ },
+ "scaleClass": {
+  "class": "theatre",
+  "decidedBeforeFit": true,
+  "basis": "依圖本身（尚未跑 georef.py）：圖幅涵蓋 Calais 到 Laon、Bruxelles 以東，橫跨超過 200 公里；底圖是德軍 OKH 的「Lage West」總圖，標的是集團軍群、集團軍、軍與師的大致配置。",
+  "decision": "沿用 Tai 2026-11-17 全戰區圖規則：留一 95 百分位 ≤ 15 km，只用於集團軍群、集團軍、軍、裝甲師。",
+  "caveat": "控制點的城鎮身分是判讀者先用 6 個明顯市區塊做仿射對照、再依預測位置確認其餘 6 個城鎮，後 6 個的殘差會偏樂觀；留一數字要保守看待。"
+ },
+ "coarse": true,
+ "precision_m": 14700,
+ "precisionNote": "留一法 95 百分位 4.7 km ＋ 標註框誤差 10 km；位置為部隊符號／標註框中心，非司令部精確位置",
+ "control_points": {
+  "Calais": {
+   "px": [
+    136,
+    219
+   ],
+   "lonlat": [
+    1.8538,
+    50.9525
+   ],
+   "osm": {
+    "type": "relation",
+    "id": 286380
+   },
+   "nameOsm": "Calais",
+   "nameOnMap": "（無字）",
+   "note": "圖上底圖為德軍原圖，沒有可讀的城鎮名；本點由圖上灰色市區塊／道路輻射中心的位置，與已確認點的仿射關係對照（殘差 ≤ 5 px）判定是哪個城鎮。市區灰塊在 30 Bde Gp 橢圓圈內，取灰塊中心。Nominatim 只回行政區 relation（無 place node），lonlat 取 relation 的 lat/lon（鎮中心附近，與圖上塊中心可差 1–2 km）。",
+   "loo_km": 2.73
+  },
+  "Dunkerque": {
+   "px": [
+    273,
+    194
+   ],
+   "lonlat": [
+    2.3773,
+    51.0348
+   ],
+   "osm": {
+    "type": "relation",
+    "id": 139610
+   },
+   "nameOsm": "Dunkerque",
+   "nameOnMap": "（無字）",
+   "note": "圖上底圖為德軍原圖，沒有可讀的城鎮名；本點由圖上灰色市區塊／道路輻射中心的位置，與已確認點的仿射關係對照（殘差 ≤ 5 px）判定是哪個城鎮。灰塊與道路輻射中心，在 USHER FORCE 標字上方約 35 px。Nominatim 只回行政區 relation（無 place node），lonlat 取 relation 的 lat/lon（鎮中心附近，與圖上塊中心可差 1–2 km）。",
+   "loo_km": 1.97
+  },
+  "Lille": {
+   "px": [
+    455,
+    358
+   ],
+   "lonlat": [
+    3.0635,
+    50.6366
+   ],
+   "osm": {
+    "type": "relation",
+    "id": 58404
+   },
+   "nameOsm": "Lille",
+   "nameOnMap": "（無字）",
+   "note": "圖上底圖為德軍原圖，沒有可讀的城鎮名；本點由圖上灰色市區塊／道路輻射中心的位置，與已確認點的仿射關係對照（殘差 ≤ 5 px）判定是哪個城鎮。灰色市區塊（含 Roubaix–Tourcoing 一帶），取塊中心；塊範圍約 20×20 px，中心誤差可達 ±5 px；1 DIV 標字在其東側。Nominatim 只回行政區 relation（無 place node），lonlat 取 relation 的 lat/lon（鎮中心附近，與圖上塊中心可差 1–2 km）。",
+   "loo_km": 0.71
+  },
+  "Amiens": {
+   "px": [
+    240,
+    668
+   ],
+   "lonlat": [
+    2.2957,
+    49.8942
+   ],
+   "osm": {
+    "type": "relation",
+    "id": 114347
+   },
+   "nameOsm": "Amiens",
+   "nameOnMap": "（無字）",
+   "note": "圖上底圖為德軍原圖，沒有可讀的城鎮名；本點由圖上灰色市區塊／道路輻射中心的位置，與已確認點的仿射關係對照（殘差 ≤ 5 px）判定是哪個城鎮。深灰市區塊被德軍 Somme 一帶裝甲圈環繞，取塊中心。Nominatim 只回行政區 relation（無 place node），lonlat 取 relation 的 lat/lon（鎮中心附近，與圖上塊中心可差 1–2 km）。",
+   "loo_km": 0.86
+  },
+  "Gent": {
+   "px": [
+    633,
+    184
+   ],
+   "lonlat": [
+    3.725,
+    51.0538
+   ],
+   "osm": {
+    "type": "relation",
+    "id": 897671
+   },
+   "nameOsm": "Gent",
+   "nameOnMap": "（無字）",
+   "note": "圖上底圖為德軍原圖，沒有可讀的城鎮名；本點由圖上灰色市區塊／道路輻射中心的位置，與已確認點的仿射關係對照（殘差 ≤ 5 px）判定是哪個城鎮。灰色市區塊，左側有 C 形弧線記號（非符號），取塊中心。Nominatim 只回行政區 relation（無 place node），lonlat 取 relation 的 lat/lon（鎮中心附近，與圖上塊中心可差 1–2 km）。",
+   "loo_km": 0.31
+  },
+  "Bruxelles": {
+   "px": [
+    806,
+    274
+   ],
+   "lonlat": [
+    4.3525,
+    50.8467
+   ],
+   "osm": {
+    "type": "relation",
+    "id": 58274
+   },
+   "nameOsm": "Bruxelles",
+   "nameOnMap": "（無字）",
+   "note": "圖上底圖為德軍原圖，沒有可讀的城鎮名；本點由圖上灰色市區塊／道路輻射中心的位置，與已確認點的仿射關係對照（殘差 ≤ 5 px）判定是哪個城鎮。灰色市區塊，B 集團軍群符號壓在其上方；塊東緣略被符號遮，取可見塊中心。Nominatim 只回行政區 relation（無 place node），lonlat 取 relation 的 lat/lon（鎮中心附近，與圖上塊中心可差 1–2 km）。",
+   "loo_km": 1.72
+  },
+  "Brugge": {
+   "px": [
+    500,
+    116
+   ],
+   "lonlat": [
+    3.2268,
+    51.2086
+   ],
+   "osm": {
+    "type": "relation",
+    "id": 562654
+   },
+   "nameOsm": "Brugge",
+   "nameOnMap": "（無字）",
+   "note": "圖上底圖為德軍原圖，沒有可讀的城鎮名；本點由圖上灰色市區塊／道路輻射中心的位置，與已確認點的仿射關係對照（殘差 ≤ 5 px）判定是哪個城鎮。小型灰塊與道路輻射中心，北側有「GOOI?」字樣（地名，不讀）。Nominatim 只回行政區 relation（無 place node），lonlat 取 relation 的 lat/lon（鎮中心附近，與圖上塊中心可差 1–2 km）。",
+   "loo_km": 1.21
+  },
+  "Cambrai": {
+   "px": [
+    497,
+    553
+   ],
+   "lonlat": [
+    3.2346,
+    50.1758
+   ],
+   "osm": {
+    "type": "relation",
+    "id": 55938
+   },
+   "nameOsm": "Cambrai",
+   "nameOnMap": "（無字）",
+   "note": "圖上底圖為德軍原圖，沒有可讀的城鎮名；本點由圖上灰色市區塊／道路輻射中心的位置，與已確認點的仿射關係對照（殘差 ≤ 5 px）判定是哪個城鎮。道路輻射中心（星形），灰塊小；4. 軍旗標字在其西南側。Nominatim 只回行政區 relation（無 place node），lonlat 取 relation 的 lat/lon（鎮中心附近，與圖上塊中心可差 1–2 km）。",
+   "loo_km": 0.22
+  },
+  "Valenciennes": {
+   "px": [
+    571,
+    478
+   ],
+   "lonlat": [
+    3.5235,
+    50.3579
+   ],
+   "osm": {
+    "type": "relation",
+    "id": 53355
+   },
+   "nameOsm": "Valenciennes",
+   "nameOnMap": "（無字）",
+   "note": "圖上底圖為德軍原圖，沒有可讀的城鎮名；本點由圖上灰色市區塊／道路輻射中心的位置，與已確認點的仿射關係對照（殘差 ≤ 5 px）判定是哪個城鎮。小灰塊與道路交會處，被德軍界線（粗線）穿過，位置較不確定（±4 px）。Nominatim 只回行政區 relation（無 place node），lonlat 取 relation 的 lat/lon（鎮中心附近，與圖上塊中心可差 1–2 km）。",
+   "loo_km": 1.92
+  },
+  "Mons": {
+   "px": [
+    695,
+    438
+   ],
+   "lonlat": [
+    3.952,
+    50.455
+   ],
+   "osm": {
+    "type": "relation",
+    "id": 1949374
+   },
+   "nameOsm": "Mons",
+   "nameOnMap": "（無字）",
+   "note": "圖上底圖為德軍原圖，沒有可讀的城鎮名；本點由圖上灰色市區塊／道路輻射中心的位置，與已確認點的仿射關係對照（殘差 ≤ 5 px）判定是哪個城鎮。小灰塊在粗界線頂端，界線在此折角；塊小，±3 px。Nominatim 只回行政區 relation（無 place node），lonlat 取 relation 的 lat/lon（鎮中心附近，與圖上塊中心可差 1–2 km）。",
+   "loo_km": 0.92
+  },
+  "Laon": {
+   "px": [
+    602,
+    808
+   ],
+   "lonlat": [
+    3.6207,
+    49.5647
+   ],
+   "osm": {
+    "type": "relation",
+    "id": 74127
+   },
+   "nameOsm": "Laon",
+   "nameOnMap": "（無字）",
+   "note": "圖上底圖為德軍原圖，沒有可讀的城鎮名；本點由圖上灰色市區塊／道路輻射中心的位置，與已確認點的仿射關係對照（殘差 ≤ 5 px）判定是哪個城鎮。道路輻射中心，灰塊極小，25. 標字在其下方；±4 px。Nominatim 只回行政區 relation（無 place node），lonlat 取 relation 的 lat/lon（鎮中心附近，與圖上塊中心可差 1–2 km）。",
+   "loo_km": 4.1
+  },
+  "Abbeville": {
+   "px": [
+    118,
+    582
+   ],
+   "lonlat": [
+    1.8337,
+    50.1061
+   ],
+   "osm": {
+    "type": "relation",
+    "id": 114349
+   },
+   "nameOsm": "Abbeville",
+   "nameOnMap": "（無字）",
+   "note": "圖上底圖為德軍原圖，沒有可讀的城鎮名；本點由圖上灰色市區塊／道路輻射中心的位置，與已確認點的仿射關係對照（殘差 ≤ 5 px）判定是哪個城鎮。道路輻射中心，有德軍裝甲弧線（2.(mot.) 的雙線）緊貼穿過，位置 ±4 px。Nominatim 只回行政區 relation（無 place node），lonlat 取 relation 的 lat/lon（鎮中心附近，與圖上塊中心可差 1–2 km）。",
+   "loo_km": 1.26
+  },
+  "Liège": {
+   "px": [
+    1130,
+    358
+   ],
+   "lonlat": [
+    5.5736112,
+    50.6450944
+   ],
+   "osm": {
+    "type": "relation",
+    "id": 1681788
+   },
+   "nameOsm": "Liège",
+   "nameOnMap": "（無字）",
+   "note": "判讀者記的灰塊中心約 (1130,358)，身分不確定（與初步仿射預測差 11 px、被 SS 小符號與弧線包圍）。判讀者原本排除，但排除理由引用了預測差距；為避免『看過殘差才排除』（主管 2026-11-13 15:33），保留為控制點，不排除。",
+   "loo_km": 5.54
+  }
+ },
+ "features": [
+  {
+   "label": "A",
+   "echelon": "army_group",
+   "sideGuess": "german",
+   "sideNote": "圖例 Army Group HQ 符號（方旗＋棋盤格）加字母；德軍原圖符號",
+   "px": [
+    935,
+    713
+   ],
+   "note": "旗形符號（棋盤格）中心；右側大寫字母 A，清楚",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "A",
+    "reason": null,
+    "distPx": 10.0
+   },
+   "unitKey": "de-hgr-a",
+   "unitKeyStatus": "matched",
+   "unitKeyBasis": "名稱別名：德軍集團軍群 A（圖上只寫字母，讀圖判為集團軍群層級；2026-11-24 為 Ellis 5/24 德軍態勢圖新增）",
+   "lonlat": [
+    4.8372,
+    49.793
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "B",
+   "echelon": "army_group",
+   "sideGuess": "german",
+   "sideNote": "圖例 Army Group HQ 符號（方旗＋棋盤格）加字母；德軍原圖符號",
+   "px": [
+    813,
+    254
+   ],
+   "note": "旗形符號中心；右側大寫字母 B，清楚；符號壓在城鎮灰塊（疑 Brussels，見控制點）上",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "B",
+    "reason": null,
+    "distPx": 10.0
+   },
+   "unitKey": "de-hgr-b",
+   "unitKeyStatus": "matched",
+   "unitKeyBasis": "名稱別名：德軍集團軍群 B（圖上只寫字母，讀圖判為集團軍群層級；2026-11-24 為 Ellis 5/24 德軍態勢圖新增）",
+   "lonlat": [
+    4.3959,
+    50.8919
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "18",
+   "echelon": "army",
+   "sideGuess": "german",
+   "sideNote": "圖例 Army HQ 符號（小旗＋數字）；德軍原圖符號",
+   "px": [
+    810,
+    108
+   ],
+   "note": "旗形符號中心；右側「18.」清楚",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "18",
+    "reason": null,
+    "distPx": 7.0
+   },
+   "unitKey": "de-18-armee",
+   "unitKeyStatus": "matched",
+   "unitKeyBasis": "名稱別名：德軍集團軍 18（圖上只寫數字，讀圖判為集團軍層級；2026-11-24 為 Ellis 5/24 德軍態勢圖新增）",
+   "lonlat": [
+    4.3821,
+    51.2362
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "6",
+   "echelon": "army",
+   "sideGuess": "german",
+   "sideNote": "圖例 Army HQ 符號（小旗＋數字）；德軍原圖符號",
+   "px": [
+    717,
+    328
+   ],
+   "note": "旗形符號中心；右側「6.」清楚",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "6",
+    "reason": null,
+    "distPx": 10.0
+   },
+   "unitKey": "de-6-armee",
+   "unitKeyStatus": "matched",
+   "unitKeyBasis": "名稱別名：德軍集團軍 6（圖上只寫數字，讀圖判為集團軍層級；2026-11-24 為 Ellis 5/24 德軍態勢圖新增）",
+   "lonlat": [
+    4.0405,
+    50.7156
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "4",
+   "echelon": "army",
+   "sideGuess": "german",
+   "sideNote": "圖例 Army HQ 符號（小旗＋數字）；德軍原圖符號",
+   "px": [
+    462,
+    573
+   ],
+   "note": "旗形符號中心；右側「4.」清楚",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "4",
+    "reason": null,
+    "distPx": 8.0
+   },
+   "unitKey": "de-4-armee",
+   "unitKeyStatus": "matched",
+   "unitKeyBasis": "名稱別名：德軍集團軍 4（圖上只寫數字，讀圖判為集團軍層級；2026-11-24 為 Ellis 5/24 德軍態勢圖新增）",
+   "lonlat": [
+    3.1056,
+    50.1289
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "2",
+   "echelon": "army",
+   "sideGuess": "german",
+   "sideNote": "圖例 Army HQ 符號（小旗＋數字）；德軍原圖符號",
+   "px": [
+    789,
+    650
+   ],
+   "note": "旗形符號中心；左側「2.」清楚（與下方 81. 圓圈相鄰，數字屬旗號）",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "2",
+    "reason": null,
+    "distPx": 12.2
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "德軍第 2 集團軍：在南線，不在本戰役 R1 名冊",
+   "lonlat": [
+    4.307,
+    49.9458
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "12",
+   "echelon": "army",
+   "sideGuess": "german",
+   "sideNote": "圖例 Army HQ 符號（小旗＋數字）；德軍原圖符號",
+   "px": [
+    787,
+    691
+   ],
+   "note": "旗形符號中心；左側「12.」清楚（在 2 與 50. 之間）",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "12",
+    "reason": null,
+    "distPx": 10.0
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "德軍第 12 集團軍：在南線，不在本戰役 R1 名冊",
+   "lonlat": [
+    4.299,
+    49.8469
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "XXVI",
+   "echelon": "corps",
+   "sideGuess": "german",
+   "sideNote": "圖例 Signs used on the German map：軍部（步兵／裝甲）為沙漏形符號加羅馬數字，屬德軍原圖符號，且位於德軍一側，故判為德軍",
+   "px": [
+    646,
+    118
+   ],
+   "note": "右側字樣「XXVI」，清楚",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "XXVI",
+    "reason": null,
+    "distPx": 11.0
+   },
+   "unitKey": "de-xxvi-ak",
+   "unitKeyStatus": "matched",
+   "unitKeyBasis": "名稱別名：德軍軍 XXVI（圖上只寫羅馬數字，讀圖判為軍層級；2026-11-24 為 Ellis 5/24 德軍態勢圖新增）",
+   "lonlat": [
+    3.768,
+    51.21
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "IX",
+   "echelon": "corps",
+   "sideGuess": "german",
+   "sideNote": "圖例 Signs used on the German map：軍部（步兵／裝甲）為沙漏形符號加羅馬數字，屬德軍原圖符號，且位於德軍一側，故判為德軍",
+   "px": [
+    632,
+    235
+   ],
+   "note": "右側「IX.」，符號左側另有小「x」記號（非符號）",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "IX",
+    "reason": null,
+    "distPx": 7.2
+   },
+   "unitKey": "de-ix-ak",
+   "unitKeyStatus": "matched",
+   "unitKeyBasis": "名稱別名：德軍軍 IX（圖上只寫羅馬數字，讀圖判為軍層級；2026-11-24 為 Ellis 5/24 德軍態勢圖新增）",
+   "lonlat": [
+    3.7211,
+    50.9345
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "XI",
+   "echelon": "corps",
+   "sideGuess": "german",
+   "sideNote": "圖例 Signs used on the German map：軍部（步兵／裝甲）為沙漏形符號加羅馬數字，屬德軍原圖符號，且位於德軍一側，故判為德軍",
+   "px": [
+    583,
+    267
+   ],
+   "note": "右側「XI」，清楚",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "XI",
+    "reason": null,
+    "distPx": 5.0
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "名冊無對應名稱",
+   "lonlat": [
+    3.5397,
+    50.8582
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "IV",
+   "echelon": "corps",
+   "sideGuess": "german",
+   "sideNote": "圖例 Signs used on the German map：軍部（步兵／裝甲）為沙漏形符號加羅馬數字，屬德軍原圖符號，且位於德軍一側，故判為德軍",
+   "px": [
+    545,
+    305
+   ],
+   "note": "右側「IV」，略淡但可辨",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "IV",
+    "reason": null,
+    "distPx": 7.3
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "名冊無對應名稱",
+   "lonlat": [
+    3.4,
+    50.7677
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "XXVII",
+   "echelon": "corps",
+   "sideGuess": "german",
+   "sideNote": "圖例 Signs used on the German map：軍部（步兵／裝甲）為沙漏形符號加羅馬數字，屬德軍原圖符號，且位於德軍一側，故判為德軍",
+   "px": [
+    617,
+    368
+   ],
+   "note": "符號下方「XXVII」，清楚",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "XXVII",
+    "reason": null,
+    "distPx": 15.3
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "名冊無對應名稱",
+   "lonlat": [
+    3.6705,
+    50.6195
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "VIII",
+   "echelon": "corps",
+   "sideGuess": "german",
+   "sideNote": "圖例 Signs used on the German map：軍部（步兵／裝甲）為沙漏形符號加羅馬數字，屬德軍原圖符號，且位於德軍一側，故判為德軍",
+   "px": [
+    613,
+    537
+   ],
+   "note": "右側「VIII」，清楚",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "VIII",
+    "reason": null,
+    "distPx": 12.6
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "名冊無對應名稱",
+   "lonlat": [
+    3.6607,
+    50.2166
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "I",
+   "echelon": "corps",
+   "sideGuess": "german",
+   "sideNote": "圖例 Signs used on the German map：軍部（步兵／裝甲）為沙漏形符號加羅馬數字，屬德軍原圖符號，且位於德軍一側，故判為德軍",
+   "px": [
+    652,
+    611
+   ],
+   "note": "左側「I.」，清楚；符號在 46. 圓圈左側",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "I",
+    "reason": null,
+    "distPx": 4.0
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "名冊無對應名稱",
+   "lonlat": [
+    3.8054,
+    50.0394
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "II",
+   "echelon": "corps",
+   "sideGuess": "german",
+   "sideNote": "圖例 Signs used on the German map：軍部（步兵／裝甲）為沙漏形符號加羅馬數字，屬德軍原圖符號，且位於德軍一側，故判為德軍",
+   "px": [
+    425,
+    528
+   ],
+   "note": "左側「II.」，符號在 267. 圓圈內",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "II",
+    "reason": null,
+    "distPx": 5.0
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "名冊無對應名稱",
+   "lonlat": [
+    2.9668,
+    50.236
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "X",
+   "echelon": "corps",
+   "sideGuess": "german",
+   "sideNote": "圖例 Signs used on the German map：軍部（步兵／裝甲）為沙漏形符號加羅馬數字，屬德軍原圖符號，且位於德軍一側，故判為德軍",
+   "px": [
+    857,
+    253
+   ],
+   "note": "右側「X.」，位於 B 集團軍群大字母右側",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "X",
+    "reason": null,
+    "distPx": 13.3
+   },
+   "unitKey": "de-x-ak",
+   "unitKeyStatus": "matched",
+   "unitKeyBasis": "名稱別名：德軍軍 X（圖上只寫羅馬數字，讀圖判為軍層級；2026-11-24 為 Ellis 5/24 德軍態勢圖新增）",
+   "lonlat": [
+    4.5594,
+    50.8947
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "XIV",
+   "echelon": "corps",
+   "sideGuess": "german",
+   "sideNote": "圖例 Signs used on the German map：軍部（步兵／裝甲）為沙漏形符號加羅馬數字，屬德軍原圖符號，且位於德軍一側，故判為德軍",
+   "px": [
+    234,
+    531
+   ],
+   "note": "右側「XIV」，字略糊但三字可辨；在 4. Pz 與 9. Pz 圓圈之間",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "XIV",
+    "reason": null,
+    "distPx": 6.3
+   },
+   "unitKey": "de-xiv-ak",
+   "unitKeyStatus": "matched",
+   "unitKeyBasis": "名稱別名：德軍軍 XIV（圖上只寫羅馬數字，讀圖判為軍層級；2026-11-24 為 Ellis 5/24 德軍態勢圖新增）",
+   "lonlat": [
+    2.2601,
+    50.2255
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "XVI",
+   "echelon": "corps",
+   "sideGuess": "german",
+   "sideNote": "圖例 Signs used on the German map：軍部（步兵／裝甲）為沙漏形符號加羅馬數字，屬德軍原圖符號，且位於德軍一側，故判為德軍",
+   "px": [
+    378,
+    560
+   ],
+   "note": "右側字樣略糊，讀作「XVI」（V 後有一細筆，I 較確定）；在 Sch.Brig 下方",
+   "timeState": "Evening May 24 (abds)",
+   "unitKey": "de-xvi-ak",
+   "unitKeyStatus": "待查證",
+   "unitKeyBasis": "名稱別名：德軍軍 XVI（圖上只寫羅馬數字，讀圖判為軍層級；2026-11-24 為 Ellis 5/24 德軍態勢圖新增）；兩次判讀標註文字不一致，降為待查證",
+   "labelAsRead": "XVI",
+   "adjudication": {
+    "label": "XVI",
+    "decision": "D-016",
+    "basis": "map_run/adjudicate.py 第三次判讀（只看小塊、看不到前兩次讀法），~/wl-battle-staging/dunkirk_1940/maps/ellis-sm-24may/adjudicate/report.md"
+   },
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "XV",
+    "reason": null,
+    "distPx": 7.6,
+    "note": "Tai 裁定「XVI」（D-016；map_run/adjudicate.py 第三次判讀（只看小塊、看不到前兩次讀法），~/wl-battle-staging/dunkirk_1940/maps/ellis-sm-24may/adjudicate/report.md）"
+   },
+   "lonlat": [
+    2.795,
+    50.1589
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "XXXXII",
+   "echelon": "corps",
+   "sideGuess": "german",
+   "sideNote": "圖例 Signs used on the German map：軍部（步兵／裝甲）為沙漏形符號加羅馬數字，屬德軍原圖符號，且位於德軍一側，故判為德軍",
+   "px": [
+    750,
+    654
+   ],
+   "note": "左側字樣「XXXXII.」，X 的個數（3 或 4）不能完全確定",
+   "timeState": "Evening May 24 (abds)",
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "名冊無對應名稱",
+   "labelAsRead": "XXXXII",
+   "adjudication": {
+    "label": "XXXXII",
+    "decision": "D-016",
+    "basis": "map_run/adjudicate.py 第三次判讀（只看小塊、看不到前兩次讀法），~/wl-battle-staging/dunkirk_1940/maps/ellis-sm-24may/adjudicate/report.md"
+   },
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "XXXXII?",
+    "reason": null,
+    "distPx": 17.0,
+    "note": "Tai 裁定「XXXXII」（D-016；map_run/adjudicate.py 第三次判讀（只看小塊、看不到前兩次讀法），~/wl-battle-staging/dunkirk_1940/maps/ellis-sm-24may/adjudicate/report.md）"
+   },
+   "lonlat": [
+    4.1644,
+    49.9362
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "XXXVIII",
+   "echelon": "corps",
+   "sideGuess": "german",
+   "sideNote": "圖例 Signs used on the German map：軍部（步兵／裝甲）為沙漏形符號加羅馬數字，屬德軍原圖符號，且位於德軍一側，故判為德軍",
+   "px": [
+    682,
+    704
+   ],
+   "note": "右側「XXXVIII」，X 的個數（3 或 4）不能確定，故以「?」標記",
+   "timeState": "Evening May 24 (abds)",
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "名冊無對應名稱",
+   "labelAsRead": "XXX?VIII",
+   "adjudication": {
+    "label": "XXXVIII",
+    "decision": "D-016",
+    "basis": "map_run/adjudicate.py 第三次判讀（只看小塊、看不到前兩次讀法），~/wl-battle-staging/dunkirk_1940/maps/ellis-sm-24may/adjudicate/report.md"
+   },
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "XXXVIII",
+    "reason": null,
+    "distPx": 18.0,
+    "pxCheck": "待查證",
+    "pxNote": "兩次判讀位置差 18 px（> 容差 18 px）",
+    "note": "Tai 裁定「XXXVIII」（D-016；map_run/adjudicate.py 第三次判讀（只看小塊、看不到前兩次讀法），~/wl-battle-staging/dunkirk_1940/maps/ellis-sm-24may/adjudicate/report.md）"
+   },
+   "lonlat": [
+    3.9157,
+    49.8155
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "XIII",
+   "echelon": "corps",
+   "sideGuess": "german",
+   "sideNote": "圖例 Signs used on the German map：軍部（步兵／裝甲）為沙漏形符號加羅馬數字，屬德軍原圖符號，且位於德軍一側，故判為德軍",
+   "px": [
+    648,
+    728
+   ],
+   "note": "右側「XIII」，清楚",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "XIII",
+    "reason": null,
+    "distPx": 14.1
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "名冊無對應名稱",
+   "lonlat": [
+    3.7917,
+    49.7575
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "XVIII",
+   "echelon": "corps",
+   "sideGuess": "german",
+   "sideNote": "圖例 Signs used on the German map：軍部（步兵／裝甲）為沙漏形符號加羅馬數字，屬德軍原圖符號，且位於德軍一側，故判為德軍",
+   "px": [
+    676,
+    735
+   ],
+   "note": "右側「XVIII」，清楚",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "XVIII",
+    "reason": null,
+    "distPx": 13.0
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "名冊無對應名稱",
+   "lonlat": [
+    3.8938,
+    49.7406
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "XXXX",
+   "echelon": "corps",
+   "sideGuess": "german",
+   "sideNote": "圖例 Signs used on the German map：軍部（步兵／裝甲）為沙漏形符號加羅馬數字，屬德軍原圖符號，且位於德軍一側，故判為德軍",
+   "px": [
+    578,
+    768
+   ],
+   "note": "左側「XXXX.」，4 個 X 清楚",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "XXXX",
+    "reason": null,
+    "distPx": 18.0
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "名冊無對應名稱",
+   "lonlat": [
+    3.5366,
+    49.6606
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "V",
+   "echelon": "corps",
+   "sideGuess": "german",
+   "sideNote": "圖例 Signs used on the German map：軍部（步兵／裝甲）為沙漏形符號加羅馬數字，屬德軍原圖符號，且位於德軍一側，故判為德軍",
+   "px": [
+    540,
+    664
+   ],
+   "note": "右側「V.」，清楚；在 27. 圓圈右側",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "V",
+    "reason": null,
+    "distPx": 3.2
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "名冊無對應名稱",
+   "lonlat": [
+    3.3957,
+    49.9113
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "III",
+   "echelon": "corps",
+   "sideGuess": "german",
+   "sideNote": "圖例 Signs used on the German map：軍部（步兵／裝甲）為沙漏形符號加羅馬數字，屬德軍原圖符號，且位於德軍一側，故判為德軍",
+   "px": [
+    839,
+    750
+   ],
+   "note": "右側「III」，清楚",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "III",
+    "reason": null,
+    "distPx": 9.0
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "名冊無對應名稱",
+   "lonlat": [
+    4.487,
+    49.7039
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "XVII",
+   "echelon": "corps",
+   "sideGuess": "german",
+   "sideNote": "圖例 Signs used on the German map：軍部（步兵／裝甲）為沙漏形符號加羅馬數字，屬德軍原圖符號，且位於德軍一側，故判為德軍",
+   "px": [
+    912,
+    749
+   ],
+   "note": "右側「XVII.」，清楚；在 A 集團軍群符號下方",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "XVII",
+    "reason": null,
+    "distPx": 13.6
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "名冊無對應名稱",
+   "lonlat": [
+    4.7522,
+    49.7059
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "VI",
+   "echelon": "corps",
+   "sideGuess": "german",
+   "sideNote": "圖例 Signs used on the German map：軍部（步兵／裝甲）為沙漏形符號加羅馬數字，屬德軍原圖符號，且位於德軍一側，故判為德軍",
+   "px": [
+    974,
+    774
+   ],
+   "note": "下方「VI.」，清楚",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "VI",
+    "reason": null,
+    "distPx": 6.7
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "名冊無對應名稱",
+   "lonlat": [
+    4.9758,
+    49.6447
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "VII",
+   "echelon": "corps",
+   "sideGuess": "german",
+   "sideNote": "圖例 Signs used on the German map：軍部（步兵／裝甲）為沙漏形符號加羅馬數字，屬德軍原圖符號，且位於德軍一側，故判為德軍",
+   "px": [
+    1105,
+    741
+   ],
+   "note": "右側「VII」，清楚",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "VII",
+    "reason": null,
+    "distPx": 5.1
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "名冊無對應名稱",
+   "lonlat": [
+    5.4523,
+    49.7234
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "XXXX?III",
+   "echelon": "corps",
+   "sideGuess": "german",
+   "sideNote": "圖例 Signs used on the German map：軍部（步兵／裝甲）為沙漏形符號加羅馬數字，屬德軍原圖符號，且位於德軍一側，故判為德軍",
+   "px": [
+    1007,
+    623
+   ],
+   "note": "右側「XXXXIII.」，X 的個數（3 或 4）不能確定",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "待查證",
+    "reading2Label": null,
+    "reason": "第二次判讀在附近沒有讀到標註"
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "名冊無對應名稱",
+   "lonlat": [
+    5.1034,
+    50.0102
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "?",
+   "echelon": "corps",
+   "sideGuess": "german",
+   "sideNote": "圖例 Signs used on the German map：軍部（步兵／裝甲）為沙漏形符號加羅馬數字，屬德軍原圖符號，且位於德軍一側，故判為德軍",
+   "px": [
+    119,
+    394
+   ],
+   "note": "軍部符號（沙漏形），右側字樣約 6 個字、嚴重糊掉，羅馬數字不可辨，不猜",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "待查證",
+    "reading2Label": "XIX",
+    "reason": "兩次判讀文字不同",
+    "distPx": 8.1
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "名冊無對應名稱",
+   "lonlat": [
+    1.8182,
+    50.5478
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "?",
+   "echelon": "corps",
+   "sideGuess": "german",
+   "sideNote": "圖例 Signs used on the German map：軍部（步兵／裝甲）為沙漏形符號加羅馬數字，屬德軍原圖符號，且位於德軍一側，故判為德軍",
+   "px": [
+    223,
+    405
+   ],
+   "note": "軍部符號，右側字樣約 6–7 個字、嚴重糊掉，不可辨，不猜",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "待查證",
+    "reading2Label": "XXXXI?",
+    "reason": "兩次判讀文字不同",
+    "distPx": 14.0
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "名冊無對應名稱",
+   "lonlat": [
+    2.2075,
+    50.5245
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "?",
+   "echelon": "corps",
+   "sideGuess": "german",
+   "sideNote": "圖例 Signs used on the German map：軍部（步兵／裝甲）為沙漏形符號加羅馬數字，屬德軍原圖符號，且位於德軍一側，故判為德軍",
+   "px": [
+    199,
+    427
+   ],
+   "note": "小型軍部符號；下方有一行糊掉的德文小字，羅馬數字不可辨",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "待查證",
+    "reading2Label": "Gruppe Kleist?",
+    "reason": "兩次判讀文字不同",
+    "distPx": 5.1
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "名冊無對應名稱",
+   "lonlat": [
+    2.1202,
+    50.4718
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "?",
+   "echelon": "corps",
+   "sideGuess": "german",
+   "sideNote": "圖例 Signs used on the German map：軍部（步兵／裝甲）為沙漏形符號加羅馬數字，屬德軍原圖符號，且位於德軍一側，故判為德軍",
+   "px": [
+    339,
+    525
+   ],
+   "note": "軍部符號，左側字樣約 6 個字、糊，不可辨，不猜",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "待查證",
+    "reading2Label": null,
+    "reason": "第二次判讀在附近沒有讀到標註"
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "名冊無對應名稱",
+   "lonlat": [
+    2.6485,
+    50.2418
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "?",
+   "echelon": "corps",
+   "sideGuess": "german",
+   "sideNote": "圖例 Signs used on the German map：軍部（步兵／裝甲）為沙漏形符號加羅馬數字，屬德軍原圖符號，且位於德軍一側，故判為德軍",
+   "px": [
+    366,
+    530
+   ],
+   "note": "軍部符號，下方有一行糊掉的小字（似縮寫），羅馬數字不可辨",
+   "timeState": "Evening May 24 (abds)",
+   "labelCheck": {
+    "status": "待查證",
+    "reading2Label": "Gruppe Hoth? (near XV)",
+    "reason": "兩次判讀文字不同",
+    "distPx": 2.2
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "名冊無對應名稱",
+   "lonlat": [
+    2.7488,
+    50.2303
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "4 DIV",
+   "echelon": "division",
+   "sideGuess": "allied",
+   "sideNote": "盟軍位置為 Ellis 疊印（圖例：英紅、法綠、比棕）；標字為英軍師番號格式「N DIV」",
+   "px": [
+    469,
+    310
+   ],
+   "note": "標字中心，清楚",
+   "timeState": "Evening May 24 (Ellis overprint)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "4 DIV",
+    "reason": null,
+    "distPx": 1.4
+   },
+   "unitKey": "uk-4-div",
+   "unitKeyStatus": "待查證",
+   "unitKeyBasis": "盟軍 4 號師只靠編號對上（灰階圖無法辨英法比）",
+   "lonlat": [
+    3.117,
+    50.7545
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": false
+  },
+  {
+   "label": "3 DIV",
+   "echelon": "division",
+   "sideGuess": "allied",
+   "sideNote": "盟軍位置為 Ellis 疊印（圖例：英紅、法綠、比棕）；標字為英軍師番號格式「N DIV」",
+   "px": [
+    475,
+    330
+   ],
+   "note": "標字中心，清楚",
+   "timeState": "Evening May 24 (Ellis overprint)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "3 DIV",
+    "reason": null,
+    "distPx": 1.0
+   },
+   "unitKey": "uk-3-div",
+   "unitKeyStatus": "待查證",
+   "unitKeyBasis": "盟軍 3 號師只靠編號對上（灰階圖無法辨英法比）",
+   "lonlat": [
+    3.1406,
+    50.7074
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": false
+  },
+  {
+   "label": "1 DIV",
+   "echelon": "division",
+   "sideGuess": "allied",
+   "sideNote": "盟軍位置為 Ellis 疊印（圖例：英紅、法綠、比棕）；標字為英軍師番號格式「N DIV」",
+   "px": [
+    478,
+    355
+   ],
+   "note": "標字中心，清楚",
+   "timeState": "Evening May 24 (Ellis overprint)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "1 DIV",
+    "reason": null,
+    "distPx": 0.0
+   },
+   "unitKey": "uk-1-div",
+   "unitKeyStatus": "待查證",
+   "unitKeyBasis": "盟軍 1 號師只靠編號對上（灰階圖無法辨英法比）",
+   "lonlat": [
+    3.1533,
+    50.6482
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": false
+  },
+  {
+   "label": "42 DIV",
+   "echelon": "division",
+   "sideGuess": "allied",
+   "sideNote": "盟軍位置為 Ellis 疊印（圖例：英紅、法綠、比棕）；標字為英軍師番號格式「N DIV」",
+   "px": [
+    481,
+    382
+   ],
+   "note": "標字中心，清楚",
+   "timeState": "Evening May 24 (Ellis overprint)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "42 DIV",
+    "reason": null,
+    "distPx": 2.0
+   },
+   "unitKey": "uk-42-div",
+   "unitKeyStatus": "待查證",
+   "unitKeyBasis": "盟軍 42 號師只靠編號對上（灰階圖無法辨英法比）",
+   "lonlat": [
+    3.1661,
+    50.5843
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": false
+  },
+  {
+   "label": "2 DIV",
+   "echelon": "division",
+   "sideGuess": "allied",
+   "sideNote": "盟軍位置為 Ellis 疊印（圖例：英紅、法綠、比棕）；標字為英軍師番號格式「N DIV」",
+   "px": [
+    353,
+    382
+   ],
+   "note": "標字中心。位於 Macforce／Woodforce 與 7. Pz 圈之間的英軍標字",
+   "timeState": "Evening May 24 (Ellis overprint)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "2 DIV",
+    "reason": null,
+    "distPx": 3.0
+   },
+   "unitKey": "uk-2-div",
+   "unitKeyStatus": "matched",
+   "unitKeyBasis": "盟軍 2 號師，國別依讀圖註記（uk）",
+   "lonlat": [
+    2.6898,
+    50.5819
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": false
+  },
+  {
+   "label": "44 DIV",
+   "echelon": "division",
+   "sideGuess": "allied",
+   "sideNote": "盟軍位置為 Ellis 疊印（圖例：英紅、法綠、比棕）；標字為英軍師番號格式「N DIV」",
+   "px": [
+    352,
+    342
+   ],
+   "note": "標字中心，清楚",
+   "timeState": "Evening May 24 (Ellis overprint)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "44 DIV",
+    "reason": null,
+    "distPx": 4.1
+   },
+   "unitKey": "uk-44-div",
+   "unitKeyStatus": "待查證",
+   "unitKeyBasis": "盟軍 44 號師只靠編號對上（灰階圖無法辨英法比）",
+   "lonlat": [
+    2.6829,
+    50.6765
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": false
+  },
+  {
+   "label": "48 DIV",
+   "echelon": "division",
+   "sideGuess": "allied",
+   "sideNote": "盟軍位置為 Ellis 疊印（圖例：英紅、法綠、比棕）；標字為英軍師番號格式「N DIV」",
+   "px": [
+    397,
+    374
+   ],
+   "note": "標字中心。標字在圓圈內，圈外有箭頭向西北；圈與箭頭不列為 feature",
+   "timeState": "Evening May 24 (Ellis overprint)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "48 DIV",
+    "reason": null,
+    "distPx": 1.4
+   },
+   "unitKey": "uk-48-div",
+   "unitKeyStatus": "待查證",
+   "unitKeyBasis": "盟軍 48 號師只靠編號對上（灰階圖無法辨英法比）",
+   "lonlat": [
+    2.8531,
+    50.6017
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": false
+  },
+  {
+   "label": "5 DIV",
+   "echelon": "division",
+   "sideGuess": "allied",
+   "sideNote": "盟軍位置為 Ellis 疊印（圖例：英紅、法綠、比棕）；標字為英軍師番號格式「N DIV」",
+   "px": [
+    459,
+    387
+   ],
+   "note": "標字中心。標字在與 23 DIV 共用的圓圈內（兩標字上下相疊）",
+   "timeState": "Evening May 24 (Ellis overprint)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "5 DIV",
+    "reason": null,
+    "distPx": 1.4
+   },
+   "unitKey": "uk-5-div",
+   "unitKeyStatus": "待查證",
+   "unitKeyBasis": "盟軍 5 號師只靠編號對上（灰階圖無法辨英法比）",
+   "lonlat": [
+    3.0846,
+    50.572
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": false
+  },
+  {
+   "label": "23 DIV",
+   "echelon": "division",
+   "sideGuess": "allied",
+   "sideNote": "盟軍位置為 Ellis 疊印（圖例：英紅、法綠、比棕）；標字為英軍師番號格式「N DIV」",
+   "px": [
+    452,
+    399
+   ],
+   "note": "標字中心。標字在與 5 DIV 共用的圓圈內",
+   "timeState": "Evening May 24 (Ellis overprint)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "23 DIV",
+    "reason": null,
+    "distPx": 2.0
+   },
+   "unitKey": "uk-23-div",
+   "unitKeyStatus": "matched",
+   "unitKeyBasis": "名稱別名：23 DIV（Ellis 5/30 圖）",
+   "lonlat": [
+    3.0593,
+    50.5435
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": false
+  },
+  {
+   "label": "46 DIV",
+   "echelon": "division",
+   "sideGuess": "allied",
+   "sideNote": "盟軍位置為 Ellis 疊印（圖例：英紅、法綠、比棕）；標字為英軍師番號格式「N DIV」",
+   "px": [
+    451,
+    423
+   ],
+   "note": "標字中心。標字略被 50 DIV 圓圈下緣壓住，位置取字中心，仍可辨",
+   "timeState": "Evening May 24 (Ellis overprint)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "46 DIV",
+    "reason": null,
+    "distPx": 3.2
+   },
+   "unitKey": "uk-46-div",
+   "unitKeyStatus": "待查證",
+   "unitKeyBasis": "盟軍 46 號師只靠編號對上（灰階圖無法辨英法比）",
+   "lonlat": [
+    3.057,
+    50.4865
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": false
+  },
+  {
+   "label": "50(?) DIV",
+   "echelon": "division",
+   "sideGuess": "allied",
+   "sideNote": "盟軍位置為 Ellis 疊印（圖例：英紅、法綠、比棕）；標字為英軍師番號格式「N DIV」",
+   "px": [
+    427,
+    395
+   ],
+   "note": "標字斜排在長條圓圈內；括號內字母 M 或 N 不能確定，「(?)」。字中心",
+   "timeState": "Evening May 24 (Ellis overprint)",
+   "labelCheck": {
+    "status": "待查證",
+    "reading2Label": "50 (M) DIV",
+    "reason": "兩次判讀文字不同",
+    "distPx": 5.0
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "名冊無對應名稱",
+   "lonlat": [
+    2.9661,
+    50.5525
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": false
+  },
+  {
+   "label": "30 Bde Gp",
+   "echelon": "other",
+   "sideGuess": "allied",
+   "sideNote": "盟軍位置為 Ellis 疊印（圖例：英紅、法綠、比棕）；英軍部隊名",
+   "px": [
+    136,
+    203
+   ],
+   "note": "標字中心，在 Calais 圓圈上方；旅級群，非師",
+   "timeState": "Evening May 24 (Ellis overprint)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "30 Bde Gp",
+    "reason": null,
+    "distPx": 11.2
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "旅／團／支隊等，低於 R1 名冊層級",
+   "lonlat": [
+    1.8585,
+    50.9976
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": false
+  },
+  {
+   "label": "USHER FORCE",
+   "echelon": "other",
+   "sideGuess": "allied",
+   "sideNote": "盟軍位置為 Ellis 疊印（圖例：英紅、法綠、比棕）；英軍具名部隊",
+   "px": [
+    288,
+    228
+   ],
+   "note": "標字中心（兩字之間有 U 形記號）；具名部隊",
+   "timeState": "Evening May 24 (Ellis overprint)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "USHER FORCE",
+    "reason": null,
+    "distPx": 5.0
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "旅／團／支隊等，低於 R1 名冊層級",
+   "lonlat": [
+    2.433,
+    50.9436
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": false
+  },
+  {
+   "label": "MACFORCE",
+   "echelon": "other",
+   "sideGuess": "allied",
+   "sideNote": "盟軍位置為 Ellis 疊印（圖例：英紅、法綠、比棕）；英軍具名部隊",
+   "px": [
+    327,
+    301
+   ],
+   "note": "標字中心；具名部隊，左側有虛線界線",
+   "timeState": "Evening May 24 (Ellis overprint)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "MACFORCE",
+    "reason": null,
+    "distPx": 0.0
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "旅／團／支隊等，低於 R1 名冊層級",
+   "lonlat": [
+    2.586,
+    50.7727
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": false
+  },
+  {
+   "label": "WOODFORCE",
+   "echelon": "other",
+   "sideGuess": "allied",
+   "sideNote": "盟軍位置為 Ellis 疊印（圖例：英紅、法綠、比棕）；英軍具名部隊",
+   "px": [
+    340,
+    319
+   ],
+   "note": "標字中心（取文字不取左側小圓）；具名部隊",
+   "timeState": "Evening May 24 (Ellis overprint)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "WOODFORCE",
+    "reason": null,
+    "distPx": 3.0
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "旅／團／支隊等，低於 R1 名冊層級",
+   "lonlat": [
+    2.6362,
+    50.7306
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": false
+  },
+  {
+   "label": "2 Armd Bde",
+   "echelon": "other",
+   "sideGuess": "allied",
+   "sideNote": "盟軍位置為 Ellis 疊印（圖例：英紅、法綠、比棕）；英軍部隊名",
+   "px": [
+    164,
+    628
+   ],
+   "note": "標字中心，在 Somme 一帶 29.(mot.) 圈下緣；裝甲旅",
+   "timeState": "Evening May 24 (Ellis overprint)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "2 Armd Bde",
+    "reason": null,
+    "distPx": 1.0
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "旅／團／支隊等，低於 R1 名冊層級",
+   "lonlat": [
+    2.0098,
+    49.9925
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": false
+  },
+  {
+   "label": "II",
+   "echelon": "corps",
+   "sideGuess": "allied",
+   "sideNote": "盟軍位置為 Ellis 疊印（圖例：英紅、法綠、比棕）；盟軍疊印旗號",
+   "px": [
+    426,
+    316
+   ],
+   "note": "黑旗（白橫條）右側灰色羅馬數字 II；旗號為英軍軍部符號，位於 Lille 西側。旗與字取字中心，字較淡",
+   "timeState": "Evening May 24 (Ellis overprint)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "II",
+    "reason": null,
+    "distPx": 6.1
+   },
+   "unitKey": "uk-ii-corps",
+   "unitKeyStatus": "matched",
+   "unitKeyBasis": "羅馬數字 II 軍，國別依讀圖註記（uk）",
+   "lonlat": [
+    2.957,
+    50.7395
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "I & II",
+   "echelon": "corps",
+   "sideGuess": "allied",
+   "sideNote": "盟軍位置為 Ellis 疊印（圖例：英紅、法綠、比棕）；盟軍疊印旗號",
+   "px": [
+    433,
+    334
+   ],
+   "note": "黑旗右側灰色字樣「I & II」，字較淡；是否表示兩個軍部、或圖例性質，不能確定",
+   "timeState": "Evening May 24 (Ellis overprint)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "I & II",
+    "reason": null,
+    "distPx": 8.1
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "名冊無對應名稱",
+   "lonlat": [
+    2.9844,
+    50.6971
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "BELGIAN ARMY",
+   "echelon": "army",
+   "sideGuess": "allied",
+   "sideNote": "盟軍位置為 Ellis 疊印（圖例：英紅、法綠、比棕）；比軍大寫軍名，標字為地域註記",
+   "px": [
+    495,
+    169
+   ],
+   "note": "標字中心（多字橫排）。",
+   "timeState": "Evening May 24 (Ellis overprint)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "BELGIAN ARMY",
+    "reason": null,
+    "distPx": 0.0
+   },
+   "unitKey": "be-armee",
+   "unitKeyStatus": "matched",
+   "unitKeyBasis": "名稱別名：BELGIAN ARMY",
+   "lonlat": [
+    3.2047,
+    51.0872
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "FRENCH FIRST ARMY",
+   "echelon": "army",
+   "sideGuess": "allied",
+   "sideNote": "盟軍位置為 Ellis 疊印（圖例：英紅、法綠、比棕）；法軍大寫軍名，標字為地域註記",
+   "px": [
+    520,
+    459
+   ],
+   "note": "標字中心（多字橫排）。FIRST ARMY 兩行：FRENCH 在上、FIRST ARMY 在下，取兩行整體中心",
+   "timeState": "Evening May 24 (Ellis overprint)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "FRENCH FIRST ARMY",
+    "reason": null,
+    "distPx": 1.0
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "名冊無對應名稱",
+   "lonlat": [
+    3.3147,
+    50.4018
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "FRENCH SEVENTH ARMY",
+   "echelon": "army",
+   "sideGuess": "allied",
+   "sideNote": "盟軍位置為 Ellis 疊印（圖例：英紅、法綠、比棕）；法軍大寫軍名，標字為地域註記",
+   "px": [
+    317,
+    706
+   ],
+   "note": "標字中心（多字橫排）。",
+   "timeState": "Evening May 24 (Ellis overprint)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "FRENCH SEVENTH ARMY",
+    "reason": null,
+    "distPx": 20.0,
+    "pxCheck": "待查證",
+    "pxNote": "兩次判讀位置差 20 px（> 容差 18 px）"
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "名冊無對應名稱",
+   "lonlat": [
+    2.5793,
+    49.808
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "FRENCH SIXTH ARMY",
+   "echelon": "army",
+   "sideGuess": "allied",
+   "sideNote": "盟軍位置為 Ellis 疊印（圖例：英紅、法綠、比棕）；法軍大寫軍名，標字為地域註記",
+   "px": [
+    523,
+    878
+   ],
+   "note": "標字中心（多字橫排）。",
+   "timeState": "Evening May 24 (Ellis overprint)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "FRENCH SIXTH ARMY",
+    "reason": null,
+    "distPx": 1.0
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "名冊無對應名稱",
+   "lonlat": [
+    3.3379,
+    49.3937
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  },
+  {
+   "label": "FRENCH SECOND ARMY",
+   "echelon": "army",
+   "sideGuess": "allied",
+   "sideNote": "盟軍位置為 Ellis 疊印（圖例：英紅、法綠、比棕）；法軍大寫軍名，標字為地域註記",
+   "px": [
+    905,
+    872
+   ],
+   "note": "標字中心（多字橫排）。",
+   "timeState": "Evening May 24 (Ellis overprint)",
+   "labelCheck": {
+    "status": "agree",
+    "reading2Label": "FRENCH SECOND ARMY",
+    "reason": null,
+    "distPx": 2.2
+   },
+   "unitKey": null,
+   "unitKeyStatus": "unmatched",
+   "unitKeyBasis": "名冊無對應名稱",
+   "lonlat": [
+    4.7212,
+    49.4067
+   ],
+   "estimate": "推估",
+   "basis": "map-digitized",
+   "usable": true
+  }
+ ],
+ "lines": [],
+ "unresolved": [
+  {
+   "label": "?",
+   "px": [
+    428,
+    347
+   ],
+   "note": "英國旗樣小旗符號（無字），位於 II 與 I & II 兩旗下方、Lille 西側；是否為 GHQ 或僅圖例記號不能判斷，不歸類"
+  },
+  {
+   "label": "6?D?",
+   "px": [
+    240,
+    243
+   ],
+   "note": "USHER FORCE 西南約 50 px 處的細小黑字「6 6 D 1」類字樣，字糊，無法判為師番號或地名；若為英軍或德軍單位也分不出"
+  },
+  {
+   "label": "小弧／小 U 形黑弧",
+   "px": [
+    287,
+    218
+   ],
+   "note": "USHER FORCE 標字上方的 U 形粗弧、MACFORCE 北方的 S/C 形短弧與數個 C 形短弧（約 (207,205)、(298,262)、(293,289)）：粗細同英軍疊印，但不是帶標字的符號，可能是前線界線上的部隊記號，這一輪不判"
+  },
+  {
+   "label": "XIV?",
+   "px": [
+    826,
+    456
+   ],
+   "note": "Charleroi 預測處的軍部符號，旁邊字樣「XIV」類細字被粗界線與橋記號壓住，無法確定是軍部也無法確認數字"
+  },
+  {
+   "label": "SS／LT 小符號",
+   "px": [
+    1180,
+    300
+   ],
+   "note": "右上 291. 圈東側的 SS、LT 小符號：應屬德軍師級以下記號，本輪不讀德軍師；符號本身不屬軍／集團軍"
+  }
+ ]
+}

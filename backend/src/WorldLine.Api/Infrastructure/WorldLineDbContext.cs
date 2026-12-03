@@ -19,9 +19,15 @@ public sealed class WorldLineDbContext(DbContextOptions<WorldLineDbContext> opti
     public DbSet<RegimeRelation> RegimeRelations => Set<RegimeRelation>();
     public DbSet<HistoricalEvent> HistoricalEvents => Set<HistoricalEvent>();
     public DbSet<RegimeAlignment> RegimeAlignments => Set<RegimeAlignment>();
+    public DbSet<CampSystemPeriod> CampSystemPeriods => Set<CampSystemPeriod>();
     public DbSet<RegimeAlignmentCitation> RegimeAlignmentCitations => Set<RegimeAlignmentCitation>();
     public DbSet<EventParticipant> EventParticipants => Set<EventParticipant>();
     public DbSet<EventCitation> EventCitations => Set<EventCitation>();
+    public DbSet<EventCitationGrade> EventCitationGrades => Set<EventCitationGrade>();
+    public DbSet<SovereigntyRecordLink> SovereigntyRecordLinks => Set<SovereigntyRecordLink>();
+    public DbSet<SovereigntyRecordCitation> SovereigntyRecordCitations => Set<SovereigntyRecordCitation>();
+    public DbSet<SovereigntyDispute> SovereigntyDisputes => Set<SovereigntyDispute>();
+    public DbSet<SovereigntyDisputeClaim> SovereigntyDisputeClaims => Set<SovereigntyDisputeClaim>();
     public DbSet<ControlCoverageNote> ControlCoverageNotes => Set<ControlCoverageNote>();
     public DbSet<SovereigntyRecord> SovereigntyRecords => Set<SovereigntyRecord>();
     public DbSet<ConflictRecord> ConflictRecords => Set<ConflictRecord>();
@@ -29,6 +35,25 @@ public sealed class WorldLineDbContext(DbContextOptions<WorldLineDbContext> opti
     public DbSet<CapitalRecord> CapitalRecords => Set<CapitalRecord>();
     public DbSet<LeaderBio> LeaderBios => Set<LeaderBio>();
     public DbSet<LeaderRecord> LeaderRecords => Set<LeaderRecord>();
+    public DbSet<LeaderBioFieldCitation> LeaderBioFieldCitations => Set<LeaderBioFieldCitation>();
+    public DbSet<LeaderRecordCitation> LeaderRecordCitations => Set<LeaderRecordCitation>();
+    public DbSet<LeaderBioGap> LeaderBioGaps => Set<LeaderBioGap>();
+    public DbSet<LeaderBioSupplementC> LeaderBioSupplementCs => Set<LeaderBioSupplementC>();
+    public DbSet<LeaderBioParagraph> LeaderBioParagraphs => Set<LeaderBioParagraph>();
+    public DbSet<LeaderBioParagraphCitation> LeaderBioParagraphCitations => Set<LeaderBioParagraphCitation>();
+    public DbSet<PersonPosition> PersonPositions => Set<PersonPosition>();
+    public DbSet<PersonPositionCitation> PersonPositionCitations => Set<PersonPositionCitation>();
+    public DbSet<PersonRole> PersonRoles => Set<PersonRole>();
+    public DbSet<PersonRoleCitation> PersonRoleCitations => Set<PersonRoleCitation>();
+    // 戰役 C1（ARCHITECTURE §19.1）；設定在 BattleModel.cs。
+    public DbSet<BattleProfile> BattleProfiles => Set<BattleProfile>();
+    public DbSet<BattlePhase> BattlePhases => Set<BattlePhase>();
+    public DbSet<BattleMapFeature> BattleMapFeatures => Set<BattleMapFeature>();
+    public DbSet<BattleUnit> BattleUnits => Set<BattleUnit>();
+    public DbSet<BattleProfileCitation> BattleProfileCitations => Set<BattleProfileCitation>();
+    public DbSet<BattlePhaseCitation> BattlePhaseCitations => Set<BattlePhaseCitation>();
+    public DbSet<BattleMapFeatureCitation> BattleMapFeatureCitations => Set<BattleMapFeatureCitation>();
+    public DbSet<BattleUnitCitation> BattleUnitCitations => Set<BattleUnitCitation>();
 
     private static string InList(string column, IEnumerable<string> values) =>
         $"{column} IN ({string.Join(", ", values.Select(v => $"'{v}'"))})";
@@ -50,7 +75,11 @@ public sealed class WorldLineDbContext(DbContextOptions<WorldLineDbContext> opti
             {
                 t.HasCheckConstraint("ck_sources_source_kind", InList("source_kind", SourceKinds.All));
                 t.HasCheckConstraint("ck_sources_publisher_not_blank", "btrim(publisher) <> ''");
+                t.HasCheckConstraint("ck_sources_grade", "grade IS NULL OR " + InList("grade", SourceGrades.All));
+                t.HasCheckConstraint("ck_sources_grade_basis", "grade IS NULL OR grade_basis IS NOT NULL");
             });
+            e.Property(x => x.Grade).HasMaxLength(1);
+            e.Property(x => x.Family).HasMaxLength(64);
             e.Property(x => x.Id).HasDefaultValueSql("gen_random_uuid()");
             e.Property(x => x.SourceKind).HasMaxLength(32);
             e.Property(x => x.LicenseCode).HasMaxLength(32);
@@ -67,6 +96,7 @@ public sealed class WorldLineDbContext(DbContextOptions<WorldLineDbContext> opti
             e.Property(x => x.WikidataQid).HasMaxLength(20);
             e.Property(x => x.Version).HasDefaultValue(0).IsConcurrencyToken();
             e.HasMany(x => x.Names).WithOne().HasForeignKey(n => n.RegimeId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne<Source>().WithMany().HasForeignKey(x => x.SourceId).OnDelete(DeleteBehavior.Restrict);
             Timestamps(e, updated: true);
         });
 
@@ -215,18 +245,35 @@ public sealed class WorldLineDbContext(DbContextOptions<WorldLineDbContext> opti
         });
 
         // 陣營時間切片（憲法 §6「陣營」、PRD §6.3）。EXCLUDE（同政權有效切片不重疊）在 migration 以 SQL 建立。
+        b.Entity<CampSystemPeriod>(e =>
+        {
+            e.ToTable("camp_system_periods", t => t.HasCheckConstraint("ck_camp_system_periods_system", InList("system", CampSystems.All)));
+            e.HasKey(x => x.System);
+            e.Property(x => x.System).HasMaxLength(8);
+            e.Property(x => x.CreatedAt).HasDefaultValueSql("now()");
+            e.HasOne<HistoricalEvent>().WithMany().HasForeignKey(x => x.StartEventId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne<HistoricalEvent>().WithMany().HasForeignKey(x => x.EndEventId).OnDelete(DeleteBehavior.Restrict);
+        });
         b.Entity<RegimeAlignment>(e =>
         {
             e.ToTable("regime_alignments", t =>
             {
-                t.HasCheckConstraint("ck_regime_alignments_camp", InList("camp", Camps.All));
+                t.HasCheckConstraint("ck_regime_alignments_system", InList("system", CampSystems.All));
+                // 陣營必須屬於該體系（一戰不可為 axis、二戰不可為 entente…）
+                t.HasCheckConstraint("ck_regime_alignments_camp", string.Join(" OR ",
+                    CampSystems.All.Select(sys => $"(system = '{sys}' AND {InList("camp", CampSystems.CampsOf[sys])})")));
+                // 共同交戰必填站哪一邊（該體系兩大陣營之一）；其他陣營不填。撤回的切片不受限（I5：舊切片只能撤回後重寫）
+                t.HasCheckConstraint("ck_regime_alignments_side", "retracted_at IS NOT NULL OR (camp <> 'co_belligerent' AND side IS NULL) OR " + string.Join(" OR ",
+                    CampSystems.All.Select(sys => $"(camp = 'co_belligerent' AND system = '{sys}' AND {InList("side", CampSystems.SidesOf[sys])})")));
                 // 起點＝條約簽署／參戰日，必須有界；迄日未知可無界（同 regime_relations）
                 t.HasCheckConstraint("ck_regime_alignments_start_bounded", "NOT lower_inf(valid_period) AND NOT isempty(valid_period)");
                 t.HasCheckConstraint("ck_regime_alignments_note_object", "note IS NULL OR jsonb_typeof(note) = 'object'");
                 t.HasCheckConstraint("ck_regime_alignments_retraction_reason", "retracted_at IS NULL OR retraction_reason IS NOT NULL");
             });
             e.Property(x => x.Id).HasDefaultValueSql("gen_random_uuid()");
+            e.Property(x => x.System).HasMaxLength(8).HasDefaultValue(CampSystems.Default);
             e.Property(x => x.Camp).HasMaxLength(16);
+            e.Property(x => x.Side).HasMaxLength(16);
             e.Property(x => x.ValidPeriod).HasColumnType("daterange");
             e.Property(x => x.Note).HasColumnType("jsonb");
             e.Property(x => x.Version).HasDefaultValue(0);
@@ -263,10 +310,101 @@ public sealed class WorldLineDbContext(DbContextOptions<WorldLineDbContext> opti
 
         b.Entity<EventCitation>(e =>
         {
-            e.ToTable("event_citations");
+            e.ToTable("event_citations", t =>
+            {
+                // 事後追加（Tai 2026-11-25）：追加時間與理由必須同時有或同時沒有
+                t.HasCheckConstraint("ck_event_citations_addition", "(added_at IS NULL) = (addition_note IS NULL) AND (addition_note IS NULL OR jsonb_typeof(addition_note) = 'object')");
+            });
             e.HasKey(x => new { x.EventId, x.SourceId, x.Locator });
+            e.Property(x => x.AdditionNote).HasColumnType("jsonb");
             e.HasOne<HistoricalEvent>().WithMany().HasForeignKey(x => x.EventId).OnDelete(DeleteBehavior.Restrict);
             e.HasOne<Source>().WithMany().HasForeignKey(x => x.SourceId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        // 主權紀錄的來歷（docs/source-rules.md D5）。guard trigger 在 migration 以 SQL 建立。
+        b.Entity<SovereigntyRecordLink>(e =>
+        {
+            e.ToTable("sovereignty_record_links", t =>
+            {
+                t.HasCheckConstraint("ck_sovereignty_record_links_kind", "kind IN ('baseline', 'continuation', 'minor_revision', 'change', 'new', 'beyond_source')");
+                t.HasCheckConstraint("ck_sovereignty_record_links_continuation", "kind <> 'continuation' OR continues_record_id IS NOT NULL");
+                t.HasCheckConstraint("ck_sovereignty_record_links_start_date_precision", "start_date_precision IS NULL OR start_date_precision IN ('day', 'month', 'year')");
+                t.HasCheckConstraint("ck_sovereignty_record_links_retraction_reason", "retracted_at IS NULL OR retraction_reason IS NOT NULL");
+            });
+            e.Property(x => x.Id).HasDefaultValueSql("gen_random_uuid()");
+            e.Property(x => x.Kind).HasMaxLength(16);
+            e.Property(x => x.StartDatePrecision).HasMaxLength(8);
+            e.Property(x => x.CreatedAt).HasDefaultValueSql("now()");
+            e.HasOne<SovereigntyRecord>().WithMany().HasForeignKey(x => x.RecordId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne<SovereigntyRecord>().WithMany().HasForeignKey(x => x.ContinuesRecordId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne<HistoricalEvent>().WithMany().HasForeignKey(x => x.StartEventId).OnDelete(DeleteBehavior.Restrict);
+            e.HasIndex(x => x.RecordId).IsUnique().HasFilter("retracted_at IS NULL").HasDatabaseName("ux_sovereignty_record_links_live");
+        });
+
+        // 主權紀錄本身的引文（docs/source-rules.md D5）。guard trigger 在 migration 以 SQL 建立。
+        b.Entity<SovereigntyRecordCitation>(e =>
+        {
+            e.ToTable("sovereignty_record_citations", t =>
+            {
+                t.HasCheckConstraint("ck_sovereignty_record_citations_grade", "grade IN ('A', 'B', 'C')");
+                t.HasCheckConstraint("ck_sovereignty_record_citations_text", "btrim(locator) <> '' AND btrim(evidence_note) <> '' AND btrim(grade_basis) <> ''");
+                t.HasCheckConstraint("ck_sovereignty_record_citations_retraction_reason", "retracted_at IS NULL OR retraction_reason IS NOT NULL");
+            });
+            e.Property(x => x.Id).HasDefaultValueSql("gen_random_uuid()");
+            e.Property(x => x.Grade).HasMaxLength(1);
+            e.Property(x => x.CreatedAt).HasDefaultValueSql("now()");
+            e.HasOne<SovereigntyRecord>().WithMany().HasForeignKey(x => x.RecordId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne<Source>().WithMany().HasForeignKey(x => x.SourceId).OnDelete(DeleteBehavior.Restrict);
+            e.HasIndex(x => new { x.RecordId, x.SourceId, x.Locator }).IsUnique().HasFilter("retracted_at IS NULL")
+                .HasDatabaseName("ux_sovereignty_record_citations_live");
+        });
+
+        // 主權爭議（憲法 R6、I3）。guard trigger 在 migration 以 SQL 建立。
+        b.Entity<SovereigntyDispute>(e =>
+        {
+            e.ToTable("sovereignty_disputes", t =>
+            {
+                t.HasCheckConstraint("ck_sovereignty_disputes_slug", "slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'");
+                t.HasCheckConstraint("ck_sovereignty_disputes_summary_object", "jsonb_typeof(summary) = 'object'");
+                t.HasCheckConstraint("ck_sovereignty_disputes_kind", "kind IN ('contested', 'layered')");
+                t.HasCheckConstraint("ck_sovereignty_disputes_retraction_reason", "retracted_at IS NULL OR retraction_reason IS NOT NULL");
+            });
+            e.Property(x => x.Id).HasDefaultValueSql("gen_random_uuid()");
+            e.Property(x => x.Slug).HasMaxLength(80);
+            e.Property(x => x.Kind).HasMaxLength(16).HasDefaultValue("contested");
+            e.Property(x => x.Summary).HasColumnType("jsonb");
+            e.Property(x => x.CreatedAt).HasDefaultValueSql("now()");
+            e.HasIndex(x => x.Slug).IsUnique().HasFilter("retracted_at IS NULL").HasDatabaseName("ux_sovereignty_disputes_slug_live");
+        });
+        b.Entity<SovereigntyDisputeClaim>(e =>
+        {
+            e.ToTable("sovereignty_dispute_claims", t =>
+                t.HasCheckConstraint("ck_sovereignty_dispute_claims_position_object", "jsonb_typeof(position) = 'object'"));
+            e.Property(x => x.Id).HasDefaultValueSql("gen_random_uuid()");
+            e.Property(x => x.Position).HasColumnType("jsonb");
+            e.Property(x => x.CreatedAt).HasDefaultValueSql("now()");
+            e.HasOne<SovereigntyDispute>().WithMany().HasForeignKey(x => x.DisputeId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne<Regime>().WithMany().HasForeignKey(x => x.ClaimantRegimeId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne<SovereigntyRecord>().WithMany().HasForeignKey(x => x.RecordId).OnDelete(DeleteBehavior.Restrict);
+            // 同一方可以有多筆（前後相接的幾筆主權紀錄各一列）；同一筆主權紀錄在一筆爭議裡只能出現一次
+            e.HasIndex(x => new { x.DisputeId, x.RecordId }).IsUnique().HasFilter("record_id IS NOT NULL").HasDatabaseName("ux_sovereignty_dispute_claims_record");
+        });
+
+        // 事件引文的等級（docs/source-rules.md §2）。guard trigger 在 migration 以 SQL 建立。
+        b.Entity<EventCitationGrade>(e =>
+        {
+            e.ToTable("event_citation_grades", t =>
+            {
+                t.HasCheckConstraint("ck_event_citation_grades_grade", "grade IN ('A', 'B', 'C')");
+                t.HasCheckConstraint("ck_event_citation_grades_basis", "btrim(grade_basis) <> ''");
+                t.HasCheckConstraint("ck_event_citation_grades_retraction_reason", "retracted_at IS NULL OR retraction_reason IS NOT NULL");
+            });
+            e.Property(x => x.Id).HasDefaultValueSql("gen_random_uuid()");
+            e.Property(x => x.Grade).HasMaxLength(1);
+            e.Property(x => x.CreatedAt).HasDefaultValueSql("now()");
+            e.HasOne<EventCitation>().WithMany().HasForeignKey(x => new { x.EventId, x.SourceId, x.Locator }).OnDelete(DeleteBehavior.Restrict);
+            e.HasIndex(x => new { x.EventId, x.SourceId, x.Locator }).IsUnique().HasFilter("retracted_at IS NULL")
+                .HasDatabaseName("ux_event_citation_grades_live");
         });
 
         // 涵蓋備註（PRD §6.3 control_coverage_notes、§6.4 選項 C）
@@ -358,6 +496,7 @@ public sealed class WorldLineDbContext(DbContextOptions<WorldLineDbContext> opti
             e.Property(x => x.ValidPeriod).HasColumnType("daterange");
             e.Property(x => x.Version).HasDefaultValue(0);
             e.HasOne<Regime>().WithMany().HasForeignKey(x => x.RegimeId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne<Source>().WithMany().HasForeignKey(x => x.SourceId).OnDelete(DeleteBehavior.Restrict);
             e.HasIndex(x => x.ValidPeriod).HasMethod("gist");
             Timestamps(e, updated: false);
         });
@@ -370,19 +509,138 @@ public sealed class WorldLineDbContext(DbContextOptions<WorldLineDbContext> opti
                 t.HasCheckConstraint("ck_leader_bios_birth_date_precision",
                     "birth_date_precision IS NULL OR birth_date_precision IN ('day', 'month', 'year')");
                 t.HasCheckConstraint("ck_leader_bios_birth_place_object", "birth_place IS NULL OR jsonb_typeof(birth_place) = 'object'");
+                t.HasCheckConstraint("ck_leader_bios_death_place_object", "death_place IS NULL OR jsonb_typeof(death_place) = 'object'");
                 t.HasCheckConstraint("ck_leader_bios_party_object", "party IS NULL OR jsonb_typeof(party) = 'object'");
                 t.HasCheckConstraint("ck_leader_bios_summary_object", "summary IS NULL OR jsonb_typeof(summary) = 'object'");
                 t.HasCheckConstraint("ck_leader_bios_field_sources_object", "field_sources IS NULL OR jsonb_typeof(field_sources) = 'object'");
                 t.HasCheckConstraint("ck_leader_bios_retraction_reason", "retracted_at IS NULL OR retraction_reason IS NOT NULL");
+                t.HasCheckConstraint("ck_leader_bios_death_date_precision",
+                    "death_date_precision IS NULL OR death_date_precision IN ('day', 'month', 'year')");
+                t.HasCheckConstraint("ck_leader_bios_wikidata_qid", "wikidata_qid IS NULL OR wikidata_qid ~ '^Q[1-9][0-9]*$'");
+                // 照片：要有出處頁、授權（允許清單）、署名、查證日期才可寫入 URL。
+                t.HasCheckConstraint("ck_leader_bios_portrait_complete",
+                    "portrait_url IS NULL OR (portrait_source_url IS NOT NULL AND portrait_license_code IS NOT NULL " +
+                    "AND portrait_attribution IS NOT NULL AND portrait_retrieved_on IS NOT NULL)");
+                t.HasCheckConstraint("ck_leader_bios_portrait_license",
+                    "portrait_license_code IS NULL OR " + InList("portrait_license_code", CitationPolicy.PortraitLicenseAllowlist.Order()));
             });
             e.Property(x => x.Id).HasDefaultValueSql("gen_random_uuid()");
             e.Property(x => x.BirthDatePrecision).HasMaxLength(8);
+            e.Property(x => x.DeathDatePrecision).HasMaxLength(8);
+            e.Property(x => x.WikidataQid).HasMaxLength(16);
+            e.Property(x => x.PortraitLicenseCode).HasMaxLength(32);
+            e.HasOne<LeaderBio>().WithMany().HasForeignKey(x => x.SupersededBy).OnDelete(DeleteBehavior.Restrict);
+            e.HasIndex(x => x.WikidataQid).HasFilter("wikidata_qid IS NOT NULL AND retracted_at IS NULL");
             e.Property(x => x.BirthPlace).HasColumnType("jsonb");
+            e.Property(x => x.DeathPlace).HasColumnType("jsonb");
             e.Property(x => x.Party).HasColumnType("jsonb");
             e.Property(x => x.Summary).HasColumnType("jsonb");
             e.Property(x => x.FieldSources).HasColumnType("jsonb");
             e.Property(x => x.IsTest).HasDefaultValue(false);
             e.Property(x => x.Version).HasDefaultValue(0);
+            Timestamps(e, updated: false);
+        });
+        // 生平欄位引用（2026-11-07）。I5 trigger 在 migration 以 SQL 建立。
+        b.Entity<LeaderBioFieldCitation>(e =>
+        {
+            e.ToTable("leader_bio_field_citations", t =>
+            {
+                t.HasCheckConstraint("ck_leader_bio_field_citations_field", InList("field", LeaderBioFields.All));
+                t.HasCheckConstraint("ck_leader_bio_field_citations_locator_not_blank", "btrim(locator) <> ''");
+                t.HasCheckConstraint("ck_leader_bio_field_citations_retraction_reason", "retracted_at IS NULL OR retraction_reason IS NOT NULL");
+                // §16.4.1 補欄（2026-11-10）：quote 可空（舊列），給了不可空白；80 字上限（Tai 2026-11-10 21:52）只在 BioSourcePolicy 檢查。
+                t.HasCheckConstraint("ck_leader_bio_field_citations_quote_not_blank", "quote IS NULL OR btrim(quote) <> ''");
+                t.HasCheckConstraint("ck_leader_bio_field_citations_grade", "grade IS NULL OR " + InList("grade", BioSourcePolicy.BioAllowedGrades.Order()));
+                t.HasCheckConstraint("ck_leader_bio_field_citations_date_precision",
+                    "date_precision IS NULL OR " + InList("date_precision", DatePrecisions.All));
+            });
+            e.Property(x => x.Id).HasDefaultValueSql("gen_random_uuid()");
+            e.Property(x => x.Field).HasMaxLength(16);
+            e.Property(x => x.QuoteLang).HasMaxLength(35);
+            e.Property(x => x.Grade).HasMaxLength(1);
+            e.Property(x => x.DatePrecision).HasMaxLength(8);
+            e.Property(x => x.PolicyVersion).HasMaxLength(32);
+            e.HasOne<LeaderBio>().WithMany().HasForeignKey(x => x.BioId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne<Source>().WithMany().HasForeignKey(x => x.SourceId).OnDelete(DeleteBehavior.Restrict);
+            e.HasIndex(x => x.BioId);
+            Timestamps(e, updated: false);
+        });
+        // 任期引用（ARCHITECTURE §16.3-2、§16.4.1，B1）。I5 trigger 在 migration 以 SQL 建立。
+        // grade CHECK 只收 A／B（Tai 2026-11-10 16:20 核准，migration BioCitationFieldsAndGaps）；policy_version 不檢查（T2 未決）。
+        b.Entity<LeaderRecordCitation>(e =>
+        {
+            e.ToTable("leader_record_citations", t =>
+            {
+                t.HasCheckConstraint("ck_leader_record_citations_locator_not_blank", "btrim(locator) <> ''");
+                t.HasCheckConstraint("ck_leader_record_citations_quote_not_blank", "btrim(quote) <> ''");
+                t.HasCheckConstraint("ck_leader_record_citations_date_precision",
+                    "date_precision IS NULL OR " + InList("date_precision", DatePrecisions.All));
+                t.HasCheckConstraint("ck_leader_record_citations_claim_span",
+                    "claim_span IS NULL OR (NOT isempty(claim_span) AND lower(claim_span) >= 0)");
+                t.HasCheckConstraint("ck_leader_record_citations_retraction_reason", "retracted_at IS NULL OR retraction_reason IS NOT NULL");
+                t.HasCheckConstraint("ck_leader_record_citations_grade", "grade IS NULL OR " + InList("grade", BioSourcePolicy.AllowedGrades.Order()));
+            });
+            e.Property(x => x.Id).HasDefaultValueSql("gen_random_uuid()");
+            e.Property(x => x.QuoteLang).HasMaxLength(35);
+            e.Property(x => x.Grade).HasMaxLength(1);
+            e.Property(x => x.DatePrecision).HasMaxLength(8);
+            e.Property(x => x.ClaimSpan).HasColumnType("int4range");
+            e.Property(x => x.PolicyVersion).HasMaxLength(32);
+            e.HasOne<LeaderRecord>().WithMany().HasForeignKey(x => x.RecordId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne<Source>().WithMany().HasForeignKey(x => x.SourceId).OnDelete(DeleteBehavior.Restrict);
+            e.HasIndex(x => x.RecordId);
+            Timestamps(e, updated: false);
+        });
+        // 生平缺口（ARCHITECTURE §16.4.2，B1）。I5 trigger 在 migration 以 SQL 建立。
+        b.Entity<LeaderBioGap>(e =>
+        {
+            e.ToTable("leader_bio_gaps", t =>
+            {
+                t.HasCheckConstraint("ck_leader_bio_gaps_gap_kind", InList("gap_kind", LeaderBioGapKinds.All));
+                t.HasCheckConstraint("ck_leader_bio_gaps_target", $"target ~ '{LeaderBioGapKinds.TargetPattern}'");
+                t.HasCheckConstraint("ck_leader_bio_gaps_field_target",
+                    "target NOT LIKE 'field:%' OR " + InList("substr(target, 7)", LeaderBioFields.All));
+                t.HasCheckConstraint("ck_leader_bio_gaps_candidate_citations_array",
+                    "candidate_citations IS NULL OR jsonb_typeof(candidate_citations) = 'array'");
+                t.HasCheckConstraint("ck_leader_bio_gaps_resolved_by", "resolved_by_citation_id IS NULL OR resolved_at IS NOT NULL");
+                t.HasCheckConstraint("ck_leader_bio_gaps_retraction_reason", "retracted_at IS NULL OR retraction_reason IS NOT NULL");
+            });
+            e.Property(x => x.Id).HasDefaultValueSql("gen_random_uuid()");
+            e.Property(x => x.Target).HasMaxLength(64);
+            e.Property(x => x.GapKind).HasMaxLength(24);
+            e.Property(x => x.CandidateCitations).HasColumnType("jsonb");
+            e.HasOne<LeaderBio>().WithMany().HasForeignKey(x => x.BioId).OnDelete(DeleteBehavior.Restrict);
+            // 同人同目標同種類，未解決且未撤回者只能一筆（回填可重跑、不重複）。
+            e.HasIndex(x => new { x.BioId, x.Target, x.GapKind }).IsUnique()
+                .HasFilter("resolved_at IS NULL AND retracted_at IS NULL");
+            Timestamps(e, updated: false);
+        });
+        // 生平 C 級補充區（§2「C 級補充區」）：只收 Wikipedia 網址、引文 ≤80 字、日期附精度。I5 trigger 在 migration 以 SQL 建立。
+        b.Entity<LeaderBioSupplementC>(e =>
+        {
+            e.ToTable("leader_bio_supplement_c", t =>
+            {
+                t.HasCheckConstraint("ck_leader_bio_supplement_c_kind", "kind IN ('clause', 'date')");
+                t.HasCheckConstraint("ck_leader_bio_supplement_c_shape",
+                    "(kind = 'clause' AND text IS NOT NULL AND value IS NULL) OR (kind = 'date' AND value IS NOT NULL AND value_precision IN ('day', 'month', 'year'))");
+                t.HasCheckConstraint("ck_leader_bio_supplement_c_target",
+                    "target = 'paragraph:length' OR target ~ '^(position|role):[^:]+\\.(start|end)$'");
+                t.HasCheckConstraint("ck_leader_bio_supplement_c_url", "url ~ '^https://[a-z-]+\\.wikipedia\\.org/'");
+                t.HasCheckConstraint("ck_leader_bio_supplement_c_quote", "btrim(quote) <> '' AND char_length(quote) <= 80");
+                t.HasCheckConstraint("ck_leader_bio_supplement_c_text_object", "text IS NULL OR jsonb_typeof(text) = 'object'");
+                t.HasCheckConstraint("ck_leader_bio_supplement_c_retraction_reason", "retracted_at IS NULL OR retraction_reason IS NOT NULL");
+            });
+            e.Property(x => x.Id).HasDefaultValueSql("gen_random_uuid()");
+            e.Property(x => x.Kind).HasMaxLength(8);
+            e.Property(x => x.Target).HasMaxLength(128);
+            e.Property(x => x.Text).HasColumnType("jsonb");
+            e.Property(x => x.ValuePrecision).HasMaxLength(8);
+            e.Property(x => x.Url).HasMaxLength(1000);
+            e.Property(x => x.WikiLang).HasMaxLength(16);
+            e.Property(x => x.QuoteLang).HasMaxLength(16);
+            e.Property(x => x.SeedKey).HasMaxLength(64);
+            e.HasOne<LeaderBio>().WithMany().HasForeignKey(x => x.BioId).OnDelete(DeleteBehavior.Restrict);
+            e.HasIndex(x => new { x.BioId, x.SeedKey }).IsUnique().HasFilter("retracted_at IS NULL");
             Timestamps(e, updated: false);
         });
         // 領導人紀錄（leader_records；2026-11-03 試驗，AI 提案・待拍板）。I5 trigger 在 migration 以 SQL 建立。
@@ -430,5 +688,7 @@ public sealed class WorldLineDbContext(DbContextOptions<WorldLineDbContext> opti
             e.HasIndex(x => x.ValidPeriod).HasMethod("gist");
             Timestamps(e, updated: false);
         });
+        BattleModel.Configure(b);
+        BioDetailModel.Configure(b);
     }
 }

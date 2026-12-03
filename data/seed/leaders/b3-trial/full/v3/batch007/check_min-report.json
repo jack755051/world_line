@@ -1,0 +1,73 @@
+{
+ "rule": "zh paragraphs>=3, zh chars>=300, every position/role start+end",
+ "people": [
+  {
+   "key": "bg-boris-iii",
+   "name": "Boris III",
+   "paragraphs": 3,
+   "zhChars": 422,
+   "terms": 0,
+   "termsFull": 0,
+   "termsFlagged": 0,
+   "termsMissing": 0,
+   "termCoverage": null,
+   "meetsMinimum": true,
+   "documentedShortfall": false,
+   "startGapsInGaps": 0,
+   "openTerms": [],
+   "verdict": "OK"
+  },
+  {
+   "key": "sv-hernandez-martinez",
+   "name": "Maximiliano Hernández Martínez",
+   "paragraphs": 4,
+   "zhChars": 511,
+   "terms": 0,
+   "termsFull": 0,
+   "termsFlagged": 0,
+   "termsMissing": 0,
+   "termCoverage": null,
+   "meetsMinimum": true,
+   "documentedShortfall": false,
+   "startGapsInGaps": 2,
+   "openTerms": [],
+   "verdict": "OK"
+  },
+  {
+   "key": "hu-horthy-miklos",
+   "name": "Miklós Horthy",
+   "paragraphs": 4,
+   "zhChars": 437,
+   "terms": 4,
+   "termsFull": 2,
+   "termsFlagged": 2,
+   "termsMissing": 0,
+   "termCoverage": 0.5,
+   "meetsMinimum": false,
+   "documentedShortfall": false,
+   "startGapsInGaps": 1,
+   "openTerms": [
+    {
+     "kind": "position",
+     "key": "horthy-fleet-commander-1918",
+     "missing": "end",
+     "flagged": true
+    },
+    {
+     "kind": "position",
+     "key": "horthy-war-minister-1919",
+     "missing": "end",
+     "flagged": true
+    }
+   ],
+   "cClauses": 2,
+   "cZhChars": 58,
+   "cDates": 1,
+   "cSupplement": true,
+   "verdict": "A/B不足，已用C補"
+  }
+ ],
+ "failingKeys": [
+  "hu-horthy-miklos"
+ ]
+}

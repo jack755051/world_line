@@ -1,0 +1,444 @@
+{
+ "_note": "事件類取資料設定（tools/events/cli.py）：每筆事件的關鍵字與想找的內容；aliases 為威妥瑪／拼音／中文別名。",
+ "aliases": {
+  "Kiangsi": [
+   "Jiangxi",
+   "江西"
+  ],
+  "Juichin": [
+   "Ruijin",
+   "Juikin",
+   "瑞金"
+  ],
+  "Nanchang": [
+   "Nan-chang",
+   "南昌"
+  ],
+  "Canton": [
+   "Guangzhou",
+   "廣州"
+  ],
+  "Changsha": [
+   "長沙"
+  ],
+  "Sian": [
+   "Xi'an",
+   "Sianfu",
+   "西安"
+  ],
+  "Chang Hsueh-liang": [
+   "Zhang Xueliang",
+   "張學良"
+  ],
+  "Long March": [
+   "長征"
+  ],
+  "Mao Tse-tung": [
+   "Mao Zedong",
+   "Mao Tse-tung",
+   "毛澤東"
+  ],
+  "Peng Teh-hwai": [
+   "P'eng Teh-huai",
+   "Peng Dehuai",
+   "彭德懷"
+  ],
+  "Eighth Route Army": [
+   "第八路軍"
+  ],
+  "Wuhan": [
+   "Wu-Han",
+   "Hankow",
+   "武漢"
+  ],
+  "Shensi": [
+   "Shaanxi",
+   "陝西"
+  ],
+  "國共合作": [
+   "国共合作"
+  ],
+  "清黨": [
+   "清党"
+  ],
+  "內戰": [
+   "内战"
+  ],
+  "總工會": [
+   "总工会"
+  ],
+  "糾察隊": [
+   "纠察队"
+  ],
+  "反革命政變": [
+   "反革命政变"
+  ],
+  "汪精衛": [
+   "汪精卫"
+  ],
+  "武漢": [
+   "武汉"
+  ],
+  "南昌暴動": [
+   "南昌暴动"
+  ],
+  "南昌起義": [
+   "南昌起义"
+  ],
+  "廣州暴動": [
+   "广州暴动"
+  ],
+  "廣州起義": [
+   "广州起义"
+  ],
+  "廣州蘇維埃": [
+   "广州苏维埃"
+  ],
+  "長沙": [
+   "长沙"
+  ],
+  "彭德懷": [
+   "彭德怀"
+  ],
+  "紅三軍團": [
+   "红三军团"
+  ],
+  "圍剿": [
+   "围剿"
+  ],
+  "反圍剿": [
+   "反围剿"
+  ],
+  "中華蘇維埃共和國": [
+   "中华苏维埃共和国"
+  ],
+  "臨時中央政府": [
+   "临时中央政府"
+  ],
+  "全國蘇維埃代表大會": [
+   "全国苏维埃代表大会"
+  ],
+  "第五次圍剿": [
+   "第五次围剿"
+  ],
+  "廣昌": [
+   "广昌"
+  ],
+  "長征": [
+   "长征"
+  ],
+  "突圍": [
+   "突围"
+  ],
+  "陝北": [
+   "陕北"
+  ],
+  "吳起鎮": [
+   "吴起镇"
+  ],
+  "西安事變": [
+   "西安事变"
+  ],
+  "張學良": [
+   "张学良"
+  ],
+  "楊虎城": [
+   "杨虎城"
+  ],
+  "兵諫": [
+   "兵谏"
+  ],
+  "根絕赤禍": [
+   "根绝赤祸"
+  ],
+  "三中全會": [
+   "三中全会"
+  ],
+  "國共合作宣言": [
+   "国共合作宣言"
+  ],
+  "第八路軍": [
+   "第八路军"
+  ],
+  "改編": [
+   "改编"
+  ],
+  "取消蘇維埃": [
+   "取消苏维埃"
+  ],
+  "Shanghai": [
+   "上海"
+  ],
+  "共黨": [
+   "共党"
+  ]
+ },
+ "events": {
+  "EV_CW": {
+   "want": "國共內戰起訖：國共分裂（1927）、中共宣言取消蘇維埃（1937）",
+   "keywords": [
+    "purification of the Army",
+    "united front",
+    "abolished all existing Soviet",
+    "國共合作",
+    "清黨",
+    "剿共",
+    "內戰"
+   ]
+  },
+  "EV_PURGE_1927": {
+   "want": "國民黨對共產黨人的鎮壓（上海、廣州）",
+   "keywords": [
+    "move against the communists",
+    "raids on Communist",
+    "purification",
+    "coup",
+    "清黨",
+    "四一二",
+    "總工會",
+    "糾察隊",
+    "反革命政變"
+   ]
+  },
+  "EV_WUHAN_SPLIT_1927": {
+   "want": "武漢國民黨決議驅逐共產黨人",
+   "keywords": [
+    "excluding Communists",
+    "Wuhan",
+    "Borodin",
+    "分共",
+    "汪精衛",
+    "武漢",
+    "七一五"
+   ]
+  },
+  "EV_NANCHANG_1927": {
+   "want": "南昌起事日期",
+   "keywords": [
+    "Nanchang",
+    "Nanchang Uprising",
+    "南昌暴動",
+    "南昌起義",
+    "南昌"
+   ]
+  },
+  "EV_CANTON_1927": {
+   "want": "廣州起事日期",
+   "keywords": [
+    "Canton",
+    "Communist rising",
+    "Communist outbreak",
+    "廣州暴動",
+    "廣州起義",
+    "廣州蘇維埃"
+   ]
+  },
+  "EV_CHANGSHA_1930": {
+   "want": "紅軍攻佔長沙日期",
+   "keywords": [
+    "Changsha",
+    "Peng Teh-hwai",
+    "長沙",
+    "彭德懷",
+    "紅三軍團"
+   ]
+  },
+  "EV_ENC_1_3": {
+   "want": "第一至第三次圍剿起訖",
+   "keywords": [
+    "suppression of Communism",
+    "Communist strongholds",
+    "bandit suppression",
+    "campaign against the Communists",
+    "圍剿",
+    "剿匪",
+    "赤匪",
+    "反圍剿"
+   ]
+  },
+  "EV_CSR_FOUND": {
+   "want": "中華蘇維埃共和國成立日期",
+   "keywords": [
+    "Chinese Soviet",
+    "Soviet Government",
+    "Soviet Republic",
+    "Juichin",
+    "中華蘇維埃共和國",
+    "臨時中央政府",
+    "全國蘇維埃代表大會",
+    "瑞金"
+   ]
+  },
+  "EV_ENC_5": {
+   "want": "第五次圍剿起訖、攻佔瑞金",
+   "keywords": [
+    "fifth anti-Communist campaign",
+    "Juichin",
+    "blockhouse",
+    "Kiangsi",
+    "第五次圍剿",
+    "碉堡",
+    "廣昌",
+    "瑞金"
+   ]
+  },
+  "EV_LONG_MARCH": {
+   "want": "長征出發與抵達陝北",
+   "keywords": [
+    "Long March",
+    "northern Shensi",
+    "Shensi",
+    "broke through",
+    "長征",
+    "西征",
+    "突圍",
+    "陝北",
+    "吳起鎮"
+   ]
+  },
+  "EV_XIAN_1936": {
+   "want": "西安事變起訖（扣留、釋放）",
+   "keywords": [
+    "Sian",
+    "Chang Hsueh-liang",
+    "Generalissimo",
+    "detained",
+    "西安事變",
+    "張學良",
+    "楊虎城",
+    "兵諫"
+   ]
+  },
+  "EV_KMT_RES_1937": {
+   "want": "國民黨三中全會根絕赤禍案日期",
+   "keywords": [
+    "Eradication of Communism",
+    "Plenary Session",
+    "Third Plenary",
+    "根絕赤禍",
+    "三中全會"
+   ]
+  },
+  "EV_UF_1937": {
+   "want": "中共宣言、紅軍改編第八路軍日期",
+   "keywords": [
+    "manifesto",
+    "Eighth Route Army",
+    "Soviet governments",
+    "reorganized",
+    "國共合作宣言",
+    "第八路軍",
+    "改編",
+    "取消蘇維埃"
+   ]
+  }
+ },
+ "wanted": [
+  {
+   "id": "W:purge-shanghai-0412",
+   "event": "EV_PURGE_1927",
+   "field": "day",
+   "want": "上海清黨（四一二）是否記為 4 月 12 日",
+   "keywords": [
+    "April 12",
+    "Shanghai",
+    "四月十二日",
+    "4月12日",
+    "清黨"
+   ],
+   "years": [
+    "1927"
+   ],
+   "dates": [
+    "1927-04-12"
+   ]
+  },
+  {
+   "id": "W:csr-1107",
+   "event": "EV_CSR_FOUND",
+   "field": "day",
+   "want": "中華蘇維埃共和國成立是否記為 11 月 7 日",
+   "keywords": [
+    "November 7",
+    "Soviet",
+    "十一月七日",
+    "11月7日",
+    "中華蘇維埃共和國"
+   ],
+   "years": [
+    "1931"
+   ],
+   "dates": [
+    "1931-11-07"
+   ]
+  },
+  {
+   "id": "W:manifesto-0922",
+   "event": "EV_UF_1937",
+   "field": "day",
+   "want": "中共宣言發表是否記為 9 月 22 日",
+   "keywords": [
+    "September 22",
+    "manifesto",
+    "九月二十二日",
+    "9月22日",
+    "國共合作宣言",
+    "宣言",
+    "共黨"
+   ],
+   "years": [
+    "1937"
+   ],
+   "dates": [
+    "1937-09-22"
+   ]
+  }
+ ],
+ "collections": {
+  "ccfd-jks": {
+   "kind": "ccfd-jks",
+   "placeholder": "SRC_CCFD_JKS",
+   "years": [
+    "1927",
+    "1928",
+    "1929",
+    "1930",
+    "1931",
+    "1932",
+    "1933",
+    "1934",
+    "1935",
+    "1936",
+    "1937"
+   ],
+   "_note": "國府方（蔣中正）：《總統蔣公大事長編初稿》，秦孝儀總編纂；中正文教基金會網站公開查詢介面。E5，Tai 2026-12-02「好」"
+  },
+  "ccp-wenjian-xuanji": {
+   "kind": "marxists-ccp",
+   "placeholder": "SRC_CCP_WJXJ",
+   "volumes": [
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11"
+   ],
+   "yearsOf": {
+    "03": "1927",
+    "04": "1928",
+    "05": "1929",
+    "06": "1930",
+    "07": "1931",
+    "08": "1932",
+    "09": "1933",
+    "10": "1934—1935",
+    "11": "1936—1938"
+   },
+   "_note": "中共方：《中共中央文件選集》（中央檔案館編）第 3–11 冊，中文馬克思主義文庫逐篇轉錄（第三方轉錄本，原件 A 記 B）。E5，Tai 2026-12-02「好」"
+  }
+ }
+}

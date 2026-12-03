@@ -1,0 +1,46 @@
+{
+ "battle": "shanghai_1937",
+ "checkedOn": "2026-12-01",
+ "tool": "tools/battles/check_format.py",
+ "rule": "DATA-WORKFLOW.md 第 6 節（G2）",
+ "missing": [],
+ "extra": [],
+ "fields": [],
+ "empty": [
+  {
+   "field": "r3-unit-positions.json date 留空",
+   "count": 3,
+   "examples": [
+    "jp-16-div",
+    "jp-shigeto-det",
+    "jp-16-div"
+   ],
+   "note": "留空不算錯誤；要在 gaps.json 有說明"
+  },
+  {
+   "field": "r5-engagements.json defenders 留空",
+   "count": 1,
+   "examples": [
+    "baimao-landing"
+   ],
+   "note": "留空不算錯誤；要在 gaps.json 有說明"
+  },
+  {
+   "field": "r6-site-control.json controllerAfter 留空",
+   "count": 1,
+   "examples": [
+    "閘北"
+   ],
+   "note": "留空不算錯誤；要在 gaps.json 有說明"
+  },
+  {
+   "field": "r6-site-control.json date 留空",
+   "count": 1,
+   "examples": [
+    "白茆口"
+   ],
+   "note": "留空不算錯誤；要在 gaps.json 有說明"
+  }
+ ],
+ "errors": 0
+}

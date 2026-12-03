@@ -1,0 +1,1497 @@
+{
+ "batch": "b3-full-v3-batch116",
+ "researchedOn": "2026-11-15",
+ "policyVersion": "bio-2026-11-v0",
+ "alignedTo": "b0b0e0f",
+ "alignNote": "直接寫 b0b0e0f 對齊格式；regimeId 因不連庫一律 null＋organization。三人在 5442 的元首／首腦任期不重建。本批 WebSearch 額度中途用盡，只能直接 curl 權威檔與官方鏡像；LoC HTML 頁改取同一權威檔 suggest2 JSON，GND 改取 lobid.org；Britannica 403、VIAF 403、history.state.gov 403、banrepcultural Radware 驗證頁一律放棄，未繞過；LoC 記錄內的維基類引用不採。三人都因來源僅限權威檔而低於最低標準，已寫 paragraph:length gap。",
+ "schemaNote": "結構依 ARCHITECTURE §16.2（paragraphs）、§16.3（positions）、§16.4.1（citation 欄位）、§16.4.2（gaps）；sources 以 sourceKey 對應 source_id；來源規則依 docs/source-rules.md。",
+ "rawDir": "/Users/jack755051/wl-source-cache/b3full-v3/batch116/raw",
+ "rawMap": "rawmap.json",
+ "sources": {
+  "loc-leconte": {
+   "title": "Leconte, Cincinnatus, 1854-1912（LC Name Authority no2015022804）",
+   "authors": [],
+   "publisher": "Library of Congress",
+   "published_text": "Library of Congress Name Authority File",
+   "url": "https://id.loc.gov/authorities/names/suggest2?q=Leconte,%20Cincinnatus",
+   "archive_url": null,
+   "catalog_id": "no2015022804",
+   "license_code": null,
+   "grade": "A",
+   "gradeBasis": "國家圖書館人名權威檔（suggest2 JSON；HTML 頁為挑戰頁，改取同一權威檔 JSON）"
+  },
+  "loc-gonzalez": {
+   "title": "González Valencia, Ramón, 1851-1928（LC Name Authority n93093085）",
+   "authors": [],
+   "publisher": "Library of Congress",
+   "published_text": "Library of Congress Name Authority File",
+   "url": "https://id.loc.gov/authorities/names/suggest2?q=Gonz%C3%A1lez%20Valencia,%20Ram%C3%B3n",
+   "archive_url": null,
+   "catalog_id": "n93093085",
+   "license_code": null,
+   "grade": "A",
+   "gradeBasis": "國家圖書館人名權威檔（suggest2 JSON）"
+  },
+  "gnd-gonzalez": {
+   "title": "González Valencia, Ramón（GND 1056436182）",
+   "authors": [],
+   "publisher": "Deutsche Nationalbibliothek",
+   "published_text": "Gemeinsame Normdatei (GND)，經 lobid.org 取得",
+   "url": "https://lobid.org/gnd/1056436182.json",
+   "archive_url": null,
+   "catalog_id": "1056436182",
+   "license_code": null,
+   "grade": "A",
+   "gradeBasis": "德國國家圖書館人名權威檔（GND；lobid.org 官方鏡像）"
+  },
+  "gnd-eenpalu": {
+   "title": "Eenpalu, Kaarel August（GND 119156539）",
+   "authors": [],
+   "publisher": "Deutsche Nationalbibliothek",
+   "published_text": "Gemeinsame Normdatei (GND)，經 lobid.org 取得",
+   "url": "https://lobid.org/gnd/119156539.json",
+   "archive_url": null,
+   "catalog_id": "119156539",
+   "license_code": null,
+   "grade": "A",
+   "gradeBasis": "德國國家圖書館人名權威檔（GND；lobid.org 官方鏡像）"
+  },
+  "db-eenpalu": {
+   "title": "Eenpalu, Kaarel August",
+   "authors": [],
+   "publisher": "Deutsche Biographie（Bayerische Staatsbibliothek／Historische Kommission）",
+   "published_text": "Deutsche Biographie 人名頁（Normdaten）",
+   "url": "https://www.deutsche-biographie.de/pnd119156539.html",
+   "archive_url": null,
+   "catalog_id": "119156539",
+   "license_code": null,
+   "grade": "A",
+   "gradeBasis": "Deutsche Biographie 人名權威檔頁（依 GND）"
+  },
+  "encyc-leconte": {
+   "title": "Leconte, Michel Cincinnatus (?–1912)",
+   "authors": [
+    "Pamela Murray"
+   ],
+   "publisher": "Encyclopedia of Latin American History and Culture",
+   "published_text": null,
+   "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/leconte-michel-cincinnatus-1912",
+   "grade": "B",
+   "gradeBasis": "具名作者的學術參考百科條目"
+  },
+  "fiu-leconte": {
+   "title": "“Leconte’s War”",
+   "authors": [
+    "Island Luminous Editorial Board"
+   ],
+   "publisher": "Florida International University, Island Luminous",
+   "published_text": null,
+   "url": "https://islandluminous.fiu.edu/part07-slide14.html",
+   "grade": "B",
+   "gradeBasis": "大學機構編輯委員會之學術教育專案"
+  },
+  "ut-eenpalu": {
+   "title": "Kaarel Eenpalu roll Eesti sisepoliitikas",
+   "authors": [
+    "Martin Raat"
+   ],
+   "publisher": "Tartu Ülikool",
+   "published_text": null,
+   "url": "https://dspace.ut.ee/bitstreams/0cd21a1b-9b58-46e1-8ddf-3fdf46387868/download",
+   "grade": "B",
+   "gradeBasis": "塔爾圖大學歷史與考古學院碩士論文（具名作者，指導教授 Ago Pajur）"
+  },
+  "pdba-colombia-pres": {
+   "title": "República de Colombia / Republic of Colombia Cronología de Presidentes",
+   "authors": [
+    "Georgetown University Political Database of the Americas"
+   ],
+   "publisher": "Georgetown University, Political Database of the Americas",
+   "published_text": null,
+   "url": "https://pdba.georgetown.edu/Executive/Colombia/pres.html",
+   "grade": "B",
+   "gradeBasis": "學術機構（喬治城大學）資料庫的總統年表"
+  }
+ },
+ "people": [
+  {
+   "key": "ht-leconte",
+   "bioId": "01a1b488-1401-7939-8b9b-98a5de20bc31",
+   "name": "Jean-Jacques Dessalines Michel Cincinnatus Leconte",
+   "nameZh": "讓-雅克·德薩林·米歇爾·辛辛納圖斯·勒孔特",
+   "recordIds": [
+    "3ac2d23e-467e-4bb0-b077-3eb215ce4284",
+    "66019a44-55f9-43d3-bcdf-3383dee9d9f0",
+    "bc882061-0883-4070-a100-2efe497b57d8",
+    "1dad1ab6-b639-4d46-b938-58f5a6f2c471"
+   ],
+   "thickness": "薄",
+   "paragraphs": [
+    {
+     "ord": 1,
+     "period": {
+      "start": "1854-01-01",
+      "end": "1913-01-01"
+     },
+     "periodStartPrecision": "year",
+     "periodEndPrecision": "year",
+     "heading": {
+      "zh-Hant": "權威檔所記的身分與生卒年",
+      "en": "Identity and years of life in the authority record"
+     },
+     "body": {
+      "zh-Hant": "美國國會圖書館人名權威檔以「Leconte, Cincinnatus, 1854-1912」登錄此人，生卒年為1854至1912年，職業類別標為公職人員與海地總統。",
+      "en": "The Library of Congress name authority file registers him as \"Leconte, Cincinnatus, 1854-1912\", giving his years of life as 1854 to 1912 and classifying his occupations as public officer and president of Haiti."
+     },
+     "relatedRecordIds": [],
+     "citations": [
+      {
+       "sourceKey": "loc-leconte",
+       "locator": "suggest2 JSON hits[0]",
+       "quote": "Leconte, Cincinnatus, 1854-1912",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-15",
+       "grade": "A",
+       "datePrecision": "year",
+       "claimSpan": null,
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "loc-leconte",
+       "locator": "suggest2 JSON occupations",
+       "quote": "Public officers",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-15",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": null,
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "loc-leconte",
+       "locator": "suggest2 JSON occupations",
+       "quote": "Presidents--Haiti",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-15",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": null,
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ]
+    },
+    {
+     "ord": 2,
+     "period": {},
+     "periodStartPrecision": null,
+     "periodEndPrecision": null,
+     "heading": {
+      "zh-Hant": "出身與早期仕途",
+      "en": "Lineage and early career"
+     },
+     "body": {
+      "zh-Hant": "勒孔特是讓－雅克·德薩林的曾孫。他先前曾效力於西蒙·薩姆與諾爾·亞歷克西斯兩任總統。1902年他幾乎升上海地最高行政職位。",
+      "en": "Leconte was a great-grandson of Jean-Jacques Dessalines. He had earlier served under two presidents, Simon Sam and Nord Alexis. In 1902 he had nearly risen to Haiti's top executive office."
+     },
+     "citations": [
+      {
+       "sourceKey": "fiu-leconte",
+       "locator": "正文（正規化後字元位置 420）",
+       "quote": "Leconte was Jean-Jacques Dessalines’s great-grandson.",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-20",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "fiu-leconte",
+       "locator": "正文（正規化後字元位置 478）",
+       "quote": "he had served under two previous presidents, Simon Sam and Nord Alexis.",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-20",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "fiu-leconte",
+       "locator": "正文（正規化後字元位置 550）",
+       "quote": "He had nearly risen to Haiti’s top executive in 1902.",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-20",
+       "grade": "B",
+       "datePrecision": "year",
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    },
+    {
+     "ord": 3,
+     "period": {},
+     "periodStartPrecision": null,
+     "periodEndPrecision": null,
+     "heading": {
+      "zh-Hant": "推翻安托萬·西蒙",
+      "en": "Overthrowing Antoine Simon"
+     },
+     "body": {
+      "zh-Hant": "在推翻西蒙的戰爭中，奧雷斯特·扎莫爾、達維馬·泰奧多爾與維爾布倫·紀堯姆協助勒孔特。奧雷斯特·扎莫爾與其兄弟查爾斯協助他招募農民軍。西蒙投降，登船流亡牙買加。1911年8月，勒孔特成為海地總統。",
+      "en": "In the war to overthrow Simon, Oreste Zamor, Davilmar Théodore and Vilbrun Guillaume aided Leconte. Oreste Zamor and his brother Charles helped him recruit a peasant army. Simon capitulated and boarded a ship into exile in Jamaica. In August 1911 Leconte became president of Haiti."
+     },
+     "citations": [
+      {
+       "sourceKey": "fiu-leconte",
+       "locator": "正文（正規化後字元位置 802）",
+       "quote": "Leconte was aided by Oreste Zamor, Davilmar Théodore, and Vilbrun Guillaume.",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-20",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "fiu-leconte",
+       "locator": "正文（正規化後字元位置 960）",
+       "quote": "Oreste Zamor and his brother, Charles, helped Leconte recruit a peasant army",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-20",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "fiu-leconte",
+       "locator": "正文（正規化後字元位置 1403）",
+       "quote": "Simon capitulated and boarded a ship to take him into exile in Jamaica.",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-20",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "fiu-leconte",
+       "locator": "正文（正規化後字元位置 1475）",
+       "quote": "In August 1911, Leconte became Haiti’s next president.",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-20",
+       "grade": "B",
+       "datePrecision": "month",
+       "claimSpan": [
+        4
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    },
+    {
+     "ord": 4,
+     "period": {},
+     "periodStartPrecision": null,
+     "periodEndPrecision": null,
+     "heading": {
+      "zh-Hant": "任內施政與身亡",
+      "en": "Presidency and death"
+     },
+     "body": {
+      "zh-Hant": "他的任期從1911年8月14日至1912年8月8日。任內受到美國與德國銀行及商業利益競逐海地經濟的壓力。美國外交壓力促使他整頓國內秩序。他整編軍隊並著手發展公共教育體系。後來他在首都港口王子的總統府一場不明爆炸中喪生。",
+      "en": "His presidency lasted from 14 August 1911 to 8 August 1912. It was subject to pressures from competing U.S. and German banking and commercial interests over Haiti's economy. U.S. diplomatic pressure encouraged him to impose order on the country. He reorganized the army and began developing a public education system. He was later killed in a mysterious explosion at the presidential palace in Port-au-Prince."
+     },
+     "citations": [
+      {
+       "sourceKey": "encyc-leconte",
+       "locator": "正文（正規化後字元位置 871）",
+       "quote": "Lasting only from 14 August 1911 to 8 August 1912",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-20",
+       "grade": "B",
+       "datePrecision": "day",
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "encyc-leconte",
+       "locator": "正文（正規化後字元位置 962）",
+       "quote": "pressures produced by U.S. and German banking and commercial interests",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-20",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "encyc-leconte",
+       "locator": "正文（正規化後字元位置 1400）",
+       "quote": "encouraged him to impose order upon the country",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-20",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "encyc-leconte",
+       "locator": "正文（正規化後字元位置 1449）",
+       "quote": "Leconte reorganized the army and began developing a system of public education",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-20",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        4
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "encyc-leconte",
+       "locator": "正文（正規化後字元位置 1542）",
+       "quote": "killed in a mysterious explosion at the presidential palace in Port-au-Prince",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-20",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        5
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    }
+   ],
+   "positions": [],
+   "roleCandidates": [],
+   "gaps": [
+    {
+     "target": "paragraph:1",
+     "gapKind": "not_found",
+     "note": "待查證：1911-08-05 起的元首／首腦任期在 5442 名單內不重建；內政部長（1908 年前後）、流亡牙買加、1912-08-08 去世經過等生平事實，尚無 A／B 可抓原文，未寫入正文。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-15"
+    }
+   ],
+   "searchLog": [
+    {
+     "step": 1,
+     "sourceType": "authority",
+     "query": "Leconte, Cincinnatus（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Leconte,%20Cincinnatus",
+     "result": "found_A",
+     "note": "curl 200 → loc-leconte.txt；只有姓名與生卒年／職業類別；sources 欄引用維基，不採"
+    },
+    {
+     "step": 2,
+     "sourceType": "authority",
+     "query": "Cincinnatus Leconte（BnF data）",
+     "url": "https://data.bnf.fr/en/search?term=Cincinnatus+Leconte",
+     "result": "no_result",
+     "note": "curl 200，無結果"
+    },
+    {
+     "step": 3,
+     "sourceType": "authority",
+     "query": "Cincinnatus Leconte（lobid GND）",
+     "url": "https://lobid.org/gnd/search?q=Cincinnatus+Leconte&format=json",
+     "result": "no_result",
+     "note": "totalItems 0"
+    },
+    {
+     "step": 4,
+     "sourceType": "named_encyclopedia",
+     "query": "Britannica Cincinnatus-Leconte",
+     "url": "https://www.britannica.com/biography/Cincinnatus-Leconte",
+     "result": "blocked_403",
+     "note": "403，放棄"
+    },
+    {
+     "step": 5,
+     "sourceType": "official",
+     "query": "history.state.gov Leconte",
+     "url": "https://history.state.gov/departmenthistory/people/leconte-cincinnatus",
+     "result": "blocked_403",
+     "note": "403，放棄"
+    },
+    {
+     "step": 6,
+     "sourceType": "named_encyclopedia",
+     "query": "Encyclopedia.com Leconte",
+     "url": "https://www.encyclopedia.com/people/history/haiti-history/cincinnatus-leconte",
+     "result": "no_result",
+     "note": "404"
+    },
+    {
+     "step": 7,
+     "sourceType": "other",
+     "query": "Leconte président d'Haïti 1911 biographie（WebSearch）",
+     "url": null,
+     "result": "no_result",
+     "note": "WebSearch 額度（200 次／session）已用盡，無法再以搜尋找新來源；只能直接 curl 已知權威檔／官方網址"
+    },
+    {
+     "step": 8,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Jean-Jacques Dessalines Michel Cincinnatus Leconte",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 3 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 9,
+     "sourceType": "authority",
+     "query": "Jean-Jacques Dessalines Michel Cincinnatus Leconte（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Jean-Jacques%20Dessalines%20Michel%20Cincinnatus%20Leconte&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 10,
+     "sourceType": "authority",
+     "query": "Jean-Jacques Dessalines Michel Cincinnatus Leconte（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Jean-Jacques%20Dessalines%20Michel%20Cincinnatus%20Leconte&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 11,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/305192897",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 12,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/no2015022804",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000418288401",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "query": "Cincinnatus Leconte president of Haiti 1911 1912 biography",
+     "result": "fetched encyclopedia.com (Pamela Murray) and FIU Island Luminous",
+     "round": "stage2"
+    }
+   ]
+  },
+  {
+   "key": "ee-eenpalu",
+   "bioId": "01a1b538-0c3e-76dd-9cca-661af7ec5c57",
+   "name": "Kaarel Eenpalu",
+   "nameZh": "卡雷爾·恩帕盧",
+   "recordIds": [
+    "01a1aa4a-66af-7831-8373-333e38db1519",
+    "01a1aa4a-66b9-7456-bc55-328d75ca439d",
+    "01a1aa4a-6690-7351-a600-df357cdc33ec"
+   ],
+   "thickness": "薄",
+   "paragraphs": [
+    {
+     "ord": 1,
+     "period": {
+      "start": "1888-05-08",
+      "end": "1942-01-29"
+     },
+     "periodStartPrecision": "day",
+     "periodEndPrecision": "day",
+     "heading": {
+      "zh-Hant": "生卒與姓名寫法",
+      "en": "Dates, places and name variants"
+     },
+     "body": {
+      "zh-Hant": "恩帕盧1888年5月8日生於塔爾圖縣的韋斯內里，1942年1月28日死於基洛夫（俄羅斯）。德國國家圖書館權威檔另列他的姓名異寫：Einbund, Karl August，以及西里爾字母的Ээнпалу, Каарел。",
+      "en": "Kaarel Eenpalu was born on 8 May 1888 at Vesneri, district of Tartu, and died on 28 January 1942 at Kirov (Russia). The German National Library authority file also lists variant names: Einbund, Karl August and, in Cyrillic, Ээнпалу, Каарел."
+     },
+     "relatedRecordIds": [],
+     "citations": [
+      {
+       "sourceKey": "db-eenpalu",
+       "locator": "Lebensdaten",
+       "quote": "1888-05-08 – 1942-01-28",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-15",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": null,
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "db-eenpalu",
+       "locator": "Geburtsort",
+       "quote": "Vesneri, Kreis Tartu",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-15",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": null,
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "db-eenpalu",
+       "locator": "Sterbeort",
+       "quote": "Kirow (Kirow, Oblast)",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-15",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": null,
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "db-eenpalu",
+       "locator": "Namensvarianten",
+       "quote": "Einbund, Karl August",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-15",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "db-eenpalu",
+       "locator": "Namensvarianten",
+       "quote": "Ээнпалу, Каарел",
+       "quoteLang": "ru",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-15",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ]
+    },
+    {
+     "ord": 2,
+     "period": {
+      "start": "1920-01-01",
+      "end": "1933-01-01"
+     },
+     "periodStartPrecision": "year",
+     "periodEndPrecision": "year",
+     "heading": {
+      "zh-Hant": "內政部長與國家元首",
+      "en": "Interior minister and head of state"
+     },
+     "body": {
+      "zh-Hant": "德國國家圖書館權威檔記載他的職業為政治人物與法學家，並概述其經歷：1920至1926年任內政部長，1932年任愛沙尼亞國家元首，後來死於蘇聯羈押。",
+      "en": "The German National Library authority file lists his occupations as politician and jurist and summarises his career: interior minister 1920-1926, head of state of Estonia in 1932, and death in Soviet captivity."
+     },
+     "relatedRecordIds": [],
+     "citations": [
+      {
+       "sourceKey": "gnd-eenpalu",
+       "locator": "biographicalOrHistoricalInformation",
+       "quote": "1920-1926 Innenminister, 1932 Staatsoberhaupt von Estland",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-15",
+       "grade": "A",
+       "datePrecision": "year",
+       "claimSpan": null,
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "gnd-eenpalu",
+       "locator": "biographicalOrHistoricalInformation",
+       "quote": "starb in sowjetischer Gefangenschaft",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-15",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": null,
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "gnd-eenpalu",
+       "locator": "professionOrOccupation",
+       "quote": "Politiker",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-15",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": null,
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "gnd-eenpalu",
+       "locator": "professionOrOccupation",
+       "quote": "Jurist",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-15",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": null,
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ]
+    },
+    {
+     "ord": 3,
+     "period": {},
+     "periodStartPrecision": null,
+     "periodEndPrecision": null,
+     "heading": {
+      "zh-Hant": "出身與早期仕途",
+      "en": "Origins and early career"
+     },
+     "body": {
+      "zh-Hant": "恩帕盧本名卡爾·艾恩邦德（Karl Einbund），1888年生於科布拉圖村的帕盧農場，是佃農家六個孩子中最小的一個。家族農場位於韋斯內里鄉，距塔爾圖約12公里。1919年7月7日，他出任新任國家審計長。此後他長期擔任內政部長，並出任國會議長。",
+      "en": "Eenpalu was born Karl Einbund in 1888 at the Palu farm in Kobratu village, the youngest of six children of a tenant farmer. The family farm lay in Vesneri parish, about 12 kilometres from Tartu. On 7 July 1919 he took up office as the new State Controller. He later served for a long period as interior minister and also became speaker of the Riigikogu."
+     },
+     "citations": [
+      {
+       "sourceKey": "ut-eenpalu",
+       "locator": "正文（正規化後字元位置 14071）",
+       "quote": "Karl Einbund sündis 1888 Kobratu külas, Palu talus",
+       "quoteLang": "et",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-20",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "ut-eenpalu",
+       "locator": "正文（正規化後字元位置 14123）",
+       "quote": "talurentniku kuuelapselise pere viimase lapsena",
+       "quoteLang": "et",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-20",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "ut-eenpalu",
+       "locator": "正文（正規化後字元位置 14172）",
+       "quote": "Isatalu asus Vesneri vallas, Tartust 12 kilomeetri kaugusel.",
+       "quoteLang": "et",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-20",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "ut-eenpalu",
+       "locator": "正文（正規化後字元位置 74079）",
+       "quote": "Uue riigikontrolörina asus 7. juulil 1919 tööle K. Einbund.",
+       "quoteLang": "et",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-20",
+       "grade": "B",
+       "datePrecision": "day",
+       "claimSpan": [
+        3
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "ut-eenpalu",
+       "locator": "正文（正規化後字元位置 5974）",
+       "quote": "tema ligi kuue aastane siseministri aeg ning ligi sama pikk spiikrimandaat",
+       "quoteLang": "et",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-20",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        4
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    }
+   ],
+   "positions": [
+    {
+     "key": "eenpalu-interior-1920-1926",
+     "regimeId": null,
+     "organization": {
+      "zh-Hant": "愛沙尼亞共和國政府",
+      "en": "Government of the Republic of Estonia"
+     },
+     "title": {
+      "orig": "Innenminister",
+      "zh-Hant": "內政部長",
+      "en": "Minister of the Interior"
+     },
+     "positionKind": "minister",
+     "period": {
+      "start": "1920-01-01",
+      "end": "1927-01-01"
+     },
+     "startPrecision": "year",
+     "endPrecision": "year",
+     "citations": [
+      {
+       "sourceKey": "gnd-eenpalu",
+       "locator": "biographicalOrHistoricalInformation",
+       "quote": "1920-1926 Innenminister, 1932 Staatsoberhaupt von Estland",
+       "quoteLang": "de",
+       "evidenceNote": "GND 概述只寫「1920-1926」，未說是否連續任職、各任起迄日；迄點依 Q3 取 1926 之下一單位起日",
+       "accessedOn": "2026-11-15",
+       "grade": "A",
+       "datePrecision": "year",
+       "claimSpan": null,
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "t14Overlap": "cabinet",
+     "t14Rule": "R6",
+     "t14Reason": "內政部屬四部之一且年份範圍遠超 90 天，但本檔不連庫、regimeId 為 null，政權是否在系統中無法證明（R3④），且 GND 概述未說明是否連續任職，故歸 R6。",
+     "roleEligible": true,
+     "roleEligibleKind": "cabinet_minister",
+     "roleGap": [
+      "regime",
+      "dates"
+     ]
+    }
+   ],
+   "roleCandidates": [],
+   "gaps": [
+    {
+     "target": "position:eenpalu-interior-1920-1926",
+     "gapKind": "not_found",
+     "note": "待查證：缺各任確切起迄日；GND 只寫「1920-1926 Innenminister」，已查 GND、Deutsche Biographie；愛沙尼亞官方政府名單與傳記辭典未能抓取。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-15"
+    },
+    {
+     "target": "paragraph:2",
+     "gapKind": "not_found",
+     "note": "待查證：1932 年國家元首（Riigivanem）與 1938–1939 年總理任期在 5442 名單內，不重建；教育、記者、黨派（如農民聯盟）、流放經過等生平事實無 A／B 可抓原文，未寫入。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-15"
+    }
+   ],
+   "searchLog": [
+    {
+     "step": 1,
+     "sourceType": "authority",
+     "query": "Eenpalu Kaarel（lobid GND）",
+     "url": "https://lobid.org/gnd/search?q=Eenpalu&format=json",
+     "result": "found_A",
+     "note": "curl 200；GND 119156539，含生卒、職業、概述"
+    },
+    {
+     "step": 2,
+     "sourceType": "authority",
+     "query": "GND 119156539 單筆 JSON",
+     "url": "https://lobid.org/gnd/119156539.json",
+     "result": "found_A",
+     "note": "curl 200 → gnd-eenpalu.txt"
+    },
+    {
+     "step": 3,
+     "sourceType": "authority",
+     "query": "Eenpalu（Deutsche Biographie 人名頁）",
+     "url": "https://www.deutsche-biographie.de/pnd119156539.html",
+     "result": "found_A",
+     "note": "curl 200 → db-eenpalu.txt；生卒地、姓名異寫"
+    },
+    {
+     "step": 4,
+     "sourceType": "authority",
+     "query": "Eenpalu, Kaarel（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Eenpalu,%20Kaarel",
+     "result": "no_result",
+     "note": "無此人"
+    },
+    {
+     "step": 5,
+     "sourceType": "authority",
+     "query": "Eenpalu（VIAF）",
+     "url": "https://viaf.org/viaf/search?query=local.names%20all%20%22Eenpalu%22",
+     "result": "blocked_403",
+     "note": "403，放棄"
+    },
+    {
+     "step": 6,
+     "sourceType": "national_dictionary",
+     "query": "Eesti Entsüklopeedia Eenpalu Kaarel",
+     "url": "https://entsyklopeedia.ee/artikkel/eenpalu_kaarel",
+     "result": "no_result",
+     "note": "連線失敗（HTTP 000），重試兩次仍失敗"
+    },
+    {
+     "step": 7,
+     "sourceType": "official",
+     "query": "Riigikogu 歷史",
+     "url": "https://www.riigikogu.ee/tutvustus-ja-ajalugu/riigikogu-ajalugu/",
+     "result": "not_relevant",
+     "note": "curl 200，無個人資料"
+    },
+    {
+     "step": 8,
+     "sourceType": "official",
+     "query": "President.ee heads of state",
+     "url": "https://www.president.ee/en/estonia/heads-of-state/",
+     "result": "not_relevant",
+     "note": "curl 200，無 Eenpalu 條目"
+    },
+    {
+     "step": 9,
+     "sourceType": "named_encyclopedia",
+     "query": "Britannica Kaarel-Eenpalu",
+     "url": "https://www.britannica.com/biography/Kaarel-Eenpalu",
+     "result": "blocked_403",
+     "note": "403，放棄"
+    },
+    {
+     "step": 10,
+     "sourceType": "other",
+     "query": "Kaarel Eenpalu elulugu（WebSearch）",
+     "url": null,
+     "result": "no_result",
+     "note": "WebSearch 額度（200 次／session）已用盡，無法再以搜尋找新來源；只能直接 curl 已知權威檔／官方網址"
+    },
+    {
+     "step": 11,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Kaarel Eenpalu",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 4 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 12,
+     "sourceType": "authority",
+     "query": "Kaarel Eenpalu（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Kaarel%20Eenpalu&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "Kaarel Eenpalu（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Kaarel%20Eenpalu&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/47565426",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/119156539",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000021400020",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "query": "Kaarel Eenpalu elulugu 1888 Vesneri riigivanem siseminister",
+     "result": "mostly Wikipedia; found UT thesis",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "query": "Kaarel Eenpalu biography Estonian State Elder 1932 deported Kirov 1942",
+     "result": "1914-1918-online blocked",
+     "round": "stage2"
+    }
+   ]
+  },
+  {
+   "key": "co-gonzalez-valencia",
+   "bioId": "0edfcece-da24-4b12-94a7-7d25e9366928",
+   "name": "Ramón González Valencia",
+   "nameZh": "拉蒙·岡薩雷斯·巴倫西亞",
+   "recordIds": [
+    "d21a58a9-e98a-4582-b6a1-9263591bcbd3",
+    "554415f3-9b79-4703-b96a-04eed9d8e4af"
+   ],
+   "thickness": "薄",
+   "paragraphs": [
+    {
+     "ord": 1,
+     "period": {
+      "start": "1851-05-24",
+      "end": "1928-10-04"
+     },
+     "periodStartPrecision": "day",
+     "periodEndPrecision": "day",
+     "heading": {
+      "zh-Hant": "生卒日期與總統任期",
+      "en": "Dates of birth and death, and the presidency"
+     },
+     "body": {
+      "zh-Hant": "美國國會圖書館人名權威檔記他生於1851年5月24日、卒於1928年10月3日，並註明他是1909至1910年的哥倫比亞總統。",
+      "en": "The Library of Congress name authority file records him as born on 24 May 1851 and died on 3 October 1928, and notes that he was president of Colombia in 1909-1910."
+     },
+     "relatedRecordIds": [],
+     "citations": [
+      {
+       "sourceKey": "loc-gonzalez",
+       "locator": "sources",
+       "quote": "(b. 5-24-1851, d. 10-3-1928; president of Colombia, 1909-1910)",
+       "quoteLang": "en",
+       "evidenceNote": "LoC 以月-日-年格式記日期",
+       "accessedOn": "2026-11-15",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": null,
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ]
+    },
+    {
+     "ord": 2,
+     "period": {
+      "start": "1851-01-01",
+      "end": "1929-01-01"
+     },
+     "periodStartPrecision": "year",
+     "periodEndPrecision": "year",
+     "heading": {
+      "zh-Hant": "德國國家圖書館權威檔的職業描述",
+      "en": "Occupational description in the German National Library file"
+     },
+     "body": {
+      "zh-Hant": "德國國家圖書館權威檔（GND）以「Militär u. Politiker」描述他，即軍人兼政治人物，生卒年同為1851與1928年。",
+      "en": "The German National Library authority file (GND) describes him as \"Militär u. Politiker\", that is soldier and politician, with the same years of life, 1851 and 1928."
+     },
+     "relatedRecordIds": [],
+     "citations": [
+      {
+       "sourceKey": "gnd-gonzalez",
+       "locator": "biographicalOrHistoricalInformation",
+       "quote": "Militär u. Politiker",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-15",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": null,
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "gnd-gonzalez",
+       "locator": "dateOfBirth",
+       "quote": "1851",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-15",
+       "grade": "A",
+       "datePrecision": "year",
+       "claimSpan": null,
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "gnd-gonzalez",
+       "locator": "dateOfDeath",
+       "quote": "1928",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-15",
+       "grade": "A",
+       "datePrecision": "year",
+       "claimSpan": null,
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ]
+    },
+    {
+     "ord": 3,
+     "period": {
+      "start": "1909-01-01",
+      "end": "1911-01-01"
+     },
+     "periodStartPrecision": "year",
+     "periodEndPrecision": "year",
+     "heading": {
+      "zh-Hant": "國會推舉為總統",
+      "en": "Elected president by Congress"
+     },
+     "body": {
+      "zh-Hant": "喬治城大學的美洲政治資料庫在哥倫比亞總統年表中，列出拉蒙·岡薩雷斯·巴倫西亞任期為1909至1910年，政黨為保守黨。該年表同時註明，他是在雷耶斯辭職之後由國會選出。",
+      "en": "Georgetown University's Political Database of the Americas lists Ramón González Valencia in its chronology of Colombian presidents for 1909–1910, as a Conservative. It adds that he was elected by Congress after the resignation of Reyes."
+     },
+     "citations": [
+      {
+       "sourceKey": "pdba-colombia-pres",
+       "locator": "正文（正規化後字元位置 2087）",
+       "quote": "1909 - 1910 Ramón González Valencia Conservative",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "pdba-colombia-pres",
+       "locator": "正文（正規化後字元位置 2136）",
+       "quote": "elected by Congress after resignation of Reyes",
+       "quoteLang": "en",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-26",
+       "grade": "B",
+       "datePrecision": null,
+       "claimSpan": [
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    }
+   ],
+   "positions": [],
+   "roleCandidates": [],
+   "gaps": [
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：目前 2 段、約 130 字（最低標準 3 段／300 字）；已查 LoC suggest2、lobid GND；banrepcultural.org 被 Radware 機器人驗證擋下（放棄）、dbe.rah.es 回傳無內容外殼、presidencia.gov.co 無回應；WebSearch 額度用盡，未找到 Real Academia de la Historia、共和國銀行文化網或總統府傳記的可抓原文。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-15"
+    },
+    {
+     "target": "paragraph:2",
+     "gapKind": "not_found",
+     "note": "待查證：1909-08-04～1910-08-07 總統任期在 5442 名單內不重建；任軍職經歷、礦業與政治生涯、副總統與總統前後職務等生平事實，無 A／B 可抓原文，未寫入。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-15"
+    }
+   ],
+   "searchLog": [
+    {
+     "step": 1,
+     "sourceType": "authority",
+     "query": "González Valencia, Ramón（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Gonz%C3%A1lez%20Valencia,%20Ram%C3%B3n",
+     "result": "found_A",
+     "note": "curl 200 → loc-gonzalez.txt；生卒與總統任期註記"
+    },
+    {
+     "step": 2,
+     "sourceType": "authority",
+     "query": "Ramón González Valencia（lobid GND）",
+     "url": "https://lobid.org/gnd/search?q=Ram%C3%B3n+Gonz%C3%A1lez+Valencia&format=json",
+     "result": "found_A",
+     "note": "curl 200；GND 1056436182"
+    },
+    {
+     "step": 3,
+     "sourceType": "authority",
+     "query": "GND 1056436182 單筆 JSON",
+     "url": "https://lobid.org/gnd/1056436182.json",
+     "result": "found_A",
+     "note": "curl 200 → gnd-gonzalez.txt"
+    },
+    {
+     "step": 4,
+     "sourceType": "national_dictionary",
+     "query": "Ramón González Valencia（DB~e）",
+     "url": "https://dbe.rah.es/biografias/ramon-gonzalez-valencia",
+     "result": "no_result",
+     "note": "curl 200 但只有頁面外殼，無條目內容（三種網址皆同）"
+    },
+    {
+     "step": 5,
+     "sourceType": "academic",
+     "query": "Credencial Historia Ramón González Valencia",
+     "url": "https://www.banrepcultural.org/biblioteca-virtual/credencial-historia/numero-46/ramon-gonzalez-valencia",
+     "result": "challenge_page",
+     "note": "Radware Bot Manager Block，放棄不繞過"
+    },
+    {
+     "step": 6,
+     "sourceType": "official",
+     "query": "Presidencia de Colombia 歷任總統頁",
+     "url": "https://es.presidencia.gov.co/presidencia/presidentes/ramon-gonzalez-valencia",
+     "result": "no_result",
+     "note": "連線失敗（HTTP 000）；另試 www.presidencia.gov.co 回 200 但 0 位元組"
+    },
+    {
+     "step": 7,
+     "sourceType": "other",
+     "query": "Ramón González Valencia presidente biografía（WebSearch）",
+     "url": null,
+     "result": "no_result",
+     "note": "WebSearch 額度（200 次／session）已用盡，無法再以搜尋找新來源；只能直接 curl 已知權威檔／官方網址"
+    },
+    {
+     "step": 8,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Ramón González Valencia",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 4 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 9,
+     "sourceType": "authority",
+     "query": "Ramón González Valencia（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Ram%C3%B3n%20Gonz%C3%A1lez%20Valencia&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 10,
+     "sourceType": "authority",
+     "query": "Ramón González Valencia（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Ram%C3%B3n%20Gonz%C3%A1lez%20Valencia&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "3 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 11,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/65687069",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 12,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n93093085",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000031849163",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/1056436182",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1056436182.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/132747391.json",
+     "result": "found_A",
+     "note": "fetched；2644 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd132747391.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "query": "Ramón González Valencia presidente de Colombia 1909 biografía",
+     "result": "僅維基系／彙編站，無 A/B",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "query": "Ramón González Valencia Colombia president 1909 1910 biography",
+     "result": "僅維基系／彙編站，無 A/B",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "query": "banrepcultural Ramón González Valencia",
+     "result": "fetch banrepcultural 頁無內容；ramajudicial 法令 PDF 403",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Ramón González Valencia",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 4 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 22,
+     "sourceType": "authority",
+     "query": "Ramón González Valencia（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Ram%C3%B3n%20Gonz%C3%A1lez%20Valencia&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 23,
+     "sourceType": "authority",
+     "query": "Ramón González Valencia（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Ram%C3%B3n%20Gonz%C3%A1lez%20Valencia&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "3 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 24,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/65687069",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 25,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n93093085",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 26,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000031849163",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 27,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/1056436182",
+     "result": "challenge_page",
+     "note": "challenge_page；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 28,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1056436182.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 29,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/132747391.json",
+     "result": "found_A",
+     "note": "cached；2644 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 30,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd132747391.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 31,
+     "query": "Ramón González Valencia presidente de Colombia 1909 biografía",
+     "result": "僅得無名氏／維基類頁面，A／B 僅 Georgetown PDBA",
+     "round": "stage2"
+    },
+    {
+     "step": 32,
+     "query": "Ramón González Valencia Colombia president 1909 1910 biography general vice president",
+     "result": "同上，無新的 A／B",
+     "round": "stage2"
+    },
+    {
+     "step": 33,
+     "query": "Ramón González Valencia Chitagá 1851 general vicepresidente Reyes banrepcultural enciclopedia",
+     "result": "未找到 Banrepcultural 條目",
+     "round": "stage2"
+    }
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-26",
+    "sources": {
+     "c-wp-pl-67b165": {
+      "url": "https://pl.wikipedia.org/wiki/Ram%C3%B3n_Gonz%C3%A1lez_Valencia",
+      "title": "Ramón González Valencia – Wikipedia（pl）",
+      "publisher": "Wikipedia",
+      "lang": "pl",
+      "grade": "C",
+      "accessedOn": "2026-11-26"
+     },
+     "c-wp-ka-b65eac": {
+      "url": "https://ka.wikipedia.org/wiki/%E1%83%A0%E1%83%90%E1%83%9B%E1%83%9D%E1%83%9C_%E1%83%92%E1%83%9D%E1%83%9C%E1%83%A1%E1%83%90%E1%83%9A%E1%83%94%E1%83%A1_%E1%83%95%E1%83%90%E1%83%9A%E1%83%94%E1%83%9C%E1%83%A1%E1%83%98%E1%83%90",
+      "title": "რამონ გონსალეს ვალენსია – Wikipedia（ka）",
+      "publisher": "Wikipedia",
+      "lang": "ka",
+      "grade": "C",
+      "accessedOn": "2026-11-26"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-pl-67b165",
+      "url": "https://pl.wikipedia.org/wiki/Ram%C3%B3n_Gonz%C3%A1lez_Valencia",
+      "quote": "minister wojny w 1901, wiceprezydent Kolumbii od 1904 do 1905",
+      "quoteLang": "pl",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1728）",
+      "text": {
+       "zh-Hant": "波蘭語維基百科稱他1901年任戰爭部長，1904至1905年任副總統。",
+       "en": "Polish Wikipedia says he was minister of war in 1901 and vice president from 1904 to 1905."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-ka-b65eac",
+      "url": "https://ka.wikipedia.org/wiki/%E1%83%A0%E1%83%90%E1%83%9B%E1%83%9D%E1%83%9C_%E1%83%92%E1%83%9D%E1%83%9C%E1%83%A1%E1%83%90%E1%83%9A%E1%83%94%E1%83%A1_%E1%83%95%E1%83%90%E1%83%9A%E1%83%94%E1%83%9C%E1%83%A1%E1%83%98%E1%83%90",
+      "quote": "1895 წლის კოლომბიის სამოქალაქო ომსა და „ათასდღიან ომში“",
+      "quoteLang": "ka",
+      "accessedOn": "2026-11-26",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 4322）",
+      "text": {
+       "zh-Hant": "喬治亞語維基百科稱他曾參與1895年的內戰。",
+       "en": "Georgian Wikipedia says he took part in the 1895 civil war."
+      }
+     }
+    ],
+    "dates": []
+   }
+  }
+ ]
+}

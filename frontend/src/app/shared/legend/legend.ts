@@ -8,6 +8,7 @@ import { MOTION_DURATION, MotionService } from '../../core/motion';
 import { t, type I18nKey, type Lang } from '../../core/i18n';
 import { CAMP_FILL, CAMP_TONES, CAMP_UNASSIGNED_TONE, CONTROL_TYPES, darken, type Camp } from '../map/map-style';
 import { occupationTint, regimeColor } from '../map/sovereignty-style';
+import type { FactionLegendRow } from '../map/faction-view';
 
 export interface LegendRegime {
   id: string;
@@ -25,7 +26,7 @@ export interface LegendRegime {
  * 圖例（PRD §8.4，`shared/legend`，左下浮動、可收合）。
  * 樣式說明固定顯示；實際控制檢視的「目前畫面中的政權」來自 API 載入的控制區。
  * 主權檢視只留「國界（主權圖層）」的說明，不列政權清單（全球都顯示時會太擠；Tai 2026-10-31），政權看資訊卡。
- * 收合／展開用 motion 做高度與透明度過場；prefers-reduced-motion 時直接切換。
+ * 收合／展開經 MotionService（GSAP）只做透明度＋位移（§17.5 不 tween 高度；高度立即切換）；prefers-reduced-motion 時直接切換。
  */
 @Component({
   selector: 'wl-legend',
@@ -80,6 +81,28 @@ export interface LegendRegime {
     }
     <ng-template #bodyTpl let-embedded="embedded">
         <div id="wl-legend-body" class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto wl-text2" [class.border-t]="!embedded" [class.border-wl-outline-variant]="!embedded" [class.px-4]="!embedded" [class.py-3]="!embedded" [class.pt-2]="embedded">
+          @if (faction(); as rows) {
+          <!-- 陣營視角（Tai 2026-11-24）：只列該體系的陣營（陣營視角色＋當日成員數），不列政權／控制類型 -->
+          <div data-testid="legend-faction">
+            <h3 class="wl-label mb-2">{{ tr('legend.faction') }}</h3>
+            <ul class="flex flex-col gap-1.5">
+              @for (r of rows; track r.key) {
+                <li class="row" [attr.data-testid]="'legend-faction-' + r.key">
+                  @if (r.supp) {
+                    <span class="sw" [style.background]="'repeating-linear-gradient(135deg, ' + r.color + ' 0 1.5px, transparent 1.5px 4.5px)'" style="border:0.75px solid rgba(58,47,40,.5)"></span>
+                    <span class="flex-1 text-wl-on-surface-variant">{{ r.label }} <span class="wl-badge" data-testid="legend-faction-supp-badge">{{ tr('camp.supp.badge') }}</span></span>
+                  } @else {
+                    <span class="sw" [style.background]="r.color" [style.opacity]="0.85" style="border:0.75px solid rgba(58,47,40,.5)"></span>
+                    <span class="flex-1" [class.text-wl-on-surface-variant]="r.co">{{ r.label }}</span>
+                  }
+                  <span class="tabular-nums text-wl-on-surface-variant" data-testid="legend-faction-count">{{ r.count }}</span>
+                </li>
+              }
+            </ul>
+            <p class="mt-1.5 text-wl-on-surface-variant">{{ tr('legend.faction.note') }}</p>
+            @if (hasSupp(rows)) { <p class="mt-1 text-wl-on-surface-variant" data-testid="legend-faction-supp-note">{{ tr('legend.faction.suppNote') }}</p> }
+          </div>
+          } @else {
           <!-- 主權圖層（國界試驗 1938–1940） -->
           <div data-testid="legend-sovereignty">
             <h3 class="wl-label mb-2">{{ lang() === 'en' ? 'Borders (sovereignty layer)' : '國界（主權圖層）' }}
@@ -91,7 +114,8 @@ export interface LegendRegime {
               @for (k of occKinds; track k.kind) {
                 <li class="row" [attr.data-testid]="'legend-sov-occupation-' + k.kind"><span class="sw" [style.background]="k.bg" style="border:1px dashed #3a2f28"></span>{{ lang() === 'en' ? k.en : k.zh }}</li>
               }
-              <li class="row" data-testid="legend-sov-blank"><span class="sw border border-wl-outline-variant" style="background:#ece4d2"></span>{{ lang() === 'en' ? 'Blank = no qualified source yet (pending)' : '空白＝尚無合格出處（待查證）' }}</li>
+              <li class="row" data-testid="legend-sov-dispute"><span class="sw" [style.background]="sovDispute" style="border:1.25px dotted #b3261e"></span>{{ lang() === 'en' ? 'Red hatch, dotted edge = disputed (claims overlap)' : '朱紅斜線＋點線邊＝主權爭議（各方主張重疊）' }}</li>
+              <li class="row" data-testid="legend-sov-blank"><span class="sw border border-wl-outline-variant" style="background:#ece4d2"></span>{{ lang() === 'en' ? 'Blank = sovereignty data gap (no qualified source found)' : '空白＝主權資料缺（查無合格出處）' }}</li>
             </ul>
             <p class="mt-1 text-wl-on-surface-variant">{{ lang() === 'en' ? 'Borders as drawn by OpenHistoricalMap (de facto). Camp is a supplement only.' : '國界依 OpenHistoricalMap 所畫的事實國界；陣營只作補充。' }}</p>
           </div>
@@ -157,6 +181,7 @@ export interface LegendRegime {
             }
           </div>
           }
+          }
         </div>
     </ng-template>
   `,
@@ -169,6 +194,8 @@ export class Legend {
   readonly regimes = input<LegendRegime[]>([]);
   readonly regimesStatus = input<LoadStatus>('idle');
   readonly axis = input<Axis>('control');
+  /** 陣營視角的圖例列（有值時取代一般圖例內容）。 */
+  readonly faction = input<FactionLegendRow[] | null>(null);
   readonly toggle = output<void>();
 
   /** 收合過場進行中（面板仍在 DOM 內播放收合動畫）。 */
@@ -181,6 +208,7 @@ export class Legend {
 
   protected readonly sovSample = 'linear-gradient(90deg, #a99dc4 0 33%, #c9a87c 33% 66%, #8fb39a 66% 100%)';
   protected readonly sovHatch = 'repeating-linear-gradient(-45deg, #a99dc4 0 1.5px, #ece4d2 1.5px 5px)';
+  protected readonly sovDispute = 'repeating-linear-gradient(45deg, #b3261e 0 1.5px, #c9a87c 1.5px 5px)';
   /** 佔領區三種深淺（德國色示範）：併入最深、民政中等、軍事管理最淺；都疊佔領國色加深的斜線 */
   protected readonly occKinds = (
     [
@@ -203,7 +231,7 @@ export class Legend {
     });
   }
 
-  /** 展開：等新面板畫出來後，高度從收合按鈕（32px）長到內容高度、淡入。 */
+  /** 展開：等新面板畫出來後淡入、由下往上 8px（高度立即到位，不動 layout 屬性）。 */
   private animateOpen(): void {
     const run = ++this.run;
     this.closing.set(false);
@@ -211,16 +239,13 @@ export class Legend {
       () => {
         const el = this.panel()?.nativeElement;
         if (!el || run !== this.run || this.motion.reduced()) return;
-        const h = el.scrollHeight;
-        void this.motion
-          .animate(el, { height: ['40px', `${h}px`], opacity: [0.4, 1] }, { duration: MOTION_DURATION.base })
-          .then(() => run === this.run && (el.style.height = ''));
+        void this.motion.animate(el, { opacity: [0, 1], y: [8, 0] }, { duration: MOTION_DURATION.base, ease: 'power2.out', clear: true });
       },
       { injector: this.injector },
     );
   }
 
-  /** 收合：面板留在 DOM 播放高度縮回 32px＋淡出，結束後才換成收合按鈕。 */
+  /** 收合：面板留在 DOM 播放淡出＋往下 8px，結束後才換成收合按鈕。 */
   private animateClose(): void {
     const run = ++this.run;
     const el = this.panel()?.nativeElement;
@@ -230,11 +255,9 @@ export class Legend {
     }
     this.closing.set(true);
     void this.motion
-      .animate(el, { height: [`${el.offsetHeight}px`, '40px'], opacity: [1, 0] }, { duration: MOTION_DURATION.fast })
+      .animate(el, { opacity: [1, 0], y: [0, 8] }, { duration: MOTION_DURATION.fast, ease: 'power2.in' })
       .then(() => {
         if (run !== this.run) return;
-        el.style.height = '';
-        el.style.opacity = '';
         this.closing.set(false);
       });
   }
@@ -263,6 +286,9 @@ export class Legend {
   protected readonly camps = Object.keys(CAMP_TONES) as Camp[];
   protected readonly unassigned = CAMP_UNASSIGNED_TONE;
 
+  protected hasSupp(rows: readonly FactionLegendRow[]): boolean {
+    return rows.some((r) => r.supp);
+  }
   protected tr(key: I18nKey): string {
     return t(key, this.lang());
   }

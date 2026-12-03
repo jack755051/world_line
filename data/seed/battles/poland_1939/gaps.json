@@ -1,0 +1,3158 @@
+{
+ "schema": "poland_1939-data/0.1 gaps",
+ "gaps": [
+  {
+   "target": "source:pl-official-psz",
+   "kind": "source_unavailable",
+   "note": "波方官方戰史 Polskie Siły Zbrojne w drugiej wojnie światowej t. I（倫敦）無合法線上全文；波方家族改以 IPN 代之",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "source:pl-wbh-phw",
+   "kind": "source_unavailable",
+   "note": "WBH《Przegląd Historyczno-Wojskowy》（phw.wp.mil.pl：Incapsula）與 BazHum（HTTP 403）站方反爬蟲，依規不繞；待主管決定是否手動取得特定 PDF",
+   "checkedOn": "2026-11-13",
+   "decision": "主管 2026-11-13 14:58：不下載，保留缺口"
+  },
+  {
+   "target": "source:de-official-drzw",
+   "kind": "source_unavailable",
+   "note": "德方官方戰史 MGFA DRZW Bd. 2 無線上全文；德方家族以 bpb（Vogel、Lieb）與 DHM LeMO（Scriba）代之",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r8:free-city-of-danzig",
+   "kind": "missing",
+   "note": "主專案主權資料 1939-09-01 切片無但澤自由市紀錄（deutsches-reich 紀錄自 9/1 起）；R8 不手描，待主權資料補",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r8:partition-1939-09",
+   "kind": "missing",
+   "note": "主權資料在 9/1–10/5 間沒有變動（蘇聯 9/17 入侵、9/28 德蘇邊界條約未反映，屬 de_jure 圖層）；第一個變動日為 10/6（波蘭共和國紀錄止、德國軍政區與蘇聯新紀錄起）",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r1:sk-field-army",
+   "kind": "unit_no_ab_source",
+   "note": "斯洛伐克野戰集團軍（Bernolák，Čatloš）：Kennedy 只提「Several Slovak battalions」，bpb／LeMO／IPN 未載編制；無 A/B 出處，不列 R1，Čatloš 主檔存在但不連結",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r1:su-armies",
+   "kind": "unit_designation_conflict",
+   "note": "Kennedy p.124–125 依德方情報列白俄羅斯方面軍 Third/Eleventh Armies、烏克蘭方面軍 First/Tenth Armies；與一般所知蘇方番號不符，且無第二來源家族，本輪不列 R1 集團軍級，只列兩個方面軍",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r1:pl-armia-prusy:commander",
+   "kind": "commander_no_source",
+   "note": "Armia Prusy 指揮官（Dąb-Biernacki）在已取得的 A/B 出處中未載，R7 不列",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r1:brigades",
+   "kind": "scope",
+   "note": "R1 最細到師；騎兵旅（Wołyńska、Pomorska、Mazowiecka、Wielkopolska、Podlaska、Krakowska 等）、Brigade Eberhard、Kavallerie-Brigade 1 只出現在引文內，未建單位",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r1:de-divisions",
+   "kind": "partial_roster",
+   "note": "Kennedy 德軍戰鬥序列 Chart 4 為圖片，文字只點名少數師；德軍步兵師未全列（55 師中列 11 個師級單位）",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7:pl-obrona-warszawy:czuma",
+   "kind": "commander_partial",
+   "note": "Walerian Czuma（華沙防衛初期指揮）僅 IPN 一句提及「z rąk gen. Waleriana Czumy」，未建 R7 任期，列待補",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7:corps-commanders",
+   "kind": "commander_no_source",
+   "note": "德軍各軍軍長（除 Guderian）在 Kennedy 文字中未點名；不填",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r2:maps-threshold",
+   "kind": "map_reference_only",
+   "note": "Kennedy Map 7–10 留一 P95 分別 12.67／25.71／7.51／6.83 km，全部超過 2 km：只作參考，R3 不取地圖位置、R4 不取地圖前線頂點",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r2:okh-skizze",
+   "kind": "map_not_georeferenceable",
+   "note": "已下載公開檢視器 zoom 8 影像。д. 354 Lagekarte 4 為無底圖透明覆蓋圖，可辨地名 ≤ 5，無法配準；д. 355 Luftgau IV 圖 P95 1.77 km，但三個控制點在看過殘差後才排除且無第二次判讀，依主管 2026-11-13 15:33 裁示僅供參考，兩條軍團分界不作 R4 頂點。原檔下載未開放。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r2:usma-maps",
+   "kind": "map_fails_threshold",
+   "note": "USMA 04–07 已判讀（兩次）並配準：留一 P95 04 21.09、05 25.76、06 19.91、07 20.02 km，皆未過 2 km，僅供參考；07 的 9/22 分界線與 9/20 蘇軍推進線未取頂點",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "map-label:kennedy-map-10:?@1048.0,1048.0",
+   "kind": "map_label_reading_mismatch",
+   "note": "kennedy-map-10 標註兩次判讀不一致：第一次「?」、第二次「7」（兩次判讀文字不同），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:kennedy-map-10:?@1062.0,549.0",
+   "kind": "map_label_reading_mismatch",
+   "note": "kennedy-map-10 標註兩次判讀不一致：第一次「?」、第二次「10」（兩次判讀文字不同），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:kennedy-map-7:?@882.0,378.0",
+   "kind": "map_label_reading_mismatch",
+   "note": "kennedy-map-7 標註兩次判讀不一致：第一次「?」、第二次「1」（兩次判讀文字不同），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:kennedy-map-8:NORTH@502,678",
+   "kind": "map_label_reading_mismatch",
+   "note": "kennedy-map-8 第二次判讀讀到「NORTH」，第一次判讀附近沒有（可能漏讀），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:kennedy-map-8:SOUTH@502,709",
+   "kind": "map_label_reading_mismatch",
+   "note": "kennedy-map-8 第二次判讀讀到「SOUTH」，第一次判讀附近沒有（可能漏讀），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:kennedy-map-9:VIII**@854.0,647.0",
+   "kind": "map_label_reading_mismatch",
+   "note": "kennedy-map-9 標註兩次判讀不一致：第一次「VIII**」、第二次「VIII」（兩次判讀文字不同），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:kennedy-map-9:XVII**@875.0,681.0",
+   "kind": "map_label_reading_mismatch",
+   "note": "kennedy-map-9 標註兩次判讀不一致：第一次「XVII**」、第二次「XVII」（兩次判讀文字不同），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:kennedy-map-9:XXII**@909.0,727.0",
+   "kind": "map_label_reading_mismatch",
+   "note": "kennedy-map-9 標註兩次判讀不一致：第一次「XXII**」、第二次「XXII」（兩次判讀文字不同），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:usma-europe-06:MODLIN AND NAREW GROUP@2756.0,1430.0",
+   "kind": "map_label_reading_mismatch",
+   "note": "usma-europe-06 標註兩次判讀不一致：第一次「MODLIN AND NAREW GROUP」、第二次「MODLIN」（兩次判讀文字不同），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:german:1",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「1」（german）未對上 R1 名冊：brigade：低於 R1 名冊層級或非正規編組；出現於 kennedy-map-7, kennedy-map-8, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:1 Rcn",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「1 Rcn」（german）未對上 R1 名冊：regiment：低於 R1 名冊層級或非正規編組；出現於 kennedy-map-10",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:1(L)",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「1(L)」（german）未對上 R1 名冊：1 號師（light）不在 R1 名冊；名冊同號有 ['de-1-pz-div', 'de-1-geb-div']；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:10",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「10」（german）未對上 R1 名冊：10 號師（inf）不在 R1 名冊；名冊同號有 ['de-10-pz-div']；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:11",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「11」（german）未對上 R1 名冊：11 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-8",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:12",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「12」（german）未對上 R1 名冊：12 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-8",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:13(Mtz)",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「13(Mtz)」（german）未對上 R1 名冊：13 號師（mot）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:14",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「14」（german）未對上 R1 名冊：14 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:17",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「17」（german）未對上 R1 名冊：17 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:18",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「18」（german）未對上 R1 名冊：18 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:183",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「183」（german）未對上 R1 名冊：regiment：低於 R1 名冊層級或非正規編組；出現於 kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:19",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「19」（german）未對上 R1 名冊：19 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:2 Mt",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「2 Mt」（german）未對上 R1 名冊：2 號師（geb）不在 R1 名冊；名冊同號有 ['de-2-mot-div', 'de-2-pz-div']；出現於 kennedy-map-10, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:2 Mt(X+10)",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「2 Mt(X+10)」（german）未對上 R1 名冊：2 號師（geb）不在 R1 名冊；名冊同號有 ['de-2-mot-div', 'de-2-pz-div']；出現於 kennedy-map-7",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:2(L)",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「2(L)」（german）未對上 R1 名冊：2 號師（light）不在 R1 名冊；名冊同號有 ['de-2-mot-div', 'de-2-pz-div']；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:206",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「206」（german）未對上 R1 名冊：206 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-8",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:207",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「207」（german）未對上 R1 名冊：207 號師（inf）不在 R1 名冊；出現於 kennedy-map-7, kennedy-map-8",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:207(-)",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「207(-)」（german）未對上 R1 名冊：207 號師（inf）不在 R1 名冊；出現於 kennedy-map-10",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:208",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「208」（german）未對上 R1 名冊：208 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-8",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:21",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「21」（german）未對上 R1 名冊：21 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-8",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:213",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「213」（german）未對上 R1 名冊：213 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:217",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「217」（german）未對上 R1 名冊：217 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-8",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:218",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「218」（german）未對上 R1 名冊：218 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-8",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:221",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「221」（german）未對上 R1 名冊：221 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:228",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「228」（german）未對上 R1 名冊：228 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-8",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:23",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「23」（german）未對上 R1 名冊：23 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-8",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:239",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「239」（german）未對上 R1 名冊：239 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:24",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「24」（german）未對上 R1 名冊：24 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:252",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「252」（german）未對上 R1 名冊：252 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:255",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「255」（german）未對上 R1 名冊：255 號師（inf）不在 R1 名冊；出現於 kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:256",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「256」（german）未對上 R1 名冊：256 號師（inf）不在 R1 名冊；出現於 kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:27",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「27」（german）未對上 R1 名冊：27 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:28",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「28」（german）未對上 R1 名冊：28 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:29(Mtz)",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「29(Mtz)」（german）未對上 R1 名冊：29 號師（mot）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:3",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「3」（german）未對上 R1 名冊：3 號師（inf）不在 R1 名冊；名冊同號有 ['de-3-pz-div']；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-8",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:3 Mt",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「3 Mt」（german）未對上 R1 名冊：3 號師（geb）不在 R1 名冊；名冊同號有 ['de-3-pz-div']；出現於 kennedy-map-10, kennedy-map-7",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:3(L)",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「3(L)」（german）未對上 R1 名冊：3 號師（light）不在 R1 名冊；名冊同號有 ['de-3-pz-div']；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:30",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「30」（german）未對上 R1 名冊：30 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-9, usma-europe-06",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:31",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「31」（german）未對上 R1 名冊：31 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:32",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「32」（german）未對上 R1 名冊：32 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-8",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:4",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「4」（german）未對上 R1 名冊：4 號師（inf）不在 R1 名冊；名冊同號有 ['de-4-pz-div']；出現於 kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:4(L)",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「4(L)」（german）未對上 R1 名冊：4 號師（light）不在 R1 名冊；名冊同號有 ['de-4-pz-div']；出現於 kennedy-map-10, kennedy-map-7",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:44",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「44」（german）未對上 R1 名冊：44 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:45",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「45」（german）未對上 R1 名冊：45 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:46",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「46」（german）未對上 R1 名冊：46 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:56",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「56」（german）未對上 R1 名冊：56 號師（inf）不在 R1 名冊；出現於 kennedy-map-10",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:57",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「57」（german）未對上 R1 名冊：57 號師（inf）不在 R1 名冊；出現於 kennedy-map-10",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:61",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「61」（german）未對上 R1 名冊：61 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-8",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:62",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「62」（german）未對上 R1 名冊：62 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:68",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「68」（german）未對上 R1 名冊：68 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:7",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「7」（german）未對上 R1 名冊：7 號師（inf）不在 R1 名冊；出現於 kennedy-map-7",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:73",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「73」（german）未對上 R1 名冊：73 號師（inf）不在 R1 名冊；出現於 kennedy-map-7, kennedy-map-8",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:8",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「8」（german）未對上 R1 名冊：8 號師（inf）不在 R1 名冊；出現於 kennedy-map-10, kennedy-map-7",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:?",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「?」（german）未對上 R1 名冊：名冊無對應名稱；出現於 kennedy-map-10, kennedy-map-7",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:A",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「A」（german）未對上 R1 名冊：USMA 05：西線 XXXXX A（HAMMERSTEIN），不屬波蘭戰役名冊；出現於 usma-europe-05",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:Eberhard",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「Eberhard」（german）未對上 R1 名冊：brigade：低於 R1 名冊層級或非正規編組；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-8",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:FIFTH",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「FIFTH」（german）未對上 R1 名冊：USMA 05：西線 5. Armee（LIEBMANN），不屬波蘭戰役名冊；出現於 usma-europe-05",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:FIRST",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「FIRST」（german）未對上 R1 名冊：USMA 05：西線 1. Armee（WITZLEBEN），不屬波蘭戰役名冊；出現於 usma-europe-05",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:Front Gd",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「Front Gd」（german）未對上 R1 名冊：regiment：低於 R1 名冊層級或非正規編組；出現於 kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:Frontier Guard Units",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「Frontier Guard Units」（german）未對上 R1 名冊：group：低於 R1 名冊層級或非正規編組；出現於 kennedy-map-8",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:I Front Gd Cmd",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「I Front Gd Cmd」（german）未對上 R1 名冊：邊防指揮部（Frontier Guard Command），R1 未建；出現於 kennedy-map-7",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:II Front Gd Cmd",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「II Front Gd Cmd」（german）未對上 R1 名冊：邊防指揮部（Frontier Guard Command），R1 未建；出現於 kennedy-map-10, kennedy-map-7",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:III Front Gd Cmd",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「III Front Gd Cmd」（german）未對上 R1 名冊：邊防指揮部（Frontier Guard Command），R1 未建；出現於 kennedy-map-10, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:IV Front Gd Cmd",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「IV Front Gd Cmd」（german）未對上 R1 名冊：邊防指揮部（Frontier Guard Command），R1 未建；出現於 kennedy-map-10, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:Loetzen",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「Loetzen」（german）未對上 R1 名冊：brigade：低於 R1 名冊層級或非正規編組；出現於 kennedy-map-10, kennedy-map-7",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:Medem",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「Medem」（german）未對上 R1 名冊：regiment：低於 R1 名冊層級或非正規編組；出現於 kennedy-map-7, kennedy-map-8",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:Netze",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「Netze」（german）未對上 R1 名冊：brigade：低於 R1 名冊層級或非正規編組；出現於 kennedy-map-10, kennedy-map-7, kennedy-map-8",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:OKW",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「OKW」（german）未對上 R1 名冊：OKW 最高統帥部，名冊只列 OKH（de-okh）；不對應；出現於 usma-europe-05",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:POZNAN",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「POZNAN」（german）未對上 R1 名冊：兩次判讀都讀成德軍集團軍級框內標字，但 R1 無德軍 Poznan 單位（可能是波軍 Poznan Army 或邊防區），待查證；出現於 kennedy-map-10",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:Rcn",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「Rcn」（german）未對上 R1 名冊：regiment：低於 R1 名冊層級或非正規編組；出現於 kennedy-map-7",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:SECOND",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「SECOND」（german）未對上 R1 名冊：USMA 05：Luftflotte 2（FELMY）在西線，不屬波蘭戰役名冊；出現於 usma-europe-05",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:SEVENTH",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「SEVENTH」（german）未對上 R1 名冊：USMA 05：西線 7. Armee（DOLLMANN），不屬波蘭戰役名冊；出現於 usma-europe-05",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:SS 'A.H'**",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「SS 'A.H'**」（german）未對上 R1 名冊：regiment：低於 R1 名冊層級或非正規編組；出現於 kennedy-map-7",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:SS 'G'**",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「SS 'G'**」（german）未對上 R1 名冊：regiment：低於 R1 名冊層級或非正規編組；出現於 kennedy-map-7",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:SS Germania",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「SS Germania」（german）未對上 R1 名冊：regiment：低於 R1 名冊層級或非正規編組；出現於 kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:THIRD",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「THIRD」（german）未對上 R1 名冊：USMA 05：Luftflotte 3（SPERRLE）在西線，不屬波蘭戰役名冊；出現於 usma-europe-05",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:WEST PR",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「WEST PR」（german）未對上 R1 名冊：同上，R1 無對應單位，待查證；出現於 kennedy-map-10",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:XII Front Gd Cmd",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「XII Front Gd Cmd」（german）未對上 R1 名冊：邊防指揮部（Frontier Guard Command），R1 未建；出現於 kennedy-map-10, kennedy-map-7",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:XIII Front Gd Cmd",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「XIII Front Gd Cmd」（german）未對上 R1 名冊：邊防指揮部（Frontier Guard Command），R1 未建；出現於 kennedy-map-10",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:XIII Front Gd Comd",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「XIII Front Gd Comd」（german）未對上 R1 名冊：邊防指揮部（Frontier Guard Command），R1 未建；出現於 kennedy-map-7",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:polish:1",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「1」（polish）未對上 R1 名冊：1 號師（inf）不在 R1 名冊；出現於 kennedy-map-7, kennedy-map-8",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:polish:11",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「11」（polish）未對上 R1 名冊：11 號師（inf）不在 R1 名冊；出現於 kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:polish:12 Pol Divs 3 Cav. Brigs",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「12 Pol Divs 3 Cav. Brigs」（polish）未對上 R1 名冊：波軍總預備隊示意（一圈多師），不對單一單位；出現於 kennedy-map-10",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:polish:13",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「13」（polish）未對上 R1 名冊：13 號師（inf）不在 R1 名冊；出現於 kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:polish:15",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「15」（polish）未對上 R1 名冊：15 號師（inf）不在 R1 名冊；出現於 kennedy-map-7, kennedy-map-8",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:polish:17",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「17」（polish）未對上 R1 名冊：17 號師（inf）不在 R1 名冊；出現於 kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:polish:19",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「19」（polish）未對上 R1 名冊：19 號師（inf）不在 R1 名冊；出現於 kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:polish:2",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「2」（polish）未對上 R1 名冊：2 號師（inf）不在 R1 名冊；出現於 kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:polish:20",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「20」（polish）未對上 R1 名冊：20 號師（inf）不在 R1 名冊；出現於 kennedy-map-7, kennedy-map-8",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:polish:21",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「21」（polish）未對上 R1 名冊：21 號師（inf）不在 R1 名冊；名冊同號有 ['pl-21-dpg']；出現於 kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:polish:22",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「22」（polish）未對上 R1 名冊：22 號師（inf）不在 R1 名冊；出現於 kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:polish:24",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「24」（polish）未對上 R1 名冊：24 號師（inf）不在 R1 名冊；出現於 kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:polish:26",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「26」（polish）未對上 R1 名冊：26 號師（inf）不在 R1 名冊；出現於 kennedy-map-7, kennedy-map-8, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:polish:29",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「29」（polish）未對上 R1 名冊：29 號師（inf）不在 R1 名冊；出現於 kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:polish:3",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「3」（polish）未對上 R1 名冊：3 號師（inf）不在 R1 名冊；出現於 kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:polish:4",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「4」（polish）未對上 R1 名冊：4 號師（inf）不在 R1 名冊；出現於 kennedy-map-7, kennedy-map-8",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:polish:COASTAL DEFENSE GROUP",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「COASTAL DEFENSE GROUP」（polish）未對上 R1 名冊：Lądowa Obrona Wybrzeża；名冊只有 Hel 築城區與 Westerplatte，無此層級單位；出現於 usma-europe-04",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:polish:Krak.",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「Krak.」（polish）未對上 R1 名冊：brigade：低於 R1 名冊層級或非正規編組；出現於 kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:polish:Kres.",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「Kres.」（polish）未對上 R1 名冊：brigade：低於 R1 名冊層級或非正規編組；出現於 kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:polish:MODLIN AND NAREW GROUP",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「MODLIN AND NAREW GROUP」（polish）未對上 R1 名冊：USMA 06 框內 MODLIN、框下 AND NAREW GROUP (Part)：兩支部隊合標，需拆分，不單一對應；出現於 usma-europe-06",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:polish:Maz.",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「Maz.」（polish）未對上 R1 名冊：brigade：低於 R1 名冊層級或非正規編組；出現於 kennedy-map-7, kennedy-map-8",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:polish:Now.",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「Now.」（polish）未對上 R1 名冊：brigade：低於 R1 名冊層級或非正規編組；出現於 kennedy-map-7, kennedy-map-8",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:polish:Podl.",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「Podl.」（polish）未對上 R1 名冊：brigade：低於 R1 名冊層級或非正規編組；出現於 kennedy-map-7, kennedy-map-8",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:polish:Pom.",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「Pom.」（polish）未對上 R1 名冊：brigade：低於 R1 名冊層級或非正規編組；出現於 kennedy-map-7, kennedy-map-8",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:polish:Rzes.",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「Rzes.」（polish）未對上 R1 名冊：brigade：低於 R1 名冊層級或非正規編組；出現於 kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:polish:Rzus.",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「Rzus.」（polish）未對上 R1 名冊：brigade：低於 R1 名冊層級或非正規編組；出現於 kennedy-map-7",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:polish:Wol.",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「Wol.」（polish）未對上 R1 名冊：brigade：低於 R1 名冊層級或非正規編組；出現於 kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:polish:Wp.",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「Wp.」（polish）未對上 R1 名冊：brigade：低於 R1 名冊層級或非正規編組；出現於 kennedy-map-7, kennedy-map-9",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "r7-missing-people.json:Johannes Blaskowitz",
+   "kind": "commander_missing_bio",
+   "note": "Johannes Blaskowitz（約翰內斯·布拉斯科維茨，de-8-armee）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:22 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Walther von Reichenau",
+   "kind": "commander_missing_bio",
+   "note": "Walther von Reichenau（瓦爾特·馮·賴歇瑙，de-10-armee）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:22 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Alexander Löhr",
+   "kind": "commander_missing_bio",
+   "note": "Alexander Löhr（亞歷山大·勒爾，de-luftflotte-4）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:22 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Wodrig",
+   "kind": "commander_missing_bio",
+   "note": "Wodrig（沃德里希，de-korps-wodrig）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:22 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Brand",
+   "kind": "commander_missing_bio",
+   "note": "Brand（布蘭德，de-korps-brand）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:22 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Falkenhorst",
+   "kind": "commander_missing_bio",
+   "note": "Falkenhorst（法爾肯霍斯特，de-gruppe-falkenhorst）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:22 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Gienanth",
+   "kind": "commander_missing_bio",
+   "note": "Gienanth（吉南特，de-gruppe-gienanth）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:22 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Kempf",
+   "kind": "commander_missing_bio",
+   "note": "Kempf（肯普夫，de-pz-div-kempf）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:22 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Emil Krukowicz-Przedrzymirski",
+   "kind": "commander_missing_bio",
+   "note": "Emil Krukowicz-Przedrzymirski（埃米爾·克魯科維奇-普熱傑米爾斯基，pl-armia-modlin）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:22 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Czesław Młot-Fijałkowski",
+   "kind": "commander_missing_bio",
+   "note": "Czesław Młot-Fijałkowski（切斯瓦夫·姆沃特-菲亞烏科夫斯基，pl-sgo-narew）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:22 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Władysław Bortnowski",
+   "kind": "commander_missing_bio",
+   "note": "Władysław Bortnowski（瓦迪斯瓦夫·博爾特諾夫斯基，pl-armia-pomorze）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:22 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Tadeusz Kutrzeba",
+   "kind": "commander_missing_bio",
+   "note": "Tadeusz Kutrzeba（塔德烏什·庫特熱巴，pl-armia-poznan）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:22 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Juliusz Rómmel",
+   "kind": "commander_missing_bio",
+   "note": "Juliusz Rómmel（尤柳什·羅梅爾，pl-armia-lodz）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:22 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Antoni Szylling",
+   "kind": "commander_missing_bio",
+   "note": "Antoni Szylling（安東尼·希林，pl-armia-krakow）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:22 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Kazimierz Fabrycy",
+   "kind": "commander_missing_bio",
+   "note": "Kazimierz Fabrycy（卡齊米日·法布里齊，pl-armia-karpaty）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:22 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Thommée",
+   "kind": "commander_missing_bio",
+   "note": "Thommée（托梅，pl-obrona-modlina）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:22 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Józef Unrug",
+   "kind": "commander_missing_bio",
+   "note": "Józef Unrug（約瑟夫·翁魯格，pl-rejon-umocniony-hel）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:22 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Stanisław Dąbek",
+   "kind": "commander_missing_bio",
+   "note": "Stanisław Dąbek（斯坦尼斯瓦夫·東貝克，pl-low）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:22 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Kovalev",
+   "kind": "commander_missing_bio",
+   "note": "Kovalev（科瓦廖夫，su-belorussian-front）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:22 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r3:pl-28-dp",
+   "kind": "text_search_nofind",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "checkedOn": "2026-11-18",
+   "batch": "full01-auto",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:pl-12-dp",
+   "kind": "text_search_nofind",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "checkedOn": "2026-11-18",
+   "batch": "full01-auto",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r5:szack",
+   "kind": "text_search_nofind",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "checkedOn": "2026-11-18",
+   "batch": "full01-auto",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:de-okh",
+   "kind": "text_search_nofind",
+   "note": "片段只有 OKH 下達命令，無 OKH 所在地名",
+   "checkedOn": "2026-11-18",
+   "batch": "full01",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:de-xiv-ak",
+   "kind": "text_search_nofind",
+   "note": "XIV Corps 僅「集中於維斯瓦河西岸」，無明確日期與城鎮；其餘片段無關",
+   "checkedOn": "2026-11-18",
+   "batch": "full01",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:de-pz-div-kempf",
+   "kind": "text_search_nofind",
+   "note": "只有 Mlawa 前線，無日期；其餘無位置",
+   "checkedOn": "2026-11-18",
+   "batch": "full01",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:pl-armia-lodz",
+   "kind": "text_search_nofind",
+   "note": "片段無羅茲集團軍自身具名城鎮位置與明確日期",
+   "checkedOn": "2026-11-18",
+   "batch": "full01",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:pl-7-dp",
+   "kind": "text_search_nofind",
+   "note": "片段只是參考書目，無位置",
+   "checkedOn": "2026-11-18",
+   "batch": "full01",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r4:1939-10-01",
+   "kind": "text_search_nofind",
+   "note": "片段無 10 月 1 日前後戰線經過的具名城鎮（只有 Hela 投降）",
+   "checkedOn": "2026-11-18",
+   "batch": "full01",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:de-luftflotte-1:albertkesselring",
+   "kind": "text_search_nofind",
+   "note": "只說五月中旬時由其指揮，無就任日",
+   "checkedOn": "2026-11-18",
+   "batch": "full01",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:de-pz-div-kempf:Kempf",
+   "kind": "text_search_nofind",
+   "note": "片段無 Kempf 就任日期",
+   "checkedOn": "2026-11-18",
+   "batch": "full01",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:pl-rejon-umocniony-hel:Józef Unrug",
+   "kind": "text_search_nofind",
+   "note": "只說 10 月 1 日時為指揮官，無就任日",
+   "checkedOn": "2026-11-18",
+   "batch": "full01",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:pl-6-dp",
+   "kind": "text_search_nofind",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "checkedOn": "2026-11-18",
+   "batch": "full02-auto",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:pl-30-dp",
+   "kind": "text_search_nofind",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "checkedOn": "2026-11-18",
+   "batch": "full02-auto",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:de-luftflotte-4:Alexander Löhr",
+   "kind": "text_search_nofind",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "checkedOn": "2026-11-18",
+   "batch": "full02-auto",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:pl-low:Stanisław Dąbek",
+   "kind": "text_search_nofind",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "checkedOn": "2026-11-18",
+   "batch": "full02-auto",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:de-xiii-ak",
+   "kind": "text_search_nofind",
+   "note": "片段只說 XIII Corps 在 Lodz 以東轉向北、阻止 Lowicz 以東波軍，無明確日期",
+   "checkedOn": "2026-11-18",
+   "batch": "full02",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:de-xvii-ak",
+   "kind": "text_search_nofind",
+   "note": "片段無主期內的日期與地點，僅有編制與11月資料",
+   "checkedOn": "2026-11-18",
+   "batch": "full02",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:de-2-mot-div",
+   "kind": "text_search_nofind",
+   "note": "片段無該師的日期與地點",
+   "checkedOn": "2026-11-18",
+   "batch": "full02",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r4:1939-10-06",
+   "kind": "text_search_nofind",
+   "note": "只點名 Kock 一個城鎮（及 Lublin 投降），無戰線頂點≥2",
+   "checkedOn": "2026-11-18",
+   "batch": "full02",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:pl-naczelny-wodz:edwardsmigły-rydz",
+   "kind": "text_search_nofind",
+   "note": "片段只提其在任（9月4日下令等），無就任日",
+   "checkedOn": "2026-11-18",
+   "batch": "full02",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:pl-armia-krakow:Antoni Szylling",
+   "kind": "text_search_nofind",
+   "note": "片段只提其為該集團軍指揮官，無就任日",
+   "checkedOn": "2026-11-18",
+   "batch": "full02",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:de-1-pz-div",
+   "kind": "text_search_nofind",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "checkedOn": "2026-11-18",
+   "batch": "full03-auto",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:pl-21-dpg",
+   "kind": "text_search_nofind",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "checkedOn": "2026-11-18",
+   "batch": "full03-auto",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:pl-14-dp",
+   "kind": "text_search_nofind",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "checkedOn": "2026-11-18",
+   "batch": "full03-auto",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:de-3-armee:georgvonkuchler",
+   "kind": "text_search_nofind",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "checkedOn": "2026-11-18",
+   "batch": "full03-auto",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:pl-armia-modlin:Emil Krukowicz-Przedrzymirski",
+   "kind": "text_search_nofind",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "checkedOn": "2026-11-18",
+   "batch": "full03-auto",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:de-x-ak",
+   "kind": "text_search_nofind",
+   "note": "Digest 僅寫 'On the 9th' 無月份，且 Lowicz/Sochaczew 為第8集團軍；Halder 片段無地點日期",
+   "checkedOn": "2026-11-18",
+   "batch": "full03",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:pl-armia-karpaty",
+   "kind": "text_search_nofind",
+   "note": "片段只有撤向 Lublin、Lwow 的方向，無部隊所在具體城鎮與明確日期",
+   "checkedOn": "2026-11-18",
+   "batch": "full03",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r5:radom",
+   "kind": "text_search_nofind",
+   "note": "片段無 Radom 交戰起日",
+   "checkedOn": "2026-11-18",
+   "batch": "full03",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:de-xix-ak:heinzguderian",
+   "kind": "text_search_nofind",
+   "note": "片段只顯示其為軍長，無就任日",
+   "checkedOn": "2026-11-18",
+   "batch": "full03",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:pl-armia-karpaty:Kazimierz Fabrycy",
+   "kind": "text_search_nofind",
+   "note": "片段只顯示其為司令，無就任日期",
+   "checkedOn": "2026-11-18",
+   "batch": "full03",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:pl-westerplatte:Henryk Sucharski",
+   "kind": "text_search_nofind",
+   "note": "片段只講投降，無就任日",
+   "checkedOn": "2026-11-18",
+   "batch": "full03",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:de-2-pz-div",
+   "kind": "text_search_nofind",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "checkedOn": "2026-11-18",
+   "batch": "full04-auto",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:pl-23-dp",
+   "kind": "text_search_nofind",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "checkedOn": "2026-11-18",
+   "batch": "full04-auto",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:pl-25-dp",
+   "kind": "text_search_nofind",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "checkedOn": "2026-11-18",
+   "batch": "full04-auto",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:de-luftflotte-4",
+   "kind": "text_search_nofind",
+   "note": "片段只有指揮官表（Air Fleet Four, Loehr）無日期與位置對應，其餘無地名",
+   "checkedOn": "2026-11-18",
+   "batch": "full04",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:de-xv-ak",
+   "kind": "text_search_nofind",
+   "note": "片段無 XV 軍在主期內的日期與地點",
+   "checkedOn": "2026-11-18",
+   "batch": "full04",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:de-vii-ak",
+   "kind": "text_search_nofind",
+   "note": "片段僅提 VII 軍人員編成司令部與預備師，無日期地點",
+   "checkedOn": "2026-11-18",
+   "batch": "full04",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:pl-armia-prusy",
+   "kind": "text_search_nofind",
+   "note": "片段僅泛稱總預備隊集中於華沙附近，無具體城鎮與日期",
+   "checkedOn": "2026-11-18",
+   "batch": "full04",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r5:modlin",
+   "kind": "text_search_nofind",
+   "note": "片段無莫德林戰事起始日",
+   "checkedOn": "2026-11-18",
+   "batch": "full04",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:de-4-armee:gunthervonkluge",
+   "kind": "text_search_nofind",
+   "note": "只見 Kluge 為第4集團軍指揮官，無就任日",
+   "checkedOn": "2026-11-18",
+   "batch": "full04",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:de-korps-wodrig:Wodrig",
+   "kind": "text_search_nofind",
+   "note": "只說 Wodrig 為該軍指揮官，無就任日",
+   "checkedOn": "2026-11-18",
+   "batch": "full04",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:pl-sgo-narew:Czesław Młot-Fijałkowski",
+   "kind": "text_search_nofind",
+   "note": "只有 9月10日時在任的描述，非就任日",
+   "checkedOn": "2026-11-18",
+   "batch": "full04",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:pl-sgo-polesie:Franciszek Kleeberg",
+   "kind": "text_search_nofind",
+   "note": "無就任日",
+   "checkedOn": "2026-11-18",
+   "batch": "full04",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:de-5-pz-div",
+   "kind": "text_search_nofind",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "checkedOn": "2026-11-18",
+   "batch": "full05-auto",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:pl-9-dp",
+   "kind": "text_search_nofind",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "checkedOn": "2026-11-18",
+   "batch": "full05-auto",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:pl-8-dp",
+   "kind": "text_search_nofind",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "checkedOn": "2026-11-18",
+   "batch": "full05-auto",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r5:tomaszow",
+   "kind": "text_search_nofind",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "checkedOn": "2026-11-18",
+   "batch": "full05-auto",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:de-xxii-ak",
+   "kind": "text_search_nofind",
+   "note": "片段無 XXII 軍具名位置與日期",
+   "checkedOn": "2026-11-18",
+   "batch": "full05",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:pl-armia-lublin",
+   "kind": "text_search_nofind",
+   "note": "片段僅為參考書目，無位置",
+   "checkedOn": "2026-11-18",
+   "batch": "full05",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r4:1939-09-20",
+   "kind": "text_search_nofind",
+   "note": "片段只有河流分界線（Narew-Vistula-San）與 Warsaw/Modlin 守軍泛述，無明確點名≥2 城鎮的戰線文字",
+   "checkedOn": "2026-11-18",
+   "batch": "full05",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:de-8-armee:Johannes Blaskowitz",
+   "kind": "text_search_nofind",
+   "note": "19 October 是接任 OB EAST，非第8集團軍就任日；無第8軍就任日期",
+   "checkedOn": "2026-11-18",
+   "batch": "full05",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:de-korps-brand:Brand",
+   "kind": "text_search_nofind",
+   "note": "片段無 Brand 就任日期",
+   "checkedOn": "2026-11-18",
+   "batch": "full05",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:pl-armia-pomorze:Władysław Bortnowski",
+   "kind": "text_search_nofind",
+   "note": "片段僅說明其為指揮官，無就任日期",
+   "checkedOn": "2026-11-18",
+   "batch": "full05",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:pl-front-poludniowy:Kazimierz Sosnkowski",
+   "kind": "text_search_nofind",
+   "note": "片段無就任 Front Południowy 的日期",
+   "checkedOn": "2026-11-18",
+   "batch": "full05",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:de-50-inf-div",
+   "kind": "text_search_nofind",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "checkedOn": "2026-11-18",
+   "batch": "full06-auto",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:pl-westerplatte",
+   "kind": "text_search_nofind",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "checkedOn": "2026-11-18",
+   "batch": "full06-auto",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:pl-27-dp",
+   "kind": "text_search_nofind",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "checkedOn": "2026-11-18",
+   "batch": "full06-auto",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:pl-18-dp",
+   "kind": "text_search_nofind",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "checkedOn": "2026-11-18",
+   "batch": "full06-auto",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r5:wilno",
+   "kind": "text_search_nofind",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "checkedOn": "2026-11-18",
+   "batch": "full06-auto",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:de-xix-ak",
+   "kind": "text_search_nofind",
+   "note": "片段僅稱軍部在 Brzesc 重聚，日期為 shortly（無明確日期）；其餘片段無位置",
+   "checkedOn": "2026-11-18",
+   "batch": "full06",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:de-xvi-ak",
+   "kind": "text_search_nofind",
+   "note": "片段只有 9/15 歸建第10集團軍，無地名；Radom 句未指明該軍",
+   "checkedOn": "2026-11-18",
+   "batch": "full06",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r4:1939-09-22",
+   "kind": "text_search_nofind",
+   "note": "片段只有華沙/莫德林圍城與 9/22 局部攻擊，無構成前線的≥2 個城鎮連線",
+   "checkedOn": "2026-11-18",
+   "batch": "full06",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:de-10-armee:Walther von Reichenau",
+   "kind": "text_search_nofind",
+   "note": "片段只說 Reichenau 為司令或 9月5日時在任，無就任日期",
+   "checkedOn": "2026-11-18",
+   "batch": "full06",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:de-gruppe-falkenhorst:Falkenhorst",
+   "kind": "text_search_nofind",
+   "note": "片段說 XXI Corps 改稱 Group Falkenhorst 但無日期",
+   "checkedOn": "2026-11-18",
+   "batch": "full06",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:pl-armia-poznan:Tadeusz Kutrzeba",
+   "kind": "text_search_nofind",
+   "note": "片段僅稱其為波茲南集團軍指揮官，無就任日期",
+   "checkedOn": "2026-11-18",
+   "batch": "full06",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:pl-obrona-lwowa:Władysław Langner",
+   "kind": "text_search_nofind",
+   "note": "片段僅稱其為利沃夫防衛司令，無就任日期",
+   "checkedOn": "2026-11-18",
+   "batch": "full06",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:pl-obrona-lwowa",
+   "kind": "text_search_nofind",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "checkedOn": "2026-11-18",
+   "batch": "full07-auto",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:pl-10-dp",
+   "kind": "text_search_nofind",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "checkedOn": "2026-11-18",
+   "batch": "full07-auto",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:pl-5-dp",
+   "kind": "text_search_nofind",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "checkedOn": "2026-11-18",
+   "batch": "full07-auto",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r5:grodno",
+   "kind": "text_search_nofind",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "checkedOn": "2026-11-18",
+   "batch": "full07-auto",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:de-xi-ak",
+   "kind": "text_search_nofind",
+   "note": "片段只說 XI Corps 在第八軍右翼、Halder 評語慢，無具名城鎮與明確日期的位置",
+   "checkedOn": "2026-11-18",
+   "batch": "full07",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:de-gruppe-gienanth",
+   "kind": "text_search_nofind",
+   "note": "片段只說負責左翼防禦，無地名與日期",
+   "checkedOn": "2026-11-18",
+   "batch": "full07",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:pl-sgo-narew",
+   "kind": "text_search_nofind",
+   "note": "只有 Biebrza/Narew 河與鐵路線，無具名城鎮與日期",
+   "checkedOn": "2026-11-18",
+   "batch": "full07",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r4:1939-09-28",
+   "kind": "text_search_nofind",
+   "note": "片段只有 FRUS 目錄與條約簽署，無戰線城鎮",
+   "checkedOn": "2026-11-18",
+   "batch": "full07",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:de-14-armee:wilhelmlist",
+   "kind": "text_search_nofind",
+   "note": "片段只稱 List 為 Fourteenth Army 指揮官，13 Sept 是另一邊境司令部啟用日，無就任日",
+   "checkedOn": "2026-11-18",
+   "batch": "full07",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:de-gruppe-gienanth:Gienanth",
+   "kind": "text_search_nofind",
+   "note": "無 Gienanth 就任日期",
+   "checkedOn": "2026-11-18",
+   "batch": "full07",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:pl-armia-lodz:Juliusz Rómmel",
+   "kind": "text_search_nofind",
+   "note": "只列 Rómmel 為 Łódź 軍司令，無就任日；華沙接掌無日期",
+   "checkedOn": "2026-11-18",
+   "batch": "full07",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:pl-obrona-modlina:Thommée",
+   "kind": "text_search_nofind",
+   "note": "片段是 Thommée 為 IV 軍區司令，與 Modlin 無關，無就任日",
+   "checkedOn": "2026-11-18",
+   "batch": "full07",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:pl-front-poludniowy",
+   "kind": "text_search_nofind",
+   "note": "無任何片段",
+   "checkedOn": "2026-11-18",
+   "batch": "pilot1",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:su-belorussian-front",
+   "kind": "text_search_nofind",
+   "note": "片段只寫司令 Kovalev、司令部 Minsk，無日期",
+   "checkedOn": "2026-11-18",
+   "batch": "pilot1",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r3:su-ukrainian-front",
+   "kind": "text_search_nofind",
+   "note": "片段只寫司令 Timoshenko、司令部 Proskurov，無日期",
+   "checkedOn": "2026-11-18",
+   "batch": "pilot1",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r5:mokra",
+   "kind": "text_search_nofind",
+   "note": "IPN 片段寫 Wołyńska BK 在 Mokra 阻擋第4裝甲師「整日」，但未給日期",
+   "checkedOn": "2026-11-18",
+   "batch": "pilot1",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r6:Grodno",
+   "kind": "text_search_nofind",
+   "note": "IPN 片段只寫 Grodno 在三日戰鬥後投降，無日期；其餘片段僅提及地名",
+   "checkedOn": "2026-11-18",
+   "batch": "pilot1",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:de-okh:walthervonbrauchitsch",
+   "kind": "text_search_nofind",
+   "note": "片段只顯示其在 1939 年 3 月及戰役期間在任，無就任日",
+   "checkedOn": "2026-11-18",
+   "batch": "pilot1",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:de-hgr-nord:fedorvonbock",
+   "kind": "text_search_nofind",
+   "note": "片段只顯示戰役期間統率北方集團軍群，無就任日",
+   "checkedOn": "2026-11-18",
+   "batch": "pilot1",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "r7:de-hgr-sued:gerdvonrundstedt",
+   "kind": "text_search_nofind",
+   "note": "片段只寫 10月3日改任 OB EAST、10月19日 Blaskowitz 接任，無南方集團軍群就任日",
+   "checkedOn": "2026-11-18",
+   "batch": "pilot1",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "source:wbh-sin-akademia-1939",
+   "kind": "source_unavailable",
+   "url": "https://pbio.akademia.mil.pl/wp-content/scans/2024/Partia18/03_PDF/40144_2.pdf",
+   "note": "抓取狀態 error：IncompleteRead(1925914 bytes read)",
+   "checkedOn": "2026-11-18",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "source:https://www.vhu.sk/data/att/ed5/22595.f464e1.pdf",
+   "kind": "source_rejected",
+   "note": "vhu.sk 斯洛伐克軍事史研究所 PDF（兩份）：檔案超過 10MB，WebFetch 無法確認內容，也看不出是否為波蘭戰役全文；不列入",
+   "checkedOn": "2026-11-18",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "source:https://ipn.gov.pl/en/digital-resources/articles/7259,Unequal-Struggle.pdf",
+   "kind": "source_rejected",
+   "note": "IPN Unequal Struggle PDF：302 轉址到首頁，無法確認為公開全文；且屬 IPN 家族，非新家族",
+   "checkedOn": "2026-11-18",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "source:https://ipn.gov.pl/pl/wydawnictwo/ksiazki/171698,Od-wrzesnia-do-pazdziernika-Kampania-polska-1939.pdf",
+   "kind": "source_rejected",
+   "note": "IPN 書籍 Od września do października. Kampania polska 1939：WebFetch 只拿到列印頁中繼資料，無法確認全文；且屬 pl-ipn 既有家族",
+   "checkedOn": "2026-11-18",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "source:https://catalog.hathitrust.org/Record/000489928",
+   "kind": "source_rejected",
+   "note": "Documents on German Foreign Policy Series D vol. VII：只有目錄記錄，找不到公開免登入全文，且涵蓋到 9/3，用處有限",
+   "checkedOn": "2026-11-18",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "source:https://www.deutsche-digitale-bibliothek.de/item/643BPM74WK2NMOZHM2Z6FTVQW2RUSWDB",
+   "kind": "source_rejected",
+   "note": "Halder Kriegstagebuch／Bundesarchiv 戰時日誌（Deutsche Digitale Bibliothek）：僅目錄／編目條目，無公開全文",
+   "checkedOn": "2026-11-18",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "source:https://bibliotheques-numeriques.defense.gouv.fr/impression/document/449e2065-6059-4d12-bc8f-721f34b3f621",
+   "kind": "source_rejected",
+   "note": "Vormann, Der Feldzug 1939 in Polen（法國國防部數位圖書館）：只確認有數位化條目，沒確認可直接取得文字；未驗證",
+   "checkedOn": "2026-11-18",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "source:https://research.calvin.edu/german-propaganda-archive/booklet4.htm",
+   "kind": "source_rejected",
+   "note": "Calvin 德國宣傳檔案館 The Führer's Battle in the East：納粹宣傳小冊，非官方戰史或作戰檔案，評級在 C 以下",
+   "checkedOn": "2026-11-18",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "source:https://bazhum.muzhp.pl/media/texts/przeglad-historyczno-wojskowy-1640-6281/2022-tom-23-74-numer-3-281/phw_2022_3_06_q7WBiIs.pdf",
+   "kind": "source_rejected",
+   "note": "bazhum.muzhp.pl／WBH PHW PDF：context 已記 BazHum 403／反爬蟲，不重試",
+   "checkedOn": "2026-11-18",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "source:https://bigenc.ru/c/pol-skii-pokhod-krasnoi-armii-1939-b0fe13",
+   "kind": "source_rejected",
+   "note": "俄文通俗網頁（bigenc、vk.ru、rambler 等）：百科或媒體文章，無署名學術性，且無 9/17 之後的逐日資料；未找到蘇方原始檔案公開全文",
+   "checkedOn": "2026-11-18",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "source:https://polandinexile.com/article/the-polish-september-campaign-1939/",
+   "kind": "source_rejected",
+   "note": "polandinexile.com、war-history.blogspot.com、feldgrau.net 論壇：個人網站、部落格或論壇，禁用",
+   "checkedOn": "2026-11-18",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "source:",
+   "kind": "source_rejected",
+   "note": "Wehrmachtbericht 1939 合集：一次搜尋未找到可直接取得文字且署名／機構明確的公報全文合集；Lexikon der Wehrmacht 為私人站，不收",
+   "checkedOn": "2026-11-18",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "source:",
+   "kind": "source_rejected",
+   "note": "Foreign Military Studies（德軍將領 FMS）波蘭 1939：搜尋未找到公開全文直連；亦無 archive.org id",
+   "checkedOn": "2026-11-18",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "source:https://www.everand.com/book/385669371/Case-White-The-German-Army-in-the-Polish-Campaign-September-1939",
+   "kind": "source_rejected",
+   "note": "Case White (William Russ) Everand：商業書籍，需付費／登入",
+   "checkedOn": "2026-11-18",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "source:https://military-history.fandom.com/wiki/Belorussian_Front_(1939)",
+   "kind": "source_rejected",
+   "note": "Soviet order of battle / Belorussian Front 條目：fandom／維基鏡像，禁用",
+   "checkedOn": "2026-11-18",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "source:https://bibliotheques-numeriques.defense.gouv.fr/impression/document/449e2065-6059-4d12-bc8f-721f34b3f621",
+   "kind": "source_rejected",
+   "note": "Vormann, Der Feldzug 1939 in Polen（法國國防部數位館）：本週已排除",
+   "checkedOn": "2026-11-18",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "source:halder-war-journal-v1-2",
+   "kind": "source_partial",
+   "note": "archive.org HalderWarJournal 的 djvu 全文只有第 I 卷目錄與前言，正文自第 II 卷（1939-09-11 起）；9/1–9/10 無日誌正文。repo 快取已有此檔，未重抓。",
+   "checkedOn": "2026-11-18",
+   "mergedFrom": "battle_run staging 2026-11-18（usability-review usable）"
+  },
+  {
+   "target": "unit:su-22-tbr",
+   "kind": "date_unstated",
+   "note": "ru-bovo-report-1939-11-16（A）：「она до 22.9. находилась в Вильно」——22 тбр 在 Вильно，只寫到 9/22 為止，起日未載，「до」是否含當日也不明。Tai 2026-11-26 選 (c)：不上圖、不併入位置，只記於此。同句前半「к исходу 20.9. она сосредоточилась в Лида」是報告指出的不實報稱，不用。",
+   "sourceKey": "ru-bovo-report-1939-11-16",
+   "quote": "она до 22.9. находилась в Вильно",
+   "url": "https://istmat.org/files/uploads/50942/0002-otchet_shtaba_bovo._rgfa-f37977-op1-d408-l6-48_podlinnik.pdf",
+   "checkedOn": "2026-11-26"
+  },
+  {
+   "target": "r7:de-3-armee:georgvonkuchler",
+   "kind": "not_found",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-okh",
+   "kind": "not_found",
+   "note": "片段只有計畫與命令的年表（1 May、15 Jun 等），沒有 OKH 在主期內某日所在的城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-hgr-nord",
+   "kind": "not_found",
+   "note": "2 Oct 的年表條目沒有地點。Halder 的 Baranovichi 與 Minsk 屬於 1941 年且無日期，不在主期內。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-hgr-sued:dates",
+   "kind": "not_found",
+   "note": "片段只寫 3 Sep 越過 Wartha（河流），沒有南方集團軍群在某日所在的城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-3-armee",
+   "kind": "not_found",
+   "note": "片段只提到第三集團軍於 2 Oct 接管北方集團軍群防區，沒有指名城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r7:de-okh:walthervonbrauchitsch",
+   "kind": "not_found",
+   "note": "片段只說他是 OKH 總司令或「3 月時仍是」，沒有就任日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r7:de-hgr-nord:fedorvonbock",
+   "kind": "not_found",
+   "note": "片段只說 Bock 指揮北方集團軍群，沒有就任日；LeMO 的 1 September 是攻擊日，不是就任日。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r7:de-hgr-sued:gerdvonrundstedt",
+   "kind": "not_found",
+   "note": "片段只說 Rundstedt 指揮南方集團軍群，沒有就任日。19 October 是 Blaskowitz 接任，不是 Rundstedt 就任。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-luftflotte-4",
+   "kind": "not_found",
+   "note": "片段沒有第4航空隊在某日所在的城鎮。年表與目錄都沒有該部隊的位置。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-i-ak:dates",
+   "kind": "not_found",
+   "note": "第1軍只寫「朝 Bug 河推進」（河流）、「向華沙方向推進」（方向）以及 1 September 從東普魯士出發，沒有具體城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-korps-wodrig:dates",
+   "kind": "not_found",
+   "note": "Wodrig 軍只寫「10 日前已渡過 Bug 河」（河流）與「從東普魯士往華沙」，沒有具體城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-xxi-ak:dates",
+   "kind": "not_found",
+   "note": "片段只寫 3 Sep 第21軍在 Grudziadz 一帶發現波軍師，沒有明說第21軍本身所在的城鎮，且只是「一帶」。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r7:de-luftflotte-1:albertkesselring",
+   "kind": "not_found",
+   "note": "片段只說 Kesselring 在 5 月中「當時」指揮第1航空隊，是在任而不是就任日。其他條目是 1940 年。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r7:de-korps-wodrig:Wodrig",
+   "kind": "not_found",
+   "note": "片段只說 Wodrig 軍以其指揮官命名並由第三集團軍臨時編成，沒有就任日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-4-armee",
+   "kind": "not_found",
+   "note": "The snippets give no town for Fourth Army on any date; 2 Oct only says it left Poland for the western front.",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-10-armee:dates",
+   "kind": "not_found",
+   "note": "The snippets give no town for Tenth Army with a date; 3 Oct only says it was enroute to the western front.",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:pl-sgo-polesie:dates",
+   "kind": "not_found",
+   "note": "The snippet is only a bibliography entry, with no position or date.",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:pl-obrona-warszawy:dates",
+   "kind": "not_found",
+   "note": "The snippets give no town with a date for the Warsaw defence; they only mention the defence of Warsaw and Modlin generally.",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r7:de-4-armee:gunthervonkluge",
+   "kind": "not_found",
+   "note": "Kluge is named as the planned commander of Fourth Army, but no date of taking command appears.",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r7:de-8-armee:Johannes Blaskowitz",
+   "kind": "not_found",
+   "note": "No date of taking command of Eighth Army. The Halder entry about 23 October concerns High Command East.",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r7:de-10-armee:Walther von Reichenau",
+   "kind": "not_found",
+   "note": "Reichenau is named as army commander, but no date of taking command appears.",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r7:de-14-armee:wilhelmlist",
+   "kind": "not_found",
+   "note": "List is named as Fourteenth Army commander with no start date. The 13 September date concerns the Cracow frontier army command, not Fourteenth Army.",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r7:pl-sgo-polesie:Franciszek Kleeberg",
+   "kind": "not_found",
+   "note": "Kleeberg's task is described, but no date of taking command appears.",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r7:pl-obrona-modlina:Thommée",
+   "kind": "not_found",
+   "note": "Thommée appears only as a corps commander in Lodz, in a pre-war exercise. No date of taking command of Modlin appears.",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r7:pl-westerplatte:Henryk Sucharski",
+   "kind": "not_found",
+   "note": "Sucharski is named as commander of the defence, but no date of taking command appears.",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r7:de-luftflotte-4:Alexander Löhr",
+   "kind": "not_found",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-luftflotte-1",
+   "kind": "not_found",
+   "note": "命中的 6 段片段裡，部隊名前後 150 字元內都沒有地名（Python 自動判定，未送模型）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-korps-brand",
+   "kind": "not_found",
+   "note": "片段只說 9 月 11 日集團軍命令布蘭德軍對 Bialystok 行動，未明講該軍當日所在位置；其他片段無日期與城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-xix-ak",
+   "kind": "not_found",
+   "note": "Halder 9 月 16 日只列 Modlin、Praga、XIX Corps 的電話談話，未明講該軍位置；另一片段是 1940 年的內容。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-xiii-ak",
+   "kind": "not_found",
+   "note": "只說第13軍在 Lodz 以東轉向北並在 Lowicz 以東阻擋波軍，沒有明寫日期；Lodz、Lowicz 也不是明寫的駐地。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-x-ak",
+   "kind": "not_found",
+   "note": "片段是 1939 年 11 月的 Halder 日記，與主期無關，沒有位置。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r7:de-xix-ak:heinzguderian",
+   "kind": "not_found",
+   "note": "片段只顯示古德里安指揮第19軍，沒有就任日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r7:de-korps-brand:Brand",
+   "kind": "not_found",
+   "note": "片段沒有布蘭德就任軍指揮的日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-2-mot-div",
+   "kind": "not_found",
+   "note": "片段沒有第2摩托化步兵師的日期與位置。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-1-pz-div",
+   "kind": "not_found",
+   "note": "片段只介紹師長，沒有日期與位置。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-2-pz-div",
+   "kind": "not_found",
+   "note": "片段只講編制與人事，沒有日期與位置。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-5-pz-div",
+   "kind": "not_found",
+   "note": "片段只講編制隸屬，沒有日期與位置。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:pl-armia-modlin:dates",
+   "kind": "not_found",
+   "note": "片段只有以 Wisła–Narew 線或過 Wisła 描述莫德林集團軍，沒有具體城鎮；Modlin 於 9 月 29 日投降是要塞易手，不是集團軍位置。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:pl-7-dp",
+   "kind": "not_found",
+   "note": "片段只是參考書目，沒有位置。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r7:pl-obrona-lwowa:Władysław Langner",
+   "kind": "not_found",
+   "note": "片段只說朗格納是 Lwów 防禦指揮官，沒有就任日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-xvii-ak",
+   "kind": "not_found",
+   "note": "命中的 4 段片段裡，部隊名前後 150 字元內都沒有地名（Python 自動判定，未送模型）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-xv-ak",
+   "kind": "not_found",
+   "note": "片段只談第16軍與 Hoepner，沒有第15軍在主期內的日期與城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-iv-ak:dates",
+   "kind": "not_found",
+   "note": "Halder 片段是 1940 年西線戰役。Kennedy 只寫第4軍從西面與西南面牽制波軍，以及奉命渡過維斯瓦河向盧布林方向，沒有具體城鎮加日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-xvi-ak",
+   "kind": "not_found",
+   "note": "片段是 1940 年 Halder 的內容或只談軍長，沒有第16軍在波蘭主期內的日期與城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-xi-ak",
+   "kind": "not_found",
+   "note": "Kennedy 寫 9月8日抵達華沙郊區的是第16軍。第11軍只有「在軍團右翼」與「將波軍逐至 Bzura 以西」，沒有具體城鎮加日期。其餘片段是 1940 年或平時編制。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-xiv-ak",
+   "kind": "not_found",
+   "note": "片段是 1940 年 Halder 的內容或只談第16軍軍長，沒有第14軍在波蘭的日期與城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-xviii-ak:dates",
+   "kind": "not_found",
+   "note": "Kennedy 只說第18軍在 9月4日前已撤出，改接兩個山地師、往東渡入波蘭，沒有具體城鎮。其餘片段是 1940 年。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-viii-ak:dates",
+   "kind": "not_found",
+   "note": "片段是 1940 年 Halder 的內容或平時編制（Group Command 1），沒有第8軍在波蘭的日期與城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-vii-ak",
+   "kind": "not_found",
+   "note": "Halder 18 Sept 只有「Stop VII Corps」，沒有地點。Kennedy 只提到第7軍人員用於組建南方集團軍群。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-xxii-ak",
+   "kind": "not_found",
+   "note": "片段是 1940/1939-11 Halder 的軍號交換，或只談第16軍、編制，沒有第22軍在主期內的日期與城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-pz-div-kempf",
+   "kind": "not_found",
+   "note": "片段只說 Kempf 師隸屬東普魯士第3軍團，沒有日期與具體城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r7:de-gruppe-falkenhorst:Falkenhorst",
+   "kind": "not_found",
+   "note": "Kennedy 只說第21軍以其指揮官之名改稱 Group Falkenhorst，沒有就任日期。Halder 1940年2月是挪威任務，與此集群的任期起日無關。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r7:de-gruppe-gienanth:Gienanth",
+   "kind": "not_found",
+   "note": "Kennedy 只說 Group Gienanth 組成並承擔左翼防務，沒有指揮官就任日期。Halder 片段是 1939年11月的人事調整與 1941年的事。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r7:de-pz-div-kempf:Kempf",
+   "kind": "not_found",
+   "note": "片段只說 Kempf 少將指揮該師、該師由旅升格，沒有明確的就任日期。Halder 片段是 1939年10–11月的人事提及。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-gruppe-gienanth",
+   "kind": "not_found",
+   "note": "命中的 2 段片段裡，部隊名前後 150 字元內都沒有地名（Python 自動判定，未送模型）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:pl-sgo-narew",
+   "kind": "not_found",
+   "note": "片段只寫 Podlaska 騎兵旅曾多次小規模突入東普魯士，以及 Narew 群沿 Biebrza 與 Narew 河佈防，沒有具體城鎮加日期的位置。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:pl-armia-pomorze:dates",
+   "kind": "not_found",
+   "note": "Kennedy 只寫 9月3日在 Grudziadz 一帶發現其第16步兵師，那是師而非集團軍，且只有「一帶」。IPN 只寫 Borach Tucholskich 與 Krojanty（Krojanty 是第18槍騎兵團），沒有集團軍本身的城鎮加日期。其餘片段是參考書目或概述，沒有可用位置。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:pl-armia-poznan:dates",
+   "kind": "not_found",
+   "note": "片段只有「Poznan Army 被迫向東撤退」（至 9月6日），沒有具體城鎮。其餘是參考書目。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:pl-armia-lodz",
+   "kind": "not_found",
+   "note": "Halder 日記的「Eighth Army in Lodz」指德軍第8集團軍。Kennedy 只寫 Lodz Army 防守 Lodz 一帶，沒有明確日期，也不是具體的單一城鎮位置。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r7:pl-sgo-narew:Czesław Młot-Fijałkowski",
+   "kind": "not_found",
+   "note": "片段只顯示他在 9月10日任指揮官並下令撤退，是「某日時在任」，沒有就任日。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r7:pl-armia-pomorze:Władysław Bortnowski",
+   "kind": "not_found",
+   "note": "片段只顯示他是 Pomorze（Toruń）集團軍司令，沒有就任日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r7:pl-armia-poznan:Tadeusz Kutrzeba",
+   "kind": "not_found",
+   "note": "片段只顯示他是 Poznan 集團軍司令，以及 9月27日出面談降，沒有就任日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r7:pl-armia-lodz:Juliusz Rómmel",
+   "kind": "not_found",
+   "note": "片段只顯示他是 Łódź 集團軍司令。IPN 提到他接掌華沙指揮權，但沒有日期，也不是 Łódź 集團軍的就任。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r6:Grodno",
+   "kind": "not_found",
+   "note": "Halder 的 Grodno 條目屬 1941年6月，與本戰役無關。Kennedy 片段只提到 Grodno 的地理位置與 Narew 群部隊仍在該地區，沒有易手日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:pl-armia-krakow:dates",
+   "kind": "not_found",
+   "note": "片段只提到德軍第10軍團9月9日移到Konskie，以及克拉科夫集團軍殘部集中在Radom。Radom 的句子被分頁切開，Cracow Army 與 Radom 分在兩頁，無法用同頁引文支持。其餘片段（Halder 日記、後文的毒氣防護學校、書目）沒有該集團軍的具體位置與日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:pl-armia-karpaty",
+   "kind": "not_found",
+   "note": "只有「截至9月6日被迫向 Lublin 和 Lwow 方向撤退」，是兩個方向而非單一所在城鎮，也不是明確的所在位置。其餘片段是書目或無關的注釋。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:pl-armia-prusy",
+   "kind": "not_found",
+   "note": "片段只有總預備隊在華沙附近兩處集結的概述（無具名城鎮），以及9月8日 Radom 部隊的組成。沒有以 Armia Prusy 為主體、附具體城鎮與日期的位置記載。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:pl-armia-lublin",
+   "kind": "not_found",
+   "note": "片段只有書目中的書名，沒有位置或日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:pl-front-poludniowy",
+   "kind": "not_found",
+   "note": "片段只講 Sosnkowski 在 Przemyśl 率三個師解救 Lwów，沒有明寫日期。「Lwów 西北一帶」是區域而非城鎮。只有「21.IX 其集群不復存在」，沒有地點。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r7:pl-armia-krakow:Antoni Szylling",
+   "kind": "not_found",
+   "note": "片段只顯示 Szylling 是克拉科夫集團軍司令，沒有就任日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r7:pl-armia-karpaty:Kazimierz Fabrycy",
+   "kind": "not_found",
+   "note": "片段只說 Carpathian Army 由 Fabrycy 組建並指揮，沒有就任日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r7:pl-front-poludniowy:Kazimierz Sosnkowski",
+   "kind": "not_found",
+   "note": "片段沒有 Sosnkowski 就任南方方面軍指揮的日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:su-belorussian-front",
+   "kind": "not_found",
+   "note": "片段只寫司令部在 Minsk，沒有日期，無法對應特定日期的位置。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:su-ukrainian-front",
+   "kind": "not_found",
+   "note": "片段只寫司令部在 Proskurov，沒有日期，無法對應特定日期的位置。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r4:main:1939-09-12",
+   "kind": "not_found",
+   "note": "片段只有零散地名（Siedlce 等，原文已毀損）以及 Kutno 包圍圈的籠統描述，沒有點名至少兩個城鎮的戰線走向。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r4:main:1939-09-20",
+   "kind": "not_found",
+   "note": "片段只有 Halder 日記9月20日的 Lwow 摩擦，以及地圖的 OCR 殘字，沒有點名城鎮的戰線文字。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r7:pl-naczelny-wodz:edwardsmigły-rydz",
+   "kind": "not_found",
+   "note": "片段只顯示 Rydz-Śmigły 是最高統帥並在9月4日下令組建 Armia Lublin，沒有就任日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r7:pl-rejon-umocniony-hel:Józef Unrug",
+   "kind": "not_found",
+   "note": "片段只寫 Unrug 在10月1日要求談判投降，是在任事實，不是就任日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:pl-westerplatte",
+   "kind": "not_found",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:pl-obrona-lwowa",
+   "kind": "not_found",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:pl-6-dp",
+   "kind": "not_found",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:pl-21-dpg",
+   "kind": "not_found",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:pl-23-dp",
+   "kind": "not_found",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:pl-9-dp",
+   "kind": "not_found",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:pl-27-dp",
+   "kind": "not_found",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:pl-10-dp",
+   "kind": "not_found",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:pl-28-dp",
+   "kind": "not_found",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:pl-30-dp",
+   "kind": "not_found",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:pl-14-dp",
+   "kind": "not_found",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:pl-25-dp",
+   "kind": "not_found",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:pl-8-dp",
+   "kind": "not_found",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:pl-18-dp",
+   "kind": "not_found",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:pl-5-dp",
+   "kind": "not_found",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:pl-12-dp",
+   "kind": "not_found",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r7:pl-low:Stanisław Dąbek",
+   "kind": "not_found",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r4:main:1939-09-22",
+   "kind": "not_found",
+   "note": "片段只提到 Lwów（蘇軍 9 月 22 日 09:00 進攻）、Brześć（德軍移交蘇軍）和 Warsaw/Praga 砲擊。這些是單點事件，沒有點名一條戰線經過的 2 個以上城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r4:main:1939-09-28",
+   "kind": "not_found",
+   "note": "片段只有 Halder 日誌的日期標題和 FRUS 的文件目錄，沒有該日戰線經過的城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r4:main:1939-10-01",
+   "kind": "not_found",
+   "note": "片段與 10 月 1 日的戰線位置無關，只有 Halder 的雜項記事、FRUS 的電報目錄和 10th Army 的人事資料。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r4:main:1939-10-06",
+   "kind": "not_found",
+   "note": "片段只提到 Kock（及 LeMO 的 Lublin）是殘部投降的地點，沒有描述戰線走向，也沒有構成戰線的 2 個以上城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r5:mokra",
+   "kind": "not_found",
+   "note": "IPN 片段只寫 Wołyńska BK 在 Mokra 阻擋德軍第 4 裝甲師「整天」，沒有明寫日期。起日找不到。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r5:wizna",
+   "kind": "not_found",
+   "note": "片段只有 9 月 9 日晚德軍通過 Wizna 防線，以及 9 月 10 日防禦結束。Kennedy 寫 10th Panzer Division「the day it attacked」渡過 Narew，但沒有給出日期。起日找不到。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r5:radom",
+   "kind": "not_found",
+   "note": "片段沒有 Radom 包圍戰的起日。Kennedy 和 DA Digest 只有籠統敘述，Halder 的 Radom 條目與包圍戰無關。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r5:modlin",
+   "kind": "not_found",
+   "note": "片段只有投降日期（9 月 28 日停火，9 月 29 日正式投降）。Halder 9 月 16 日提到 Modlin，但那是指揮電話，不是 Modlin 戰鬥的起日。起日找不到。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r5:tomaszow",
+   "kind": "not_found",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r5:wilno",
+   "kind": "not_found",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r5:grodno",
+   "kind": "not_found",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r5:szack",
+   "kind": "not_found",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-01"
+  },
+  {
+   "target": "r3:main:de-hgr-nord",
+   "kind": "not_found",
+   "note": "片段只有索引、圖說與墓地資料，沒有北方集團軍群的位置。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r7:de-14-armee:wilhelmlist",
+   "kind": "not_found",
+   "note": "片段只有腳註、地圖標註與批評文字，沒有第14軍團指揮官的就任日。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r3:main:de-xix-ak",
+   "kind": "not_found",
+   "note": "片段只是參考書目，沒有第19軍的位置與日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r3:main:de-xv-ak",
+   "kind": "not_found",
+   "note": "片段只是參考書目，沒有第15軍的位置與日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r3:main:de-xvi-ak",
+   "kind": "not_found",
+   "note": "片段只是參考書目，沒有第16軍的位置與日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r3:main:de-xiv-ak",
+   "kind": "not_found",
+   "note": "片段只是參考書目，沒有第14軍的位置與日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r3:main:de-xxii-ak",
+   "kind": "not_found",
+   "note": "片段只是參考書目，沒有第22軍的位置與日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r7:de-pz-div-kempf:Kempf",
+   "kind": "not_found",
+   "note": "片段只提到 14 日 Kempf 裝甲師砲擊 Garwolin，沒有 Kempf 的就任日。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r3:main:de-2-mot-div",
+   "kind": "not_found",
+   "note": "片段只是參考書目，沒有第2摩托化步兵師的位置與日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r3:main:pl-armia-modlin:dates",
+   "kind": "not_found",
+   "note": "片段提到的 Błonie、Palmiry 等是騎兵旅的輜重、通信中隊或騎兵集群的移動，不是莫德林集團軍本身；沒有該集團軍的日期加地點。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r3:main:pl-armia-krakow:dates",
+   "kind": "not_found",
+   "note": "片段只有書目與腳註引用，沒有克拉科夫集團軍的位置與日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r3:main:pl-armia-karpaty",
+   "kind": "not_found",
+   "note": "片段只有書目與腳註引用，沒有喀爾巴阡集團軍的位置與日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r3:main:pl-armia-prusy",
+   "kind": "not_found",
+   "note": "片段談的是波茲南集團軍與 25 步兵師，另有書目，沒有普魯士集團軍的位置與日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r3:main:pl-obrona-warszawy:dates",
+   "kind": "not_found",
+   "note": "片段中的 9 月 9 日 Otwock 等是騎兵旅指揮官的行動，不是華沙守軍的位置；沒有守軍的日期加地點。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r7:pl-obrona-modlina:Thommée",
+   "kind": "not_found",
+   "note": "片段只說 Thommée 在 9–10 日指揮 GO「Piotrków」並下達命令，沒有就任日，也沒有說他指揮莫德林防禦。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r3:main:pl-9-dp",
+   "kind": "not_found",
+   "note": "片段只是師史書目，沒有第9步兵師的位置與日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r7:pl-obrona-lwowa:Władysław Langner",
+   "kind": "not_found",
+   "note": "片段只說 Langner 在 9 月 7 日下令，屬於某日時在任，沒有就任日。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r3:main:pl-8-dp",
+   "kind": "not_found",
+   "note": "片段只是師史書目，沒有第8步兵師的位置與日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r3:main:pl-5-dp",
+   "kind": "not_found",
+   "note": "片段只是師史書目，沒有第5步兵師的位置與日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r3:main:pl-sgo-narew",
+   "kind": "not_found",
+   "note": "片段只寫 SGO „Narew” 的防區範圍（Narew、Biebrza、Kanał Augustowski），沒有任何具體日期配上具體城鎮的部隊位置。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r3:main:pl-armia-pomorze:dates",
+   "kind": "not_found",
+   "note": "片段只提到 9 月 5 日最高統帥部希望 Pomorze 與 Poznań 兩軍趕到 Warta 與 Wisła 之間，沒有點名 Pomorze 軍所在的城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r3:main:pl-armia-poznan:dates",
+   "kind": "not_found",
+   "note": "片段只寫 Poznań 軍的任務與最終防線（Żnin–Mogilno–Skulsk 等），沒有標明日期的部隊位置。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r3:main:pl-armia-lodz",
+   "kind": "not_found",
+   "note": "片段講的是 Kresowa BK 在 2–3 日抵達軍作戰地域，以及 9 月 3 日成立作戰群，都不是 Łódź 軍本身在某日某城鎮的位置。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r7:pl-sgo-narew:Czesław Młot-Fijałkowski",
+   "kind": "not_found",
+   "note": "片段只說他是 SGO „Narew” 的指揮官，沒有就任日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r7:pl-armia-pomorze:Władysław Bortnowski",
+   "kind": "not_found",
+   "note": "片段中的 Bortnowski 只是被引用的作者，沒有就任 Pomorze 軍指揮官的日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r7:pl-armia-poznan:Tadeusz Kutrzeba",
+   "kind": "not_found",
+   "note": "片段只寫他是 Poznań 軍指揮官，以及某日的通話，沒有就任日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r7:pl-armia-lodz:Juliusz Rómmel",
+   "kind": "not_found",
+   "note": "片段只寫他在各日指揮 Łódź 軍，沒有就任日期。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r4:main:1939-09-12",
+   "kind": "not_found",
+   "note": "片段只提到 9 月 13 日在 Mińsk Mazowiecki 與 Kałuszyn 一帶的攻勢和沿 Wisła 的警戒，沒有點名前線經過的城鎮，不構成前線頂點。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r4:main:1939-09-20",
+   "kind": "not_found",
+   "note": "片段是 Kresowa BK 殘部的行軍與集結（Wierzchowiny、Wojsławice–Grabowiec 等），不是戰線經過的城鎮，也無雙方戰線的描述。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r4:main:1939-09-22",
+   "kind": "not_found",
+   "note": "片段只講 Kresowa BK 在 9 月 22 日解散，沒有戰線經過的具名城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r4:main:1939-09-28",
+   "kind": "not_found",
+   "note": "片段是巡邏聯絡與各部隊駐地（Żółkiewka、Wierzbnica、Sobieska Wola），沒有戰線經過的城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r4:main:1939-10-01",
+   "kind": "not_found",
+   "note": "片段只寫 Płonka 等上校群向 RKKA 投降與集中地點，沒有戰線描述。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r4:main:1939-10-06",
+   "kind": "not_found",
+   "note": "片段只寫某軍官被俘後的營地與地點，沒有戰線描述。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r5:mokra",
+   "kind": "not_found",
+   "note": "片段只提到 Wołyńska BK 在 Mokra 作戰，沒有交戰起日或止日。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r5:wizna",
+   "kind": "not_found",
+   "note": "片段只描述 Wizna 防禦地段的位置，沒有交戰的起日。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r5:radom",
+   "kind": "not_found",
+   "note": "片段只提到 Radom 的地理位置與行軍方向，沒有交戰起日。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  },
+  {
+   "target": "r5:modlin",
+   "kind": "not_found",
+   "note": "片段只提到 Armia „Modlin” 與 Modlin 的過橋行軍，沒有交戰起日。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-02"
+  }
+ ]
+}

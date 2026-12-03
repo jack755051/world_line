@@ -1,0 +1,73 @@
+{
+ "rule": "zh paragraphs>=3, zh chars>=300, every position/role start+end",
+ "people": [
+  {
+   "key": "bg-ferdinand-i",
+   "name": "Ferdinand I of Bulgaria",
+   "paragraphs": 5,
+   "zhChars": 852,
+   "terms": 0,
+   "termsFull": 0,
+   "termsFlagged": 0,
+   "termsMissing": 0,
+   "termCoverage": null,
+   "meetsMinimum": true,
+   "documentedShortfall": false,
+   "startGapsInGaps": 0,
+   "openTerms": [],
+   "verdict": "OK"
+  },
+  {
+   "key": "py-ayala-eligio",
+   "name": "José Eligio Ayala",
+   "paragraphs": 4,
+   "zhChars": 540,
+   "terms": 2,
+   "termsFull": 0,
+   "termsFlagged": 2,
+   "termsMissing": 0,
+   "termCoverage": 0.0,
+   "meetsMinimum": false,
+   "documentedShortfall": false,
+   "startGapsInGaps": 2,
+   "openTerms": [
+    {
+     "kind": "position",
+     "key": "ayala-finance-minister-1920",
+     "missing": "end",
+     "flagged": true
+    },
+    {
+     "kind": "position",
+     "key": "ayala-finance-minister-1928",
+     "missing": "end",
+     "flagged": true
+    }
+   ],
+   "cClauses": 2,
+   "cZhChars": 37,
+   "cDates": 1,
+   "cSupplement": true,
+   "verdict": "A/B不足，已用C補"
+  },
+  {
+   "key": "ec-baquerizo-moreno",
+   "name": "Alfredo Baquerizo Moreno",
+   "paragraphs": 4,
+   "zhChars": 424,
+   "terms": 0,
+   "termsFull": 0,
+   "termsFlagged": 0,
+   "termsMissing": 0,
+   "termCoverage": null,
+   "meetsMinimum": true,
+   "documentedShortfall": false,
+   "startGapsInGaps": 5,
+   "openTerms": [],
+   "verdict": "OK"
+  }
+ ],
+ "failingKeys": [
+  "py-ayala-eligio"
+ ]
+}

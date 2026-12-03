@@ -42,13 +42,16 @@ public sealed class SupplementsAndGapsTests(PostGisFixture fx)
     }
 
     [Fact]
-    public async Task Event_citation_without_usage_rights_or_locator_is_rejected()
+    public async Task Event_citation_needs_locator_but_not_usage_rights()
     {
+        // source-rules §3：引用事實、80 字內短引文不受授權限制；Tai 2026-12-01 選「照規則改」，事件引文不再檢查授權（取代 2026-10-29「史實資料必須有使用權」對事件的適用）
         var k = new ApiTestKit(fx);
         var uk = await k.Regime("uk");
         var unlicensed = await k.Source(kind: "peer_reviewed", license: null, title: "paper");
         var ok = await k.Source(kind: "official_record", title: "FRUS");
         await ApiTestKit.Expect(await k.W.PostAsJsonAsync("/api/v1/events", Event("1939-09-03", "1939-09-04", [uk], Cite(unlicensed, "p. 1"))),
+            HttpStatusCode.Created);
+        await ApiTestKit.Expect(await k.W.PostAsJsonAsync("/api/v1/events", Event("1939-09-03", "1939-09-04", [uk], Cite(unlicensed, " "))),
             HttpStatusCode.BadRequest, "SOURCE_NOT_QUALIFIED");
         await ApiTestKit.Expect(await k.W.PostAsJsonAsync("/api/v1/events", Event("1939-09-03", "1939-09-04", [uk], Cite(ok, " "))),
             HttpStatusCode.BadRequest, "SOURCE_NOT_QUALIFIED");

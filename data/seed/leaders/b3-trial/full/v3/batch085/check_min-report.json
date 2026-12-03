@@ -1,0 +1,67 @@
+{
+ "rule": "zh paragraphs>=3, zh chars>=300, every position/role start+end",
+ "people": [
+  {
+   "key": "fi-cajander",
+   "name": "Aimo Kaarlo Cajander",
+   "paragraphs": 3,
+   "zhChars": 376,
+   "terms": 0,
+   "termsFull": 0,
+   "termsFlagged": 0,
+   "termsMissing": 0,
+   "termCoverage": null,
+   "meetsMinimum": true,
+   "documentedShortfall": false,
+   "startGapsInGaps": 2,
+   "openTerms": [],
+   "verdict": "OK"
+  },
+  {
+   "key": "tr-saydam",
+   "name": "İbrahim Refik Saydam",
+   "paragraphs": 3,
+   "zhChars": 449,
+   "terms": 4,
+   "termsFull": 3,
+   "termsFlagged": 1,
+   "termsMissing": 0,
+   "termCoverage": 0.75,
+   "meetsMinimum": false,
+   "documentedShortfall": false,
+   "startGapsInGaps": 0,
+   "openTerms": [
+    {
+     "kind": "role",
+     "key": "saydam-chp-secretary-general",
+     "missing": "end",
+     "flagged": true
+    }
+   ],
+   "cClauses": 3,
+   "cZhChars": 77,
+   "cDates": 0,
+   "cSupplement": true,
+   "verdict": "A/B不足，已用C補"
+  },
+  {
+   "key": "be-schollaert",
+   "name": "Frans Schollaert",
+   "paragraphs": 4,
+   "zhChars": 548,
+   "terms": 6,
+   "termsFull": 6,
+   "termsFlagged": 0,
+   "termsMissing": 0,
+   "termCoverage": 1.0,
+   "meetsMinimum": true,
+   "documentedShortfall": false,
+   "startGapsInGaps": 0,
+   "openTerms": [],
+   "verdict": "OK"
+  }
+ ],
+ "failingKeys": [
+  "tr-saydam"
+ ]
+}

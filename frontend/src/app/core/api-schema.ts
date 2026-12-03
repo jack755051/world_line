@@ -148,6 +148,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/events/{id}/citations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AppendEventCitation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/events/{id}/retraction": {
         parameters: {
             query?: never;
@@ -238,6 +254,54 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["CreateSovereigntyRecord"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sovereignty-records/{id}/citations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AddSovereigntyRecordCitation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sovereignty-disputes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["CreateSovereigntyDispute"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sovereignty-disputes/{id}/retraction": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["RetractSovereigntyDispute"];
         delete?: never;
         options?: never;
         head?: never;
@@ -382,6 +446,54 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["CreateLeaderBio"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/leader-bios/{id}/field-citations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AddLeaderBioFieldCitation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/leader-bio-field-citations/{id}/retraction": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["RetractLeaderBioFieldCitation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/leader-bios/{id}/revisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["ReviseLeaderBio"];
         delete?: never;
         options?: never;
         head?: never;
@@ -548,6 +660,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/alignments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetAlignmentsOnDate"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/alignments/systems": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetCampSystems"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/alignments/supplements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetAlignmentSupplementsOnDate"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/sovereignty": {
         parameters: {
             query?: never;
@@ -556,6 +716,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["GetSovereignty"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sovereignty/dispute-zones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetSovereigntyDisputeZones"];
         put?: never;
         post?: never;
         delete?: never;
@@ -644,10 +820,33 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/campaigns/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetCampaign"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        AlignmentSupplementDto: {
+            /** Format: uuid */
+            regimeId: string;
+            system: string;
+            side: string;
+            events: components["schemas"]["SupplementEventDto"][];
+        };
         ApiResponseOfCapitalMapDto: {
             /** Format: int32 */
             statusCode: number | string;
@@ -663,6 +862,16 @@ export interface components {
             statusCode: number | string;
             message: string;
             data: null | components["schemas"]["CapitalRecordDto"];
+            code?: null | string;
+            errors?: null | {
+                [key: string]: string[];
+            };
+        };
+        ApiResponseOfCitationDto: {
+            /** Format: int32 */
+            statusCode: number | string;
+            message: string;
+            data: null | components["schemas"]["CitationDto"];
             code?: null | string;
             errors?: null | {
                 [key: string]: string[];
@@ -728,11 +937,41 @@ export interface components {
                 [key: string]: string[];
             };
         };
+        ApiResponseOfDisputeZonesDto: {
+            /** Format: int32 */
+            statusCode: number | string;
+            message: string;
+            data: null | components["schemas"]["DisputeZonesDto"];
+            code?: null | string;
+            errors?: null | {
+                [key: string]: string[];
+            };
+        };
         ApiResponseOfEventDto: {
             /** Format: int32 */
             statusCode: number | string;
             message: string;
             data: null | components["schemas"]["EventDto"];
+            code?: null | string;
+            errors?: null | {
+                [key: string]: string[];
+            };
+        };
+        ApiResponseOfIReadOnlyListOfAlignmentSupplementDto: {
+            /** Format: int32 */
+            statusCode: number | string;
+            message: string;
+            data: null | components["schemas"]["AlignmentSupplementDto"][];
+            code?: null | string;
+            errors?: null | {
+                [key: string]: string[];
+            };
+        };
+        ApiResponseOfIReadOnlyListOfCampSystemDto: {
+            /** Format: int32 */
+            statusCode: number | string;
+            message: string;
+            data: null | components["schemas"]["CampSystemDto"][];
             code?: null | string;
             errors?: null | {
                 [key: string]: string[];
@@ -758,11 +997,31 @@ export interface components {
                 [key: string]: string[];
             };
         };
+        ApiResponseOfJsonObject: {
+            /** Format: int32 */
+            statusCode: number | string;
+            message: string;
+            data: null | components["schemas"]["JsonObject"];
+            code?: null | string;
+            errors?: null | {
+                [key: string]: string[];
+            };
+        };
         ApiResponseOfLeaderBioDto: {
             /** Format: int32 */
             statusCode: number | string;
             message: string;
             data: null | components["schemas"]["LeaderBioDto"];
+            code?: null | string;
+            errors?: null | {
+                [key: string]: string[];
+            };
+        };
+        ApiResponseOfLeaderBioFieldCitationDto: {
+            /** Format: int32 */
+            statusCode: number | string;
+            message: string;
+            data: null | components["schemas"]["LeaderBioFieldCitationDto"];
             code?: null | string;
             errors?: null | {
                 [key: string]: string[];
@@ -888,6 +1147,16 @@ export interface components {
                 [key: string]: string[];
             };
         };
+        ApiResponseOfSovereigntyDisputeDto: {
+            /** Format: int32 */
+            statusCode: number | string;
+            message: string;
+            data: null | components["schemas"]["SovereigntyDisputeDto"];
+            code?: null | string;
+            errors?: null | {
+                [key: string]: string[];
+            };
+        };
         ApiResponseOfSovereigntyMapDto: {
             /** Format: int32 */
             statusCode: number | string;
@@ -938,6 +1207,17 @@ export interface components {
                 [key: string]: string[];
             };
         };
+        AppendEventCitationRequest: {
+            /** Format: uuid */
+            sourceId: null | string;
+            locator: null | string;
+            evidenceNote: null | string;
+            grade: null | string;
+            gradeBasis: null | string;
+            note: null | {
+                [key: string]: string;
+            };
+        };
         AppendEventParticipantRequest: {
             /** Format: uuid */
             regimeId: null | string;
@@ -945,6 +1225,117 @@ export interface components {
             note: null | {
                 [key: string]: string;
             };
+        };
+        BioDetailCitationDto: {
+            /** Format: uuid */
+            id: string;
+            locator: string;
+            quote: string;
+            quoteLang: null | string;
+            evidenceNote: null | string;
+            accessedOn: string;
+            grade: null | string;
+            datePrecision: null | string;
+            source: components["schemas"]["SourceDto"];
+        };
+        BioGapDto: {
+            /** Format: uuid */
+            id: string;
+            target: string;
+            gapKind: string;
+            note: null | string;
+            checkedOn: string;
+        };
+        BioParagraphDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            ord: number | string;
+            period: null | components["schemas"]["DatePeriodDto"];
+            periodStartPrecision: null | string;
+            periodEndPrecision: null | string;
+            heading: null | {
+                [key: string]: string;
+            };
+            body: {
+                [key: string]: string;
+            };
+            citations: components["schemas"]["BioDetailCitationDto"][];
+        };
+        BioPositionDto: {
+            /** Format: uuid */
+            id: string;
+            seedKey: string;
+            /** Format: uuid */
+            regimeId: null | string;
+            organization: null | {
+                [key: string]: string;
+            };
+            title: {
+                [key: string]: string;
+            };
+            positionKind: string;
+            period: components["schemas"]["DatePeriodDto"];
+            startPrecision: null | string;
+            endPrecision: null | string;
+            note: null | string;
+            citations: components["schemas"]["BioDetailCitationDto"][];
+        };
+        BioRoleDto: {
+            /** Format: uuid */
+            id: string;
+            seedKey: string;
+            /** Format: uuid */
+            regimeId: null | string;
+            organization: null | {
+                [key: string]: string;
+            };
+            title: {
+                [key: string]: string;
+            };
+            roleKind: string;
+            period: components["schemas"]["DatePeriodDto"];
+            startPrecision: null | string;
+            endPrecision: null | string;
+            acting: boolean;
+            t14Rule: null | string;
+            note: null | string;
+            citations: components["schemas"]["BioDetailCitationDto"][];
+        };
+        BioSupplementCDto: {
+            displayFlag: string;
+            grade: string;
+            items: components["schemas"]["BioSupplementCItemDto"][];
+        };
+        BioSupplementCItemDto: {
+            /** Format: uuid */
+            id: string;
+            kind: string;
+            target: string;
+            text: null | {
+                [key: string]: string;
+            };
+            value: null | string;
+            valuePrecision: null | string;
+            url: string;
+            wikiLang: string;
+            quote: string;
+            quoteLang: null | string;
+            locator: string;
+            accessedOn: string;
+        };
+        CampSystemDto: {
+            system: string;
+            /** Format: date */
+            start: string;
+            /** Format: date */
+            end: string;
+            /** Format: uuid */
+            startEventId: string;
+            /** Format: uuid */
+            endEventId: string;
+            /** Format: date */
+            bothCampsFrom: null | string;
         };
         CapitalFeature: {
             /** Format: uuid */
@@ -986,6 +1377,12 @@ export interface components {
             locator: string;
             role: string;
             evidenceNote: string;
+            grade?: null | string;
+            /** Format: date-time */
+            addedAt?: null | string;
+            additionNote?: null | {
+                [key: string]: string;
+            };
         };
         CitationInput: {
             /** Format: uuid */
@@ -1205,6 +1602,14 @@ export interface components {
             participants?: null | components["schemas"]["EventParticipantInput"][];
             citations?: null | components["schemas"]["EventCitationInput"][];
         };
+        CreateLeaderBioFieldCitationRequest: {
+            field: null | string;
+            /** Format: uuid */
+            sourceId: null | string;
+            locator: null | string;
+            evidenceNote?: null | string;
+            accessedOn?: null | string;
+        };
         CreateLeaderBioRequest: {
             name: null | string;
             nameZh?: null | string;
@@ -1223,6 +1628,19 @@ export interface components {
             fieldSources?: unknown;
             /** @default false */
             isTest: boolean;
+            deathDatePrecision?: null | string;
+            wikidataQid?: null | string;
+            portrait?: null | components["schemas"]["CreateLeaderPortraitRequest"];
+            citations?: null | components["schemas"]["CreateLeaderBioFieldCitationRequest"][];
+        };
+        CreateLeaderPortraitRequest: {
+            url: null | string;
+            sourceUrl: null | string;
+            author: null | string;
+            licenseCode: null | string;
+            licenseUrl: null | string;
+            attribution: null | string;
+            retrievedOn: null | string;
         };
         CreateLeaderRecordRequest: {
             /** Format: uuid */
@@ -1263,6 +1681,8 @@ export interface components {
             note?: null | {
                 [key: string]: string;
             };
+            system?: null | string;
+            side?: null | string;
         };
         CreateRegimeRelationRequest: {
             /** Format: uuid */
@@ -1295,6 +1715,35 @@ export interface components {
             localCopyPath?: null | string;
             catalogId?: null | string;
             note?: null | string;
+            grade?: null | string;
+            gradeBasis?: null | string;
+            family?: null | string;
+        };
+        CreateSovereigntyDisputeClaimRequest: {
+            /** Format: uuid */
+            claimantRegimeId: null | string;
+            /** Format: uuid */
+            recordId: null | string;
+            position: null | {
+                [key: string]: string;
+            };
+            effective?: null | boolean;
+        };
+        CreateSovereigntyDisputeRequest: {
+            slug: null | string;
+            summary: null | {
+                [key: string]: string;
+            };
+            claims: null | components["schemas"]["CreateSovereigntyDisputeClaimRequest"][];
+            kind?: null | string;
+        };
+        CreateSovereigntyRecordCitationRequest: {
+            /** Format: uuid */
+            sourceId: null | string;
+            locator: null | string;
+            evidenceNote: null | string;
+            grade: null | string;
+            gradeBasis: null | string;
         };
         CreateSovereigntyRecordRequest: {
             /** Format: uuid */
@@ -1337,11 +1786,38 @@ export interface components {
             /** Format: date */
             end: null | string;
         };
+        DisputeZoneCollection: {
+            features: components["schemas"]["DisputeZoneFeature"][];
+            type?: null | string;
+        };
+        DisputeZoneFeature: {
+            /** Format: uuid */
+            id: string;
+            geometry: components["schemas"]["JsonElement"];
+            properties: components["schemas"]["DisputeZoneProperties"];
+            type?: null | string;
+        };
+        DisputeZoneProperties: {
+            /** Format: uuid */
+            disputeId: string;
+            slug: string;
+            summary: {
+                [key: string]: string;
+            };
+            claimantRegimeSlugs: string[];
+        };
+        DisputeZonesDto: {
+            /** Format: date */
+            date: string;
+            featureCollection: components["schemas"]["DisputeZoneCollection"];
+        };
         EventCitationInput: {
             /** Format: uuid */
             sourceId: null | string;
             locator: null | string;
             evidenceNote: null | string;
+            grade?: null | string;
+            gradeBasis?: null | string;
         };
         EventDto: {
             /** Format: uuid */
@@ -1404,6 +1880,7 @@ export interface components {
             endUncertainty?: null | components["schemas"]["DatePeriodDto"];
         };
         JsonElement: unknown;
+        JsonObject: Record<string, never>;
         LeaderBioDto: {
             /** Format: uuid */
             id: string;
@@ -1428,6 +1905,31 @@ export interface components {
             retractionReason: null | string;
             /** Format: date-time */
             createdAt: string;
+            deathDatePrecision?: null | string;
+            wikidataQid?: null | string;
+            portrait?: null | components["schemas"]["LeaderPortraitDto"];
+            /** Format: uuid */
+            supersededBy?: null | string;
+            fieldCitations?: null | components["schemas"]["LeaderBioFieldCitationDto"][];
+            terms?: null | components["schemas"]["LeaderTermDto"][];
+            paragraphs?: null | components["schemas"]["BioParagraphDto"][];
+            positions?: null | components["schemas"]["BioPositionDto"][];
+            roles?: null | components["schemas"]["BioRoleDto"][];
+            gaps?: null | components["schemas"]["BioGapDto"][];
+            supplementC?: null | components["schemas"]["BioSupplementCDto"];
+        };
+        LeaderBioFieldCitationDto: {
+            /** Format: uuid */
+            id: string;
+            field: string;
+            locator: string;
+            evidenceNote: null | string;
+            accessedOn: string;
+            source: components["schemas"]["SourceDto"];
+            quote?: null | string;
+            quoteLang?: null | string;
+            grade?: null | string;
+            datePrecision?: null | string;
         };
         LeaderBioSummaryDto: {
             /** Format: uuid */
@@ -1440,6 +1942,8 @@ export interface components {
             summary: null | {
                 [key: string]: string;
             };
+            deathDatePrecision?: null | string;
+            portrait?: null | components["schemas"]["LeaderPortraitDto"];
         };
         LeaderFeature: {
             /** Format: uuid */
@@ -1458,11 +1962,21 @@ export interface components {
             /** Format: uuid */
             personId?: null | string;
             bio?: null | components["schemas"]["LeaderBioSummaryDto"];
+            citations?: null | components["schemas"]["BioDetailCitationDto"][];
         };
         LeaderMapDto: {
             /** Format: date */
             date: string;
             features: components["schemas"]["LeaderFeature"][];
+        };
+        LeaderPortraitDto: {
+            url: string;
+            sourceUrl: string;
+            author: null | string;
+            licenseCode: string;
+            licenseUrl: null | string;
+            attribution: string;
+            retrievedOn: string;
         };
         LeaderRecordDto: {
             /** Format: uuid */
@@ -1479,6 +1993,22 @@ export interface components {
             verified: boolean;
             /** Format: uuid */
             personId?: null | string;
+        };
+        LeaderTermDto: {
+            /** Format: uuid */
+            recordId: string;
+            /** Format: uuid */
+            regimeId: string;
+            regimeSlug: string;
+            regimeName: null | {
+                [key: string]: string;
+            };
+            role: string;
+            title: null | string;
+            validPeriod: components["schemas"]["DatePeriodDto"];
+            source: string;
+            sourceUrl: null | string;
+            citations?: null | components["schemas"]["BioDetailCitationDto"][];
         };
         LinkLeaderPersonRequest: {
             /** Format: uuid */
@@ -1537,6 +2067,7 @@ export interface components {
             id: string;
             /** Format: uuid */
             regimeId: string;
+            system: string;
             camp: string;
             validPeriod: components["schemas"]["DatePeriodDto"];
             /** Format: uuid */
@@ -1545,6 +2076,7 @@ export interface components {
                 [key: string]: string;
             };
             citations: components["schemas"]["CitationDto"][];
+            side?: null | string;
         };
         RegimeDto: {
             /** Format: uuid */
@@ -1631,6 +2163,10 @@ export interface components {
         RetractionRequest: {
             reason: null | string;
         };
+        ReviseLeaderBioRequest: {
+            reason: null | string;
+            bio: null | components["schemas"]["CreateLeaderBioRequest"];
+        };
         SnapshotRefDto: {
             /** Format: uuid */
             id: string;
@@ -1658,6 +2194,31 @@ export interface components {
             localCopyPath: null | string;
             catalogId: null | string;
             note: null | string;
+            grade?: null | string;
+            gradeBasis?: null | string;
+            family?: null | string;
+        };
+        SovereigntyDisputeClaimDto: {
+            /** Format: uuid */
+            claimantRegimeId: string;
+            claimantRegimeSlug: string;
+            /** Format: uuid */
+            recordId: null | string;
+            position: {
+                [key: string]: string;
+            };
+            effective: null | boolean;
+        };
+        SovereigntyDisputeDto: {
+            /** Format: uuid */
+            id: string;
+            slug: string;
+            summary: {
+                [key: string]: string;
+            };
+            claims: components["schemas"]["SovereigntyDisputeClaimDto"][];
+            /** @default contested */
+            kind: string;
         };
         SovereigntyEventRefDto: {
             /** Format: uuid */
@@ -1697,6 +2258,11 @@ export interface components {
             };
             regimeAlignment?: null | components["schemas"]["RegimeAlignmentDto"];
             occupation?: null | components["schemas"]["OccupationRefDto"];
+            confidence?: null | string;
+            confidenceBasis?: null | string;
+            recordCitations?: null | components["schemas"]["CitationDto"][];
+            startDatePrecision?: null | string;
+            disputes?: null | components["schemas"]["SovereigntyDisputeDto"][];
         };
         SovereigntyMapDto: {
             /** Format: date */
@@ -2271,6 +2837,68 @@ export interface operations {
             };
         };
     };
+    AppendEventCitation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppendEventCitationRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfEventDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+        };
+    };
     RetractEvent: {
         parameters: {
             query?: never;
@@ -2335,7 +2963,9 @@ export interface operations {
     };
     GetRegimeAlignments: {
         parameters: {
-            query?: never;
+            query?: {
+                system?: string;
+            };
             header?: never;
             path: {
                 id: string;
@@ -2635,6 +3265,181 @@ export interface operations {
             };
             /** @description Unauthorized */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+        };
+    };
+    AddSovereigntyRecordCitation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSovereigntyRecordCitationRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfCitationDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+        };
+    };
+    CreateSovereigntyDispute: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSovereigntyDisputeRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfSovereigntyDisputeDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+        };
+    };
+    RetractSovereigntyDispute: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RetractionRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfRetractionDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+            /** @description Not Found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -3129,6 +3934,192 @@ export interface operations {
             };
         };
     };
+    AddLeaderBioFieldCitation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateLeaderBioFieldCitationRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfLeaderBioFieldCitationDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+        };
+    };
+    RetractLeaderBioFieldCitation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RetractionRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfRetractionDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+        };
+    };
+    ReviseLeaderBio: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviseLeaderBioRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfLeaderBioDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+        };
+    };
     LinkLeaderPerson: {
         parameters: {
             query?: never;
@@ -3248,6 +4239,7 @@ export interface operations {
         parameters: {
             query?: {
                 date?: string;
+                system?: string;
             };
             header?: never;
             path?: never;
@@ -3453,6 +4445,90 @@ export interface operations {
             };
         };
     };
+    GetAlignmentsOnDate: {
+        parameters: {
+            query?: {
+                date?: string;
+                system?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfIReadOnlyListOfRegimeAlignmentDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+        };
+    };
+    GetCampSystems: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfIReadOnlyListOfCampSystemDto"];
+                };
+            };
+        };
+    };
+    GetAlignmentSupplementsOnDate: {
+        parameters: {
+            query?: {
+                date?: string;
+                system?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfIReadOnlyListOfAlignmentSupplementDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+        };
+    };
     GetSovereignty: {
         parameters: {
             query?: {
@@ -3472,6 +4548,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ApiResponseOfSovereigntyMapDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+        };
+    };
+    GetSovereigntyDisputeZones: {
+        parameters: {
+            query?: {
+                date?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfDisputeZonesDto"];
                 };
             };
             /** @description Bad Request */
@@ -3640,6 +4747,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ApiResponseOfLeaderBioDto"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfObject"];
+                };
+            };
+        };
+    };
+    GetCampaign: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfJsonObject"];
                 };
             };
             /** @description Not Found */

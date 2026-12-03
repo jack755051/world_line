@@ -111,9 +111,9 @@ test('11 網址日期無效 → toast', async ({ page }) => {
   await page.screenshot({ path: out('11-invalid-date-toast') });
 });
 
-test('12 早期時段提示 1935-05-01', async ({ page }) => {
+test('12 早期時段 1935-05-01（不再有資料不完整提示）', async ({ page }) => {
   await page.goto('/?date=1935-05-01');
-  await expect(page.getByTestId('timeline-incomplete-info')).toBeVisible();
+  await expect(page.getByTestId('timeline-incomplete-info')).toHaveCount(0);
   await page.waitForTimeout(800);
   await page.screenshot({ path: out('12-early-period-1935-05-01') });
 });

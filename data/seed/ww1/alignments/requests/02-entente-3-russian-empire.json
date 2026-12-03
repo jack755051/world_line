@@ -1,0 +1,36 @@
+{
+  "_placeholder": "AL1_RU_EMP_ENTENTE",
+  "_post": "/api/v1/regimes/{{REGIME_RUSSIAN_EMPIRE}}/alignments",
+  "body": {
+    "system": "ww1",
+    "camp": "entente",
+    "validPeriod": {
+      "start": "1914-09-05",
+      "end": "1917-03-15"
+    },
+    "citations": [
+      {
+        "sourceId": "{{SRC_CMD671}}",
+        "role": "primary",
+        "locator": "p. 7（Declaration II：義大利加入 1914-09-05 倫敦宣言）",
+        "evidenceNote": "英國敕令文書所刊 1915-04-26 宣言：義大利政府決定「accede to the Declaration made at London, the 5th September, 1914」，即英法俄三國政府的宣言。"
+      },
+      {
+        "sourceId": "{{SRC_MARTENS_NRG3_X}}",
+        "role": "date_check",
+        "locator": "No. 107, pp. 326–327（日本加入的換文中引用宣言全文）",
+        "evidenceNote": "宣言全文：「The French, Russian, and British Governments mutually engage not」不單獨媾和；文末「Done at London, in triplicate, this 5th day of September, 1914.」。"
+      },
+      {
+        "sourceId": "{{SRC_LIVRE_JAUNE_1914}}",
+        "role": "date_check",
+        "locator": "Chapitre VII（p. 155 之後一頁；掃描 leaf 178）",
+        "evidenceNote": "法國外長通電「Paris, le 4 septembre 1914.」，記「La déclaration suivante a été signée ce matin au Foreign Office, à Londres.」——與英方文本的 9 月 5 日說法衝突，見 README 決定 1（Tai 2026-11-25 照建議）。"
+      }
+    ],
+    "note": {
+      "zh-Hant": "依憲法 §6「陣營」：1914 年《倫敦宣言》（英法俄互不單獨媾和）簽署國。起日 1914-09-05 依英方文本；法國黃皮書記 9 月 4 日「今晨簽署」，兩個 A 級來源說法衝突（README 決定 1（Tai 2026-11-25 照建議））。迄日 1917-03-15 是本政權在資料庫的存續迄日（二月革命，由俄國臨時政府接續），依政權期間截斷，不是退出文件（README 決定 5（Tai 2026-11-25 照建議））。",
+      "en": "Signatory of the Declaration of London (no separate peace). Start 1914-09-05 per the British text; the French Yellow Book says it was signed on the morning of 4 September — conflicting A sources (pending decision 1). End 1917-03-15 = end of this regime in the DB (truncation, not an exit document; pending decision 5)."
+    }
+  }
+}

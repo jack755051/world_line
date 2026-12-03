@@ -1,0 +1,738 @@
+{
+ "mapKey": "kennedy-map-8",
+ "tool": "tools/battles/georef_local.py",
+ "rule": "最近 8 個控制點仿射；留一 95 百分位 ≤ 15.0 km；控制點全用；凸包外不用（Tai 2026-11-26 核可，計算前定好）",
+ "control_points": 23,
+ "loo_median_km": 7.82,
+ "loo_p95_km": 27.59,
+ "loo_max_km": 31.25,
+ "passes": false,
+ "precision_km": 32.6,
+ "worst": [
+  [
+   "Jastrow",
+   31.2
+  ],
+  [
+   "Bad Polzin",
+   28.9
+  ],
+  [
+   "Danzig",
+   15.8
+  ],
+  [
+   "Lomza",
+   15.8
+  ],
+  [
+   "Koenigsberg",
+   13.6
+  ],
+  [
+   "Mohrungen",
+   11.4
+  ],
+  [
+   "Poznan (Posen)",
+   10.4
+  ],
+  [
+   "Wejherowo (Neustadt)",
+   9.9
+  ]
+ ],
+ "features": [
+  {
+   "label": "NORTH",
+   "unitKey": "de-hgr-nord",
+   "echelon": "army_group",
+   "px": [
+    241.0,
+    372.0
+   ],
+   "insideHull": false,
+   "lonlat": null
+  },
+  {
+   "label": "FOURTH",
+   "unitKey": "de-4-armee",
+   "echelon": "army",
+   "px": [
+    403.0,
+    427.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    17.29671,
+    53.62783
+   ]
+  },
+  {
+   "label": "THIRD",
+   "unitKey": "de-3-armee",
+   "echelon": "army",
+   "px": [
+    757.0,
+    326.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    19.92753,
+    54.01291
+   ]
+  },
+  {
+   "label": "207",
+   "unitKey": null,
+   "echelon": "division",
+   "px": [
+    458.0,
+    317.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    17.60193,
+    54.05138
+   ]
+  },
+  {
+   "label": "218",
+   "unitKey": null,
+   "echelon": "division",
+   "px": [
+    440.0,
+    410.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    17.57827,
+    53.69973
+   ]
+  },
+  {
+   "label": "20(Mtz)",
+   "unitKey": "de-20-mot-div",
+   "echelon": "division",
+   "px": [
+    440.0,
+    441.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    17.55237,
+    53.56462
+   ]
+  },
+  {
+   "label": "2(Mtz)",
+   "unitKey": "de-2-mot-div",
+   "echelon": "division",
+   "px": [
+    500.0,
+    460.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    17.9241,
+    53.46899
+   ]
+  },
+  {
+   "label": "23",
+   "unitKey": null,
+   "echelon": "division",
+   "px": [
+    475.0,
+    478.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    17.77437,
+    53.40127
+   ]
+  },
+  {
+   "label": "3",
+   "unitKey": "de-3-pz-div",
+   "echelon": "division",
+   "px": [
+    518.0,
+    482.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    18.06643,
+    53.37495
+   ]
+  },
+  {
+   "label": "32",
+   "unitKey": null,
+   "echelon": "division",
+   "px": [
+    552.0,
+    478.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    18.35194,
+    53.3929
+   ]
+  },
+  {
+   "label": "3",
+   "unitKey": null,
+   "echelon": "division",
+   "px": [
+    560.0,
+    499.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    18.41199,
+    53.30324
+   ]
+  },
+  {
+   "label": "II",
+   "unitKey": "de-ii-ak",
+   "echelon": "corps",
+   "px": [
+    485.0,
+    507.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    17.89159,
+    53.29828
+   ]
+  },
+  {
+   "label": "XIX",
+   "unitKey": "de-xix-ak",
+   "echelon": "corps",
+   "px": [
+    518.0,
+    503.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    18.0596,
+    53.2851
+   ]
+  },
+  {
+   "label": "73",
+   "unitKey": null,
+   "echelon": "division",
+   "px": [
+    354.0,
+    492.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    16.94952,
+    53.36903
+   ]
+  },
+  {
+   "label": "III",
+   "unitKey": "de-iii-ak",
+   "echelon": "corps",
+   "px": [
+    414.0,
+    518.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    17.37477,
+    53.2564
+   ]
+  },
+  {
+   "label": "Netze",
+   "unitKey": null,
+   "echelon": "brigade",
+   "px": [
+    408.0,
+    540.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    17.32424,
+    53.1645
+   ]
+  },
+  {
+   "label": "50",
+   "unitKey": "de-50-inf-div",
+   "echelon": "division",
+   "px": [
+    461.0,
+    527.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    17.71159,
+    53.21584
+   ]
+  },
+  {
+   "label": "208",
+   "unitKey": null,
+   "echelon": "division",
+   "px": [
+    294.0,
+    553.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    16.49595,
+    53.11681
+   ]
+  },
+  {
+   "label": "Eberhard",
+   "unitKey": null,
+   "echelon": "brigade",
+   "px": [
+    569.0,
+    277.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    18.58796,
+    54.25939
+   ]
+  },
+  {
+   "label": "10",
+   "unitKey": "de-10-pz-div",
+   "echelon": "division",
+   "px": [
+    704.0,
+    304.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    19.5682,
+    54.12628
+   ]
+  },
+  {
+   "label": "Medem",
+   "unitKey": null,
+   "echelon": "regiment",
+   "px": [
+    617.0,
+    324.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    18.93728,
+    54.06012
+   ]
+  },
+  {
+   "label": "XXI",
+   "unitKey": "de-xxi-ak",
+   "echelon": "corps",
+   "px": [
+    637.0,
+    435.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    19.03358,
+    53.5808
+   ]
+  },
+  {
+   "label": "21",
+   "unitKey": null,
+   "echelon": "division",
+   "px": [
+    607.0,
+    460.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    18.81756,
+    53.47127
+   ]
+  },
+  {
+   "label": "228",
+   "unitKey": null,
+   "echelon": "division",
+   "px": [
+    641.0,
+    460.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    19.05469,
+    53.48955
+   ]
+  },
+  {
+   "label": "I",
+   "unitKey": "de-i-ak",
+   "echelon": "corps",
+   "px": [
+    835.0,
+    458.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    20.43348,
+    53.44623
+   ]
+  },
+  {
+   "label": "217",
+   "unitKey": null,
+   "echelon": "division",
+   "px": [
+    798.0,
+    491.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    20.16819,
+    53.3187
+   ]
+  },
+  {
+   "label": "11",
+   "unitKey": null,
+   "echelon": "division",
+   "px": [
+    853.0,
+    480.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    20.5416,
+    53.35282
+   ]
+  },
+  {
+   "label": "61",
+   "unitKey": null,
+   "echelon": "division",
+   "px": [
+    838.0,
+    501.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    20.4279,
+    53.26846
+   ]
+  },
+  {
+   "label": "Wodrig",
+   "unitKey": "de-korps-wodrig",
+   "echelon": "corps",
+   "px": [
+    913.0,
+    505.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    20.95031,
+    53.2351
+   ]
+  },
+  {
+   "label": "Kempf",
+   "unitKey": "de-pz-div-kempf",
+   "echelon": "division",
+   "px": [
+    942.0,
+    511.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    21.14496,
+    53.19817
+   ]
+  },
+  {
+   "label": "1",
+   "unitKey": null,
+   "echelon": "division",
+   "px": [
+    896.0,
+    525.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    20.81745,
+    53.16099
+   ]
+  },
+  {
+   "label": "12",
+   "unitKey": null,
+   "echelon": "division",
+   "px": [
+    923.0,
+    525.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    21.00313,
+    53.14936
+   ]
+  },
+  {
+   "label": "206",
+   "unitKey": null,
+   "echelon": "division",
+   "px": [
+    903.0,
+    434.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    20.92792,
+    53.5208
+   ]
+  },
+  {
+   "label": "Brand",
+   "unitKey": "de-korps-brand",
+   "echelon": "corps",
+   "px": [
+    1076.0,
+    202.0
+   ],
+   "insideHull": false,
+   "lonlat": null
+  },
+  {
+   "label": "1",
+   "unitKey": null,
+   "echelon": "brigade",
+   "px": [
+    945.0,
+    547.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    21.11998,
+    53.05038
+   ]
+  },
+  {
+   "label": "Frontier Guard Units",
+   "unitKey": null,
+   "echelon": "group",
+   "px": [
+    715.0,
+    433.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    19.56677,
+    53.59338
+   ]
+  },
+  {
+   "label": "27",
+   "unitKey": "pl-27-dp",
+   "echelon": "division",
+   "px": [
+    548.0,
+    401.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    18.35172,
+    53.725
+   ]
+  },
+  {
+   "label": "Pom.",
+   "unitKey": null,
+   "echelon": "brigade",
+   "px": [
+    557.0,
+    427.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    18.41033,
+    53.61124
+   ]
+  },
+  {
+   "label": "9",
+   "unitKey": "pl-9-dp",
+   "echelon": "division",
+   "px": [
+    573.0,
+    455.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    18.53497,
+    53.49183
+   ]
+  },
+  {
+   "label": "16",
+   "unitKey": "pl-16-dp",
+   "echelon": "division",
+   "px": [
+    588.0,
+    510.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    18.57643,
+    53.26358
+   ]
+  },
+  {
+   "label": "4",
+   "unitKey": null,
+   "echelon": "division",
+   "px": [
+    627.0,
+    510.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    18.91397,
+    53.27714
+   ]
+  },
+  {
+   "label": "15",
+   "unitKey": null,
+   "echelon": "division",
+   "px": [
+    512.0,
+    580.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    18.03307,
+    52.98731
+   ]
+  },
+  {
+   "label": "26",
+   "unitKey": null,
+   "echelon": "division",
+   "px": [
+    332.0,
+    615.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    16.763,
+    52.86432
+   ]
+  },
+  {
+   "label": "Now.",
+   "unitKey": null,
+   "echelon": "brigade",
+   "px": [
+    780.0,
+    570.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    19.95441,
+    52.99942
+   ]
+  },
+  {
+   "label": "20",
+   "unitKey": null,
+   "echelon": "division",
+   "px": [
+    826.0,
+    570.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    20.28427,
+    52.98641
+   ]
+  },
+  {
+   "label": "8",
+   "unitKey": "pl-8-dp",
+   "echelon": "division",
+   "px": [
+    866.0,
+    570.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    20.57575,
+    52.98118
+   ]
+  },
+  {
+   "label": "Maz.",
+   "unitKey": null,
+   "echelon": "brigade",
+   "px": [
+    1000.0,
+    508.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    21.53318,
+    53.18572
+   ]
+  },
+  {
+   "label": "18",
+   "unitKey": "pl-18-dp",
+   "echelon": "division",
+   "px": [
+    1070.0,
+    531.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    22.01064,
+    53.05335
+   ]
+  },
+  {
+   "label": "Podl.",
+   "unitKey": null,
+   "echelon": "brigade",
+   "px": [
+    1124.0,
+    427.0
+   ],
+   "insideHull": false,
+   "lonlat": null
+  },
+  {
+   "label": "1",
+   "unitKey": null,
+   "echelon": "division",
+   "px": [
+    1045.0,
+    652.0
+   ],
+   "insideHull": true,
+   "lonlat": [
+    21.74803,
+    52.55225
+   ]
+  }
+ ]
+}

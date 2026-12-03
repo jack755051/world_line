@@ -1,0 +1,192 @@
+# 合併報告：poland_1939 2026-12-01-text-regrade-01-requote
+
+已寫入，2026-12-01，`tools/battles/merge.py`。候選檔：`/Users/jack755051/wl-battle-staging/poland_1939/candidates/2026-12-01-text-regrade-01-requote.json`（text，tools/battles/regrade.py）。
+
+| 結果 | 筆數 |
+|---|---|
+| 自動合併 | 0 |
+| 依 Tai 決定寫入 | 175 |
+| 列給 Tai | 0 |
+| 退件 | 0 |
+| Tai 決定不收 | 0 |
+| 已存在 | 0 |
+| 查無（寫進 gaps.json） | 0 |
+
+## 依 Tai 決定寫入（175）
+
+- `c-f8eac7ece354` change r1-units.json ["de-okh"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-c8929e5fdf0f` change r1-units.json ["de-hgr-nord"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-4428d05659bb` change r1-units.json ["de-hgr-sued"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-539856764334` change r1-units.json ["de-3-armee"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-a01d5e530837` change r1-units.json ["de-4-armee"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-8591671f93b4` change r1-units.json ["de-8-armee"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-afc3e99620b1` change r1-units.json ["de-10-armee"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-a010e61c51c7` change r1-units.json ["de-14-armee"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-e0de3219e38e` change r1-units.json ["de-luftflotte-1"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-bd0c50df9afd` change r1-units.json ["de-luftflotte-4"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-75a25138f697` change r1-units.json ["de-i-ak"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-957a7d6a1763` change r1-units.json ["de-korps-wodrig"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-316f9803df32` change r1-units.json ["de-xxi-ak"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-8cfc9ffec651` change r1-units.json ["de-korps-brand"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-d3fb886001c7` change r1-units.json ["de-xix-ak"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-765736716a78` change r1-units.json ["de-ii-ak"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-dffcd2e4584a` change r1-units.json ["de-iii-ak"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-dbb8f16fae73` change r1-units.json ["de-xiii-ak"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-fd34be2f899e` change r1-units.json ["de-x-ak"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-de63ea8e1745` change r1-units.json ["de-xv-ak"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-84788e4d5ad6` change r1-units.json ["de-iv-ak"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-dc43a657f2f2` change r1-units.json ["de-xvi-ak"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-00c20b6f9567` change r1-units.json ["de-xi-ak"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-7b961a44d347` change r1-units.json ["de-xiv-ak"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-aca31574a1c7` change r1-units.json ["de-xviii-ak"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-6081e2f1fb4c` change r1-units.json ["de-xvii-ak"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-779a1fd2164b` change r1-units.json ["de-viii-ak"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-ae10d1331752` change r1-units.json ["de-vii-ak"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-b7e110fcd4b6` change r1-units.json ["de-xxii-ak"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-e850b9d985d7` change r1-units.json ["de-gruppe-falkenhorst"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-ca9eb7d1ec54` change r1-units.json ["de-gruppe-gienanth"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-ff4178017e60` change r1-units.json ["de-pz-div-kempf"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-80ebcb2e7f77` change r1-units.json ["de-10-pz-div"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-772c11b3d92e` change r1-units.json ["de-3-pz-div"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-104d66d032a2` change r1-units.json ["de-20-mot-div"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-ae17fe8a9842` change r1-units.json ["de-2-mot-div"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-6367ec02ecb3` change r1-units.json ["de-4-pz-div"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-b0b0857944f4` change r1-units.json ["de-1-pz-div"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-dcdff30bc5a9` change r1-units.json ["de-2-pz-div"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-ba8ec2c7f122` change r1-units.json ["de-1-geb-div"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-0e83f2ede6a3` change r1-units.json ["de-50-inf-div"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-a012ef6c4314` change r1-units.json ["pl-naczelny-wodz"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-d380aec8bddb` change r1-units.json ["pl-armia-modlin"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-9173b0344557` change r1-units.json ["pl-sgo-narew"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-30112f630037` change r1-units.json ["pl-armia-pomorze"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-44bcc03e88c6` change r1-units.json ["pl-armia-poznan"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-09565dfddffa` change r1-units.json ["pl-armia-lodz"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-84e34a02683b` change r1-units.json ["pl-armia-krakow"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-d8cc952db09d` change r1-units.json ["pl-armia-karpaty"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-51231d166bfd` change r1-units.json ["pl-sgo-polesie"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-62e3f1fa98c7` change r1-units.json ["pl-obrona-warszawy"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-483237cdf78f` change r1-units.json ["pl-obrona-modlina"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-c04b1ab35ede` change r1-units.json ["pl-low"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-1a5a26c1e200` change r1-units.json ["pl-rejon-umocniony-hel"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-46fbee592f02` change r1-units.json ["pl-westerplatte"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-ec497d7a33e2` change r1-units.json ["pl-obrona-lwowa"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-3b460c5527ce` change r1-units.json ["pl-7-dp"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-2b49f7451a32` change r1-units.json ["pl-6-dp"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-7735d241ca89` change r1-units.json ["pl-21-dpg"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-d9c3e85f1759` change r1-units.json ["pl-23-dp"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-fd0c8cff616e` change r1-units.json ["pl-9-dp"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-b16d05471d5b` change r1-units.json ["pl-27-dp"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-1e2642262cc9` change r1-units.json ["pl-16-dp"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-0433987728f3` change r1-units.json ["pl-10-dp"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-3d7f270e5a64` change r1-units.json ["pl-28-dp"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-d4a9f5144dc0` change r1-units.json ["pl-30-dp"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-f27e5b88501a` change r1-units.json ["pl-14-dp"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-5ff3898c05a3` change r1-units.json ["pl-25-dp"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-f77cf4bab9a2` change r1-units.json ["pl-5-dp"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-86f9244bdd02` change r1-units.json ["pl-12-dp"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-3a877810075c` change r1-units.json ["su-belorussian-front"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-b88ceabd2a18` change r1-units.json ["su-ukrainian-front"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-1fca9763fa17` change r3-unit-positions.json ["pl-armia-modlin", "1939-09-01"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-d54eb6759c3e` change r3-unit-positions.json ["de-i-ak", "1939-09-02"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-c4ca0ecc0f8f` change r3-unit-positions.json ["de-i-ak", "1939-09-03"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-5632024965cf` change r3-unit-positions.json ["de-korps-wodrig", "1939-09-03"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-199855c7ac8c` change r3-unit-positions.json ["de-xxi-ak", "1939-09-02"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-9a01b67f3cd9` change r3-unit-positions.json ["pl-16-dp", "1939-09-03"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-e1a4bcf9244f` change r3-unit-positions.json ["de-4-pz-div", "1939-09-08"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-e5371656287c` change r3-unit-positions.json ["de-8-armee", "1939-09-07"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-d829485c3c6b` change r3-unit-positions.json ["de-8-armee", "1939-09-11"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-c7f34fbce892` change r3-unit-positions.json ["pl-armia-poznan", "1939-09-11"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-bda115fb8433` change r3-unit-positions.json ["de-10-armee", "1939-09-09"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-1cdac6cddb56` change r3-unit-positions.json ["de-hgr-sued", "1939-09-13"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-49cb024148f9` change r3-unit-positions.json ["de-10-pz-div", "1939-09-14"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-35ae2711d499` change r3-unit-positions.json ["de-20-mot-div", "1939-09-17"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-2c6a4ecc4b4d` change r3-unit-positions.json ["de-3-pz-div", "1939-09-17"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-09d2eaf90ac1` change r3-unit-positions.json ["de-1-geb-div", "1939-09-12"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-c03ff4a7c9da` change r3-unit-positions.json ["de-xviii-ak", "1939-09-14"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-9308990bac64` change r3-unit-positions.json ["pl-low", "1939-09-14"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-8ee13951fa13` change r3-unit-positions.json ["pl-obrona-warszawy", "1939-09-27"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-b441a8395ed3` change r3-unit-positions.json ["pl-obrona-modlina", "1939-09-29"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-600152dee844` change r3-unit-positions.json ["pl-rejon-umocniony-hel", "1939-10-01"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-29a3916c2973` change r3-unit-positions.json ["pl-sgo-polesie", "1939-10-04"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-091ef16a290d` change r3-unit-positions.json ["de-viii-ak", "1939-09-13"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-7cfe15f882a7` change r3-unit-positions.json ["de-iv-ak", "1939-09-15"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-16452f28fa25` change r4-text-vertices.json ["1939-10-01", "de|su", "de-su-demarcation-1939-10-01"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-e5261daaddff` change r4-text-vertices.json ["1939-09-05", "de", "de-advance-1939-09-05-text"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-739d9a5338f5` change r4-text-vertices.json ["1939-09-10", "de", "de-advance-1939-09-10-text"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-dcf3cfb7f282` change r4-text-vertices.json ["1939-09-17", "de", "de-advance-1939-09-17-text"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-f808dc674508` change r4-text-vertices.json ["1939-09-03", "de", "de-front-1939-09-03-text"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-8149e5c55c27` change r5-engagements.json ["westerplatte"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-83b53baf436a` change r5-engagements.json ["mlawa"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-b7842e5be63f` change r5-engagements.json ["tuchola"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-9939aa19759d` change r5-engagements.json ["wizna"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-384c52c8bfc1` change r5-engagements.json ["warsaw"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-b128e258a3b5` change r5-engagements.json ["bzura"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-1e6a58a22a05` change r5-engagements.json ["radom"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-8efdcf332b41` change r5-engagements.json ["lwow"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-e170e006518b` change r5-engagements.json ["brzesc"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-9effbc38bf81` change r5-engagements.json ["gdynia-oksywie"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-9f7590b53232` change r5-engagements.json ["modlin"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-375071b52f1f` change r5-engagements.json ["hel"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-ca47a781fd6b` change r5-engagements.json ["kock"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-df61c6256bd4` change r6-site-control.json ["Danzig", "1939-09-01"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-5b2537bd9789` change r6-site-control.json ["Mlawa defenses", "1939-09-03"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-4e45ebfdce5c` change r6-site-control.json ["Wejherowo", "1939-09-09"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-c437a4edb35c` change r6-site-control.json ["Puck (Putzig)", "1939-09-09"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-e3b2997db1cf` change r6-site-control.json ["Gdynia", "1939-09-14"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-d4abf799178d` change r6-site-control.json ["Brzesc (Citadel)", "1939-09-17"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-09abfc311b9d` change r6-site-control.json ["Oksywie", "1939-09-19"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-6dfff3cb1cc3` change r6-site-control.json ["Lwow", "1939-09-21"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-79c57804f556` change r6-site-control.json ["Warsaw", "1939-09-27"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-d04b89c5a52f` change r6-site-control.json ["Modlin", "1939-09-29"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-6c69f73a9aa7` change r6-site-control.json ["Hela", "1939-10-01"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-686e28181ed8` change r6-site-control.json ["Kock", "1939-10-06"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-7222236f2081` change r6-site-control.json ["Cracow", "1939-09-06"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-0035bebe9f3c` change r7-commanders.json ["de-okh", "walthervonbrauchitsch"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-c9c26086b785` change r7-commanders.json ["de-hgr-nord", "fedorvonbock"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-0957b9932ffb` change r7-commanders.json ["de-hgr-sued", "gerdvonrundstedt"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-ce5598133a5c` change r7-commanders.json ["de-3-armee", "georgvonkuchler"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-dc642119942f` change r7-commanders.json ["de-4-armee", "gunthervonkluge"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-39e68677ed31` change r7-commanders.json ["de-8-armee", "Johannes Blaskowitz"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-fc36de168bb9` change r7-commanders.json ["de-10-armee", "Walther von Reichenau"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-312e32709a38` change r7-commanders.json ["de-14-armee", "wilhelmlist"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-450a698917ec` change r7-commanders.json ["de-luftflotte-1", "albertkesselring"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-0f7bfcd195c2` change r7-commanders.json ["de-luftflotte-4", "Alexander Löhr"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-402bb690a8e9` change r7-commanders.json ["de-xix-ak", "heinzguderian"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-25f28660b414` change r7-commanders.json ["de-korps-wodrig", "Wodrig"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-07826456a1b7` change r7-commanders.json ["de-korps-brand", "Brand"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-9597687f6478` change r7-commanders.json ["de-gruppe-falkenhorst", "Falkenhorst"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-4128651ee9b3` change r7-commanders.json ["de-gruppe-gienanth", "Gienanth"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-2d1d589adee6` change r7-commanders.json ["de-pz-div-kempf", "Kempf"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-b27980a50750` change r7-commanders.json ["pl-armia-modlin", "Emil Krukowicz-Przedrzymirski"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-50bf844ed443` change r7-commanders.json ["pl-sgo-narew", "Czesław Młot-Fijałkowski"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-a61d29bca203` change r7-commanders.json ["pl-armia-pomorze", "Władysław Bortnowski"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-784d1a887f96` change r7-commanders.json ["pl-armia-poznan", "Tadeusz Kutrzeba"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-099c5af91345` change r7-commanders.json ["pl-armia-lodz", "Juliusz Rómmel"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-e1c661850427` change r7-commanders.json ["pl-obrona-warszawy", "Juliusz Rómmel"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-fb073d1f7a56` change r7-commanders.json ["pl-armia-krakow", "Antoni Szylling"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-53482e5f5b24` change r7-commanders.json ["pl-armia-karpaty", "Kazimierz Fabrycy"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-edd154b3c61f` change r7-commanders.json ["pl-obrona-modlina", "Thommée"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-18db56e8b3cd` change r7-commanders.json ["pl-rejon-umocniony-hel", "Józef Unrug"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-62702b302ae9` change r7-commanders.json ["pl-low", "Stanisław Dąbek"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-cd8b4bf79cdd` change r7-commanders.json ["su-belorussian-front", "Kovalev"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-35cbd297d659` change r7-commanders.json ["su-ukrainian-front", "semyontimoshenko"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-af35cf18edc8` change r7-missing-people.json ["Johannes Blaskowitz"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-eacdb0da2a9c` change r7-missing-people.json ["Walther von Reichenau"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-1474c1780901` change r7-missing-people.json ["Alexander Löhr"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-a3506a3387a9` change r7-missing-people.json ["Wodrig"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-407eddd0bcc3` change r7-missing-people.json ["Brand"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-ef05f060597d` change r7-missing-people.json ["Falkenhorst"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-5e4b3659998b` change r7-missing-people.json ["Gienanth"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-f63947549342` change r7-missing-people.json ["Kempf"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-10096820fa7e` change r7-missing-people.json ["Emil Krukowicz-Przedrzymirski"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-5552aecd9f1f` change r7-missing-people.json ["Czesław Młot-Fijałkowski"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-d2318f6f90e0` change r7-missing-people.json ["Władysław Bortnowski"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-7d9d2e47683a` change r7-missing-people.json ["Tadeusz Kutrzeba"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-851bbeb6e457` change r7-missing-people.json ["Juliusz Rómmel"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-40969b761413` change r7-missing-people.json ["Antoni Szylling"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-cc98e016b794` change r7-missing-people.json ["Kazimierz Fabrycy"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-47a7d4ded8d7` change r7-missing-people.json ["Thommée"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-7862ce0de297` change r7-missing-people.json ["Józef Unrug"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-9b8c57f023d8` change r7-missing-people.json ["Stanisław Dąbek"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+- `c-2bd738afff65` change r7-missing-people.json ["Kovalev"]：op＝change：修改或撤掉既有紀錄一律列給 Tai；Tai 決定收（decisions.md D-006）
+

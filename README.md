@@ -39,7 +39,7 @@ world_line/
 
 | 項目 | 位置 | 說明 |
 |---|---|---|
-| api 映像 | `registry.digitalocean.com/sanring/worldline-api:<API_IMAGE_TAG>` | DigitalOcean Container Registry（私有） |
+| api 映像 | `ghcr.io/sanringtech/worldline-api:<API_IMAGE_TAG>` | GitHub Container Registry（sanringtech 組織） |
 | web 映像 | `jackdai850817/worldline-web:<WEB_IMAGE_TAG>` | Docker Hub（公開）；前端靜態檔＋nginx |
 | compose | `docker-compose.prod.yml` | postgres、redis、api、martin、web；只有 web 綁 `127.0.0.1:4080` |
 | 環境檔 | `.env.prod`（由 `env.prod.example` 複製） | 映像標籤、埠、Postgres 帳密、API key |
@@ -61,7 +61,7 @@ cd frontend && pnpm install && pnpm start
 ```bash
 cp env.prod.example .env.prod         # 第一次：填 POSTGRES_USER、POSTGRES_PASSWORD、WORLDLINE_API_KEY
 
-docker login registry.digitalocean.com   # 推 api 用（DO 讀寫 token）
+gh auth token | docker login ghcr.io -u jack755051 --password-stdin   # 推 api 用（gh 需有 write:packages：gh auth refresh -h github.com -s write:packages）
 docker login                             # 推 web 用（Docker Hub jackdai850817）
 
 ./scripts/prod-images.sh build-push        # api、web 都建＋推（沿用 .env.prod 標籤）
@@ -85,6 +85,26 @@ ssh root@<VPS_IP> 'ls -l ~/worldline/tiles/boundaries.pmtiles ~/worldline/tiles/
 ```
 
 換新版圖磚：傳新版本檔、改 symlink，再 `docker compose -f docker-compose.prod.yml --env-file .env.prod restart martin`。
+
+之後換版用腳本（傳帶版本的檔、不刪舊檔、比對 sha256、原子切換 symlink、有 `.pmtiles` 時重啟 martin、更新 `version.json`，結尾印回滾指令）：
+
+```bash
+scripts/release-tiles.sh --dry-run tools/tiles/out/overlay-v<hash>.json
+scripts/release-tiles.sh tools/tiles/out/overlay-v<hash>.json [tools/tiles/out/boundaries-v<hash>.pmtiles ...]
+```
+
+## 版本檔 version.json（頁首版本）
+
+頁首的版本號與提示讀 VPS 上的 `tiles/version.json`（nginx 以 `/version.json` 提供、`no-cache`；web 容器已掛 `tiles/` 到 `/srv/tiles`）。它不在映像裡，只換資料時也會更新；檔案不在或內容不對時，前端退回建置時的 `package.json` 版本。
+
+```json
+{ "version": "0.0.4", "updatedAt": "…", "image": { "tag": "v0.0.4", "commit": "abc1234" },
+  "db": { "releasedAt": "…" }, "overlay": { "version": "<hash>", "releasedAt": "…" }, "boundaries": { "version": "<hash>" } }
+```
+
+- `scripts/set-version.sh --version 0.0.4 --commit <sha>`：換映像（程式版本）後
+- `scripts/release-db.sh` 結尾自動跑 `set-version.sh --db`；`scripts/release-tiles.sh` 結尾自動跑 `set-version.sh --tiles`（讀 symlink 記版本）
+- 只換資料時 `version` 不動（仍是部署中的程式版本）；資料的日期在提示與「版本資訊」頁
 
 ## 資料搬遷（開發庫 → 正式庫，第一次上線）
 
@@ -112,11 +132,32 @@ docker compose -f docker-compose.prod.yml --env-file .env.prod exec postgres \
   pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --no-owner --no-privileges /restore/worldline.dump
 ```
 
+## 資料發佈（開發庫 → 正式庫，之後每次更新）
+
+正式庫內容全部來自開發庫（5442 `worldline_borders_dev`），所以每次發佈都是整包取代：
+
+```bash
+scripts/release-db.sh --dry-run    # 先看：只做本機唯讀檢查並列出每一步指令（不 ssh、不寫庫）
+scripts/release-db.sh              # 正式執行；動正式庫前會兩次要求輸入 release
+```
+
+腳本流程（ssh 別名 `sanring-worldline`，VPS 目錄 `~/worldline`；可用 `VPS=`、`REMOTE_DIR=`、`BACKUP_DIR=` 覆寫）：
+
+1. 檢查開發庫容器與 VPS 上的 compose、`.env.prod`、`restore/`、postgres 版本與現有筆數。
+2. `pg_dump -Fc` 開發庫到 `~/wl-db-backups/release-<時間>-dev.dump`（`--dump FILE` 可沿用現成 dump），記 sha256。
+3. 備份正式庫：VPS 上 `backups/prod-<時間>.dump`，並拉回本機 `~/wl-db-backups/`。
+4. `scp` 到 `~/worldline/restore/`，比對 sha256。
+5. 還原到新資料庫 `worldline_release_<時間>`（此時正式庫不受影響）。
+6. 停 api → 舊庫改名 `<POSTGRES_DB>_prev_<時間>`、新庫改名為 `POSTGRES_DB` → 起 api。
+7. 健康檢查（`/api/healthz`、首頁）與筆數對照；最後印出回滾指令（把兩個名字改回、起 api）。
+
+腳本不刪任何資料庫或備份；確認新版沒問題後再手動 DROP `_prev_` 庫。只換資料時不需要重建映像；schema 有新 migration 時資料隨 dump 一起帶過去（`WORLDLINE_MIGRATE_ON_STARTUP=false`），但 api 映像要同時換成相同版本。
+
 ## VPS：啟動／停止／更新
 
 ```bash
 cd ~/worldline
-docker login registry.digitalocean.com          # 用 DO 唯讀 token（api 是私有映像）
+docker login ghcr.io -u <user> --password-stdin   # api 套件是私有的：用另一把只有 read:packages 的 PAT（不要用推送用的 token）
 
 docker compose -f docker-compose.prod.yml --env-file .env.prod pull
 docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --remove-orphans

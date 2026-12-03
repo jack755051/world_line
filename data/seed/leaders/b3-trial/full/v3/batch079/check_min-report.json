@@ -1,0 +1,79 @@
+{
+ "rule": "zh paragraphs>=3, zh chars>=300, every position/role start+end",
+ "people": [
+  {
+   "key": "af-nadir-shah",
+   "name": "Mohammad Nadir Shah",
+   "paragraphs": 3,
+   "zhChars": 495,
+   "terms": 0,
+   "termsFull": 0,
+   "termsFlagged": 0,
+   "termsMissing": 0,
+   "termCoverage": null,
+   "meetsMinimum": true,
+   "documentedShortfall": false,
+   "startGapsInGaps": 0,
+   "openTerms": [],
+   "verdict": "OK"
+  },
+  {
+   "key": "hr-pavelic",
+   "name": "Ante Pavelić",
+   "paragraphs": 4,
+   "zhChars": 679,
+   "terms": 3,
+   "termsFull": 0,
+   "termsFlagged": 3,
+   "termsMissing": 0,
+   "termCoverage": 0.0,
+   "meetsMinimum": false,
+   "documentedShortfall": false,
+   "startGapsInGaps": 1,
+   "openTerms": [
+    {
+     "kind": "position",
+     "key": "pavelic-national-assembly-1927",
+     "missing": "end",
+     "flagged": true
+    },
+    {
+     "kind": "role",
+     "key": "pavelic-hsp-leadership",
+     "missing": "end",
+     "flagged": true
+    },
+    {
+     "kind": "role",
+     "key": "pavelic-ustasha-poglavnik",
+     "missing": "end",
+     "flagged": true
+    }
+   ],
+   "cClauses": 1,
+   "cZhChars": 37,
+   "cDates": 3,
+   "cSupplement": true,
+   "verdict": "A/B不足，已用C補"
+  },
+  {
+   "key": "ir-mohammad-reza",
+   "name": "Mohammad Reza Pahlavi",
+   "paragraphs": 4,
+   "zhChars": 433,
+   "terms": 0,
+   "termsFull": 0,
+   "termsFlagged": 0,
+   "termsMissing": 0,
+   "termCoverage": null,
+   "meetsMinimum": true,
+   "documentedShortfall": false,
+   "startGapsInGaps": 0,
+   "openTerms": [],
+   "verdict": "OK"
+  }
+ ],
+ "failingKeys": [
+  "hr-pavelic"
+ ]
+}

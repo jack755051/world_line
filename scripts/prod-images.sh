@@ -10,6 +10,9 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 export DOCKER_DEFAULT_PLATFORM=linux/amd64
+# web 映像的版本資訊（Dockerfile.web 的 WL_COMMIT／WL_BUILD_TIME；映像內沒有 .git）
+export WL_COMMIT="${WL_COMMIT:-$(git rev-parse --short HEAD 2>/dev/null || echo unknown)}"
+export WL_BUILD_TIME="${WL_BUILD_TIME:-$(date -u +%Y-%m-%dT%H:%M:%SZ)}"
 ENV_FILE="${ENV_FILE:-.env.prod}"
 COMPOSE=(docker compose -f docker-compose.prod.yml --env-file "$ENV_FILE")
 
@@ -48,7 +51,7 @@ fi
 case "$ENV_FILE" in /*) ef="$ENV_FILE" ;; *) ef="./$ENV_FILE" ;; esac
 set -a; . "$ef"; set +a
 for s in "${services[@]}"; do
-  if [ "$s" = api ]; then img="${API_IMAGE:-registry.digitalocean.com/sanring/worldline-api}:${API_IMAGE_TAG:-latest}"
+  if [ "$s" = api ]; then img="${API_IMAGE:-ghcr.io/sanringtech/worldline-api}:${API_IMAGE_TAG:-latest}"
   else img="${WEB_IMAGE:-jackdai850817/worldline-web}:${WEB_IMAGE_TAG:-latest}"; fi
   echo "$s → ${img}（$(docker image inspect -f '{{.Os}}/{{.Architecture}}' "$img" 2>/dev/null || echo 未在本機)）"
 done

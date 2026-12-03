@@ -1,8 +1,8 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import type { ConflictMapDto, ControlMapDto, RegimeDto, SovereigntyMapDto, TimelineSnapshotDto, RegimeEventDto } from './api/api-types';
+import type { ConflictMapDto, ControlMapDto, RegimeDto, SovereigntyMapDto, TimelineSnapshotDto, RegimeEventDto, RegimeAlignmentDto, CampSystemDto, AlignmentSupplementDto } from './api/api-types';
 import { LruCache, addDaysIso, intervalKey, neighborDates } from './change-points';
 import { WorldLineApi } from './api/world-line-api';
-import type { CapitalsDto, LeadersDto } from './api/world-line-api';
+import type { CapitalsDto, DisputeZonesDto, LeadersDto } from './api/world-line-api';
 import { AtlasState } from './atlas-state';
 import { isAbort } from './delayed-flag';
 import { readBoundarySource, type BoundarySource } from './boundary-source';
@@ -90,6 +90,10 @@ export class AtlasData {
 
   /** 衝突圖示資料：失敗時保留上一次成功的結果（圖示只在點選政權後才顯示）。 */
   readonly conflicts = signal<ConflictMapDto | null>(null);
+  /** 當天各筆主權爭議的重疊範圍（憲法 R6、I3）；geojson、tiles 兩種模式都直接向 API 取（資料量很小）。 */
+  readonly disputeZones = signal<DisputeZonesDto | null>(null);
+  private readonly dzCache = new LruCache<DisputeZonesDto>(60);
+  private dzSeq = 0;
   readonly conflictsStatus = signal<LoadStatus>('idle');
   /** 政權相關事件（政權面板時間線），依政權 id 快取；不隨日期變。 */
   readonly regimeEvents = signal<Record<string, RegimeEventDto[]>>({});
@@ -107,6 +111,72 @@ export class AtlasData {
   readonly leadersStatus = signal<LoadStatus>('idle');
   private readonly leaCache = new LruCache<LeadersDto>(60);
   private leaSeq = 0;
+
+  /**
+   * 陣營切片（GET /alignments?date=&system=，陣營視角用，Decision 6）：只在陣營視角開著時取；依「體系:日期」快取。
+   * 失敗時清空（不沿用別天或別體系的陣營，避免把舊歸屬畫成今天的）。
+   * supplements：同日同體系的「已參戰（未簽宣言／未簽約）」補充（GET /alignments/supplements），與切片一起到、一起換，
+   * 地圖只更新一次。補充取不到時當作沒有（不影響陣營切片），也不寫進快取，下次再取。
+   */
+  readonly alignments = signal<{ date: string; system: string; slices: RegimeAlignmentDto[]; supplements: AlignmentSupplementDto[] } | null>(null);
+  readonly alignmentsStatus = signal<LoadStatus>('idle');
+  private readonly aliCache = new LruCache<{ slices: RegimeAlignmentDto[]; supplements: AlignmentSupplementDto[] }>(60);
+  private aliSeq = 0;
+
+  /** 陣營體系的戰爭起訖（GET /alignments/systems）：整個工作階段只取一次；失敗時回 null，下次再試。 */
+  readonly campSystems = signal<CampSystemDto[] | null>(null);
+  private campSystemsReq: Promise<CampSystemDto[] | null> | null = null;
+  loadCampSystems(): Promise<CampSystemDto[] | null> {
+    const have = this.campSystems();
+    if (have) return Promise.resolve(have);
+    this.campSystemsReq ??= this.api.campSystems().then(
+      (list) => {
+        this.campSystems.set(list);
+        return list;
+      },
+      () => {
+        this.campSystemsReq = null;
+        return null;
+      },
+    );
+    return this.campSystemsReq;
+  }
+
+  async loadAlignments(date: string, system: string): Promise<void> {
+    const my = ++this.aliSeq;
+    this.restart('ali');
+    const key = `${system}:${date}`;
+    const hit = this.aliCache.get(key);
+    if (hit) {
+      this.alignments.set({ date, system, ...hit });
+      this.alignmentsStatus.set('ok');
+      return;
+    }
+    this.alignmentsStatus.set('loading');
+    try {
+      const signal = this.begin('ali');
+      let suppOk = true;
+      const [slices, supplements] = await Promise.all([
+        this.api.alignments(date, system, signal),
+        this.api.alignmentSupplements(date, system, signal).catch((e: unknown) => {
+          if (isAbort(e)) throw e;
+          suppOk = false;
+          return [] as AlignmentSupplementDto[];
+        }),
+      ]);
+      if (suppOk) this.aliCache.set(key, { slices, supplements });
+      if (my === this.aliSeq) {
+        this.alignments.set({ date, system, slices, supplements });
+        this.alignmentsStatus.set('ok');
+      }
+    } catch (e) {
+      if (isAbort(e)) return;
+      if (my === this.aliSeq) {
+        this.alignments.set(null);
+        this.alignmentsStatus.set('error');
+      }
+    }
+  }
 
   /**
    * 主權／衝突圖層的變動點（GET /timeline/change-points）。兩個相鄰變動點之間每天的結果相同，
@@ -141,12 +211,12 @@ export class AtlasData {
   }
 
   /** 每個圖層只保留最新一筆進行中的請求：新日期開始載入時中止舊的（快速連續跳日期不讓舊資料蓋新資料）。 */
-  private readonly inflight: Record<'control' | 'sov' | 'cf' | 'cap' | 'lea', AbortController | null> = { control: null, sov: null, cf: null, cap: null, lea: null };
-  private restart(k: 'control' | 'sov' | 'cf' | 'cap' | 'lea'): void {
+  private readonly inflight: Record<'control' | 'sov' | 'cf' | 'cap' | 'lea' | 'ali', AbortController | null> = { control: null, sov: null, cf: null, cap: null, lea: null, ali: null };
+  private restart(k: 'control' | 'sov' | 'cf' | 'cap' | 'lea' | 'ali'): void {
     this.inflight[k]?.abort();
     this.inflight[k] = null;
   }
-  private begin(k: 'control' | 'sov' | 'cf' | 'cap' | 'lea'): AbortSignal {
+  private begin(k: 'control' | 'sov' | 'cf' | 'cap' | 'lea' | 'ali'): AbortSignal {
     const c = new AbortController();
     this.inflight[k] = c;
     return c.signal;
@@ -445,6 +515,23 @@ export class AtlasData {
     this.conflictsStatus.set('ok');
   }
 
+  /** 載入某日的主權爭議範圍。失敗時不顯示（不影響其他圖層），不重試。 */
+  async loadDisputeZones(date: string): Promise<void> {
+    const my = ++this.dzSeq;
+    const hit = this.dzCache.get(date);
+    if (hit) {
+      this.disputeZones.set(hit);
+      return;
+    }
+    try {
+      const dto = await this.api.disputeZones(date);
+      this.dzCache.set(date, dto);
+      if (my === this.dzSeq) this.disputeZones.set(dto);
+    } catch {
+      if (my === this.dzSeq) this.disputeZones.set(null);
+    }
+  }
+
   async loadCapitals(date: string): Promise<void> {
     const my = ++this.capSeq;
     this.restart('cap');
@@ -607,8 +694,10 @@ export class AtlasData {
     }
     this.regimesStatus.set('loading');
     try {
-      // 批次拉（最多 200，超過分批）；避免 N 個逐一請求導致前端換年份卡頓
-      const BATCH = 200;
+      // 批次拉，超過分批；避免 N 個逐一請求導致前端換年份卡頓。
+      // 一批 80 個：每個 id 在網址裡佔 41 個位元組，200 個會超過伺服器請求列 8,192 位元組的上限（整批失敗、所有國名變成代號；
+      // 2026-11-15 在單日政權數超過約 195 個的日期發生）。80 個約 3.3 KB，留足餘裕。
+      const BATCH = 80;
       const loaded: import('./api/api-types').RegimeDto[] = [];
       for (let i = 0; i < missing.length; i += BATCH) {
         const chunk = missing.slice(i, i + BATCH);

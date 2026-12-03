@@ -1,0 +1,2949 @@
+{
+ "summary": {
+  "battle": "poland_1939",
+  "checkedOn": "2026-12-01",
+  "total": 413,
+  "byStatus": {
+   "verbatim": 413
+  },
+  "facts": {
+   "verbatim": 413
+  },
+  "over80": 0,
+  "byFile": {
+   "battle.config.json": {
+    "verbatim": 2
+   },
+   "gaps.json": {
+    "verbatim": 1
+   },
+   "name.json": {
+    "verbatim": 3
+   },
+   "phases.json": {
+    "verbatim": 16
+   },
+   "r1-units.json": {
+    "verbatim": 106
+   },
+   "r3-unit-positions.json": {
+    "verbatim": 53
+   },
+   "r4-fronts.json": {
+    "verbatim": 21
+   },
+   "r4-text-vertices.json": {
+    "verbatim": 23
+   },
+   "r5-engagements.json": {
+    "verbatim": 60
+   },
+   "r6-site-control.json": {
+    "verbatim": 34
+   },
+   "r7-commanders.json": {
+    "verbatim": 53
+   },
+   "r7-missing-people.json": {
+    "verbatim": 34
+   },
+   "schematic.json": {
+    "verbatim": 7
+   }
+  }
+ },
+ "failures": [],
+ "checked": [
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
+   "quoteSha": "0a224f0290a1afa3",
+   "status": "verbatim",
+   "file": "battle.config.json",
+   "path": ".campaign.date_sources[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "970bab5767760e81",
+   "status": "verbatim",
+   "file": "battle.config.json",
+   "path": ".campaign.date_sources[1]"
+  },
+  {
+   "url": "https://istmat.org/files/uploads/50942/0002-otchet_shtaba_bovo._rgfa-f37977-op1-d408-l6-48_podlinnik.pdf",
+   "quoteSha": "5b25c81870e1d536",
+   "status": "verbatim",
+   "file": "gaps.json",
+   "path": ".gaps[256]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-I.html",
+   "quoteSha": "aeb80f3845c8178f",
+   "status": "verbatim",
+   "file": "name.json",
+   "path": ".citations[0]"
+  },
+  {
+   "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ueberfall-auf-polen-1939",
+   "quoteSha": "9ab6316f4d1335c1",
+   "status": "verbatim",
+   "file": "name.json",
+   "path": ".citations[1]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "1cfb9de990f50843",
+   "status": "verbatim",
+   "file": "name.json",
+   "path": ".citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
+   "quoteSha": "0a224f0290a1afa3",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[0].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/",
+   "quoteSha": "1f2416fa9c7df1e3",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[0].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
+   "quoteSha": "0770db82ffa02c4c",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[0].citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "b9e681e3b50ab32a",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[0].citations[3]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/",
+   "quoteSha": "10d5bedf2adb3395",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[1].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
+   "quoteSha": "37103195ef0a6d00",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[1].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "c757fe183c7d2b54",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[1].citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
+   "quoteSha": "44454cc12157d1f1",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[2].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
+   "quoteSha": "8e7fc28b91512d63",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[2].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "a8fd28cd9229dd2a",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[2].citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "b28e0dac88f4c9a1",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[2].citations[3]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
+   "quoteSha": "35b8b6480f7d5a8e",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[3].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "970bab5767760e81",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[3].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "9d7a9d5c6e3d9a83",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[3].citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "d566d7a5b360f1e2",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[3].citations[3]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "e0053501d4eda1d1",
+   "status": "verbatim",
+   "file": "phases.json",
+   "path": ".phases[3].citations[4]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "e98f3b9de4dbabdf",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[0].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "88699e2e8a543c72",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[1].citations[0]"
+  },
+  {
+   "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ueberfall-auf-polen-1939",
+   "quoteSha": "a743cb3c118d21a8",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[1].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "03542050c20d4636",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[2].citations[0]"
+  },
+  {
+   "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ueberfall-auf-polen-1939",
+   "quoteSha": "b598a1b682b7e12e",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[2].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "da9b0c0a76e957fc",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[3].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "5bf984ecf5c75482",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[4].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "7784d2efa5e82cac",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[5].citations[0]"
+  },
+  {
+   "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ueberfall-auf-polen-1939",
+   "quoteSha": "04014c3c970aaa34",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[5].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "9df0e822d93e88f6",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[6].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "fb98f07ba05c0132",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[7].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "131259b258440629",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[8].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "ef6eb61ca24c90eb",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[9].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "833047833dc372c1",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[10].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "28505f2319a98d73",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[11].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "5da38f859a087747",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[12].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "f64377c44905598e",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[13].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "75e686d892498766",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[14].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "1eb0e11cbd2a24c0",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[15].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "7947418e37eb6c13",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[16].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "727337f0fcc6d63f",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[17].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "a052b1d9caf3513d",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[18].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "b18d03743ecc3d09",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[19].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "9c501c1faba00100",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[20].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "156a8735dd4fa552",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[21].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "a88ea5eb686b8334",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[22].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "fd76b16631817808",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[23].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "76792c710e6c5d49",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[24].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "ff9e2eb29d93ed08",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[25].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "a8bc5cbf343e6bf4",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[26].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "2e8800f257682d15",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[27].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "58bf84b79577109a",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[28].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "369018b7aac8df37",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[29].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "2d0a043f63991af5",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[30].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "0450da7518776dc0",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[31].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "736270071102698f",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[32].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "163f626a90b92a4d",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[33].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "47eba39308b70784",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[34].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "0601d2bfe1b187d3",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[35].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "7eff797743590df7",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[36].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "a4f077189d61bef4",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[36].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "f593fe2b18247798",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[37].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "0cf4fe2f2d49929f",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[38].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "deade09df9e2862a",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[39].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "6ea834677e35b949",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[40].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "2dc44c7d73108ba5",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[41].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "14dea4aca9ced314",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[42].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "91bd5c8b930739c9",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[42].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "d3e378190218335c",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[43].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "f76ebb908127cb4b",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[43].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "a3536f45110997b4",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[44].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "1d8784f1e2e9f111",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[45].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "3595470c9066b6ca",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[45].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "a3a76ad8f8280b7e",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[46].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "94016a9d79b3b2d8",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[46].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "3f033736e390ab7a",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[47].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "92b93e266861cfb9",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[47].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "fe91b582684bc496",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[48].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "a651f2513e1e9662",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[48].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "50fdcd67a2edb082",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[49].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "c73667e86a1df461",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[49].citations[1]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "34cdda5328e2a8d0",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[50].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "b86a0051f21d80b2",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[51].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "300dda618f5d140c",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[52].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "6a27dfe8553aaa06",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[53].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "970bab5767760e81",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[53].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "16b2554885fba362",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[54].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "830ccb09fcca8c63",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[54].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "26ac8bdbf0d9f1ae",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[55].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "71f9906b84d569f9",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[55].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "f0770959761d1fef",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[56].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "9d7239c483f37b8e",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[56].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "4abcfe949947d5e7",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[57].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "5a305c3bb01a8d50",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[57].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "20b35a4a45bb8bbd",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[58].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "b0e9493ec7c7f972",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[58].citations[1]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "8cca4bee069b20eb",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[58].citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "495799abf357f5d9",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[59].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "2777c750ca1073ee",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[59].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "d33613627eda9c1e",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[60].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "0b8db4ca8f0a6937",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[60].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "491332258d6d8180",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[61].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "148e280be67cda0e",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[62].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "603c8727061b4d36",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[63].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "e7322fa496336e01",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[64].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "4aba778f4589a469",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[64].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "5623851922df44c1",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[65].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "4aba778f4589a469",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[65].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "d8b9debeb657de71",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[66].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "bcf3405914d801c2",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[67].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "f700f2a24d4ad2b1",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[68].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "f700f2a24d4ad2b1",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[69].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "9386d77c662f7afe",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[70].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "4427beac6bdead05",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[70].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "9386d77c662f7afe",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[71].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "4427beac6bdead05",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[71].citations[1]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "95c0be84b2d34b5e",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[72].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "e75ae78fbfd3576f",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[73].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "2b03e09e7944ae2d",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[74].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "bc868958fb35953c",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[75].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "220b71d883248148",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[76].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "b761afccf2d23464",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[76].citations[1]"
+  },
+  {
+   "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ueberfall-auf-polen-1939",
+   "quoteSha": "ffbcd2c879dbcef5",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[76].citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "2f9507a4ae09dfb4",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[77].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "b761afccf2d23464",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[77].citations[1]"
+  },
+  {
+   "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ueberfall-auf-polen-1939",
+   "quoteSha": "ffbcd2c879dbcef5",
+   "status": "verbatim",
+   "file": "r1-units.json",
+   "path": ".units[77].citations[2]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "a88ba0bba7115c2e",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[0].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "8f8564f7a942d86b",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[0].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "ce7493565bcc20e5",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[1].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "0a111dd2e23bd681",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[2].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "0a111dd2e23bd681",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[3].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "b7e7e439a65105c6",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[4].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "cfbf18d191e620ad",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[5].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "773ea7ea84e0ac5f",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[6].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "793cd814a2d30935",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[7].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "14dea4aca9ced314",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[8].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "14b95e9cc303ede8",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[9].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "ae547a26c2d14c50",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[9].citations[1]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "14b95e9cc303ede8",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[10].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "94016a9d79b3b2d8",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[10].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "c5505f7abce8c104",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[11].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "b1ddc5c38c065651",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[12].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "a01118f8e9c648e9",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[13].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "c1a838ddf590225c",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[14].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "d20bc83cbb792030",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[15].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "67781a89faf508a5",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[16].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "cfc08349cc5687ed",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[17].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "1e1655f6e8c61924",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[17].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "deb350d7a6ff4339",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[18].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "1e312e686dc6d682",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[19].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "727797e5d3fea6fc",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[20].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "3b792b79e1669d37",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[21].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "cf974f6017d8e54f",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[21].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "ccb816553aeb880c",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[22].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "c1f7ffc661a0a39b",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[22].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "65b2a98270daa179",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[23].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
+   "quoteSha": "73a6415ae413335d",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[23].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "f7eee7122cbb8121",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[24].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "9d86f3da95da076d",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[25].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "6a27dfe8553aaa06",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[25].citations[1]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "36cdbc4b52fa66f6",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[26].citations[0]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "2454eca1f0419216",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[26].citations[1]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "36cdbc4b52fa66f6",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[27].citations[0]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "1e30e5255ffaf9b8",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[27].citations[1]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "d79dc4a51bd626b5",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[28].citations[0]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "c8be582730e9fb9e",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[28].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "5484727d816c361e",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[29].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "99c75aeb71dbd689",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[29].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "104a6f6158ed0e3e",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[30].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "46c7ecb1d7126c03",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[30].citations[1]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "44d68c7fc0f73c78",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[31].citations[0]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "dd69082688a71f48",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[31].citations[1]"
+  },
+  {
+   "url": "https://archive.org/download/HalderWarJournal/Halder%20War%20Journal_djvu.txt",
+   "quoteSha": "3637b7538f5cb5be",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[32].citations[0]"
+  },
+  {
+   "url": "https://archive.org/download/HalderWarJournal/Halder%20War%20Journal_djvu.txt",
+   "quoteSha": "1a924ac7a24d217e",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[32].citations[1]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "2b281f54881e1a91",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[33].citations[0]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "400805519d35ebcd",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[34].citations[0]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "66ffbf6c18f5e3f6",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[34].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "2b1950a46c42e130",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[35].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "513813548cf2f195",
+   "status": "verbatim",
+   "file": "r3-unit-positions.json",
+   "path": ".positions[35].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "0ebb34f7f45cfa31",
+   "status": "verbatim",
+   "file": "r4-fronts.json",
+   "path": ".fronts[0].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "e07eb25030240b1c",
+   "status": "verbatim",
+   "file": "r4-fronts.json",
+   "path": ".fronts[0].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "7c89c84f8ce5dc57",
+   "status": "verbatim",
+   "file": "r4-fronts.json",
+   "path": ".fronts[1].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "208ad34bd19b11aa",
+   "status": "verbatim",
+   "file": "r4-fronts.json",
+   "path": ".fronts[1].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "3e9a9d5ea35b7f0b",
+   "status": "verbatim",
+   "file": "r4-fronts.json",
+   "path": ".fronts[2].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "aeb9dd569ddb23d0",
+   "status": "verbatim",
+   "file": "r4-fronts.json",
+   "path": ".fronts[2].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "dd962d3314ed0edd",
+   "status": "verbatim",
+   "file": "r4-fronts.json",
+   "path": ".fronts[3].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "1c91d81577dc86af",
+   "status": "verbatim",
+   "file": "r4-fronts.json",
+   "path": ".fronts[3].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "a3b6566a78fa4dc0",
+   "status": "verbatim",
+   "file": "r4-fronts.json",
+   "path": ".fronts[3].citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "76031961775db759",
+   "status": "verbatim",
+   "file": "r4-fronts.json",
+   "path": ".fronts[3].citations[3]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "af67c74ea7cb117a",
+   "status": "verbatim",
+   "file": "r4-fronts.json",
+   "path": ".fronts[4].citations[0]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "40662e78f9ce42bf",
+   "status": "verbatim",
+   "file": "r4-fronts.json",
+   "path": ".fronts[4].citations[1]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "4759f038d671a6f9",
+   "status": "verbatim",
+   "file": "r4-fronts.json",
+   "path": ".fronts[5].citations[0]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "a8f0f2582d501af1",
+   "status": "verbatim",
+   "file": "r4-fronts.json",
+   "path": ".fronts[5].citations[1]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "bf92c4e167e42cec",
+   "status": "verbatim",
+   "file": "r4-fronts.json",
+   "path": ".fronts[5].citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "fb7de80cb5051d2a",
+   "status": "verbatim",
+   "file": "r4-fronts.json",
+   "path": ".fronts[6].citations[0]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "67ea668adead48de",
+   "status": "verbatim",
+   "file": "r4-fronts.json",
+   "path": ".fronts[6].citations[1]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "9e700313680606a1",
+   "status": "verbatim",
+   "file": "r4-fronts.json",
+   "path": ".fronts[7].citations[0]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "30d720f1fb60f3bf",
+   "status": "verbatim",
+   "file": "r4-fronts.json",
+   "path": ".fronts[7].citations[1]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "6fdc64044f121f55",
+   "status": "verbatim",
+   "file": "r4-fronts.json",
+   "path": ".fronts[8].citations[0]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "753ec66f3b46c66f",
+   "status": "verbatim",
+   "file": "r4-fronts.json",
+   "path": ".fronts[8].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "0ebb34f7f45cfa31",
+   "status": "verbatim",
+   "file": "r4-text-vertices.json",
+   "path": ".fronts[0].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "e07eb25030240b1c",
+   "status": "verbatim",
+   "file": "r4-text-vertices.json",
+   "path": ".fronts[0].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "7c89c84f8ce5dc57",
+   "status": "verbatim",
+   "file": "r4-text-vertices.json",
+   "path": ".fronts[1].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "208ad34bd19b11aa",
+   "status": "verbatim",
+   "file": "r4-text-vertices.json",
+   "path": ".fronts[1].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "3e9a9d5ea35b7f0b",
+   "status": "verbatim",
+   "file": "r4-text-vertices.json",
+   "path": ".fronts[2].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "aeb9dd569ddb23d0",
+   "status": "verbatim",
+   "file": "r4-text-vertices.json",
+   "path": ".fronts[2].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "dd962d3314ed0edd",
+   "status": "verbatim",
+   "file": "r4-text-vertices.json",
+   "path": ".fronts[3].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "1c91d81577dc86af",
+   "status": "verbatim",
+   "file": "r4-text-vertices.json",
+   "path": ".fronts[3].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "a3b6566a78fa4dc0",
+   "status": "verbatim",
+   "file": "r4-text-vertices.json",
+   "path": ".fronts[3].citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "76031961775db759",
+   "status": "verbatim",
+   "file": "r4-text-vertices.json",
+   "path": ".fronts[3].citations[3]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "af67c74ea7cb117a",
+   "status": "verbatim",
+   "file": "r4-text-vertices.json",
+   "path": ".fronts[4].citations[0]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "40662e78f9ce42bf",
+   "status": "verbatim",
+   "file": "r4-text-vertices.json",
+   "path": ".fronts[4].citations[1]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "4759f038d671a6f9",
+   "status": "verbatim",
+   "file": "r4-text-vertices.json",
+   "path": ".fronts[5].citations[0]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "a8f0f2582d501af1",
+   "status": "verbatim",
+   "file": "r4-text-vertices.json",
+   "path": ".fronts[5].citations[1]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "bf92c4e167e42cec",
+   "status": "verbatim",
+   "file": "r4-text-vertices.json",
+   "path": ".fronts[5].citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "fb7de80cb5051d2a",
+   "status": "verbatim",
+   "file": "r4-text-vertices.json",
+   "path": ".fronts[6].citations[0]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "67ea668adead48de",
+   "status": "verbatim",
+   "file": "r4-text-vertices.json",
+   "path": ".fronts[6].citations[1]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "9e700313680606a1",
+   "status": "verbatim",
+   "file": "r4-text-vertices.json",
+   "path": ".fronts[7].citations[0]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "30d720f1fb60f3bf",
+   "status": "verbatim",
+   "file": "r4-text-vertices.json",
+   "path": ".fronts[7].citations[1]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "6fdc64044f121f55",
+   "status": "verbatim",
+   "file": "r4-text-vertices.json",
+   "path": ".fronts[8].citations[0]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "753ec66f3b46c66f",
+   "status": "verbatim",
+   "file": "r4-text-vertices.json",
+   "path": ".fronts[8].citations[1]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "16d36753e1dcc231",
+   "status": "verbatim",
+   "file": "r4-text-vertices.json",
+   "path": ".fronts[9].citations[0]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "9ef94f2a5e61ab8e",
+   "status": "verbatim",
+   "file": "r4-text-vertices.json",
+   "path": ".fronts[9].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "9a67780dc045e358",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[0].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "716ed6ddae38950f",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[0].citations[1]"
+  },
+  {
+   "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ueberfall-auf-polen-1939",
+   "quoteSha": "8e75e3c4f2605250",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[0].citations[2]"
+  },
+  {
+   "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ueberfall-auf-polen-1939",
+   "quoteSha": "8c73ccffdcd4f21e",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[0].citations[3]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "b0e9493ec7c7f972",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[0].citations[4]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "8cca4bee069b20eb",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[0].citations[5]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "4f833a507ecf6dba",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[1].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "b5f08b6811c1f2f0",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[2].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "8f8564f7a942d86b",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[2].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "0a111dd2e23bd681",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[2].citations[2]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "a88ba0bba7115c2e",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[2].citations[3]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "e1b287d4841c6e44",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[2].citations[4]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "5124a3d84e1cd228",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[3].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "773ea7ea84e0ac5f",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[3].citations[1]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "4aba778f4589a469",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[3].citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "b8416a23a3122ec4",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[4].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "aa2c37ceb213fc78",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[4].citations[1]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "72b26b4a64720a1c",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[4].citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "793cd814a2d30935",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[5].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "7d66439aeb72f05d",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[5].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "ccb816553aeb880c",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[5].citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
+   "quoteSha": "8639e999e01929f7",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[5].citations[3]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "830ccb09fcca8c63",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[5].citations[4]"
+  },
+  {
+   "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ueberfall-auf-polen-1939",
+   "quoteSha": "8b5013fef81dac4b",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[5].citations[5]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "14b95e9cc303ede8",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[6].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "0a45c96149cf35a9",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[6].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "a01118f8e9c648e9",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[6].citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
+   "quoteSha": "465352ea64513ba1",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[6].citations[3]"
+  },
+  {
+   "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ueberfall-auf-polen-1939",
+   "quoteSha": "23f23bee9784a9a6",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[6].citations[4]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
+   "quoteSha": "e63c49919707b0aa",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[7].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "f27386ec8c6c19ce",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[7].citations[1]"
+  },
+  {
+   "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ueberfall-auf-polen-1939",
+   "quoteSha": "64c7434616b269a2",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[7].citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "1e312e686dc6d682",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[8].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "3b01e079c63cd3e0",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[8].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
+   "quoteSha": "30a4e5a2adebafac",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[8].citations[2]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "83ba90239aeb50e5",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[8].citations[3]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "67781a89faf508a5",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[9].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "cfc08349cc5687ed",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[9].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
+   "quoteSha": "a40bfc5bc520927f",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[9].citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "52c3607e5bff8bf2",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[10].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "3b792b79e1669d37",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[10].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "fed6689f61d1a37c",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[10].citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "d40a29509188bab6",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[10].citations[3]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "b8a59a7753f41ec3",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[11].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "71f9906b84d569f9",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[11].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
+   "quoteSha": "73a6415ae413335d",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[11].citations[2]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "14d0ff02fd4c8889",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[11].citations[3]"
+  },
+  {
+   "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ueberfall-auf-polen-1939",
+   "quoteSha": "b0eb1b81eaf884b2",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[11].citations[4]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "b5b55856670e3af8",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[12].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "f7eee7122cbb8121",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[12].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "d978f83413c5d982",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[12].citations[2]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "5a305c3bb01a8d50",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[12].citations[3]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "9d86f3da95da076d",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[13].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "970bab5767760e81",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[13].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
+   "quoteSha": "09adf2c59d283ea5",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[13].citations[2]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "cb127bb30af5bd69",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[13].citations[3]"
+  },
+  {
+   "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ueberfall-auf-polen-1939",
+   "quoteSha": "8f922dc77008b999",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[13].citations[4]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "ab8a5f1574c39b5a",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[15].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "cdea6350d3ca8b04",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[16].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "be8aaab75f5adabf",
+   "status": "verbatim",
+   "file": "r5-engagements.json",
+   "path": ".engagements[17].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "f4c53d15e31e4646",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[0].citations[0]"
+  },
+  {
+   "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ueberfall-auf-polen-1939",
+   "quoteSha": "16d77ddc9f1cc156",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[0].citations[1]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "b0e9493ec7c7f972",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[1].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "8cca4bee069b20eb",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[1].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "88d2bde9ad9cc30e",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[2].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "0088732233e11199",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[3].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "9f84c0bc1e340234",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[4].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "8d73a7f11c1bf83e",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[4].citations[1]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "c4574ee43fa00f9e",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[5].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "3b792b79e1669d37",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[6].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "cfc08349cc5687ed",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[7].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
+   "quoteSha": "a40bfc5bc520927f",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[7].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "fed6689f61d1a37c",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[8].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "d40a29509188bab6",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[8].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "59b76953e538d8ad",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[9].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "7f1cdc3ae9b5667e",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[9].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
+   "quoteSha": "30a4e5a2adebafac",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[9].citations[2]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "83ba90239aeb50e5",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[9].citations[3]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "ccb816553aeb880c",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[10].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "830ccb09fcca8c63",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[10].citations[1]"
+  },
+  {
+   "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ueberfall-auf-polen-1939",
+   "quoteSha": "8b5013fef81dac4b",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[10].citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "71f9906b84d569f9",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[11].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-Chron.html",
+   "quoteSha": "73a6415ae413335d",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[11].citations[1]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "14d0ff02fd4c8889",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[11].citations[2]"
+  },
+  {
+   "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ueberfall-auf-polen-1939",
+   "quoteSha": "b0eb1b81eaf884b2",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[11].citations[3]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "d978f83413c5d982",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[12].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "f7eee7122cbb8121",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[12].citations[1]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "5a305c3bb01a8d50",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[12].citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "970bab5767760e81",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[13].citations[0]"
+  },
+  {
+   "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ueberfall-auf-polen-1939",
+   "quoteSha": "8f922dc77008b999",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[13].citations[1]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "cdea6350d3ca8b04",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[14].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "8b29f0c5554a9696",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[15].citations[0]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "0c310b625739f422",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[15].citations[1]"
+  },
+  {
+   "url": "https://ibiblio.org/hyperwar/Germany/DA-Poland/DA-Poland.html",
+   "quoteSha": "442e8b536e9bc361",
+   "status": "verbatim",
+   "file": "r6-site-control.json",
+   "path": ".sites[15].citations[2]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "47627e0deb7c41ff",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[0].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-I.html",
+   "quoteSha": "6cdb02f7e24d024a",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[0].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "7388195fc6de00c2",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[1].citations[0]"
+  },
+  {
+   "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ueberfall-auf-polen-1939",
+   "quoteSha": "a743cb3c118d21a8",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[1].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "076b6974d5712d56",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[2].citations[0]"
+  },
+  {
+   "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ueberfall-auf-polen-1939",
+   "quoteSha": "b598a1b682b7e12e",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[2].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "e6e9670604973976",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[3].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "5ee44e4a5ce02590",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[4].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "369d8ea201c26b57",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[5].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "3b00e33902a283a3",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[5].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "b994f6ac56fa63e1",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[6].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "87ec26233a1edb26",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[7].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "a1d417449f144bd8",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[8].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "9d970889eaec5bcf",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[9].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "8c723b80691ab222",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[10].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "3be6c059a0dcfc30",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[10].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "28505f2319a98d73",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[11].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "f64377c44905598e",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[12].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "369018b7aac8df37",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[13].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "2d0a043f63991af5",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[14].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "0450da7518776dc0",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[15].citations[0]"
+  },
+  {
+   "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ueberfall-auf-polen-1939",
+   "quoteSha": "81b80cfc26a835e3",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[16].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "3d3f37102a3ba880",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[16].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "307a40f73cb8357d",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[17].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "f76ebb908127cb4b",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[17].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "e3e766ffbce42c60",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[18].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "1d8784f1e2e9f111",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[19].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "3595470c9066b6ca",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[19].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "03768ecfd5026c5f",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[20].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "1b975d875b9a7942",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[20].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "0cb38b510e0a3b8d",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[21].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "92b93e266861cfb9",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[21].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "fdb7fd9d0a0afa86",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[21].citations[2]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "c5bc98624eba9ab9",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[21].citations[3]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "fdb7fd9d0a0afa86",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[22].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "c5bc98624eba9ab9",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[22].citations[1]"
+  },
+  {
+   "url": "https://zbrojownia.cbw.wp.mil.pl/Content/1952/300429_INW_300429_H.pdf",
+   "quoteSha": "97bae0e68c9d2fcd",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[22].citations[2]"
+  },
+  {
+   "url": "https://zbrojownia.cbw.wp.mil.pl/Content/1952/300429_INW_300429_H.pdf",
+   "quoteSha": "d784fdeb8ced9300",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[22].citations[3]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "9b1b3a6a368b91f5",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[23].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "a651f2513e1e9662",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[23].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "50fdcd67a2edb082",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[24].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "29e1bfffe1cac273",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[25].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "6a27dfe8553aaa06",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[26].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "300dda618f5d140c",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[27].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "2777c750ca1073ee",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[28].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "26ac8bdbf0d9f1ae",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[29].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "4abcfe949947d5e7",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[30].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "9d7239c483f37b8e",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[30].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "53bfe0174fe39c3e",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[31].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "9d7239c483f37b8e",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[31].citations[1]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "d733e6f50e5c5c35",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[32].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "63c173b9e913513b",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[33].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "2f9507a4ae09dfb4",
+   "status": "verbatim",
+   "file": "r7-commanders.json",
+   "path": ".commanders[34].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "369d8ea201c26b57",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[0].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "3b00e33902a283a3",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[0].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "b994f6ac56fa63e1",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[1].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "9d970889eaec5bcf",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[2].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "28505f2319a98d73",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[3].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "f64377c44905598e",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[4].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "369018b7aac8df37",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[5].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "2d0a043f63991af5",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[6].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "0450da7518776dc0",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[7].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "307a40f73cb8357d",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[8].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "f76ebb908127cb4b",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[8].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "e3e766ffbce42c60",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[9].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "1d8784f1e2e9f111",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[10].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "3595470c9066b6ca",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[10].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "03768ecfd5026c5f",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[11].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "1b975d875b9a7942",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[11].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "0cb38b510e0a3b8d",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[12].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "92b93e266861cfb9",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[12].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "fdb7fd9d0a0afa86",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[12].citations[2]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "c5bc98624eba9ab9",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[12].citations[3]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "9b1b3a6a368b91f5",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[13].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "a651f2513e1e9662",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[13].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-II.html",
+   "quoteSha": "50fdcd67a2edb082",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[14].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "29e1bfffe1cac273",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[15].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "6a27dfe8553aaa06",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[16].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "300dda618f5d140c",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[17].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "2777c750ca1073ee",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[18].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "26ac8bdbf0d9f1ae",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[19].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "4abcfe949947d5e7",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[20].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "9d7239c483f37b8e",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[20].citations[1]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "53bfe0174fe39c3e",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[21].citations[0]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "9d7239c483f37b8e",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[21].citations[1]"
+  },
+  {
+   "url": "https://przystanekhistoria.pl/pa2/teksty/94916,Wrzesien-1939-roku.html",
+   "quoteSha": "d733e6f50e5c5c35",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[22].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "63c173b9e913513b",
+   "status": "verbatim",
+   "file": "r7-missing-people.json",
+   "path": ".people[23].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "805ad2c1a4020891",
+   "status": "verbatim",
+   "file": "schematic.json",
+   "path": ".shapes[0].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "f85470203acd362a",
+   "status": "verbatim",
+   "file": "schematic.json",
+   "path": ".shapes[1].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "cf459687195847d1",
+   "status": "verbatim",
+   "file": "schematic.json",
+   "path": ".shapes[2].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "a1b2b3f88a063f7a",
+   "status": "verbatim",
+   "file": "schematic.json",
+   "path": ".shapes[3].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "854b672a6ffcdc31",
+   "status": "verbatim",
+   "file": "schematic.json",
+   "path": ".shapes[4].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "0c592ef4fc2d750f",
+   "status": "verbatim",
+   "file": "schematic.json",
+   "path": ".shapes[5].citations[0]"
+  },
+  {
+   "url": "https://www.ibiblio.org/hyperwar/USA/DAP-Poland/Campaign-III.html",
+   "quoteSha": "a2cef98b410caa85",
+   "status": "verbatim",
+   "file": "schematic.json",
+   "path": ".shapes[6].citations[0]"
+  }
+ ]
+}

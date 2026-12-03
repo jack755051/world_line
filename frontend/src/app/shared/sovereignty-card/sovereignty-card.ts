@@ -1,14 +1,28 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { afterNextRender, ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, Injector, input, output, signal, untracked } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, Injector, input, output, signal, untracked, viewChild } from '@angular/core';
 import { LucideX } from '@lucide/angular';
-import type { ControlFeatureProperties, RegimeEventDto, SovereigntyFeatureProperties, TheaterStateDto } from '../../core/api/api-types';
-import type { CapitalRecord, LeaderBio, LeaderRecord } from '../../core/api/world-line-api';
-import { localized, type Lang } from '../../core/i18n';
+import type { AlignmentSupplementDto, ControlFeatureProperties, RegimeEventDto, SovereigntyFeatureProperties, TheaterStateDto } from '../../core/api/api-types';
+import type { CapitalRecord, LeaderRecord } from '../../core/api/world-line-api';
+import { localized, t as tr, type Lang } from '../../core/i18n';
 import { theaterLabel } from '../../core/theater-tracks';
-import { EventRef } from '../event-ref/event-ref';
 import { SANRING_TABS_IMPORTS } from '../../components/ui/tabs';
 import { campOf, type Evidence } from '../map/map-style';
 import { CitationPopover } from '../citation/citation-popover';
+import { PersonCard } from '../person-card/person-card';
+import { SourceDisclosure } from '../source-disclosure/source-disclosure';
+import { capitalSourceItems, citationItems, geometrySourceItems } from '../../core/record-sources';
+import { numberSources } from '../../core/footnotes';
+import { FootnoteList, FootnoteSups, StatusChip } from '../footnotes/footnote-ui';
+import { groupLeaders } from '../../core/person-format';
+
+/** 陣營視角「2b」補充（atlas 頁組好傳入）：label＝依體系的「已參戰（未簽宣言／未簽約）」，against＝交戰對象名稱。 */
+export interface FactionSupplementSection {
+  label: string;
+  side: string;
+  color: string;
+  against: string[];
+  events: AlignmentSupplementDto['events'];
+}
 
 /** 控制區欄位（從 atlas 頁傳入，顯示在面板「概要」分頁的控制區區塊）。 */
 export interface ControlZoneSection {
@@ -21,14 +35,12 @@ const TXT = {
   'zh-Hant': {
     period: '國界期間', status: '性質', deJure: '國界', notSovereign: '非主權（佔領行政區）', start: '起始變動', end: '結束變動',
     none: '本試驗範圍前即存在（不追溯）', open: '本試驗範圍內未結束', camp: '陣營（補充）',
-    campNone: '陣營未建置', geometry: '國界來源', license: '幾何授權', osm: '含 OpenStreetMap 來源線段（ODbL）', close: '關閉',
+    campNone: '陣營未建置', dispute: '主權爭議', disputeLayered: '主權並存', disputeLayeredNote: '名義上的主權與實際治理並存，不是兩方爭地；本系統兩者都記。', disputeNote: '這塊地有不只一方主張；本系統不裁判誰對。', disputeNoRecord: '查無出處，未畫範圍', disputeEffective: '當時實際生效', confBeyond: '形狀沿用前一段，但前一段的出處是 1910 年前後的地圖，證明不到這一段；這一段還沒有自己的出處', sourcesTitle: '資料來源', usedFor: '用於', sourceRef: '來源', noCitation: '尚無正式出處', eventBelow: '有出處，但還不到已查證的門檻（一筆 A 級，或兩個獨立來源的 B 級）', confidence: '可信程度', confVerified: '已查證', confPending: '待查證', confDataset: '國界形狀取自資料集；起訖日還沒有正式出處', confRecordB: '這段疆界有出處，但只有一個 B 級來源', startMonth: '起始日只確定到月；畫面用的日期取自資料集，沒有正式出處', startYear: '起始日只確定到年；畫面用的日期取自資料集，沒有正式出處', borderSources: '疆界出處', grade: '等級', confBaseline: '1908 年起點時既有的疆界；形狀取自資料集，還沒有正式出處', confNew: '這個政權或領地是新出現的，但還沒有記載它成立的事件與出處', confChange: '疆界在這一天有變動，但還沒有記載變動原因的事件與出處', confMinor: '形狀與前一段只有細微差異，可能是資料版本不同，也可能是小幅調整，尚未確認', confNoCite: '起始變動沒有出處', confBelow: '起始變動有出處，但還不到已查證的門檻（一筆 A 級，或兩個獨立來源的 B 級）', geometry: '國界來源', license: '幾何授權', osm: '含 OpenStreetMap 來源線段（ODbL）', close: '關閉',
     campNote: '陣營只作補充，不影響填色', until: '至',
     conflicts: '相關衝突（當日進行中）', noConflicts: '當日沒有進行中的衝突', events: '事件', noEvents: '沒有相關事件',
     loading: '載入中…', tabOverview: '概要', note: '註記', tabEvents: '事件', tabsLabel: '政權資訊分頁', loadError: '事件載入失敗', jump: '跳到此日', now: '目前日期', appended: '事後追加', appendedAt: '追加於', verifiedTag: '已查證', showOnMap: '在地圖上看', battle: '戰役', pendingTag: '待考證',
     capital: '首都', capitalNone: '無資料',
-    tabLeaders: '領導人', leadersNone: '無資料', leaderUnverified: '待查證',
-    bioError: '生平載入失敗', bioBirth: '出生', bioDeath: '去世', bioBirthPlace: '出生地', bioParty: '政黨', bioSource: '出處', bioTestBadge: '測試資料', bioEmpty: '尚無生平資料',
-    leaderRole: { head_of_state: '國家元首', head_of_government: '政府首腦' } as Record<string, string>,
+    tabLeaders: '人物', leadersNone: '無資料', inheritFrom: '沿用主要政權：', inheritNote: '此地為併入地，沒有自己的元首或政府首腦，下列為主要政權當日的人物。',
     occ: { annexed: '併入', civil_administration: '佔領', military_administration: '佔領' } as Record<string, string>,
     occSuffix: '（非主權）',
     kind: { annexed: '併入（正式或事實；國際未承認割讓）', civil_administration: '民政管理（帝國專員轄區、保護國、總督府等）', military_administration: '軍事管理' } as Record<string, string>,
@@ -42,14 +54,12 @@ const TXT = {
   en: {
     period: 'Valid', status: 'Status', deJure: 'Border', notSovereign: 'Not sovereign (occupation administration)', start: 'Began with', end: 'Ended with',
     none: 'Existed before this trial (not traced)', open: 'Not ended within this trial', camp: 'Camp (supplement)',
-    campNone: 'Camp not set', geometry: 'Border source', license: 'Geometry licence', osm: 'Contains OpenStreetMap-derived segments (ODbL)', close: 'Close',
+    campNone: 'Camp not set', dispute: 'Sovereignty dispute', disputeLayered: 'Layered sovereignty', disputeLayeredNote: 'Nominal sovereignty and actual government stood side by side; this was not a territorial quarrel. Both are recorded.', disputeNote: 'More than one party claimed this land; this system does not rule on who was right.', disputeNoRecord: 'no source found; extent not drawn', disputeEffective: 'in effect at the time', confBeyond: 'Same shape as the preceding period, whose sources are maps of about 1910 and do not reach this period; no source of its own yet', sourcesTitle: 'Sources', usedFor: 'Used for', sourceRef: 'Source', noCitation: 'No formal source yet', eventBelow: 'Sourced, but below the threshold for verified (one grade A, or two independent grade B sources)', confidence: 'Confidence', confVerified: 'Verified', confPending: 'Pending verification', confDataset: 'Border shape comes from a dataset; its dates have no formal source yet', confRecordB: 'This border has a source, but only one grade-B source', startMonth: 'The start date is certain only to the month; the day shown comes from the dataset and has no formal source', startYear: 'The start date is certain only to the year; the day shown comes from the dataset and has no formal source', borderSources: 'Border sources', grade: 'grade', confBaseline: 'Border as it stood at the 1908 starting point; shape comes from a dataset and has no formal source yet', confNew: 'This regime or territory is new here, but the event that created it has not been recorded with a source', confChange: 'The border changed on this day, but the event behind the change has not been recorded with a source', confMinor: 'The shape differs only slightly from the previous segment; it may be a dataset revision or a small adjustment — not yet confirmed', confNoCite: 'The starting change has no source', confBelow: 'The starting change is sourced but below the verified threshold (one grade-A source, or grade-B sources from two independent families)', geometry: 'Border source', license: 'Geometry licence', osm: 'Contains OpenStreetMap-derived segments (ODbL)', close: 'Close',
     campNote: 'Camp is supplementary and does not affect fill', until: 'to',
     conflicts: 'Conflicts (ongoing on this date)', noConflicts: 'No ongoing conflict on this date', events: 'Events', noEvents: 'No related events',
     loading: 'Loading…', tabOverview: 'Overview', note: 'Note', tabEvents: 'Events', tabsLabel: 'Regime details', loadError: 'Could not load events', jump: 'Go to this date', now: 'Current date', appended: 'Added later', appendedAt: 'added', verifiedTag: 'Verified', showOnMap: 'Show on map', battle: 'Battle', pendingTag: 'Unverified',
     capital: 'Capital', capitalNone: 'No data',
-    tabLeaders: 'Leaders', leadersNone: 'No data', leaderUnverified: 'Unverified',
-    bioError: 'Could not load biography', bioBirth: 'Born', bioDeath: 'Died', bioBirthPlace: 'Birthplace', bioParty: 'Party', bioSource: 'Source', bioTestBadge: 'Test data', bioEmpty: 'No biography data',
-    leaderRole: { head_of_state: 'Head of State', head_of_government: 'Head of Gov\'t' } as Record<string, string>,
+    tabLeaders: 'People', leadersNone: 'No data', inheritFrom: 'From the governing state: ', inheritNote: 'Annexed territory with no head of state or government of its own; people shown are those of the governing state on this date.',
     occ: { annexed: 'annexation', civil_administration: 'occupation', military_administration: 'occupation' } as Record<string, string>,
     occSuffix: ' (not sovereign)',
     kind: { annexed: 'Annexed (formal or de facto; not internationally recognised)', civil_administration: 'Civil administration (Reichskommissariat, protectorate, General Government…)', military_administration: 'Military administration' } as Record<string, string>,
@@ -93,7 +103,7 @@ const CAMP_NAME: Record<string, { 'zh-Hant': string; en: string }> = {
 @Component({
   selector: 'wl-sovereignty-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [LucideX, EventRef, NgTemplateOutlet, CitationPopover, ...SANRING_TABS_IMPORTS],
+  imports: [LucideX, NgTemplateOutlet, CitationPopover, PersonCard, SourceDisclosure, FootnoteList, FootnoteSups, StatusChip, ...SANRING_TABS_IMPORTS],
   template: `
     <article data-testid="sovereignty-card" [class]="embedded() ? 'flex min-h-0 flex-1 flex-col' : 'wl-paper flex max-h-[inherit] min-h-0 w-[340px] flex-col p-4'"
       [attr.role]="embedded() ? null : 'dialog'" [attr.aria-label]="embedded() ? null : regimeName()" [attr.data-layer-status]="props().layerStatus">
@@ -116,9 +126,14 @@ const CAMP_NAME: Record<string, { 'zh-Hant': string; en: string }> = {
               <span data-testid="sovereignty-card-tab-events-count" class="rounded-sm bg-wl-surface-container-high px-1 text-[11px] tabular-nums text-wl-on-surface-variant">{{ regimeEvents()?.length }}</span>
             }
           </sanring-tabs-trigger>
-          <sanring-tabs-trigger value="leaders" data-testid="sovereignty-card-tab-leaders">{{ t().tabLeaders }}</sanring-tabs-trigger>
+          <sanring-tabs-trigger value="leaders" data-testid="sovereignty-card-tab-leaders">{{ t().tabLeaders }}
+            @if (personCount() > 0) {
+              <!-- 不重複的人數（同一人多個角色只算 1；沿用主要政權時算實際列出的人） -->
+              <span data-testid="sovereignty-card-tab-leaders-count" class="rounded-sm bg-wl-surface-container-high px-1 text-[11px] tabular-nums text-wl-on-surface-variant">{{ personCount() }}</span>
+            }
+          </sanring-tabs-trigger>
         </sanring-tabs-list>
-        <div data-testid="sovereignty-card-body" class="min-h-0 flex-1 overflow-y-auto overscroll-contain pr-1">
+        <div data-testid="sovereignty-card-body" class="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain pr-1 [overflow-wrap:anywhere]">
           <sanring-tabs-content value="overview" class="mt-3">
             <div data-testid="sovereignty-card-panel-overview">
               <ng-container *ngTemplateOutlet="overview" />
@@ -140,96 +155,31 @@ const CAMP_NAME: Record<string, { 'zh-Hant': string; en: string }> = {
             </div>
           </sanring-tabs-content>
           <sanring-tabs-content value="leaders" class="mt-3">
+            <!-- 人物分頁（Tai 2026-11-07：由「領導人」改名；P1 只放當天在任的領導人）。查看詳情開大型閱讀對話框，不在面板內展開。 -->
             <div data-testid="sovereignty-card-panel-leaders">
-              @if (sortedLeaders().length === 0) {
+              @if (ownGroups().length === 0 && inheritedGroups().length === 0) {
                 <p class="wl-text2 text-wl-on-surface-variant">{{ t().leadersNone }}</p>
-              } @else {
-                <ul class="space-y-3">
-                  @for (leader of sortedLeaders(); track leader.recordId) {
-                    <li data-testid="sovereignty-card-leader" class="wl-text2">
-                      <div class="flex items-start gap-2">
-                        <span class="rounded-sm bg-wl-surface-container-high px-1 text-[11px] text-wl-on-surface-variant flex-none" [attr.data-role]="leader.role">{{ t().leaderRole[leader.role] ?? leader.role }}</span>
-                        <div class="min-w-0 flex-1">
-                          @if (hasBio(leader) && loadBio()) {
-                            <button type="button" data-testid="sovereignty-card-leader-name" class="font-semibold text-left"
-                              [attr.aria-expanded]="expandedIds().has(leader.recordId) ? 'true' : 'false'"
-                              (click)="toggleBio(leader.recordId, leader.personId!)">{{ leaderName(leader) }}</button>
-                          } @else {
-                            <div class="font-semibold" data-testid="sovereignty-card-leader-name">{{ leaderName(leader) }}</div>
-                          }
-                          <div class="text-wl-on-surface-variant" data-testid="sovereignty-card-leader-title">{{ leader.title }}</div>
-                          @if (!leader.verified) {
-                            <span data-testid="sovereignty-card-leader-unverified" class="text-[11px] text-wl-on-surface-variant">{{ t().leaderUnverified }}</span>
-                          }
-                          @if (leader.source) {
-                            <div data-testid="sovereignty-card-leader-source" class="text-[11px] text-wl-on-surface-variant">{{ leader.source }}</div>
-                          }
-                          @if (leader.personId && expandedIds().has(leader.recordId)) {
-                            <div data-testid="sovereignty-card-leader-bio" class="mt-2 border-t border-wl-outline-variant pt-2 text-[12px]">
-                              @switch (getBioState(leader.personId)?.status) {
-                                @case ('loading') { <span class="text-wl-on-surface-variant">{{ t().loading }}</span> }
-                                @case ('error') { <span class="text-wl-error">{{ t().bioError }}</span> }
-                                @case ('ok') {
-                                  @if (getBioState(leader.personId)?.data; as bio) {
-                                    @if (bio.isTest) {
-                                      <span data-testid="sovereignty-card-leader-bio-test" class="mb-1 inline-block rounded-sm bg-wl-surface-container-high px-1 text-[11px] text-wl-on-surface-variant">{{ t().bioTestBadge }}</span>
-                                    }
-                                    @if (bioHasContent(bio)) {
-                                      <dl class="grid grid-cols-[60px_1fr] gap-x-2 gap-y-0.5">
-                                        @if (bio.birthDate) {
-                                          <dt class="text-wl-on-surface-variant">{{ t().bioBirth }}</dt>
-                                          <dd>{{ formatBioDate(bio.birthDate, bio.birthDatePrecision) }}
-                                            @if (bio.fieldSources?.['birthDate']?.url; as url) {
-                                              <a [href]="url" target="_blank" rel="noopener" class="ml-1 text-wl-secondary hover:underline">{{ t().bioSource }}</a>
-                                            }
-                                          </dd>
-                                        }
-                                        @if (bio.deathDate) {
-                                          <dt class="text-wl-on-surface-variant">{{ t().bioDeath }}</dt>
-                                          <dd>{{ bio.deathDate.slice(0, 10) }}
-                                            @if (bio.fieldSources?.['deathDate']?.url; as url) {
-                                              <a [href]="url" target="_blank" rel="noopener" class="ml-1 text-wl-secondary hover:underline">{{ t().bioSource }}</a>
-                                            }
-                                          </dd>
-                                        }
-                                        @if (localizedBioField(bio.birthPlace); as bp) {
-                                          <dt class="text-wl-on-surface-variant">{{ t().bioBirthPlace }}</dt>
-                                          <dd>{{ bp }}
-                                            @if (bio.fieldSources?.['birthPlace']?.url; as url) {
-                                              <a [href]="url" target="_blank" rel="noopener" class="ml-1 text-wl-secondary hover:underline">{{ t().bioSource }}</a>
-                                            }
-                                          </dd>
-                                        }
-                                        @if (localizedBioField(bio.party); as party) {
-                                          <dt class="text-wl-on-surface-variant">{{ t().bioParty }}</dt>
-                                          <dd>{{ party }}
-                                            @if (bio.fieldSources?.['party']?.url; as url) {
-                                              <a [href]="url" target="_blank" rel="noopener" class="ml-1 text-wl-secondary hover:underline">{{ t().bioSource }}</a>
-                                            }
-                                          </dd>
-                                        }
-                                      </dl>
-                                      @if (localizedBioField(bio.summary); as summary) {
-                                        <p class="mt-1.5">{{ summary }}
-                                          @if (bio.fieldSources?.['summary']?.url; as url) {
-                                            <a [href]="url" target="_blank" rel="noopener" class="ml-1 text-wl-secondary hover:underline">{{ t().bioSource }}</a>
-                                          }
-                                        </p>
-                                      }
-                                    } @else {
-                                      <p data-testid="sovereignty-card-leader-bio-empty" class="text-wl-on-surface-variant">{{ t().bioEmpty }}</p>
-                                    }
-                                  }
-                                }
-                                @default { <span class="text-wl-on-surface-variant">{{ t().loading }}</span> }
-                              }
-                            </div>
-                          }
-                        </div>
-                      </div>
-                    </li>
+              }
+              @if (ownGroups().length > 0) {
+                <ul class="space-y-2" [attr.aria-label]="t().tabLeaders">
+                  @for (g of ownGroups(); track g.key) {
+                    <li data-testid="sovereignty-card-leader"><wl-person-card [records]="g.records" [lang]="lang()" (open)="personOpen.emit($event)" /></li>
                   }
                 </ul>
+              }
+              @if (inheritedGroups().length > 0) {
+                <!-- 併入地沒有自己的元首／首腦：沿用主要政權（依 occupation.occupierRegimeId，controlKind = annexed），另起一組並明示 -->
+                <section data-testid="sovereignty-card-leaders-inherited" [class.mt-4]="ownGroups().length > 0">
+                  <p data-testid="sovereignty-card-leaders-inherited-note" class="mb-2 rounded-sm border-l-2 border-wl-primary bg-wl-surface-container px-2 py-1.5 wl-text2">
+                    {{ t().inheritFrom }}{{ inheritedFrom() }}
+                    <span class="block text-[11px] text-wl-on-surface-variant">{{ t().inheritNote }}</span>
+                  </p>
+                  <ul class="space-y-2" [attr.aria-label]="t().inheritFrom + inheritedFrom()">
+                    @for (g of inheritedGroups(); track g.key) {
+                      <li data-testid="sovereignty-card-leader" data-inherited="true"><wl-person-card [records]="g.records" [lang]="lang()" (open)="personOpen.emit($event)" /></li>
+                    }
+                  </ul>
+                </section>
               }
             </div>
           </sanring-tabs-content>
@@ -302,7 +252,14 @@ const CAMP_NAME: Record<string, { 'zh-Hant': string; en: string }> = {
                                     </p>
                                   }
                                   <!-- C1：出處只在選取後顯示（不重複標題與日期） -->
-                                  <wl-event-ref [ev]="e.ev" prefix="sovereignty-card-timeline-detail" [lang]="lang()" [head]="false" />
+                                  <!-- 查證標籤＋出處：出處用共用的來源元件列出（含等級）；沒有出處時寫明 -->
+                                  <div class="mb-1"><wl-status-chip [text]="e.ev.verification === 'pending' ? t().confPending : t().confVerified" [tip]="e.ev.verification === 'pending' ? eventWhy(e.ev) : ''"
+                                    [verified]="e.ev.verification !== 'pending'" [testId]="e.ev.verification === 'pending' ? 'sovereignty-card-timeline-detail-pending' : 'sovereignty-card-timeline-detail-verified'" /></div>
+                                  @if (e.ev.citations.length) {
+                                    <wl-source-disclosure data-testid="sovereignty-card-timeline-detail-sources" [items]="eventSources(e.ev)" [lang]="lang()" [inline]="true" />
+                                  } @else {
+                                    <div class="text-wl-on-surface-variant" data-testid="sovereignty-card-timeline-detail-no-citation">{{ t().noCitation }}</div>
+                                  }
                                   <div class="mt-2 flex gap-2">
                                     <button type="button" data-testid="sovereignty-card-timeline-map" class="wl-btn-secondary h-8 px-3 text-[12px]"
                                       (click)="showEventOnMap(e.ev.occurred.start ?? '')">{{ t().showOnMap }}</button>
@@ -335,7 +292,7 @@ const CAMP_NAME: Record<string, { 'zh-Hant': string; en: string }> = {
         </div>
       </sanring-tabs>
       } @else {
-      <div data-testid="sovereignty-card-body" class="mt-2 min-h-0 overflow-y-auto overscroll-contain pr-1">
+      <div data-testid="sovereignty-card-body" class="mt-2 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain pr-1 [overflow-wrap:anywhere]">
         <ng-container *ngTemplateOutlet="overview" />
       </div>
       }
@@ -344,7 +301,7 @@ const CAMP_NAME: Record<string, { 'zh-Hant': string; en: string }> = {
         <!-- 控制區欄位：史料狀態、有效期間、戰區、陣營＋依據、補充（預設收合）、爭議 -->
         <section class="mb-4 border-b border-wl-outline-variant pb-4">
           <h3 class="wl-sub-title mb-2">{{ t().controlZone }}</h3>
-          <dl class="grid grid-cols-[72px_1fr] gap-x-2 gap-y-1.5 wl-text2">
+          <dl class="grid grid-cols-[72px_minmax(0,1fr)] gap-x-2 gap-y-3.5 wl-text2">
             <dt class="text-wl-on-surface-variant">{{ t().czEvidence }}</dt>
             <dd data-testid="feature-card-evidence">
               @if (czEvidence() === 'attested') {
@@ -362,10 +319,7 @@ const CAMP_NAME: Record<string, { 'zh-Hant': string; en: string }> = {
             <dt class="text-wl-on-surface-variant">{{ t().czCamp }}</dt>
             <dd data-testid="feature-card-camp" [attr.data-camp]="czCamp() ?? 'unassigned'">
               @if (cz.props.controllerAlignment; as al) {
-                {{ czCampLabel() }}（{{ czAlignmentPeriod() }}）
-                @for (c of czPrimaryAlignmentCitations(); track c.sourceId + c.locator) {
-                  <div class="text-wl-on-surface-variant" data-testid="feature-card-camp-basis">{{ t().czCampBasis }}：{{ c.sourceTitle }}，{{ c.locator }}</div>
-                }
+                {{ czCampLabel() }}（{{ czAlignmentPeriod() }}）<span data-testid="feature-card-camp-basis"><ng-container *ngTemplateOutlet="sup; context: { $implicit: notesFor('cz-camp') }" /></span>
               } @else {
                 <span class="text-wl-on-surface-variant">{{ t().czCampNone }}</span>
               }
@@ -379,10 +333,7 @@ const CAMP_NAME: Record<string, { 'zh-Hant': string; en: string }> = {
                   <summary class="cursor-pointer text-wl-on-surface-variant wl-text2">（{{ czSupplements().length }}）</summary>
                   @for (e of czSupplements(); track e.eventId) {
                     <div class="mt-1" data-testid="feature-card-supplement">
-                      <span>{{ e.date }}　{{ e.summary }}</span>
-                      @for (c of e.citations; track c.sourceId + c.locator) {
-                        <div class="text-wl-on-surface-variant">{{ t().czCampBasis }}：{{ c.sourceTitle }}，{{ c.locator }}</div>
-                      }
+                      <span>{{ e.date }}　{{ e.summary }}</span><ng-container *ngTemplateOutlet="sup; context: { $implicit: notesFor('cz-supp:' + e.eventId) }" />
                     </div>
                   }
                 </details>
@@ -397,7 +348,7 @@ const CAMP_NAME: Record<string, { 'zh-Hant': string; en: string }> = {
           </footer>
         </section>
       }
-      <dl class="grid grid-cols-[76px_1fr] gap-x-2 gap-y-1.5 wl-text2">
+      <dl class="grid grid-cols-[76px_minmax(0,1fr)] gap-x-2 gap-y-3.5 wl-text2">
         <dt class="text-wl-on-surface-variant">{{ t().status }}</dt>
         <dd data-testid="sovereignty-card-status" [attr.data-control-kind]="occupation()?.controlKind ?? null">{{ statusText() }}</dd>
         @if (occupation(); as o) {
@@ -411,7 +362,15 @@ const CAMP_NAME: Record<string, { 'zh-Hant': string; en: string }> = {
           <dt class="text-wl-on-surface-variant">{{ t().occBasis }}</dt>
           <dd data-testid="sovereignty-card-occupation-basis" class="min-w-0" [attr.data-verification]="o.verification">
             @if (o.basisEvent; as ev) {
-              <wl-event-ref [ev]="ev" prefix="sovereignty-card-occupation" [lang]="lang()" />
+              <span data-testid="sovereignty-card-occupation-evidence" class="mr-1 inline-block align-baseline">
+                @if (ev.verification === 'pending') {
+                  <ng-container *ngTemplateOutlet="chip; context: { text: t().confPending, tip: eventWhy(ev), verified: false, testId: 'sovereignty-card-occupation-pending' }" />
+                } @else {
+                  <ng-container *ngTemplateOutlet="chip; context: { text: t().confVerified, tip: '', verified: true, testId: 'sovereignty-card-occupation-verified' }" />
+                }
+              </span>
+              <span data-testid="sovereignty-card-occupation-event-date" class="mr-1 tabular-nums text-wl-on-surface-variant">{{ ev.occurred.start }}</span>
+              <span data-testid="sovereignty-card-occupation-event-name">{{ loc(ev.summary) || ev.eventKind }}</span><ng-container *ngTemplateOutlet="sup; context: { $implicit: notesFor('occupation') }" />
             } @else { <span class="text-wl-on-surface-variant">{{ t().occNoBasis }}</span> }
           </dd>
         }
@@ -420,8 +379,7 @@ const CAMP_NAME: Record<string, { 'zh-Hant': string; en: string }> = {
         <dt class="text-wl-on-surface-variant">{{ t().capital }}</dt>
         <dd data-testid="sovereignty-card-capital">
           @if (capital(); as cap) {
-            <span data-testid="sovereignty-card-capital-name">{{ capitalName() }}</span>
-            @if (cap.sourceRef) { <span class="block text-[11px] text-wl-on-surface-variant" data-testid="sovereignty-card-capital-source">{{ cap.sourceRef }}</span> }
+            <span data-testid="sovereignty-card-capital-name">{{ capitalName() }}</span><ng-container *ngTemplateOutlet="sup; context: { $implicit: notesFor('capital') }" />
           } @else {
             <span class="text-wl-on-surface-variant" data-testid="sovereignty-card-capital-none">{{ t().capitalNone }}</span>
           }
@@ -434,8 +392,17 @@ const CAMP_NAME: Record<string, { 'zh-Hant': string; en: string }> = {
           <dt class="text-wl-on-surface-variant">{{ row.label }}</dt>
           <dd [attr.data-testid]="'sovereignty-card-' + row.key" class="min-w-0">
             @if (row.ev; as ev) {
-              <!-- 起始／結束變動同一結構：事件名稱 → 日期 → 查證狀態＋出處（Tai 2026-10-31；與衝突卡共用 wl-event-ref） -->
-              <wl-event-ref [ev]="ev" prefix="sovereignty-card" [lang]="lang()" />
+              <!-- 標籤在最前面，接著日期、事件名稱，出處用上標編號（統一列在底部「資料來源」；Tai 2026-11-14） -->
+              <span data-testid="sovereignty-card-evidence" class="mr-1 inline-block align-baseline">
+                @if (ev.verification === 'pending') {
+                  <ng-container *ngTemplateOutlet="chip; context: { text: t().confPending, tip: eventWhy(ev), verified: false, testId: 'sovereignty-card-pending' }" />
+                } @else {
+                  <ng-container *ngTemplateOutlet="chip; context: { text: t().confVerified, tip: '', verified: true, testId: 'sovereignty-card-verified' }" />
+                }
+              </span>
+              <span data-testid="sovereignty-card-event-date" class="mr-1 tabular-nums text-wl-on-surface-variant">{{ ev.occurred.start }}</span>
+              <span data-testid="sovereignty-card-event-name">{{ loc(ev.summary) || ev.eventKind }}</span><ng-container *ngTemplateOutlet="sup; context: { $implicit: notesFor(row.key) }" />
+              @if (!ev.citations.length) { <span class="sr-only" data-testid="sovereignty-card-no-citation">{{ t().noCitation }}</span> }
             } @else {
               <span class="text-wl-on-surface-variant">{{ row.key === 'start' ? t().none : t().open }}</span>
             }
@@ -446,21 +413,111 @@ const CAMP_NAME: Record<string, { 'zh-Hant': string; en: string }> = {
           {{ campText() }}
           <div class="text-wl-on-surface-variant">{{ t().campNote }}</div>
         </dd>
+        @if (factionSupp(); as fs) {
+          <!-- 陣營視角「2b」補充（Tai 2026-11-25）：已參戰但沒有正式加入文件；只是補充，不是陣營歸類 -->
+          <dt class="text-wl-on-surface-variant"><span class="wl-badge" data-testid="sovereignty-card-faction-supp-badge">{{ suppBadge() }}</span></dt>
+          <dd data-testid="sovereignty-card-faction-supp" [attr.data-side]="fs.side" class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span aria-hidden="true" class="inline-block size-3 flex-none rounded-[2px] border border-[rgba(58,47,40,.5)]" [style.background]="'repeating-linear-gradient(135deg, ' + fs.color + ' 0 1.5px, transparent 1.5px 4.5px)'"></span>
+              <span class="font-semibold">{{ fs.label }}</span>
+            </div>
+            @if (fs.against.length) { <div data-testid="sovereignty-card-faction-supp-against">{{ suppAgainst(fs.against) }}</div> }
+            @for (e of factionSuppEvents(); track e.eventId) {
+              <div class="mt-1" data-testid="sovereignty-card-faction-supp-event">
+                <span class="mr-1.5 tabular-nums">{{ e.date }}</span><span>{{ e.summary }}</span><ng-container *ngTemplateOutlet="sup; context: { $implicit: notesFor('fsupp:' + e.eventId) }" />
+              </div>
+            }
+            <div class="mt-1 text-wl-on-surface-variant">{{ suppNote() }}</div>
+          </dd>
+        }
+        @if (props().confidence; as conf) {
+          <dt class="text-wl-on-surface-variant">{{ t().confidence }}</dt>
+          <dd data-testid="sovereignty-card-confidence" [attr.data-confidence]="conf" class="min-w-0">
+            <!-- 原因放在標籤的提示裡（滑鼠移上去或鍵盤聚焦時顯示），不再佔一行 -->
+            @if (conf === 'verified') {
+              <ng-container *ngTemplateOutlet="chip; context: { text: t().confVerified, tip: '', verified: true, testId: 'sovereignty-card-confidence-chip' }" />
+            } @else {
+              <ng-container *ngTemplateOutlet="chip; context: { text: t().confPending, tip: confidenceWhy(), verified: false, testId: 'sovereignty-card-confidence-chip' }" />
+            }<ng-container *ngTemplateOutlet="sup; context: { $implicit: notesFor('confidence') }" />
+            @if (props().startDatePrecision; as sp) {
+              <div class="text-wl-on-surface-variant" data-testid="sovereignty-card-start-precision" [attr.data-precision]="sp">{{ sp === 'year' ? t().startYear : t().startMonth }}</div>
+            }
+          </dd>
+        }
+        @for (d of props().disputes ?? []; track d.id) {
+          <dt class="text-wl-on-surface-variant" data-testid="sovereignty-card-dispute-label">{{ d.kind === 'layered' ? t().disputeLayered : t().dispute }}</dt>
+          <dd data-testid="sovereignty-card-dispute" [attr.data-dispute]="d.slug" [attr.data-kind]="d.kind" class="min-w-0">
+            <div class="border-l-2 pl-2" [style.border-color]="d.kind === 'layered' ? '#6b5d52' : '#b3261e'">{{ loc(d.summary) }}</div>
+            <ul class="mt-1 flex flex-col gap-1">
+              @for (c of d.claims; track $index) {
+                <li data-testid="sovereignty-card-dispute-claim" [attr.data-claimant]="c.claimantRegimeSlug" [attr.data-own]="c.claimantRegimeId === props().regimeId">
+                  <span class="font-semibold">{{ claimantName(c.claimantRegimeId, c.claimantRegimeSlug) }}</span>@if (c.effective) { <span class="wl-badge ml-1">{{ t().disputeEffective }}</span> }：{{ loc(c.position) }}
+                  @if (!c.recordId) { <span class="text-wl-on-surface-variant">（{{ t().disputeNoRecord }}）</span> }
+                </li>
+              }
+            </ul>
+            <div class="mt-1 text-wl-on-surface-variant">{{ d.kind === 'layered' ? t().disputeLayeredNote : t().disputeNote }}</div>
+          </dd>
+        }
         <dt class="text-wl-on-surface-variant">{{ t().geometry }}</dt>
-        <dd data-testid="sovereignty-card-geometry">
-          <div>{{ props().geometry.sourceTitle }}</div>
-          <div class="text-wl-on-surface-variant">{{ props().geometry.locator }}</div>
-          <div class="text-wl-on-surface-variant">{{ t().license }}：{{ props().geometry.geometryLicense }}@if (props().geometry.attribution; as a) {；{{ a }}}</div>
+        <dd data-testid="sovereignty-card-geometry" class="min-w-0">
+          <!-- 國界形狀的來源也是來源：只留名稱與上標，引用位置、授權、署名在底部「資料來源」 -->
+          <span>{{ props().geometry.sourceTitle }}</span><ng-container *ngTemplateOutlet="sup; context: { $implicit: notesFor('geometry') }" />
           @if (osmDerived()) { <div class="text-wl-on-surface-variant" data-testid="sovereignty-card-osm">{{ t().osm }}</div> }
         </dd>
       </dl>
+      <!-- 資料來源：與人物彈窗同一種做法——內容旁只放編號，出處統一列在這裡（core/footnotes.ts 編號、shared/footnotes 顯示） -->
+      <wl-footnote-list #srcList class="mt-5" prefix="sovereignty-card" [footnotes]="footnotes()" [lang]="lang()" />
       </ng-template>
+      <!-- 上標來源編號、狀態標籤：共用零件（shared/footnotes/footnote-ui.ts） -->
+      <ng-template #sup let-ns><wl-footnote-sups [ns]="ns" prefix="sovereignty-card" [lang]="lang()" (pick)="showNote($event)" /></ng-template>
+      <ng-template #chip let-text="text" let-tip="tip" let-verified="verified" let-testId="testId"><wl-status-chip [text]="text" [tip]="tip" [verified]="verified" [testId]="testId" /></ng-template>
     </article>
   `,
 })
 export class SovereigntyCard {
   readonly props = input.required<SovereigntyFeatureProperties>();
+  /** 首都、主權紀錄引文的來源項（core/record-sources.ts）；顯示交給 wl-source-disclosure。 */
+  protected readonly capitalSources = computed(() => capitalSourceItems(this.capital(), this.t().capital));
+  protected readonly recordSources = computed(() => citationItems(this.props().recordCitations));
+  /** 概要各欄的來源 → 編號清單（與人物彈窗共用 core/footnotes.ts）。欄位順序＝編號順序。 */
+  private readonly notes = computed(() => {
+    const t = this.t(); const p = this.props();
+    const cz = this.controlZone();
+    return numberSources([
+      ...(cz ? [
+        { key: 'cz-camp', label: t.czCamp, items: citationItems(this.czPrimaryAlignmentCitations()) },
+        ...this.czSupplements().map((e) => ({ key: 'cz-supp:' + e.eventId, label: t.czSupplement, items: citationItems(e.citations) })),
+      ] : []),
+      ...this.factionSuppEvents().map((e) => ({ key: 'fsupp:' + e.eventId, label: this.suppBadge(), items: citationItems(e.citations) })),
+      { key: 'occupation', label: t.occBasis, items: citationItems(p.occupation?.basisEvent?.citations) },
+      { key: 'capital', label: t.capital, items: this.capitalSources() },
+      { key: 'start', label: t.start, items: citationItems(p.startEvent?.citations) },
+      { key: 'end', label: t.end, items: citationItems(p.endEvent?.citations) },
+      { key: 'confidence', label: t.confidence, items: this.recordSources() },
+      { key: 'geometry', label: t.geometry, items: geometrySourceItems(p.geometry) },
+    ]);
+  });
+  protected readonly footnotes = computed(() => this.notes().list);
+  protected notesFor(key: string): number[] { return this.notes().fieldNotes.get(key) ?? []; }
+  private readonly srcListRef = viewChild<FootnoteList>('srcList');
+  /** 上標編號：展開「資料來源」、捲到該筆並聚焦。 */
+  protected showNote(n: number): void { this.srcListRef()?.reveal(n); }
+  /** 事件的出處 → 來源項（事件分頁展開時用）。 */
+  protected eventSources(ev: { citations: Parameters<typeof citationItems>[0] }) { return citationItems(ev.citations); }
+  /** 事件標「待查證」的原因（放在標籤的提示裡）。 */
+  protected eventWhy(ev: { citations: readonly unknown[] }): string {
+    return ev.citations.length ? this.t().eventBelow : this.t().noCitation;
+  }
   readonly regimeName = input('');
+  /** 爭議各方的顯示名稱（regimeId → 名稱）；沒給的用代號。 */
+  readonly claimantNames = input<Record<string, string>>({});
+  protected loc(text: Record<string, string> | null | undefined): string {
+    return localized(text ?? null, this.lang()).text;
+  }
+  protected claimantName(id: string, slug: string): string {
+    return this.claimantNames()[id] || slug;
+  }
   readonly originalName = input('');
   readonly originalLang = input('');
   /** 佔領方政權名（沒有簡稱時用） */
@@ -478,64 +535,46 @@ export class SovereigntyCard {
   readonly capital = input<CapitalRecord | null>(null);
   /** 該政權在當前日期的領導人列表（由頁面從 leaders 資料過濾，不額外請求）。 */
   readonly leaders = input<LeaderRecord[]>([]);
-  /** 載入完整生平的函式（由頁面注入 API 呼叫）；null 時有 personId 的領導人不顯示展開按鈕。 */
-  readonly loadBio = input<((id: string) => Promise<LeaderBio>) | null>(null);
+  /** 併入地沿用的主要政權人物（頁面依 occupation.occupierRegimeId 取出；只在 controlKind = annexed 時傳入）。 */
+  readonly inheritedLeaders = input<LeaderRecord[]>([]);
+  /** 沿用的主要政權顯示名（來自政權資料）；空字串＝不沿用。 */
+  readonly inheritedFrom = input('');
   /** 目前分頁（embedded 時）：由頁面保存，切換政權時保留（例如連續比較各政權的事件），面板關閉後回到「概要」。 */
   readonly tab = input<SovereigntyTab>('overview');
   /** 控制區欄位（點控制區開面板時由頁面傳入，在概要分頁頂部顯示）。 */
   readonly controlZone = input<ControlZoneSection | null>(null);
   /** §13「在時間線上看」：選取並捲到這則事件（交戰方之一的面板，同時高亮）。 */
   readonly highlightEvent = input<string | null>(null);
+  /** 陣營視角「2b」補充（已參戰、未簽宣言／未簽約；頁面依 GET /alignments/supplements 組好）：不是陣營歸類，只列依據事件。 */
+  readonly factionSupplement = input<FactionSupplementSection | null>(null);
+  protected readonly factionSupp = computed(() => this.factionSupplement());
+  protected readonly factionSuppEvents = computed(() =>
+    (this.factionSupplement()?.events ?? []).map((e) => ({
+      eventId: e.eventId,
+      date: e.occurred.start ?? '',
+      summary: localized(e.summary as Record<string, string> | null, this.lang()).text,
+      citations: e.citations,
+    })),
+  );
+  protected suppBadge(): string {
+    return tr('camp.supp.badge', this.lang());
+  }
+  protected suppNote(): string {
+    return tr('camp.supp.note', this.lang());
+  }
+  protected suppAgainst(names: readonly string[]): string {
+    return tr('camp.supp.against', this.lang(), { names: names.join(this.lang() === 'en' ? ', ' : '、') });
+  }
   readonly tabChange = output<SovereigntyTab>();
   readonly closed = output<void>();
   readonly conflictSelect = output<string>();
   readonly eventJump = output<string>();
+  /** 人物卡「查看詳情」：由頁面開人物閱讀對話框（trigger 用來在關閉後還原焦點）。 */
+  readonly personOpen = output<{ personId: string; trigger: HTMLElement }>();
   protected onTab(v: string) {
     if (v === 'overview' || v === 'events' || v === 'leaders') this.tabChange.emit(v);
   }
 
-  // ── 生平展開狀態 ─────────────────────────────────────────────────────────────
-  private readonly bioMap = new Map<string, { status: 'loading' | 'ok' | 'error'; data?: LeaderBio }>();
-  protected readonly bioCache = signal<ReadonlyMap<string, { status: 'loading' | 'ok' | 'error'; data?: LeaderBio }>>(new Map());
-  protected readonly expandedIds = signal<ReadonlySet<string>>(new Set());
-
-  protected toggleBio(recordId: string, personId: string): void {
-    const next = new Set(this.expandedIds());
-    if (next.has(recordId)) {
-      next.delete(recordId);
-      this.expandedIds.set(next);
-      return;
-    }
-    next.add(recordId);
-    this.expandedIds.set(next);
-    if (this.bioMap.has(personId)) return;
-    const loader = this.loadBio();
-    if (!loader) return;
-    this.bioMap.set(personId, { status: 'loading' });
-    this.bioCache.set(new Map(this.bioMap));
-    loader(personId).then(
-      (data) => { this.bioMap.set(personId, { status: 'ok', data }); this.bioCache.set(new Map(this.bioMap)); },
-      () => { this.bioMap.set(personId, { status: 'error' }); this.bioCache.set(new Map(this.bioMap)); },
-    );
-  }
-
-  protected getBioState(personId: string | null): { status: 'loading' | 'ok' | 'error'; data?: LeaderBio } | undefined {
-    return personId ? this.bioCache().get(personId) : undefined;
-  }
-
-  protected formatBioDate(date: string | null, precision: 'day' | 'month' | 'year' | null): string {
-    if (!date) return '';
-    if (precision === 'year') return date.slice(0, 4);
-    if (precision === 'month') return date.slice(0, 7);
-    return date.slice(0, 10);
-  }
-
-  protected localizedBioField(field: { 'zh-Hant'?: string; en?: string } | null | undefined): string {
-    if (!field) return '';
-    const lang = this.lang();
-    return (lang === 'en' ? field.en || field['zh-Hant'] : field['zh-Hant'] || field.en) ?? '';
-  }
-  // ── end 生平展開狀態 ──────────────────────────────────────────────────────────
 
   // ── 控制區 computeds ────────────────────────────────────────────────────────
   protected readonly czEvidence = computed(() => this.controlZone()?.evidence ?? 'unknown');
@@ -700,26 +739,11 @@ export class SovereigntyCard {
   }
   private readonly injector = inject(Injector);
 
-  protected readonly sortedLeaders = computed(() =>
-    [...this.leaders()].sort((a, b) => {
-      const order: Record<string, number> = { head_of_state: 0, head_of_government: 1 };
-      return (order[a.role] ?? 2) - (order[b.role] ?? 2);
-    }),
-  );
-  /** bio 非 null 且未撤回（retractedAt 為 undefined 或 null 皆視為活躍）才顯示可點按鈕。 */
-  protected hasBio(l: LeaderRecord): boolean {
-    return l.personId != null && l.bio != null && !l.bio.retractedAt;
-  }
-  /** 生平至少有一個可顯示的欄位（用於決定是否顯示占位文字）。 */
-  protected bioHasContent(bio: LeaderBio): boolean {
-    return !!(bio.birthDate || bio.deathDate ||
-      this.localizedBioField(bio.birthPlace) ||
-      this.localizedBioField(bio.party) ||
-      this.localizedBioField(bio.summary));
-  }
-  protected leaderName(l: LeaderRecord): string {
-    return (this.lang() === 'en' ? l.name : l.nameZh || l.name) || l.name;
-  }
+  /** 同一人多角色合併成一張卡（依 personId）。 */
+  protected readonly ownGroups = computed(() => groupLeaders(this.leaders()));
+  protected readonly inheritedGroups = computed(() => (this.inheritedFrom() ? groupLeaders(this.inheritedLeaders()) : []));
+  /** 分頁數量：實際列出的不重複人數（兩組間同一 personId 也只算一次）。 */
+  protected readonly personCount = computed(() => new Set([...this.ownGroups(), ...this.inheritedGroups()].map((g) => g.key)).size);
   protected readonly capitalName = computed(() => {
     const cap = this.capital();
     if (!cap) return '';
@@ -759,6 +783,13 @@ export class SovereigntyCard {
     const n = (this.props() as unknown as { note?: Record<string, string> | null }).note;
     if (!n) return '';
     return (this.lang() === 'en' ? n['en'] || n['zh-Hant'] : n['zh-Hant'] || n['en']) ?? '';
+  });
+  /** 待查證的原因（docs/source-rules.md §5；confidenceBasis 來自 API）。 */
+  protected readonly confidenceWhy = computed(() => {
+    const b = this.props().confidenceBasis ?? '';
+    const t = this.t();
+    const fixed: Record<string, string> = { dataset_only: t.confDataset, baseline: t.confBaseline, new_no_event: t.confNew, change_no_event: t.confChange, minor_revision_no_event: t.confMinor, beyond_source: t.confBeyond, record_citation_single_b: t.confRecordB };
+    return fixed[b] ?? (b.endsWith('no_citation') || b.endsWith('missing') ? t.confNoCite : t.confBelow);
   });
   protected readonly osmDerived = computed(() => {
     const f = this.props().geometry.flags as unknown as { osmDerivedWayCount?: number } | null;

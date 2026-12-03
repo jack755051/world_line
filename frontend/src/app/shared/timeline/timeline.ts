@@ -13,15 +13,21 @@ import {
   viewChild,
 } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
-import { LucideCalendar, LucideEllipsis, LucideInfo, LucidePause, LucidePlay } from '@lucide/angular';
+import { LucideCalendar, LucideEllipsis, LucidePause, LucidePlay } from '@lucide/angular';
 import type { TimelineSnapshotDto } from '../../core/api/api-types';
 import type { LoadStatus } from '../../core/atlas-data';
 import { addDays, addMonths, clampDate, isIsoDate, toDayNumber } from '../../core/dates';
 import { t, type I18nKey, type Lang } from '../../core/i18n';
-import { COMPLETE_FROM, dateAt, fraction, labelStep, nextSnapshotDate, prevSnapshotDate, rangeFor, yearTicks } from './timeline-scale';
+import { dateAt, fraction, labelStep, monthTicks, nextSnapshotDate, prevSnapshotDate, rangeFor, yearTicks, type Range } from './timeline-scale';
 import { timelineShortcut } from './timeline-keys';
 
 export type TimelineSpeed = 'day' | 'week' | 'month';
+/** 陣營視角的時間軸縮放：domain＝可選範圍；war＝戰爭起訖；shadeFrom＝兩方陣營都正式存在的起日。 */
+export interface TimelineFocus {
+  domain: Range;
+  war: Range;
+  shadeFrom: string;
+}
 const SPEEDS: readonly TimelineSpeed[] = ['day', 'week', 'month'];
 
 /**
@@ -33,14 +39,16 @@ const SPEEDS: readonly TimelineSpeed[] = ['day', 'week', 'month'];
 @Component({
   selector: 'wl-timeline',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [LucidePlay, LucidePause, LucideCalendar, LucideInfo, LucideEllipsis],
+  imports: [LucidePlay, LucidePause, LucideCalendar, LucideEllipsis],
   host: { class: 'block h-full' },
   styles: `
     .rail { position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -8px; border-radius: 2px; background: var(--wl-color-surface-container-high); }
-    .rail-incomplete { position: absolute; left: 0; top: 50%; height: 4px; margin-top: -8px; border-radius: 2px 0 0 2px;
-      background: repeating-linear-gradient(135deg, var(--wl-color-surface-container-high) 0 3px, var(--wl-color-surface-dim) 3px 6px); }
     .dot { position: absolute; top: 50%; width: 3px; height: 3px; margin: 1px 0 0 -1.5px; border-radius: 9999px; background: var(--wl-color-outline-variant); }
     .dot.major { width: 1px; height: 5px; margin: 0 0 0 -0.5px; border-radius: 0; background: var(--wl-color-outline); }
+    .dot.month { width: 1px; height: 3px; margin: 1px 0 0 -0.5px; border-radius: 0; }
+    /* 陣營視角（Tai 2026-11-25）：兩方陣營都正式存在的區段淡朱紅底；開戰／結束各一條朱紅短線 */
+    .war-band { position: absolute; top: 50%; height: 10px; margin-top: -11px; border-radius: 2px; background: color-mix(in srgb, var(--wl-color-primary) 16%, transparent); }
+    .war-mark { position: absolute; top: 50%; width: 2px; height: 14px; margin: -13px 0 0 -1px; border-radius: 1px; background: var(--wl-color-primary); }
   `,
   template: `
     @if (compact()) {
@@ -62,10 +70,6 @@ const SPEEDS: readonly TimelineSpeed[] = ['day', 'week', 'month'];
               [class.w-[84px]]="!compact() || editing()" [class.w-[60px]]="compact() && !editing()" class="bg-transparent wl-text2 font-semibold text-wl-on-surface tabular-nums outline-none"
               [value]="inputValue()" (focus)="editing.set(true)" (keydown.enter)="commitInput($event)" (blur)="editing.set(false); commitInput($event)" (keydown.escape)="cancelInput($event)" />
           </label>
-          @if (incomplete()) {
-            <span data-testid="timeline-incomplete-info" tabindex="0" role="img" class="flex size-6 flex-none items-center justify-center rounded-full text-wl-on-surface-variant hover:bg-wl-surface-container focus-visible:outline-2 focus-visible:outline-wl-primary"
-              [attr.aria-label]="tr('map.incomplete')" [attr.title]="tr('map.incomplete')"><svg lucideInfo class="size-4" aria-hidden="true"></svg></span>
-          }
 
           <span class="flex-1"></span>
           <!-- ⋯ 選單 -->
@@ -99,8 +103,13 @@ const SPEEDS: readonly TimelineSpeed[] = ['day', 'week', 'month'];
           <!-- 全寬滑桿 -->
           <div #bar data-testid="timeline-slider" class="relative h-full min-w-0 flex-1 cursor-pointer select-none touch-none" [class.mx-2]="!compact()" [class.mx-4]="compact()" (pointerdown)="onPointerDown($event)">
             <div class="rail"></div>
-            @if (incompleteWidth() > 0) {
-              <div data-testid="timeline-incomplete" class="rail-incomplete" [style.width.%]="incompleteWidth() * 100"></div>
+            @if (warBand(); as wb) {
+              <div data-testid="timeline-war-band" class="war-band pointer-events-none" [style.left.%]="wb.from * 100" [style.width.%]="(wb.to - wb.from) * 100" [attr.title]="wb.bandTitle"></div>
+              <div data-testid="timeline-war-start" class="war-mark pointer-events-none" [style.left.%]="wb.start * 100" [attr.title]="wb.startTitle"></div>
+              <div data-testid="timeline-war-end" class="war-mark pointer-events-none" [style.left.%]="wb.end * 100" [attr.title]="wb.endTitle"></div>
+            }
+            @for (m of months(); track m.date) {
+              <div class="dot month pointer-events-none" data-testid="timeline-month-dot" [style.left.%]="m.f * 100"></div>
             }
             @for (y of years(); track y.date) {
               <div class="dot pointer-events-none" data-testid="timeline-year-dot" [class.major]="!!y.label" [style.left.%]="y.f * 100"></div>
@@ -143,16 +152,17 @@ const SPEEDS: readonly TimelineSpeed[] = ['day', 'week', 'month'];
           [class.w-[84px]]="!compact() || editing()" [class.w-[60px]]="compact() && !editing()" class="bg-transparent wl-text2 font-semibold text-wl-on-surface tabular-nums outline-none"
           [value]="inputValue()" (focus)="editing.set(true)" (keydown.enter)="commitInput($event)" (blur)="editing.set(false); commitInput($event)" (keydown.escape)="cancelInput($event)" />
       </label>
-      @if (incomplete()) {
-        <span data-testid="timeline-incomplete-info" tabindex="0" role="img" class="flex size-6 flex-none items-center justify-center rounded-full text-wl-on-surface-variant hover:bg-wl-surface-container focus-visible:outline-2 focus-visible:outline-wl-primary"
-          [attr.aria-label]="tr('map.incomplete')" [attr.title]="tr('map.incomplete')"><svg lucideInfo class="size-4" aria-hidden="true"></svg></span>
-      }
 
       <!-- 全寬滑桿 -->
       <div #bar data-testid="timeline-slider" class="relative h-full min-w-0 flex-1 cursor-pointer select-none touch-none" [class.mx-2]="!compact()" [class.mx-4]="compact()" (pointerdown)="onPointerDown($event)">
         <div class="rail"></div>
-        @if (incompleteWidth() > 0) {
-          <div data-testid="timeline-incomplete" class="rail-incomplete" [style.width.%]="incompleteWidth() * 100"></div>
+        @if (warBand(); as wb) {
+          <div data-testid="timeline-war-band" class="war-band pointer-events-none" [style.left.%]="wb.from * 100" [style.width.%]="(wb.to - wb.from) * 100" [attr.title]="wb.bandTitle"></div>
+          <div data-testid="timeline-war-start" class="war-mark pointer-events-none" [style.left.%]="wb.start * 100" [attr.title]="wb.startTitle"></div>
+          <div data-testid="timeline-war-end" class="war-mark pointer-events-none" [style.left.%]="wb.end * 100" [attr.title]="wb.endTitle"></div>
+        }
+        @for (m of months(); track m.date) {
+          <div class="dot month pointer-events-none" data-testid="timeline-month-dot" [style.left.%]="m.f * 100"></div>
         }
         @for (y of years(); track y.date) {
           <div class="dot pointer-events-none" data-testid="timeline-year-dot" [class.major]="!!y.label" [style.left.%]="y.f * 100"></div>
@@ -222,6 +232,11 @@ export class Timeline {
   readonly invalidInput = output<string>();
   /** §12：手機（或高度 <500px）兩行精簡版。 */
   readonly compact = input(false);
+  /**
+   * 陣營視角（Tai 2026-11-25）：時間軸縮到那場戰爭（domain＝戰爭起訖前後各 3 個月），拖曳／播放／鍵盤／輸入都夾在 domain 內；
+   * 淡底標出兩方陣營都正式存在的區段 [shadeFrom, war.end]，並標開戰／結束。null＝完整時間軸。
+   */
+  readonly focus = input<TimelineFocus | null>(null);
   protected readonly editing = signal(false);
   protected readonly dragging = signal(false);
   /** 滑桿實際寬度（年份標籤避讓用）。 */
@@ -243,26 +258,64 @@ export class Timeline {
     const extra = this.earliestData();
     if (extra && isIsoDate(extra)) dates.push(extra);
     const earliest = dates.length ? dates.reduce((a, b) => (a < b ? a : b)) : null;
-    return rangeFor(earliest);
+    return this.focus()?.domain ?? rangeFor(earliest);
+  });
+  /** 陣營視角的戰爭區段（比例座標＋說明文字）。 */
+  protected readonly warBand = computed(() => {
+    const f = this.focus();
+    if (!f) return null;
+    const r = this.range();
+    return {
+      from: fraction(f.shadeFrom, r), to: fraction(f.war.end, r), start: fraction(f.war.start, r), end: fraction(f.war.end, r),
+      bandTitle: t('timeline.bothCamps', this.lang(), { from: f.shadeFrom, to: f.war.end }),
+      startTitle: t('timeline.warStart', this.lang(), { date: f.war.start }),
+      endTitle: t('timeline.warEnd', this.lang(), { date: f.war.end }),
+    };
+  });
+  /** 縮放到單場戰爭時每月一個小刻點（每月至少 4px 才畫）。 */
+  protected readonly months = computed(() => {
+    if (!this.focus()) return [];
+    const r = this.range();
+    const months = (toDayNumber(r.end) - toDayNumber(r.start)) / 30.44;
+    const w = this.barWidth();
+    return w > 0 && w / months < 4 ? [] : monthTicks(r);
   });
   /**
    * 年份文字刻度（§12）：每個標籤至少 36px，間隔從 1／5／10／20 年挑放得下的最小者（手機至少 10 年）；每年一個小點。
-   * 有起點標籤時，離左端不到 48px 的年份不標字（避免疊字，刻點照畫）。
+   * 有起點標籤時，離左端不到 72px 的年份不標字（避免疊字，刻點照畫）。
    */
   protected readonly labelEvery = computed(() => {
     const w = this.barWidth();
-    return w > 0 ? labelStep(w, this.range(), this.compact() ? 10 : 1) : this.compact() ? 10 : 5;
+    // 手機完整時間軸至少每 10 年一個；縮到單場戰爭時（只有幾年）每年都可以標
+    const minStep = this.compact() && !this.focus() ? 10 : 1;
+    return w > 0 ? labelStep(w, this.range(), minStep) : this.focus() ? 1 : this.compact() ? 10 : 5;
+  });
+  private readonly rawYears = computed(() => yearTicks(this.range(), 16, this.labelEvery()));
+  /**
+   * 起點標籤佔用的寬度（比例）：左端這麼近的年份標籤會與它疊字。
+   * YYYY-MM 標籤約 48px（靠左）、年份標籤置中約半寬 15px，再留 8px 間距 → 72px（原 48px 在手機上仍會黏成「1914-041915」）。
+   */
+  private readonly startGap = computed(() => {
+    const w = this.barWidth();
+    return w > 0 ? 72 / w : 0.05;
   });
   protected readonly years = computed(() => {
-    const ys = yearTicks(this.range(), 16, this.labelEvery());
+    const ys = this.rawYears();
     const w = this.barWidth();
-    const minF = this.startLabel() ? (w > 0 ? 48 / w : 0.05) : -1;
+    const minF = this.startLabel() ? this.startGap() : -1;
     return ys.map((y) => (y.label && (y.f < minF || (w > 0 && (1 - y.f) * w < 14)) ? { ...y, label: undefined } : y));
   });
-  protected readonly startLabel = computed(() => (this.range().start.slice(5) === '01-01' ? null : this.range().start.slice(0, 7)));
+  /**
+   * 起點不是 1 月 1 日時左端標 YYYY-MM。陣營視角（縮到單場戰爭，起點常在年中，如 1939-06）改成年份優先：
+   * 左端 72px 內有年份標籤就不標起點，免得手機上把下一個年份（1940）擠掉（Tai 2026-11-25）。
+   */
+  protected readonly startLabel = computed(() => {
+    const r = this.range();
+    if (r.start.slice(5) === '01-01') return null;
+    if (this.focus() && this.rawYears().some((y) => y.label && y.f < this.startGap())) return null;
+    return r.start.slice(0, 7);
+  });
   protected readonly handleF = computed(() => fraction(this.date(), this.range()));
-  protected readonly incompleteWidth = computed(() => (this.range().start < COMPLETE_FROM ? fraction(COMPLETE_FROM, this.range()) : 0));
-  protected readonly incomplete = computed(() => this.date() < COMPLETE_FROM);
   protected readonly dayMin = computed(() => toDayNumber(this.range().start));
   protected readonly dayMax = computed(() => toDayNumber(this.range().end));
   protected readonly dayNow = computed(() => toDayNumber(this.date()));

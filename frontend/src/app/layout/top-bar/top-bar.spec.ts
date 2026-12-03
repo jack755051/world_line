@@ -31,7 +31,7 @@ describe('TopBar：實際控制／主權切換', () => {
     expect(el.querySelector('[data-testid="axis-toggle"]')?.getAttribute('data-axis')).toBe('sovereignty');
   });
 
-  it('切換時選取底塊用 motion 滑動', async () => {
+  it('切換時選取底塊滑動：只動 transform（x＋scaleX），不 tween width（§17.5）', async () => {
     const { fixture, calls } = setup(false);
     await fixture.whenStable();
     expect(calls.length).toBe(0); // 第一次直接到位
@@ -39,7 +39,7 @@ describe('TopBar：實際控制／主權切換', () => {
     await fixture.whenStable();
     expect(calls.length).toBe(1);
     expect((calls[0].el as HTMLElement).dataset['testid']).toBe('axis-toggle-thumb');
-    expect(Object.keys(calls[0].kf)).toContain('transform');
+    expect(Object.keys(calls[0].kf).sort()).toEqual(['scaleX', 'x']);
   });
 
   it('prefers-reduced-motion：不播動畫，底塊直接到位', async () => {
@@ -76,11 +76,43 @@ describe('TopBar：§12 手機精簡版', () => {
     await fixture.whenStable();
     expect(q('axis-toggle')).not.toBeNull();
     expect(q('lang-toggle-en')).not.toBeNull();
+    // 地圖｜陣營留在頂列（不在選單裡）：點「陣營」切換一次，再點已選的「地圖」不動作
+    expect(q('topbar-menu')!.querySelector('[data-testid="camp-layer-toggle"]')).toBeNull();
     q('camp-layer-toggle')!.click();
+    expect(camps).toBe(1);
+    q('view-mode-map')!.click();
     expect(camps).toBe(1);
     q('topbar-menu-legend')!.click();
     await fixture.whenStable();
     expect(legends).toBe(1);
     expect(q('topbar-menu')).toBeNull();
+  });
+
+  it('頁首顯示版本號，連到版本資訊頁', async () => {
+    const fixture = TestBed.createComponent(TopBar);
+    fixture.componentRef.setInput('date', '1940-06-01');
+    await fixture.whenStable();
+    const a = (fixture.nativeElement as HTMLElement).querySelector('[data-testid="topbar-version"]') as HTMLAnchorElement | null;
+    expect(a?.textContent?.trim()).toMatch(/^v\d+\.\d+\.\d+$/); // 只寫版本號，不帶提交編號
+    expect(a?.getAttribute('href')).toBe('version');
+  });
+
+  it('地圖｜陣營分段切換；體系選單不在頂列', async () => {
+    const fixture = TestBed.createComponent(TopBar);
+    fixture.componentRef.setInput('date', '1942-06-01');
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const q = (id: string) => el.querySelector<HTMLElement>(`[data-testid="${id}"]`);
+    let camps = 0;
+    fixture.componentInstance.campsToggle.subscribe(() => camps++);
+    expect(q('view-mode-map')?.getAttribute('aria-pressed')).toBe('true');
+    q('view-mode-camps')!.click();
+    expect(camps).toBe(1);
+    fixture.componentRef.setInput('showCamps', true);
+    await fixture.whenStable();
+    expect(q('camp-layer-toggle')?.getAttribute('aria-pressed')).toBe('true');
+    expect(q('camp-system-select')).toBeNull();
+    q('view-mode-map')!.click();
+    expect(camps).toBe(2);
   });
 });

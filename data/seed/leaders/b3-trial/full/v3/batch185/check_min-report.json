@@ -1,0 +1,64 @@
+{
+ "rule": "zh paragraphs>=3, zh chars>=300, every position/role start+end",
+ "people": [
+  {
+   "key": "francisco-largo-caballero",
+   "name": "Francisco Largo Caballero",
+   "paragraphs": 3,
+   "zhChars": 309,
+   "terms": 0,
+   "termsFull": 0,
+   "termsFlagged": 0,
+   "termsMissing": 0,
+   "termCoverage": null,
+   "meetsMinimum": true,
+   "documentedShortfall": false,
+   "startGapsInGaps": 0,
+   "openTerms": [],
+   "verdict": "OK"
+  },
+  {
+   "key": "enrique-varela-y-vidaurre",
+   "name": "Enrique Varela y Vidaurre",
+   "paragraphs": 3,
+   "zhChars": 114,
+   "terms": 0,
+   "termsFull": 0,
+   "termsFlagged": 0,
+   "termsMissing": 0,
+   "termCoverage": null,
+   "meetsMinimum": false,
+   "documentedShortfall": true,
+   "startGapsInGaps": 2,
+   "openTerms": [],
+   "verdict": "篇幅不足"
+  },
+  {
+   "key": "juri-uluots",
+   "name": "Jüri Uluots",
+   "paragraphs": 4,
+   "zhChars": 441,
+   "terms": 1,
+   "termsFull": 0,
+   "termsFlagged": 1,
+   "termsMissing": 0,
+   "termCoverage": 0.0,
+   "meetsMinimum": false,
+   "documentedShortfall": false,
+   "startGapsInGaps": 2,
+   "openTerms": [
+    {
+     "kind": "position",
+     "key": "riigikogu-speaker",
+     "missing": "end",
+     "flagged": true
+    }
+   ],
+   "verdict": "已標註缺迄日"
+  }
+ ],
+ "failingKeys": [
+  "enrique-varela-y-vidaurre",
+  "juri-uluots"
+ ]
+}

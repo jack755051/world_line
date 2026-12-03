@@ -22,6 +22,8 @@ public static class EventsEndpoints
             .RequiresApiKey().Created<EventDto>().Errors(400, 401);
         write.MapPost("/events/{id:guid}/participants", AppendParticipant).WithTags("Events").WithName("AppendEventParticipant")
             .RequiresApiKey().Created<EventDto>().Errors(400, 401, 404, 409);
+        write.MapPost("/events/{id:guid}/citations", AppendCitation).WithTags("Events").WithName("AppendEventCitation")
+            .RequiresApiKey().Created<EventDto>().Errors(400, 401, 404, 409);
         write.MapPost("/events/{id:guid}/retraction", Retract).WithTags("Events").WithName("RetractEvent")
             .RequiresApiKey().Ok<RetractionDto>().Errors(400, 401, 404, 409);
         read.MapGet("/events/{id:guid}", Get).WithTags("Events").WithName("GetEvent").Ok<EventDto>().Errors(404);
@@ -73,7 +75,11 @@ public static class EventsEndpoints
 
         // 引用（R8 合格史料；有使用權）
         var cites = new List<EventCitation>();
+        var grades = new List<EventCitationGrade>();
         var cin = req.Citations ?? [];
+        // docs/source-rules.md §6 規定沒有出處的事件不寫入；但既有的資料建置檔有 214 筆無引文事件，
+        // 國界與衝突紀錄靠它們串接，重建資料庫時要能重放。所以這裡先不擋，改由 v_record_confidence 標成 unsourced；
+        // 等那些事件補上出處後再改成必填（tools/source_audit.py 會列出筆數）。
         var sourceIds = cin.Select(c => c.SourceId).OfType<Guid>().Distinct().ToList();
         var sources = await db.Sources.AsNoTracking().Where(s => sourceIds.Contains(s.Id)).ToDictionaryAsync(s => s.Id, ct);
         for (var i = 0; i < cin.Count; i++)
@@ -82,9 +88,18 @@ public static class EventsEndpoints
             var f = $"citations[{i}]";
             if (c.SourceId is not { } sid || !sources.TryGetValue(sid, out var source))
                 throw ApiError.BadRequest(ErrorCodes.CitationRequired, "引用的來源不存在。", $"{f}.sourceId");
-            if (CitationPolicy.WhyNotQualifiedAlignmentPrimary(source, c.Locator ?? "") is { } why)
+            if (CitationPolicy.WhyNotQualifiedEventCitation(source, c.Locator ?? "") is { } why)
                 throw ApiError.BadRequest(ErrorCodes.SourceNotQualified, why, $"{f}.sourceId");
             cites.Add(new EventCitation { EventId = e.Id, SourceId = sid, Locator = c.Locator!.Trim(), EvidenceNote = Mapping.RequireText(c.EvidenceNote, $"{f}.evidenceNote") });
+            if (!string.IsNullOrWhiteSpace(c.Grade))
+            {
+                var g = Mapping.RequireOneOf(c.Grade, ["A", "B", "C"], $"{f}.grade");
+                grades.Add(new EventCitationGrade
+                {
+                    Id = Guid.CreateVersion7(), EventId = e.Id, SourceId = sid, Locator = c.Locator!.Trim(), Grade = g,
+                    GradeBasis = Mapping.RequireText(c.GradeBasis, $"{f}.gradeBasis"),
+                });
+            }
         }
         if (cites.GroupBy(c => (c.SourceId, c.Locator)).Any(g => g.Count() > 1))
             throw ApiError.BadRequest(ErrorCodes.ValidationFailed, "同一來源與 locator 的引用重複。", "citations");
@@ -92,6 +107,7 @@ public static class EventsEndpoints
         db.HistoricalEvents.Add(e);
         db.EventParticipants.AddRange(parts);
         db.EventCitations.AddRange(cites);
+        db.EventCitationGrades.AddRange(grades);
         await db.SaveChangesAsync(ct); // 事件、參與方、引用同一 transaction
         return ApiResults.Created($"/api/v1/events/{e.Id}", (await ToDtosAsync(db, [e], ct)).Single());
     }
@@ -118,6 +134,52 @@ public static class EventsEndpoints
         catch (DbUpdateException ex) when (ex.InnerException is Npgsql.PostgresException { SqlState: "23505" })
         {
             throw new ApiError(StatusCodes.Status409Conflict, ErrorCodes.ConflictingOfficialVersion, "此事件已有同一政權與角色的參與方。");
+        }
+        return ApiResults.Created($"/api/v1/events/{id}", (await ToDtosAsync(db, [e], ct)).Single());
+    }
+
+    /// <summary>
+    /// 事後追加引用（Tai 2026-11-25，比照 AppendParticipant）：事件存在且未撤回、來源存在、
+    /// locator 必填（CitationPolicy.WhyNotQualifiedEventCitation；不檢查授權，source-rules §3，Tai 2026-12-01）、evidenceNote 必填、理由必填；
+    /// grade 選填（A｜B｜C，填了 gradeBasis 必填，另寫 event_citation_grades）。
+    /// 同一來源＋locator 已存在 → 409（不重複、不覆蓋）。原有引用、參與方、事件欄位都不動（I5）。
+    /// </summary>
+    public static async Task<IResult> AppendCitation(Guid id, AppendEventCitationRequest req, WorldLineDbContext db, CancellationToken ct)
+    {
+        var e = await db.HistoricalEvents.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id && x.RetractedAt == null, ct)
+                ?? throw ApiError.NotFound("事件");
+        var source = req.SourceId is { } sid ? await db.Sources.AsNoTracking().FirstOrDefaultAsync(s => s.Id == sid, ct) : null;
+        if (source is null)
+            throw ApiError.BadRequest(ErrorCodes.CitationRequired, "引用的來源不存在。", "sourceId");
+        if (CitationPolicy.WhyNotQualifiedEventCitation(source, req.Locator ?? "") is { } why)
+            throw ApiError.BadRequest(ErrorCodes.SourceNotQualified, why, "sourceId");
+        var locator = req.Locator!.Trim();
+        var evidence = Mapping.RequireText(req.EvidenceNote, "evidenceNote");
+        EventCitationGrade? grade = null;
+        if (!string.IsNullOrWhiteSpace(req.Grade))
+        {
+            grade = new EventCitationGrade
+            {
+                Id = Guid.CreateVersion7(), EventId = id, SourceId = source.Id, Locator = locator,
+                Grade = Mapping.RequireOneOf(req.Grade, ["A", "B", "C"], "grade"),
+                GradeBasis = Mapping.RequireText(req.GradeBasis, "gradeBasis"),
+            };
+        }
+        var note = Mapping.RequireLocalized(req.Note, "note");
+        if (await db.EventCitations.AnyAsync(c => c.EventId == id && c.SourceId == source.Id && c.Locator == locator, ct))
+            throw new ApiError(StatusCodes.Status409Conflict, ErrorCodes.ConflictingOfficialVersion, "此事件已有同一來源與 locator 的引用。");
+        db.EventCitations.Add(new EventCitation
+        {
+            EventId = id, SourceId = source.Id, Locator = locator, EvidenceNote = evidence, AddedAt = DateTimeOffset.UtcNow, AdditionNote = note,
+        });
+        if (grade is not null) db.EventCitationGrades.Add(grade);
+        try
+        {
+            await db.SaveChangesAsync(ct); // 引用與等級同一 transaction
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is Npgsql.PostgresException { SqlState: "23505" })
+        {
+            throw new ApiError(StatusCodes.Status409Conflict, ErrorCodes.ConflictingOfficialVersion, "此事件已有同一來源與 locator 的引用。");
         }
         return ApiResults.Created($"/api/v1/events/{id}", (await ToDtosAsync(db, [e], ct)).Single());
     }
@@ -215,9 +277,17 @@ public static class EventsEndpoints
                 join s in db.Sources on c.SourceId equals s.Id
                 where ids.Contains(c.EventId)
                 orderby s.Title, c.Locator
-                select new { c.EventId, Dto = new CitationDto(s.Id, s.Title, s.Publisher, s.LicenseCode, c.Locator, "event", c.EvidenceNote) })
+                select new
+                {
+                    c.EventId,
+                    c.AddedAt,
+                    c.AdditionNote,
+                    Dto = new CitationDto(s.Id, s.Title, s.Publisher, s.LicenseCode, c.Locator, "event", c.EvidenceNote,
+                        db.EventCitationGrades.Where(g => g.EventId == c.EventId && g.SourceId == c.SourceId && g.Locator == c.Locator && g.RetractedAt == null)
+                            .Select(g => g.Grade).FirstOrDefault() ?? s.Grade, null, null),
+                })
             .ToListAsync(ct))
-            .ToLookup(x => x.EventId, x => x.Dto);
+            .ToLookup(x => x.EventId, x => x.Dto with { AddedAt = x.AddedAt, AdditionNote = Mapping.ReadLocalizedOrNull(x.AdditionNote) });
         return rows.Select(e => new EventDto(
             e.Id, e.EventKind, e.ParentEventId, Mapping.ReadLocalizedOrNull(e.Summary), Mapping.ToDto(e.Occurred)!,
             e.DatePrecision, Mapping.ReadLocalizedOrNull(e.TimeNote),

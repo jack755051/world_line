@@ -1,0 +1,4484 @@
+{
+ "schema": "dunkirk-data/0.1 gaps",
+ "researchedOn": "2026-11-13",
+ "gaps": [
+  {
+   "target": "ellis.year（出版年）",
+   "kind": "resolved",
+   "note": "Library of Congress、HathiTrust 目錄（Cloudflare 403）、WorldCat（403／頁面需 JS）、Trove／NLA（反機器人頁）、AGGB 聯合目錄（連線被拒）皆無法讀到 HMSO 初版紀錄；BL SRU 機構碼無效。僅搜尋引擎摘要：WorldCat 紀錄 OCLC 1087882503 顯示 H.M. Stationery Office、1954（未驗證）；另一則摘要稱 Wiener Library 紀錄為 1953（未取得原頁）。結論：與研究檔 gap「1953 vs HyperWar 封面 1954」對照，仍未解；sources.json 的 year 留 null，列 yearCandidates [1953,1954]，需人工用可連線的目錄（LoC／HathiTrust）核對。",
+   "checkedOn": "2026-11-13",
+   "resolution": "LoC 目錄 LCCN 54001808：London, H.M. Stat. Off., 1953（HMSO 初版）。研究檔 gap「1953 vs 1954」以 1953 結案；1954 為 HyperWar 封面頁所載，不採。",
+   "resolvedOn": "2026-11-13",
+   "resolvedBy": "執行者以 lccn.loc.gov MODS 紀錄核實（先前 WorldCat 等目錄 403）"
+  },
+  {
+   "target": "gort-gazette 編號",
+   "kind": "conflict",
+   "note": "任務書：Gort 報告 = Supplement 37573（1946-10-10）。實查：issue 37573 是 1946-05-22 Brooke 報告（1940-06-12～19）；Gort 的第二報告（BEF，涵蓋 1940-02 至 05）為 issue 35305（1941-10-17，pp. 5899–5934），Dunkirk 周界段在 pp. 5922–5934。本輪改用 35305。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "戰役名稱 \"Battle of Dunkirk\"",
+   "kind": "not_found",
+   "note": "Ellis、Gort（pp. 5905–5934）、Ramsay（pp. 3295–3300）全文無此詞；見 name.json。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "比軍軍／師級單位",
+   "kind": "not_found",
+   "note": "Ellis ch. XI–XVI 只以 \"the Belgian Army\" 整體稱呼，未列軍、師番號；Gort、Ramsay 亦無。比軍停在陸軍層級（be-armee）。比軍官方或學術出處未取。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "fr-68-di、fr-32-di",
+   "kind": "not_found",
+   "note": "任務書列為候選；Ellis ch. XI–XVI、Gort、Ramsay 已讀頁皆未提 68e DI、32e DI。status=gap；維基僅作線索。SHAT《historiques succincts》未取得。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "fr-12-di 與「12e DIM」",
+   "kind": "partial",
+   "note": "Ellis ch. XV–XVI 只稱 \"the French 12th Division\"（5/31–6/1 守法比邊界東面）；是否即 12e DIM（摩托化步兵師）無 A／B 出處。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "fr-xvi-ca 轄下兩師",
+   "kind": "partial",
+   "note": "Ellis：XVI Corps 含 \"two French divisions of the original Seventh Army\"，番號未寫；亦未明寫上級。68e DI 等是否屬之未驗證。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "fr-2-dlm／fr-60-di／fr-12-di 上級",
+   "kind": "partial",
+   "note": "Ellis 未明寫上級軍，parentKey 留 null。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "de-luftflotte-2",
+   "kind": "not_found",
+   "note": "Ellis 只有 \"Richthofen's VIII Air Corps\"（ch. XV）；Luftflotte 2 與 Kesselring 無 A／B 出處（Ellis 附錄 C 只列 OKW、OKH、陸軍各軍）。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "德軍附錄 C 編組圖",
+   "kind": "blocked",
+   "note": "HyperWar 轉錄只含 Appendix III 文字備註（Kleist、Hoth 集群 4 個裝甲軍＋5/24 各師）；集團軍群下各軍、各步兵師的編組圖為圖片，未轉錄。因此德軍步兵軍（除第 18 集團軍轄 IX、X、XIV、XXVI 軍）與第 4、6 集團軍轄下步兵師未收。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "德軍 1、2、10、5、9 裝甲師",
+   "kind": "partial",
+   "note": "番號只見於附錄 C 的 5/24 編組；主期（5/26 後）在場僅 XIX Corps 三個裝甲師 5/28 撤出（ch. XIII）可間接支持（1、2、10）；5 Pz 與 9 Pz 主期無在場出處。均標 partial。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "德軍第 6 集團軍、B 集團軍群指揮官",
+   "kind": "partial",
+   "note": "Ellis 未寫 Bock、Reichenau；僅以 NDB（B）證明其任期職務（無日期）。Kluge（第 4 集團軍）、Küchler（第 18 集團軍）同。Frieser（B）、MGFA（A）未取得。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7 師級指揮官（法、德、比）",
+   "kind": "not_found",
+   "note": "法軍各師、德軍各師師長 Ellis 未列；本輪未取。德軍除各軍軍長外未列師長。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7 英軍任期",
+   "kind": "partial",
+   "note": "Brooke→Montgomery（II Corps）、Alexander 接 I Corps／BEF 的精確日期、Barker 止日、Wason 起日、1st Division 接任者均未取得精確日（只引 Ellis 段落，不推算）。附錄 A 為 5/10 編成。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "Ellis ch. XV Montgomery 名字",
+   "kind": "conflict",
+   "note": "ch. XV 作 \"B. K. Montgomery\"，附錄 A 作 \"B. L. Montgomery\"；以附錄 A 為準（疑轉錄誤植）。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "Ellis ch. XII 日期誤植",
+   "kind": "conflict",
+   "note": "\"By midnight on May the 278th\" 應為 27th（章題 ch. XIII 為 28th May 比軍投降）；be-armee 止日取 5/28，備註已記。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "Ramsay 報告未逐頁取用",
+   "kind": "partial",
+   "note": "只讀 pp. 3295–3300，未取後續敘事與附錄；海軍指揮層級（Dover、Wake-Walker）僅引 Ellis 附錄 A／正文與報告首頁。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "SHAT、MGFA、Frieser",
+   "kind": "blocked",
+   "note": "PLAN 所列法軍史料處、MGFA《Germany and the Second World War》、Frieser 本輪未取得，法、德師級資料因此不足。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "中文譯名",
+   "kind": "partial",
+   "note": "所有 nameZh（特別是人名、SS 師名）為台灣慣用譯法的草擬，未逐一核對，標 nameZhNeedsReview（見 r7-missing-people）；r1-units 中文名請人工審。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "period 欄",
+   "kind": "partial",
+   "note": "多數單位 period.end 填 null：Ellis 未給確切止日；start 預設 5/26（主期起日）或首次出現日，不代表編成日（見各筆 periodNote）。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "R3 覆蓋：德軍 6/1–6/4",
+   "kind": "missing",
+   "note": "Ellis Ch. XVI（6/1–6/4）未指名任何德軍軍、師或其位置，只稱 the enemy／Army Group B；故德軍各軍、師 6/1–6/4 無文字位置。5/26–5/31 德軍也僅 Army Group A／B、Kleist／Hoth 群、XIX／XXXIX 軍、4 個裝甲師＋SS 2 師（5/27）、18. Armee 及其轄 IX／X／XIV／XXVI 軍與 7 個步兵師（5/31）有文字位置。文字位置不足部分須靠態勢圖數位化（R4 另案）或德方史料（Frieser、MGFA），不捏造。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "R3 覆蓋：英軍 6/1–6/4",
+   "kind": "missing",
+   "note": "Ellis 6/1 後只寫 I 軍、46th／1st／50th Div 的運河線，6/2–6/4 僅 I 軍（Alexander）去向；其餘英軍各軍、師 6/2 起已撤離，無文字位置。uk-iii-corps 缺 5/27、5/29、5/31 起；uk-ii-corps 缺 5/29、6/1 起；各師缺日見 r3 逐日統計（回報）。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "R3 覆蓋：法軍",
+   "kind": "missing",
+   "note": "XVI 軍缺 5/28–5/30、6/2；法軍師級（fr-2-dlm、fr-60-di 僅 5/28；fr-12-di 僅 6/1；fr-68-di、fr-32-di 完全無）；fr-iv-ca、fr-cavalry-corps 僅 5/28。Ellis 對法軍師級位置極少著墨（多引 Armengaud 未讀）。fr-68-di、fr-32-di 的 R1 引文不在 Ch. XI–XVI。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "R3 覆蓋：比軍",
+   "kind": "partial",
+   "note": "be-armee 僅 5/27 Zonnebeke（中午戰線止點）。5/28 投降後無位置；比軍師級 Ellis 未載。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "R3 地點 Soex",
+   "kind": "missing",
+   "note": "Nominatim 查 Soex（法國 Nord）無結果，無 OSM 編號；r3／r6 該地 osm=null，待以其他方式（如 OSM 直接檢索 commune 邊界）補。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "R3 地點：邊界線",
+   "kind": "missing",
+   "note": "fr-12-di、uk-50-div 6/1 的「east face, following the French frontier to the sea」為邊界線而非地名，OSM 無對應物件，place.osm=null。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "R3 歸屬推定",
+   "kind": "partial",
+   "note": "多筆引文只稱 the French／the enemy／Army Group B，單位歸屬依上下文推定者均加 attributionNote（38 筆，含 fr-xvi-ca 對 Gravelines／Bergues、de-4/6/18 armee、各 SS／裝甲師對 2nd／44th Div 防區、各步兵師對 Dunkirk）。旅級證據推及師者（2nd Div 的 6th Bde、48th Div 的 144th／145th Bde）亦已標註。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "R3 地名",
+   "kind": "partial",
+   "note": "OSM 取最近行政區物件作代表：「Dunkirk bridgehead」「the beaches」「the Yser line」「the Lys」等以 Dunkirk／Yser／Lys 概略；Yser、Lys 為河流 relation。Wormhoudt 取 OSM「Wormhout」；La Panne 取「De Panne」；Nieuport 取「Nieuwpoort」；Furnes 取「Veurne」。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "R3 原文排印",
+   "kind": "note",
+   "note": "HyperWar 轉錄有排印錯誤（如 Wormhoudly、Little area＝Lille、Cnaal、Kleists's），引文逐字保留；r3 對 Lille 一筆已加 note。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "R3 未對到單位",
+   "kind": "partial",
+   "note": "unmatchedUnits 9 筆：23rd Division、1st LAR Brigade（Norman）、12th Lancers、Usherforce、1st Army Tank Brigade、Regt Grossdeutschland、SS Adolf Hitler Regt、德 9／11 摩托化旅、法 V 軍；另 143rd Bde、131st Bde、各營等旅級以下單位未列（R1 無對應）。法 1ère Division motorisée（Brooke 日記提及）本輪未收。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "R5 展示頁候選 19 場",
+   "kind": "partial",
+   "note": "11 場列 gap：前段 10 場（漢努特、色當、迪南、讓布盧、斯通訥、蒙科爾內、阿布維爾、阿拉斯、阿河停止令、布洛涅，5/12–5/24，依 PLAN §0 不做）＋ e-abb2（5/28 阿布維爾反擊，Ellis Ch. XI–XVI 無）。主期 8 場：e-ypres、e-perim 為 sourced；e-calais、e-lille、e-lys、e-beach1／2、e-fall 為 partial。另自 Ellis 增 9 場（卡塞爾、沃姆胡特、阿茲布魯克、2nd Div 運河線、44th Div、尼烏波特、富爾訥運河、貝爾格—Hoymille、Gravelines—Aa）。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "R5 e-calais",
+   "kind": "missing",
+   "note": "加萊交戰經過（5/22–5/26）在 Ellis Ch. X 及 Gort 報告，本輪只讀 Ch. XI–XVI，僅確認 5/26 傍晚失陷；雙方單位未對 R1。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "R5 德方攻擊單位",
+   "kind": "partial",
+   "note": "Cassel、Hazebrouck、Nieuport、Furnes、Bergues–Hoymille 等戰鬥 Ellis 未指名德軍單位，attackers 留空（不推定）。空襲兩筆（5/26、5/31）亦未指名德方航空單位（R1 有 Luftflotte 2、VIII. Fliegerkorps，但 Ch. XI／XV 該段未指名；Luftflotte 3 不在 R1）。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "R5 e-lille 日期",
+   "kind": "partial",
+   "note": "投降日 5/31 為「27 日起再撐四日」推算，Ellis 未直寫；已在 period 註明為推算。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "R6 控制方未定",
+   "kind": "partial",
+   "note": "Gravelines、Wormhoudt、Merville、St Venant、Bergues（6/1 後）、La Panne（5/31 後）、Nieuport（5/28 小橋頭堡）等，英／法軍撤出後的德軍佔領日 Ellis 未載，controllerAfter=null；Cassel 5/29 與 Dunkirk 6/4 的 axis 為隱含（原文寫守軍突圍／投降）。與 seed 備註一致，不推定。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "R6 Malo-les-Bains、Bergues（seed 待查證）",
+   "kind": "partial",
+   "note": "Malo-les-Bains：6/1 為英方仍持有的最後海灘（Ellis p. 243），失陷日未載；Bergues：6/1 英軍退出，德軍完全佔領日未載。兩者 seed 仍須待查證（Ramsay、Gort 報告本輪未補讀）。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "來源範圍",
+   "kind": "partial",
+   "note": "本輪 R3／R5／R6 只用 Ellis Ch. XI–XVI。Gort 報告（Gazette 35305）與 Ramsay 報告（Gazette 38017）因預算未補讀，故無對照；兩者可補 Gravelines／Bergues／Malo 等日期與法軍位置。德軍單位位置需 Frieser／MGFA／德方戰史（B 級），未取。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "前段階段劃分",
+   "kind": "partial",
+   "note": "Ellis 以章節（Ch. III 5/10–15、IV 5/16–、V 5/20、VI 5/21、VIII 5/23、IX 5/24–25、X 5/22–26）敘事，未使用統一『階段』名稱；phase-leadin.json 的 5 個階段與其起訖日是依章節標題與正文日期自行歸納，非出處原有分期。邊界日（5/20）兩階段共用。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "前段 5/11–5/15 實際接觸線",
+   "kind": "not_found",
+   "note": "Ellis 只寫 Dyle 目標線與英軍 5/11 起就位，未給出 5/13–5/15 德軍實際推進線的地名頂點；r4-leadin 的 5/10 線為『預定目標線』，非當日接觸線。德軍方向的線需 Frieser／MGFA 等 B 級來源，未取。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "前段德軍抵海峽後的前線（5/20–5/22）",
+   "kind": "not_found",
+   "note": "Ellis Ch. V 只述德軍 5/20 抵 Abbeville，未以地名頂點描述 5/20–5/22 的連續前線（缺口線、阿拉斯包圍線）；Ch. VI 的 Frankforce『line of the Scarpe on the east of Arras』僅單一地名，不足 2 頂點，未收。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "前段 Ch. VII（高層動態）未讀",
+   "kind": "partial",
+   "note": "為控制費用只讀 Ellis ch. III–VI、VIII–X 的相關段落；ch. VII（Weygand 計畫、5/19–5/21 高層行動）與 ch. IX 全文未逐段讀，階段說明未涉及。Gort／Ramsay 報告亦未補讀。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "Maulde 同名地點",
+   "kind": "partial",
+   "note": "Ellis 稱 'Maulde on the Escaut'，同名有比利時 Maulde（Tournai，OSM node 662019980）與法國 Maulde（Nord）；r4-leadin 取比利時者，因其位於 Escaut 並近法比邊界，但出處未明指國別，需對照 Ellis 圖或 Gort 報告確認。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "前線頂點的 OSM 物件選擇",
+   "kind": "partial",
+   "note": "Nominatim 對 Sedan、Dinant、Namur、Leuven、Antwerpen、Charleroi、Mons、Ath、Dendermonde、Gent、Terneuzen、Saint-Omer、Béthune、Lens 回多個 boundary=administrative relation（市鎮／行政區），一律取排序第一筆；未逐一核對是市鎮本體或較大行政區。Aire-sur-la-Lys 未入運河線頂點（出處未明寫順序）。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "荷蘭投降日期",
+   "kind": "partial",
+   "note": "Ellis 只載『5/14 荷軍總司令下令停火』（Ch. III p. 50）；正式簽署日期（常見記為 5/15）無 Ellis 出處，phase 2 終日 5/15 取自 r8 主權切片（荷蘭於 5/15 由 de_jure 轉 not_sovereign），非 Ellis。",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "map-label:ellis-sm-1jun:254@594,510",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-1jun 標註兩次判讀不一致：第一次「254」、第二次「25?」（兩次判讀文字不同），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-1jun:(KLEIST GROUP)@306,615",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-1jun 第二次判讀讀到「(KLEIST GROUP)」，第一次判讀附近沒有（可能漏讀），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-1jun:? DIV@607,352",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-1jun 第二次判讀讀到「? DIV」，第一次判讀列為未解（unresolved：部隊色彩），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-26may:6@597,332",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-26may 標註兩次判讀不一致：第一次「6」、第二次「?」（兩次判讀文字不同），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-26may:1@578,218",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-26may 第二次判讀讀到「1」，第一次判讀列為未解（unresolved：1），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-26may:4@774,454",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-26may 第二次判讀讀到「4」，第一次判讀附近沒有（可能漏讀），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-26may:?@612,623",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-26may 第二次判讀讀到「?」，第一次判讀列為未解（unresolved：摺痕處模糊橢圓（Fourth Army 西、Saulty 西北）），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-26may:7@1017,318",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-26may 第二次判讀讀到「7」，第一次判讀列為未解（unresolved：7），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-26may:I@952,395",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-26may 第二次判讀讀到「I」，第一次判讀列為未解（unresolved：1），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-26may:1@983,389",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-26may 第二次判讀讀到「1」，第一次判讀列為未解（unresolved：1），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-26may:Rearguard@1013,567",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-26may 第二次判讀讀到「Rearguard」，第一次判讀附近沒有（可能漏讀），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-26may:11@912,619",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-26may 第二次判讀讀到「11」，第一次判讀附近沒有（可能漏讀），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-26may:?@372,393",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-26may 第二次判讀讀到「?」，第一次判讀附近沒有（可能漏讀），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-27may:? Mot@622,337",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-27may 第二次判讀讀到「? Mot」，第一次判讀列為未解（unresolved：? Mot），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-27may:44@785,358",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-27may 第二次判讀讀到「44」，第一次判讀附近沒有（可能漏讀），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-27may:7@1033,333",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-27may 第二次判讀讀到「7」，第一次判讀列為未解（unresolved：7），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-28may:9@592.5,370",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-28may 標註兩次判讀不一致：第一次「9」、第二次「?」（兩次判讀文字不同），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-28may:5@878,288",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-28may 第二次判讀讀到「5」，第一次判讀附近沒有（可能漏讀），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-28may:7@919,335",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-28may 第二次判讀讀到「7」，第一次判讀列為未解（unresolved：7），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-28may:?@376,352",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-28may 第二次判讀讀到「?」，第一次判讀附近沒有（可能漏讀），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-29may:KLEIST GROUP@655,297",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-29may 標註兩次判讀不一致：第一次「KLEIST GROUP」、第二次「??EIST GROUP」（兩次判讀文字不同），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-29may:20 Mot@746,231",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-29may 第二次判讀讀到「20 Mot」，第一次判讀列為未解（unresolved：新月弧（Rexpoede／Bergues／Quaedypre 一帶）），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:XIV CORPS@150,627",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「XIV CORPS」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:SFF@466,370",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「SFF」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:11 Mot Bde@217,586",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「11 Mot Bde」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:Mot Regt \"Grossdeutschland\"@247,596",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「Mot Regt \"Grossdeutschland\"」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:SS \"Adolf Hitler\" Regt@237,606",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「SS \"Adolf Hitler\" Regt」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:8 Zouaves@655,243",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「8 Zouaves」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:150 RI@648,288",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「150 RI」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:? Regt@622,297",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「? Regt」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:208 RI@140,367",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「208 RI」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:225 RI@188,457",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「225 RI」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:341 RI@312,510",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「341 RI」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:407 AR@400,399",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「407 AR」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:14 Ter Regt@433,375",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「14 Ter Regt」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:310 RI@418,456",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「310 RI」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:15 Regional Regt@505,391",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「15 Regional Regt」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:65 RI@548,405",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「65 RI」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:110 RI@544,412",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「110 RI」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:129 RI@542,418",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「129 RI」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:137 RI@505,449",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「137 RI」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:48 RI@453,510",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「48 RI」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:270 RI@463,546",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「270 RI」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:Recce G? GRD 92@582,362",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「Recce G? GRD 92」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:GRD 9?@589,460",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「GRD 9?」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:9 BDE@803,285",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「9 BDE」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:151 Bde@783,328",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「151 Bde」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:150 BDE@732,368",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「150 BDE」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:3 BDE@654,432",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「3 BDE」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:138 BDE@491,382",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「138 BDE」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:139 BDE@468,453",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「139 BDE」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:126 BDE@553,443",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「126 BDE」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:1 GDS B?@587,433",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「1 GDS B?」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:11 BDE@921,100",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「11 BDE」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:12 BDE@1005,67",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「12 BDE」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:10 BDE@988,120",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「10 BDE」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:8 BDE@878,180",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「8 BDE」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:7 Gds Bde@840,235",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「7 Gds Bde」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:53 Fd Regt@805,228",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「53 Fd Regt」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:30 Fd Regt@824,147",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「30 Fd Regt」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:7 & 76 Fd Regt@832,205",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「7 & 76 Fd Regt」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:91 & 92 Fd Regts@741,262",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「91 & 92 Fd Regts」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:22 Fd Regt@936,120",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「22 Fd Regt」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:18 Fd Regt@733,330",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「18 Fd Regt」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:2 Fd Regt@668,388",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「2 Fd Regt」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:16 & 53 Fd Regts@521,372",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「16 & 53 Fd Regts」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:88 A Fd R?@580,409",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「88 A Fd R?」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:?HA@612,387",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「?HA」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:? A Fd Regt@624,395",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「? A Fd Regt」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:? Fd Regts@620,404",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「? Fd Regts」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:2 Lincolns@787,265",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「2 Lincolns」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:3 Gren Gds@767,318",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「3 Gren Gds」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:4 NF@742,340",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「4 NF」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:8 DLI@778,348",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「8 DLI」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:9 DLI@820,345",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「9 DLI」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:6 DLI@783,383",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「6 DLI」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:1 KOSB@828,312",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「1 KOSB」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:2 RUR@838,278",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「2 RUR」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:1 S Lan R@1007,49",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「1 S Lan R」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:6 Bw@982,85",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「6 Bw」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:2 RF@1035,92",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「2 RF」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:1/6 Surreys@1023,107",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「1/6 Surreys」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:2 DCLI@995,131",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「2 DCLI」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:2 Bedfs Herts@978,147",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「2 Bedfs Herts」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:2 E Yorks@914,174",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「2 E Yorks」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:1 Suffolk@894,190",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「1 Suffolk」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:4 R Berks@880,215",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「4 R Berks」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:2 Gren Gds@876,232",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「2 Gren Gds」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:1 Coldm Gds@866,245",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「1 Coldm Gds」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:1 Gren Gds@872,258",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「1 Gren Gds」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:2/5 Leicesters@416,433",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「2/5 Leicesters」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:9 Foresters@433,483",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「9 Foresters」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:6 Lincolns@450,390",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「6 Lincolns」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:6 Y&L@516,399",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「6 Y&L」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:2 Hamps@567,397",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「2 Hamps」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:1 E Lan R@533,480",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「1 E Lan R」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:5 Border@567,476",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「5 Border」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:2 C?@597,476",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「2 C?」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:2/5 Foresters@491,493",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「2/5 Foresters」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:1 Loyals@454,527",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「1 Loyals」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:1 Coy@463,538",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「1 Coy」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:? Own@622,437",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「? Own」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:1 DWR@644,477",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「1 DWR」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:1 KSLI@678,398",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「1 KSLI」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:Det 2 Foresters@658,417",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「Det 2 Foresters」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:1/6 S Staffords@732,389",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「1/6 S Staffords」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:5 Green Howards@755,398",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「5 Green Howards」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:4 E Yorks@733,406",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「4 E Yorks」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-30may:4 Green Howards@708,428",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-30may 標註「4 Green Howards」僅第二次判讀讀到，第一次未列；依主管 2026-11-13 14:03 併入，待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-withdrawal:1ST ARMY@433,900",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-withdrawal 標註兩次判讀不一致：第一次「1ST ARMY」、第二次「None」（第二次判讀在附近沒有讀到標註），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-withdrawal:GHQ@268,222",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-withdrawal 第二次判讀讀到「GHQ」，第一次判讀附近沒有（可能漏讀），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-withdrawal:PART OF FRENCH 1ST ARMY@385,879",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-withdrawal 第二次判讀讀到「PART OF FRENCH 1ST ARMY」，第一次判讀附近沒有（可能漏讀），待查證",
+   "checkedOn": "2026-11-13",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "r7-missing-people.json:Abrial",
+   "kind": "commander_missing_bio",
+   "note": "Abrial（阿布里亞爾，fr-admiral-nord）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:44 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Blanchard",
+   "kind": "commander_missing_bio",
+   "note": "Blanchard（布朗夏爾（Georges Blanchard），fr-1-gpe-armees）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:44 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Fagalde",
+   "kind": "commander_missing_bio",
+   "note": "Fagalde（法加爾德，fr-xvi-ca）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:44 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:General Hoepner",
+   "kind": "commander_missing_bio",
+   "note": "General Hoepner（霍普納，de-xvi-ak）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:44 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Lt-Gen M. G. H. Barker",
+   "kind": "commander_missing_bio",
+   "note": "Lt-Gen M. G. H. Barker（M. G. H. 巴克，uk-i-corps）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:44 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Lt-Gen Reinhardt",
+   "kind": "commander_missing_bio",
+   "note": "Lt-Gen Reinhardt（賴因哈特，de-xxxxi-ak）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:44 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Lt-Gen Sir Ronald Adam, Bt.",
+   "kind": "commander_missing_bio",
+   "note": "Lt-Gen Sir Ronald Adam, Bt.（羅納德·亞當爵士，uk-bef）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:44 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Lt-Gen Wason",
+   "kind": "commander_missing_bio",
+   "note": "Lt-Gen Wason（瓦森，uk-iii-corps）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:44 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Prioux",
+   "kind": "commander_missing_bio",
+   "note": "Prioux（普里烏，fr-1-armee）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:44 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:de la Laurencie",
+   "kind": "commander_missing_bio",
+   "note": "de la Laurencie（德拉洛朗西，fr-iii-ca）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:44 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:General Schmidt",
+   "kind": "commander_missing_bio",
+   "note": "General Schmidt（施密特，de-xxxix-ak）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:44 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Maj-Gen A. F. A. N. Thorne",
+   "kind": "commander_missing_bio",
+   "note": "Maj-Gen A. F. A. N. Thorne（A. F. A. N. 索恩，uk-48-div）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:44 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Maj-Gen D. G. Johnson",
+   "kind": "commander_missing_bio",
+   "note": "Maj-Gen D. G. Johnson（D. G. 強森，uk-4-div）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:44 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Maj-Gen G. le Q. Martel",
+   "kind": "commander_missing_bio",
+   "note": "Maj-Gen G. le Q. Martel（G. le Q. 馬特爾，uk-50-div）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:44 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Maj-Gen H. E. Franklyn",
+   "kind": "commander_missing_bio",
+   "note": "Maj-Gen H. E. Franklyn（H. E. 富蘭克林，uk-5-div）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:44 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Maj-Gen N. M. S. Irwin",
+   "kind": "commander_missing_bio",
+   "note": "Maj-Gen N. M. S. Irwin（N. M. S. 歐文，uk-2-div）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:44 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Rear-Adm W. F. Wake-Walker",
+   "kind": "commander_missing_bio",
+   "note": "Rear-Adm W. F. Wake-Walker（W. F. 韋克-沃克，uk-dover-command）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:44 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Brig K. A. N. Anderson",
+   "kind": "commander_missing_bio",
+   "note": "Brig K. A. N. Anderson（K. A. N. 安德森，uk-3-div）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:44 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Maj-Gen H. O. Curtis",
+   "kind": "commander_missing_bio",
+   "note": "Maj-Gen H. O. Curtis（H. O. 柯蒂斯，uk-46-div）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:44 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Maj-Gen Osborne",
+   "kind": "commander_missing_bio",
+   "note": "Maj-Gen Osborne（奧斯本，uk-44-div）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:44 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "r7-missing-people.json:Maj-Gen W. G. Holmes",
+   "kind": "commander_missing_bio",
+   "note": "Maj-Gen W. G. Holmes（W. G. 霍姆斯，uk-42-div）尚無 leader_bios 生平主檔；依主管 2026-11-13 20:44 不補，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "frontend/public/campaigns/dunkirk_1940.json:arrows:dunkirk_1940_p1-arrow-0",
+   "kind": "arrow_missing_ab_citation",
+   "note": "P1 進攻箭頭 Saint-Omer → Kemmel（德軍 A 集團軍群 Kleist 裝甲集群）沒有通過驗證的 A/B 引文；依主管 2026-11-13 20:54 不寫入資料庫，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "frontend/public/campaigns/dunkirk_1940.json:arrows:dunkirk_1940_p1-arrow-1",
+   "kind": "arrow_missing_ab_citation",
+   "note": "P1 進攻箭頭 Comines → Kemmel（德軍 B 集團軍群第6軍團（三個師））沒有通過驗證的 A/B 引文；依主管 2026-11-13 20:54 不寫入資料庫，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "frontend/public/campaigns/dunkirk_1940.json:arrows:dunkirk_1940_p1-arrow-2",
+   "kind": "arrow_missing_ab_citation",
+   "note": "P1 進攻箭頭 La Bassée → Lille（德軍 Hoth 集群）沒有通過驗證的 A/B 引文；依主管 2026-11-13 20:54 不寫入資料庫，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "frontend/public/campaigns/dunkirk_1940.json:arrows:dunkirk_1940_p2-arrow-0",
+   "kind": "arrow_missing_ab_citation",
+   "note": "P2 進攻箭頭 Diksmuide → Nieuwpoort（德軍（比軍投降後沿海岸推進之部隊，番號待查））沒有通過驗證的 A/B 引文；依主管 2026-11-13 20:54 不寫入資料庫，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "frontend/public/campaigns/dunkirk_1940.json:arrows:dunkirk_1940_p3-arrow-0",
+   "kind": "arrow_missing_ab_citation",
+   "note": "P3 進攻箭頭 Nieuwpoort → De Panne（德軍（番號待查））沒有通過驗證的 A/B 引文；依主管 2026-11-13 20:54 不寫入資料庫，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "frontend/public/campaigns/dunkirk_1940.json:arrows:dunkirk_1940_p3-arrow-1",
+   "kind": "arrow_missing_ab_citation",
+   "note": "P3 進攻箭頭 Veurne → De Panne（德軍（番號待查））沒有通過驗證的 A/B 引文；依主管 2026-11-13 20:54 不寫入資料庫，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "frontend/public/campaigns/dunkirk_1940.json:arrows:dunkirk_1940_p4-arrow-0",
+   "kind": "arrow_missing_ab_citation",
+   "note": "P4 進攻箭頭 Hoymille → Teteghem（德軍（番號待查））沒有通過驗證的 A/B 引文；依主管 2026-11-13 20:54 不寫入資料庫，只標待查證缺口",
+   "checkedOn": "2026-11-13"
+  },
+  {
+   "target": "map-label:ellis-sm-24may:XVI@378,560",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-24may 標註兩次判讀不一致：第一次「XVI」、第二次「XV」（兩次判讀文字不同），待查證",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-24may:XXXXII@750,654",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-24may 標註兩次判讀不一致：第一次「XXXXII」、第二次「XXXXII?」（兩次判讀文字不同），待查證",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-24may:XXX?VIII@682,704",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-24may 標註兩次判讀不一致：第一次「XXX?VIII」、第二次「None」（第二次判讀在附近沒有讀到標註），待查證",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-24may:XXXX?III@1007,623",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-24may 標註兩次判讀不一致：第一次「XXXX?III」、第二次「None」（第二次判讀在附近沒有讀到標註），待查證",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-24may:?@119,394",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-24may 標註兩次判讀不一致：第一次「?」、第二次「XIX」（兩次判讀文字不同），待查證",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-24may:?@223,405",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-24may 標註兩次判讀不一致：第一次「?」、第二次「XXXXI?」（兩次判讀文字不同），待查證",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-24may:?@199,427",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-24may 標註兩次判讀不一致：第一次「?」、第二次「Gruppe Kleist?」（兩次判讀文字不同），待查證",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-24may:?@339,525",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-24may 標註兩次判讀不一致：第一次「?」、第二次「None」（第二次判讀在附近沒有讀到標註），待查證",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-24may:?@366,530",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-24may 標註兩次判讀不一致：第一次「?」、第二次「Gruppe Hoth? (near XV)」（兩次判讀文字不同），待查證",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-24may:50(?) DIV@427,395",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-24may 標註兩次判讀不一致：第一次「50(?) DIV」、第二次「50 (M) DIV」（兩次判讀文字不同），待查證",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-24may:XXXVIII@700,705",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-24may 第二次判讀讀到「XXXVIII」，第一次判讀附近沒有（可能漏讀），待查證",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-24may:XXXXIII?@1027,623",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-24may 第二次判讀讀到「XXXXIII?」，第一次判讀附近沒有（可能漏讀），待查證",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-24may:XXXIX?@317,525",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-24may 第二次判讀讀到「XXXIX?」，第一次判讀附近沒有（可能漏讀），待查證",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:ellis-sm-24may:GHQ star symbol@430,348",
+   "kind": "map_label_reading_mismatch",
+   "note": "ellis-sm-24may 第二次判讀讀到「GHQ star symbol」，第一次判讀列為未解（unresolved：?），待查證",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/compare_readings.py"
+  },
+  {
+   "target": "map-label:allied:",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「」（allied）未對上 R1 名冊：名冊無對應名稱；出現於 usma-10-10may, usma-11-16may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:1 Coldm Gds",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「1 Coldm Gds」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:1 DWR",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「1 DWR」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-1jun, ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:1 E Lan R",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「1 E Lan R」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-1jun, ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:1 GDS B?",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「1 GDS B?」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:1 Gds Bde",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「1 Gds Bde」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-1jun",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:1 Gren Gds",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「1 Gren Gds」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:1 HAA Regt",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「1 HAA Regt」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-1jun",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:1 KOSB",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「1 KOSB」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:1 KSLI",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「1 KSLI」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-1jun, ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:1 Loyals",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「1 Loyals」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-1jun, ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:1 S Lan R",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「1 S Lan R」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:1 Suffolk",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「1 Suffolk」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:1/6 S Staffords",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「1/6 S Staffords」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:1/6 Surreys",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「1/6 Surreys」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:10 BDE",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「10 BDE」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:11 BDE",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「11 BDE」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:110 RI",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「110 RI」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:12 BDE",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「12 BDE」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:126 BDE",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「126 BDE」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-1jun, ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:129 RI",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「129 RI」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:137 RI",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「137 RI」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:138 BDE",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「138 BDE」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:139 BDE",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「139 BDE」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:139 Bde",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「139 Bde」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-1jun",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:14 A/Tk Regt",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「14 A/Tk Regt」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-1jun",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:14 Ter Regt",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「14 Ter Regt」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:145 Bde Gp",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「145 Bde Gp」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-29may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:15 Regional Regt",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「15 Regional Regt」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:150 BDE",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「150 BDE」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-1jun, ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:150 RI",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「150 RI」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:151 BDE",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「151 BDE」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-1jun",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:151 Bde",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「151 Bde」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:16 & 53 Fd Regts",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「16 & 53 Fd Regts」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:16 Fd Regt",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「16 Fd Regt」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-1jun",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:18 Fd Regt",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「18 Fd Regt」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:19 Fd Regt",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「19 Fd Regt」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-1jun",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:2 Armd Bde",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「2 Armd Bde」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-24may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:2 Bedfs Herts",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「2 Bedfs Herts」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:2 C?",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「2 C?」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:2 DCLI",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「2 DCLI」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:2 E Yorks",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「2 E Yorks」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:2 Fd Regt",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「2 Fd Regt」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:2 Gren Gds",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「2 Gren Gds」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:2 Hamps",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「2 Hamps」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-1jun, ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:2 Lincolns",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「2 Lincolns」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:2 PRETELET",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「2 PRETELET」（allied）未對上 R1 名冊：名冊無對應名稱；出現於 usma-13-4jun",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:2 RF",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「2 RF」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:2 RUR",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「2 RUR」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:2/5 Foresters",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「2/5 Foresters」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-1jun, ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:2/5 Leicesters",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「2/5 Leicesters」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-1jun, ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:208 RI",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「208 RI」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:21 C.I.DIV",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「21 C.I.DIV」（allied）未對上 R1 名冊：C.I.DIV 單位不在名冊；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:22 Fd Regt",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「22 Fd Regt」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:225 RI",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「225 RI」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:27 A Fd Regt",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「27 A Fd Regt」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-1jun",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:270 RI",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「270 RI」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:3 BDE",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「3 BDE」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-1jun, ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:3 BESSON",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「3 BESSON」（allied）未對上 R1 名冊：名冊無對應名稱；出現於 usma-13-4jun",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:3 Gren Gds",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「3 Gren Gds」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:30 Bde Gp",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「30 Bde Gp」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-24may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:30 Fd Regt",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「30 Fd Regt」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:310 RI",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「310 RI」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:341 RI",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「341 RI」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:4 E Yorks",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「4 E Yorks」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:4 Green Howards",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「4 Green Howards」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:4 HUNTZIGER",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「4 HUNTZIGER」（allied）未對上 R1 名冊：名冊無對應名稱；出現於 usma-13-4jun",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:4 NF",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「4 NF」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:4 R Berks",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「4 R Berks」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:407 AR",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「407 AR」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:48 RI",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「48 RI」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:5 Border",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「5 Border」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-1jun, ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:5 Green Howards",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「5 Green Howards」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:50(?) DIV",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「50(?) DIV」（allied）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-sm-24may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:53 Fd Regt",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「53 Fd Regt」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-1jun, ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:6 Bw",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「6 Bw」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:6 DLI",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「6 DLI」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:6 Lincolns",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「6 Lincolns」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:6 Y&L",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「6 Y&L」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:65 RI",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「65 RI」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:7 & 76 Fd Regt",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「7 & 76 Fd Regt」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:7 Gds Bde",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「7 Gds Bde」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:8 BDE",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「8 BDE」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:8 DLI",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「8 DLI」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:8 Zouaves",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「8 Zouaves」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:88 A Fd R?",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「88 A Fd R?」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:88 A Fd Regt",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「88 A Fd Regt」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-1jun",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:9 BDE",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「9 BDE」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:9 DLI",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「9 DLI」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:9 Foresters",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「9 Foresters」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-1jun, ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:91 & 92 Fd Regts",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「91 & 92 Fd Regts」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:92 Fd Regt",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「92 Fd Regt」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-1jun",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:? Own",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「? Own」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:ADAM FORCE",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「ADAM FORCE」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-withdrawal",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:ADAMFORCE",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「ADAMFORCE」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-28may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:BR.",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「BR.」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 usma-12-21may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:BR. MAC.",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「BR. MAC.」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 usma-12-21may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:Belgian Group",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「Belgian Group」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 usma-11-16may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:Br.",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「Br.」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 usma-12-21may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:C. in C.",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「C. in C.」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 usma-10-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:C. in C. NORHEAST",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「C. in C. NORHEAST」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 usma-10-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:Det 2 Foresters",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「Det 2 Foresters」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:EIGHTH",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「EIGHTH」（allied）未對上 R1 名冊：名冊無對應名稱；出現於 usma-10-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:FIFTH",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「FIFTH」（allied）未對上 R1 名冊：名冊無對應名稱；出現於 usma-10-10may, usma-13-4jun",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:FOURTH",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「FOURTH」（allied）未對上 R1 名冊：名冊無對應名稱；出現於 usma-10-10may, usma-11-16may, usma-12-21may, usma-13-4jun",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:FRENCH FIRST ARMY",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「FRENCH FIRST ARMY」（allied）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-sm-24may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:FRENCH SECOND ARMY",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「FRENCH SECOND ARMY」（allied）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-sm-24may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:FRENCH SECTOR",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「FRENCH SECTOR」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-withdrawal",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:FRENCH SEVENTH ARMY",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「FRENCH SEVENTH ARMY」（allied）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-sm-24may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:FRENCH SIXTH ARMY",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「FRENCH SIXTH ARMY」（allied）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-sm-24may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:GRD 9?",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「GRD 9?」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:I",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「I」（allied）未對上 R1 名冊：羅馬數字 I 軍（fr）不在 R1 名冊；出現於 ellis-sm-27may, ellis-sm-28may, ellis-sm-29may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:I & II",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「I & II」（allied）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-sm-24may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:III",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「III」（allied）未對上 R1 名冊：羅馬數字 III：英軍 III 軍或法軍 IIIe CA，皆在名冊，無法判定；出現於 ellis-sm-28may, ellis-sm-29may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:IX CORPS",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「IX CORPS」（allied）未對上 R1 名冊：法軍 IX 軍不在名冊（讀圖本身亦屬推估）；出現於 ellis-sm-1jun",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:King's Own",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「King's Own」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-1jun",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:MACFORCE",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「MACFORCE」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-24may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:NINTH",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「NINTH」（allied）未對上 R1 名冊：名冊無對應名稱；出現於 usma-10-10may, usma-11-16may, usma-12-21may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:Recce G? GRD 92",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「Recce G? GRD 92」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:SECOND",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「SECOND」（allied）未對上 R1 名冊：名冊無對應名稱；出現於 usma-10-10may, usma-11-16may, usma-12-21may, usma-13-4jun",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:SEVENTH",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「SEVENTH」（allied）未對上 R1 名冊：名冊無對應名稱；出現於 usma-10-10may, usma-11-16may, usma-12-21may, usma-13-4jun",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:SFF",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「SFF」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-1jun, ellis-sm-26may, ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:SIXTH",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「SIXTH」（allied）未對上 R1 名冊：名冊無對應名稱；出現於 usma-11-16may, usma-12-21may, usma-13-4jun",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:SIXTH RES.",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「SIXTH RES.」（allied）未對上 R1 名冊：名冊無對應名稱；出現於 usma-10-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:TENTH",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「TENTH」（allied）未對上 R1 名冊：名冊無對應名稱；出現於 usma-12-21may, usma-13-4jun",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:THIRD",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「THIRD」（allied）未對上 R1 名冊：名冊無對應名稱；出現於 usma-10-10may, usma-11-16may, usma-12-21may, usma-13-4jun",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:USHER FORCE",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「USHER FORCE」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-24may, ellis-sm-withdrawal",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:V",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「V」（allied）未對上 R1 名冊：羅馬數字 V 軍（fr）不在 R1 名冊；出現於 ellis-sm-26may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:allied:WOODFORCE",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「WOODFORCE」（allied）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-24may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:british:13 Bde",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「13 Bde」（british）未對上 R1 名冊：陣營未判；出現於 ellis-sm3-21may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:british:150 Bde",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「150 Bde」（british）未對上 R1 名冊：陣營未判；出現於 ellis-sm3-21may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:british:151 Bde",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「151 Bde」（british）未對上 R1 名冊：陣營未判；出現於 ellis-sm3-21may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:british:17 Bde",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「17 Bde」（british）未對上 R1 名冊：陣營未判；出現於 ellis-sm3-21may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:british:35BDE",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「35BDE」（british）未對上 R1 名冊：陣營未判；出現於 ellis-sm2-20may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:british:36 BDE",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「36 BDE」（british）未對上 R1 名冊：陣營未判；出現於 ellis-sm2-20may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:british:37BDE",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「37BDE」（british）未對上 R1 名冊：陣營未判；出現於 ellis-sm2-20may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:british:69 BDE",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「69 BDE」（british）未對上 R1 名冊：陣營未判；出現於 ellis-sm2-20may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:british:70BDE",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「70BDE」（british）未對上 R1 名冊：陣營未判；出現於 ellis-sm2-20may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:british:7RWK",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「7RWK」（british）未對上 R1 名冊：陣營未判；出現於 ellis-sm2-20may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:british:MAIN BRITISH FRONT",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「MAIN BRITISH FRONT」（british）未對上 R1 名冊：陣營未判；出現於 ellis-sm2-20may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:british:PETREFORCE",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「PETREFORCE」（british）未對上 R1 名冊：陣營未判；出現於 ellis-sm2-20may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「」（german）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 usma-11-16may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:1",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「1」（german）未對上 R1 名冊：德軍 1 號師（id）不在 R1 名冊；名冊只有 ['de-1-pzdiv']；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:1 ARMY",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「1 ARMY」（german）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:1 MTN",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「1 MTN」（german）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:1, 28, 8, 83",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「1, 28, 8, 83」（german）未對上 R1 名冊：一圈多師，需拆分後再對；出現於 ellis-sm-28may, ellis-sm-29may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:11 Mot Bde",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「11 Mot Bde」（german）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:12",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「12」（german）未對上 R1 名冊：德軍第 12 集團軍：在南線，不在本戰役 R1 名冊；出現於 ellis-sm-24may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:12 ARMY",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「12 ARMY」（german）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:15",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「15」（german）未對上 R1 名冊：德軍 15 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:16",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「16」（german）未對上 R1 名冊：德軍 16 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:16 ARMY",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「16 ARMY」（german）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:17",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「17」（german）未對上 R1 名冊：德軍 17 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:2",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「2」（german）未對上 R1 名冊：德軍第 2 集團軍：在南線，不在本戰役 R1 名冊；出現於 ellis-sm-24may, ellis-sm2-19may, ellis-sm2-20may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:2 ARMY",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「2 ARMY」（german）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:207",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「207」（german）未對上 R1 名冊：德軍 207 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:21",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「21」（german）未對上 R1 名冊：德軍 21 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:211",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「211」（german）未對上 R1 名冊：德軍 211 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:215",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「215」（german）未對上 R1 名冊：德軍 215 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:23",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「23」（german）未對上 R1 名冊：德軍 23 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:24",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「24」（german）未對上 R1 名冊：德軍 24 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:246",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「246」（german）未對上 R1 名冊：德軍 246 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:25",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「25」（german）未對上 R1 名冊：德軍 25 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:252",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「252」（german）未對上 R1 名冊：德軍 252 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:257",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「257」（german）未對上 R1 名冊：德軍 257 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:258",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「258」（german）未對上 R1 名冊：德軍 258 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:26",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「26」（german）未對上 R1 名冊：德軍 26 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:262",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「262」（german）未對上 R1 名冊：德軍 262 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:263",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「263」（german）未對上 R1 名冊：德軍 263 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:268",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「268」（german）未對上 R1 名冊：德軍 268 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:3",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「3」（german）未對上 R1 名冊：德軍 3 號師（id）不在 R1 名冊；名冊只有 ['de-3-pzdiv']；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:33",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「33」（german）未對上 R1 名冊：德軍 33 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:34",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「34」（german）未對上 R1 名冊：德軍 34 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:36",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「36」（german）未對上 R1 名冊：德軍 36 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:4",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「4」（german）未對上 R1 名冊：德軍 4 號師（id）不在 R1 名冊；名冊只有 ['de-4-pzdiv']；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:5",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「5」（german）未對上 R1 名冊：德軍 5 號師（id）不在 R1 名冊；名冊只有 ['de-5-pzdiv']；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:52",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「52」（german）未對上 R1 名冊：德軍 52 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:58",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「58」（german）未對上 R1 名冊：德軍 58 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:6",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「6」（german）未對上 R1 名冊：德軍 6 號師（id）不在 R1 名冊；名冊只有 ['de-6-pzdiv']；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:6 (Flank-guard)",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「6 (Flank-guard)」（german）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-sm3-21may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:62",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「62」（german）未對上 R1 名冊：德軍 62 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:68",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「68」（german）未對上 R1 名冊：德軍 68 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:68 DIV",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「68 DIV」（german）未對上 R1 名冊：德軍 68 號師：名冊候選 0 個；出現於 ellis-sm-1jun",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:7",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「7」（german）未對上 R1 名冊：德軍 7 號師（id）不在 R1 名冊；名冊只有 ['de-7-pzdiv']；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:7 ARMY",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「7 ARMY」（german）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:71",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「71」（german）未對上 R1 名冊：德軍 71 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:73",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「73」（german）未對上 R1 名冊：德軍 73 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:75",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「75」（german）未對上 R1 名冊：德軍 75 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:76",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「76」（german）未對上 R1 名冊：德軍 76 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:79",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「79」（german）未對上 R1 名冊：德軍 79 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:8",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「8」（german）未對上 R1 名冊：德軍 8 號師（id）不在 R1 名冊；名冊只有 ['de-8-pzdiv']；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:87",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「87」（german）未對上 R1 名冊：德軍 87 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:9",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「9」（german）未對上 R1 名冊：德軍 9 號師（id）不在 R1 名冊；名冊只有 ['de-9-pzdiv']；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:93",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「93」（german）未對上 R1 名冊：德軍 93 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:94",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「94」（german）未對上 R1 名冊：德軍 94 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:95",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「95」（german）未對上 R1 名冊：德軍 95 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:98",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「98」（german）未對上 R1 名冊：德軍 98 號師（id）不在 R1 名冊；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:?",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「?」（german）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-sm-24may, ellis-sm3-21may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:ARMY GROUP C",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「ARMY GROUP C」（german）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-xvii-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:C",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「C」（german）未對上 R1 名冊：名冊無對應名稱；出現於 usma-10-10may, usma-11-16may, usma-12-21may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:C LEEB",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「C LEEB」（german）未對上 R1 名冊：名冊無對應名稱；出現於 usma-13-4jun",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:FIRST",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「FIRST」（german）未對上 R1 名冊：名冊無對應名稱；出現於 usma-10-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:I",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「I」（german）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-sm-24may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:II",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「II」（german）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-sm-24may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:III",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「III」（german）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-sm-24may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:IV",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「IV」（german）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-sm-24may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:Mot Regt \"Grossdeutschland\"",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「Mot Regt \"Grossdeutschland\"」（german）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:NINTH",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「NINTH」（german）未對上 R1 名冊：名冊無對應名稱；出現於 usma-11-16may, usma-12-21may, usma-13-4jun",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:SECOND",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「SECOND」（german）未對上 R1 名冊：名冊無對應名稱；出現於 usma-10-10may, usma-11-16may, usma-12-21may, usma-13-4jun",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:SEVENTH",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「SEVENTH」（german）未對上 R1 名冊：名冊無對應名稱；出現於 usma-10-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:SIXTEENTH",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「SIXTEENTH」（german）未對上 R1 名冊：名冊無對應名稱；出現於 usma-10-10may, usma-11-16may, usma-12-21may, usma-13-4jun",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:SS \"Adolf Hitler\" Regt",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「SS \"Adolf Hitler\" Regt」（german）未對上 R1 名冊：旅／團／支隊等，低於 R1 名冊層級；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:TWELFTH",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「TWELFTH」（german）未對上 R1 名冊：名冊無對應名稱；出現於 usma-10-10may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:TWELVE",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「TWELVE」（german）未對上 R1 名冊：名冊無對應名稱；出現於 usma-11-16may, usma-12-21may, usma-13-4jun",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:V",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「V」（german）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-sm-24may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:VI",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「VI」（german）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-sm-24may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:VII",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「VII」（german）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-sm-24may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:VIII",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「VIII」（german）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-sm-24may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:XI",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「XI」（german）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-sm-24may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:XIII",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「XIII」（german）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-sm-24may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:XVII",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「XVII」（german）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-sm-24may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:XVIII",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「XVIII」（german）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-sm-24may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:XXVII",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「XXVII」（german）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-sm-24may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:XXX?VIII",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「XXX?VIII」（german）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-sm-24may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:XXXX",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「XXXX」（german）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-sm-24may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:XXXX?III",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「XXXX?III」（german）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-sm-24may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:german:XXXXII",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「XXXXII」（german）未對上 R1 名冊：名冊無對應名稱；出現於 ellis-sm-24may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:unknown:1 Coy",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「1 Coy」（unknown）未對上 R1 名冊：陣營未判；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:unknown:? A Fd Regt",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「? A Fd Regt」（unknown）未對上 R1 名冊：陣營未判；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:unknown:? Fd Regts",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「? Fd Regts」（unknown）未對上 R1 名冊：陣營未判；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:unknown:? Regt",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「? Regt」（unknown）未對上 R1 名冊：陣營未判；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "map-label:unknown:?HA",
+   "kind": "unit_label_unmatched",
+   "note": "地圖標註「?HA」（unknown）未對上 R1 名冊：陣營未判；出現於 ellis-sm-30may",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/match_units.py"
+  },
+  {
+   "target": "r3-unit-positions.json:uk-bef@1940-05-26#139",
+   "kind": "below_fact_grade",
+   "note": "出處 140fdreg-cassel-1940 最佳為 C 級；戰役只收 A/B，保留為候選、不當戰役事實，待補 A/B 來源",
+   "checkedOn": "2026-11-24",
+   "tool": "tools/battles/crosscheck.py"
+  },
+  {
+   "target": "r3:de-hgr-a:1940-05-10/1940-05-19",
+   "kind": "not_found",
+   "note": "只有概述「south of Liége Army Group A … facing Luxembourg and the Ardennes」（Ch. III p.44，開戰部署，無城鎮）與 5/15–17 關於 Oise／Aisne 的命令與考量（Ch. IV p.61–63）；無可定位記載。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-hgr-a:1940-05-21/1940-05-22",
+   "kind": "not_found",
+   "note": "只有命令與判斷（5/21 令裝甲師北轉、5/23–25 停於運河線）；集團軍群本身無城鎮位置。所屬 Kleist／Hoth 集群 5/25 在 Lens–Gravelines 線（見 positions）。（原條目涵蓋的 5/23 已由 Supplement 補入，見 positions。）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-hgr-a:1940-05-24/1940-05-25",
+   "kind": "not_found",
+   "note": "只有命令與判斷（5/21 令裝甲師北轉、5/23–25 停於運河線）；集團軍群本身無城鎮位置。所屬 Kleist／Hoth 集群 5/25 在 Lens–Gravelines 線（見 positions）。（原條目涵蓋的 5/23 已由 Supplement 補入，見 positions。）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-hgr-a:1940-05-10/1940-05-22",
+   "kind": "not_found",
+   "note": "Supplement（p.333–353）與 Appendix III（p.401–403，5/24 編組，無地點）：5/10 只說攻擊部隊已在「within easy striking distance of the frontier」（p.346，無城鎮；所附「Forward German Divisions disposed for attack on 10th May, 1940」是地圖非文字）；5/11–22 無位置記載。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-hgr-b:1940-05-10/1940-05-20",
+   "kind": "not_found",
+   "note": "只有「facing Holland and the Belgian plain north of Liége」（Ch. III p.44，開戰部署）與命令（5/14 令第 6 軍團突破 Louvain–Namur；5/17「prepared attack」Wavre–Louvain 間，Ch. IV p.62）；命令不列位置。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-hgr-b:1940-05-22",
+   "kind": "not_found",
+   "note": "5/22「Bock's attempt to break through towards Courtrai was renewed」（Ch. VII p.114）只有方向，攻擊正面為第 44、4 師地段，無城鎮。5/23 見 positions（Supplement p.346，approx）。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-hgr-b:1940-05-25",
+   "kind": "not_found",
+   "note": "「the attack was to be continued in the general direction of Ypres」（Ch. IX p.149–150）為意圖／命令，不列位置。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-hgr-b:1940-05-10/1940-05-22",
+   "kind": "not_found",
+   "note": "Supplement（p.333–353）與 Appendix III（p.401–403，5/24 編組，無地點）：無位置記載（「Bock's armies on the eastern front—at one point they were only forty miles way」，p.348，5/23 夜，無城鎮）。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-hgr-b:1940-05-24/1940-05-25",
+   "kind": "not_found",
+   "note": "Supplement p.349：5/24「Army Group B, which was already attacking British, French and Belgian forces from the east」，無城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-18-armee:1940-05-10/1940-05-25",
+   "kind": "not_found",
+   "note": "第 III–X 章未提及第 18 軍團（荷蘭戰事只稱「the enemy」）。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-6-armee:1940-05-10/1940-05-14",
+   "kind": "not_found",
+   "note": "5/14 只有命令：「to break through the enemy position between Louvain and Namur」（Ch. III p.46）。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-6-armee:1940-05-16/1940-05-25",
+   "kind": "not_found",
+   "note": "無位置記載。5/25 繳獲的第 6 軍團命令：IX Corps 攻向 Ypres、VI Corps 攻向 Wytschaete（Ch. IX p.148），屬命令；同日該軍團增配 X Corps（p.150）。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-6-armee:1940-05-10/1940-05-25",
+   "kind": "not_found",
+   "note": "Supplement（p.333–353）與 Appendix III（p.401–403，5/24 編組，無地點）：無第 6 軍團位置。Halder 5/23 日記德文原文（Appendix II p.397）稱「von Reichenau」在 Audenarde 一帶打「Privatschlacht」，但本書未說明 Reichenau 的職務，英文正文歸於 Bock，故記在 de-hgr-b（approx 5/23），未列第 6 軍團。5/26 Jodl「18th and 6th Armies are making only slow progress」（p.350）超出期間且無地點。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-4-armee:1940-05-10/1940-05-15",
+   "kind": "not_found",
+   "note": "無記載。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-4-armee:1940-05-17/1940-05-22",
+   "kind": "not_found",
+   "note": "只有命令與報告（5/16 只准先頭越過 Beaumont–Hirson–Montcornet–Guignicourt 線；5/22 報告將自三面攻 Arras，Ch. VIII p.132）；無軍團位置。（原條目涵蓋的 5/23 已由 Supplement 補入，見 positions。）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-4-armee:1940-05-24",
+   "kind": "not_found",
+   "note": "只有命令與報告（5/16 只准先頭越過 Beaumont–Hirson–Montcornet–Guignicourt 線；5/22 報告將自三面攻 Arras，Ch. VIII p.132）；無軍團位置。（原條目涵蓋的 5/23 已由 Supplement 補入，見 positions。）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-4-armee:1940-05-10/1940-05-22",
+   "kind": "not_found",
+   "note": "Supplement（p.333–353）與 Appendix III（p.401–403，5/24 編組，無地點）：無位置記載。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-kleist-gr:1940-05-10/1940-05-21",
+   "kind": "not_found",
+   "note": "5/17 Rundstedt 令 Kleist 於 18 日以「strong advanced units」推進至 Cambrai–St Quentin（Ch. IV p.63）——命令，不列位置。5/19–20 稱到達 Canal du Nord 的各裝甲師「part of the forces grouped under Generals Kleist and Hoth」（Ch. V p.77），未分哪個集群在何處。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-kleist-gr:1940-05-23/1940-05-24",
+   "kind": "not_found",
+   "note": "5/23 傍晚：「the advanced units of Kleist and Hoth Groups should deny the Canal Line to the enemy but should not cross it」（Ch. IX p.138）為指示；5/24 停止令同。5/23 Kleist 獲准向海峽港口行動（Ch. VIII p.132），無位置。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-kleist-gr:1940-05-10/1940-05-22",
+   "kind": "not_found",
+   "note": "Supplement（p.333–353）與 Appendix III（p.401–403，5/24 編組，無地點）：無位置記載。5/23–25 只有停止／收攏命令（p.348–351）。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-hoth-gr:1940-05-10/1940-05-24",
+   "kind": "not_found",
+   "note": "除 5/19–20 與 Kleist 並稱（Ch. V p.77）及 5/23–24 的停止指示外無記載；無可單獨歸屬的位置。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-xix-ak:1940-05-10/1940-05-13",
+   "kind": "not_found",
+   "note": "5/13：「General Guderian's XI Corps War Diary notes on the 13th that … air attacks against the crossing -points」（Ch. III p.54–55；XI 為轉錄錯字，應指 XIX），未點名渡河點。「small bridgeheads on the western bank near Sedan and Dinant」（p.41）只稱 German troops，未歸屬任何軍，故 5/13 Sedan 不能據本書列入。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-xix-ak:1940-05-15/1940-05-22",
+   "kind": "not_found",
+   "note": "軍級無位置記載（5/15 日誌只談偵察機損失；5/16 Guderian 想渡 Oise 為意願）。5/21–22：「strong elements … had to be left in the bridgeheads」（Ch. VI p.96）；「For about five hours 1st and 2nd Armoured Divisions were standing inactive on the Canche」（Ch. X p.158，5/22）——Canche 河無點名城鎮，未列。此段請看所屬 1st／2nd／10th 裝甲師各筆。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-xix-ak:1940-05-24/1940-05-25",
+   "kind": "not_found",
+   "note": "軍級無位置；所屬 2nd 在 Boulogne、10th 攻 Calais、1st 在 Gravelines（見各師）。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-xix-ak:1940-05-10/1940-05-25",
+   "kind": "not_found",
+   "note": "Supplement（p.333–353）與 Appendix III（p.401–403，5/24 編組，無地點）：XIX Corps 只見於 1939-11-15 第三版 Plan Yellow 的任務（「the west bank of the Meuse at and south-east of Sedan」，p.338，計畫）與 5/24 編成；戰役期間無位置。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-xxxxi-ak:1940-05-10/1940-05-25",
+   "kind": "not_found",
+   "note": "軍級無位置。只見於：5/20 日誌評 6th、8th 裝甲師進展（Ch. V p.81）與「the German 6th Armoured Division (of Reinhardt's XXXXI Corps)」（Ch. X p.162）。請看 6th／8th 裝甲師各筆。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-xxxix-ak:1940-05-10/1940-05-25",
+   "kind": "not_found",
+   "note": "只有 5/24 日誌的編成與損失（「XXXIX Corps in the Hoth Group, which then comprised the 5th and 7th Armoured and the 20th Motorised Divisions」，Ch. IX p.151）；無位置。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-xvi-ak:1940-05-10/1940-05-25",
+   "kind": "not_found",
+   "note": "只有 5/11 XVI Corps 戰爭日誌提到 Maastricht 橋與 4th Armoured Division 行軍縱隊遭轟炸（Ch. III p.54）；軍本身無位置，之後未再出現。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-1-pzdiv:1940-05-10/1940-05-17",
+   "kind": "not_found",
+   "note": "無記載。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-1-pzdiv:1940-05-21",
+   "kind": "not_found",
+   "note": "無位置（只說命令有所更動、部分兵力留在橋頭堡，Ch. VI p.96）。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-1-pzdiv:1940-05-25",
+   "kind": "not_found",
+   "note": "「advanced units of the 1st, 3rd, 4th, 6th, 7th and 8th Armoured Divisions were facing the Canal Line defences」（Ch. IX p.151）——運河線全長、未分各師地段，無法取城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-1-pzdiv:1940-05-10/1940-05-22",
+   "kind": "not_found",
+   "note": "Supplement（p.333–353）與 Appendix III（p.401–403，5/24 編組，無地點）：各裝甲師只在 5/23 夜的分布句（p.348）與 5/24 編成出現；5/10–22 無位置記載。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-2-pzdiv:1940-05-10/1940-05-18",
+   "kind": "not_found",
+   "note": "無記載。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-2-pzdiv:1940-05-21",
+   "kind": "not_found",
+   "note": "無位置。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-2-pzdiv:1940-05-24",
+   "kind": "not_found",
+   "note": "只有命令：14:00 令該師準備修復 Boulogne 工事（Ch. X p.158）；前後兩日皆在 Boulogne。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-2-pzdiv:1940-05-10/1940-05-22",
+   "kind": "not_found",
+   "note": "Supplement（p.333–353）與 Appendix III（p.401–403，5/24 編組，無地點）：各裝甲師只在 5/23 夜的分布句（p.348）與 5/24 編成出現；5/10–22 無位置記載。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-10-pzdiv:1940-05-10/1940-05-22",
+   "kind": "not_found",
+   "note": "5/19：「Immediately behind the two flank divisions were the 5th Armoured Division (on the north) and the 10th (on the south)」（Ch. V p.79），無城鎮；5/22–23 在 Kleist 集群預備隊（Ch. X p.158），無位置。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-6-pzdiv:1940-05-10/1940-05-15",
+   "kind": "not_found",
+   "note": "無記載。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-6-pzdiv:1940-05-17/1940-05-18",
+   "kind": "not_found",
+   "note": "無記載。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-6-pzdiv:1940-05-21",
+   "kind": "not_found",
+   "note": "受令在 Arras 以西轉入防禦，入夜後主力「regrouped on the St Pol road」（Ch. VI p.96）——前者為命令，後者是道路非城鎮，未列。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-6-pzdiv:1940-05-24/1940-05-25",
+   "kind": "not_found",
+   "note": "5/25 僅「facing the Canal Line defences」（Ch. IX p.151），無城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-6-pzdiv:1940-05-10/1940-05-22",
+   "kind": "not_found",
+   "note": "Supplement（p.333–353）與 Appendix III（p.401–403，5/24 編組，無地點）：各裝甲師只在 5/23 夜的分布句（p.348）與 5/24 編成出現；5/10–22 無位置記載。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-8-pzdiv:1940-05-10/1940-05-18",
+   "kind": "not_found",
+   "note": "無記載。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-8-pzdiv:1940-05-21/1940-05-22",
+   "kind": "not_found",
+   "note": "5/21 只有命令（沿 St Pol 公路展開，Ch. VI p.95）；5/25 僅「facing the Canal Line defences」（Ch. IX p.151）。（原條目涵蓋的 5/23 已由 Supplement 補入，見 positions。）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-8-pzdiv:1940-05-24/1940-05-25",
+   "kind": "not_found",
+   "note": "5/21 只有命令（沿 St Pol 公路展開，Ch. VI p.95）；5/25 僅「facing the Canal Line defences」（Ch. IX p.151）。（原條目涵蓋的 5/23 已由 Supplement 補入，見 positions。）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-8-pzdiv:1940-05-10/1940-05-22",
+   "kind": "not_found",
+   "note": "Supplement（p.333–353）與 Appendix III（p.401–403，5/24 編組，無地點）：各裝甲師只在 5/23 夜的分布句（p.348）與 5/24 編成出現；5/10–22 無位置記載。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-7-pzdiv:1940-05-10/1940-05-18",
+   "kind": "not_found",
+   "note": "無記載。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-7-pzdiv:1940-05-22",
+   "kind": "not_found",
+   "note": "只有 Rundstedt 司令部稱英軍反擊「pushing back the 7th Armoured Division in a few places」（Ch. VII p.119），無地名。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-7-pzdiv:1940-05-24/1940-05-25",
+   "kind": "not_found",
+   "note": "5/25 僅「facing the Canal Line defences」（Ch. IX p.151）。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-7-pzdiv:1940-05-10/1940-05-22",
+   "kind": "not_found",
+   "note": "Supplement（p.333–353）與 Appendix III（p.401–403，5/24 編組，無地點）：各裝甲師只在 5/23 夜的分布句（p.348）與 5/24 編成出現；5/10–22 無位置記載。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-5-pzdiv:1940-05-10/1940-05-20",
+   "kind": "not_found",
+   "note": "5/19 在北翼師之後（Ch. V p.79），無城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-5-pzdiv:1940-05-24/1940-05-25",
+   "kind": "not_found",
+   "note": "無單獨記載（5/25 Canal Line 清單未列 5th）。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-5-pzdiv:1940-05-10/1940-05-22",
+   "kind": "not_found",
+   "note": "Supplement（p.333–353）與 Appendix III（p.401–403，5/24 編組，無地點）：各裝甲師只在 5/23 夜的分布句（p.348）與 5/24 編成出現；5/10–22 無位置記載。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-3-pzdiv:1940-05-10/1940-05-22",
+   "kind": "not_found",
+   "note": "唯一一次出現：5/25「advanced units of the 1st, 3rd, 4th, 6th, 7th and 8th Armoured Divisions were facing the Canal Line defences」（Ch. IX p.151），無城鎮，未列位置。（原條目涵蓋的 5/23 已由 Supplement 補入，見 positions。）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-3-pzdiv:1940-05-24/1940-05-25",
+   "kind": "not_found",
+   "note": "唯一一次出現：5/25「advanced units of the 1st, 3rd, 4th, 6th, 7th and 8th Armoured Divisions were facing the Canal Line defences」（Ch. IX p.151），無城鎮，未列位置。（原條目涵蓋的 5/23 已由 Supplement 補入，見 positions。）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-4-pzdiv:1940-05-12/1940-05-22",
+   "kind": "not_found",
+   "note": "5/11 之後只在 5/25 Canal Line 清單出現（Ch. IX p.151），無城鎮。（原條目涵蓋的 5/23 已由 Supplement 補入，見 positions。）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-4-pzdiv:1940-05-24/1940-05-25",
+   "kind": "not_found",
+   "note": "5/11 之後只在 5/25 Canal Line 清單出現（Ch. IX p.151），無城鎮。（原條目涵蓋的 5/23 已由 Supplement 補入，見 positions。）",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-4-pzdiv:1940-05-10/1940-05-22",
+   "kind": "not_found",
+   "note": "Supplement（p.333–353）與 Appendix III（p.401–403，5/24 編組，無地點）：各裝甲師只在 5/23 夜的分布句（p.348）與 5/24 編成出現；5/10–22 無位置記載。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:uk-bef:1940-05-12/1940-05-13",
+   "kind": "not_found",
+   "note": "無新位置（仍在向 Dyle 展開；5/13 騎兵在 Dyle 以東首次接敵，無地名）。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:uk-bef:1940-05-24",
+   "kind": "not_found",
+   "note": "「The enemy, following up our retirement from the Escaut to the French frontier, made contact along the whole position」（Ch. IX p.135），無城鎮；位置同 5/23。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:uk-i-corps:1940-05-10/1940-05-14",
+   "kind": "not_found",
+   "note": "只知 I、II Corps 在 Dyle（Ch. III p.41），未分軍給城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:uk-i-corps:1940-05-16/1940-05-19",
+   "kind": "not_found",
+   "note": "5/17「in touch with the French First Army's III Corps」（Ch. IV p.64），無地名。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:uk-i-corps:1940-05-21/1940-05-22",
+   "kind": "not_found",
+   "note": "文字無城鎮（5/21 部署表列 I Corps：42、2、48 師，非句子）。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:uk-i-corps:1940-05-24/1940-05-25",
+   "kind": "not_found",
+   "note": "「I and II Corps would still hold the British sector of the frontier line facing east」（Ch. IX p.139），無城鎮；位置同 5/23。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:uk-ii-corps:1940-05-10/1940-05-22",
+   "kind": "not_found",
+   "note": "軍級無城鎮記載；5/15 其第 4 師在 Nosseghem–Grimberghen（見 uk-4-div）。5/20 僅有限制砲彈用量的命令。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:uk-ii-corps:1940-05-24/1940-05-25",
+   "kind": "not_found",
+   "note": "5/25 第 12 Lancers 受令警戒「the left flank of II Corps north of the River Lys」（Ch. IX p.146），無城鎮；位置同 5/23。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:uk-iii-corps:1940-05-10/1940-05-25",
+   "kind": "not_found",
+   "note": "文字無位置：5/21 部署表列 III Corps（44、4 師）但非句子；5/24–25 先受令負責運河線、隨即改為準備 5/26 南向反擊（Ch. IX p.139），皆為命令。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:uk-1-div:1940-05-10/1940-05-25",
+   "kind": "not_found",
+   "note": "只知 Dyle 前線三個師之一（2nd, 1st, 3rd）、Dendre（5/18）、Escaut（5/21）、邊境線（5/23 屬 I Corps），均無城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:uk-2-div:1940-05-16/1940-05-24",
+   "kind": "not_found",
+   "note": "5/21 Tournai 以南三哩的橋頭堡在第 2 師正面（Ch. VI p.100），但句子未直接把師定位；5/23 受令集結 Lille 西南（命令）。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:uk-3-div:1940-05-17/1940-05-25",
+   "kind": "not_found",
+   "note": "5/24 第 8 旅在 Wattrelos 東北方作威力偵察（Ch. IX p.135，「were to advance」為命令語氣），未列；其餘無城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:uk-4-div:1940-05-16/1940-05-25",
+   "kind": "not_found",
+   "note": "5/17–18 夜第 10、11 旅在 Brussels 以北（Vilvorde 渡口）苦戰（Ch. IV p.67），句子未把師定位於城鎮；5/24「holding the left or northernmost sector of the British front」無城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:uk-5-div:1940-05-10/1940-05-18",
+   "kind": "not_found",
+   "note": "5/15「moving up to the Senne」、5/18「moving to the Escaut」，無城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:uk-5-div:1940-05-20/1940-05-22",
+   "kind": "not_found",
+   "note": "5/20 受令前往 Vimy 地區（命令）；5/21 其第 13 旅接防 Scarpe（旅級）。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:uk-5-div:1940-05-24/1940-05-25",
+   "kind": "not_found",
+   "note": "5/24「fought a rearguard action back to the Canal Line」（Ch. IX p.138），無城鎮；5/25 受令北調 Ypres 方向缺口（命令）。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:uk-50-div:1940-05-10/1940-05-19",
+   "kind": "not_found",
+   "note": "5/15「The 50th Division was on the Dendre」（Ch. III p.49），河名無城鎮，未列。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:uk-42-div:1940-05-10/1940-05-20",
+   "kind": "not_found",
+   "note": "5/15「the 42nd and 44th were working on the defences of the Escaut」，無城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:uk-42-div:1940-05-22/1940-05-25",
+   "kind": "not_found",
+   "note": "5/23 起屬 I Corps 守邊境線，無城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:uk-44-div:1940-05-10/1940-05-20",
+   "kind": "not_found",
+   "note": "同上（5/15 在 Escaut 修工事）；5/20 守 Escaut 北段，無城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:uk-44-div:1940-05-22/1940-05-25",
+   "kind": "not_found",
+   "note": "5/22 正面續遭攻擊，無城鎮；5/23 GHQ 預備隊；5/25「moving up」至 Hazebrouck 以南（計畫）。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:uk-46-div:1940-05-10/1940-05-25",
+   "kind": "not_found",
+   "note": "只有命令（5/17「was to move to Seclin」；5/20 部分單位於 St Pol 下車編入 Polforce；5/24 規劃守 La Bassée–Raches）。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:uk-48-div:1940-05-10/1940-05-24",
+   "kind": "not_found",
+   "note": "5/13 東進支援 Dyle、5/18 在 Dendre 右翼、5/19–21 Escaut 南段，均無城鎮；5/24 受令先接防 Cassel（命令）。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:fr-1-armee:1940-05-10/1940-05-14",
+   "kind": "not_found",
+   "note": "「the French First Army in the Gembloux gap」（Ch. III p.38–39）跨轉錄頁碼標記且未註日期，未列；可參考 fr-cavalry-corps 5/14。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:fr-1-armee:1940-05-16/1940-05-19",
+   "kind": "not_found",
+   "note": "5/17「their frontage which ran back to the Sambre」（Ch. IV p.63），無城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:fr-1-armee:1940-05-21/1940-05-22",
+   "kind": "not_found",
+   "note": "無位置記載。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:fr-cavalry-corps:1940-05-10/1940-05-13",
+   "kind": "not_found",
+   "note": "開戰時兩個輕機械化師在第 1 軍團前方（Ch. III p.38），無日期城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:fr-cavalry-corps:1940-05-15/1940-05-19",
+   "kind": "not_found",
+   "note": "無記載。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:fr-cavalry-corps:1940-05-21/1940-05-22",
+   "kind": "not_found",
+   "note": "5/21 一部在英軍外側協同（Warlus 一帶），原文只稱「French cavalry／French tanks」，未明指 Cavalry Corps，未列。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:fr-cavalry-corps:1940-05-24/1940-05-25",
+   "kind": "not_found",
+   "note": "只在反擊計畫中出現（掩護右翼），無位置。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:be-armee:1940-05-11/1940-05-17",
+   "kind": "not_found",
+   "note": "5/13「conducting a fighting withdrawal towards the northern sector of the Allied front」（Ch. III p.40），無城鎮；5/16 英軍左翼比軍被迫後退，無地名。計畫位置（Louvain 至海）不列。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:be-armee:1940-05-19/1940-05-23",
+   "kind": "not_found",
+   "note": "5/21 Ypres 會議議定退至 Lys（協議，不列位置）；實際位置此數日無記載。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-xix-ak:1940-05-17/1940-05-21",
+   "kind": "not_found",
+   "note": "Rothbrust 論文只寫到 5/16 清晨。Halder 日記這幾天只記到達的地點（5/18「Cambrai reached 1130. St. Quentin 0900」等），未寫是哪一個軍。仍缺；可補的出處見 gaps 說明（Frieser、MGFA 第 2 卷、第 19 軍戰爭日誌 NARA T314/612–615）。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-xix-ak:1940-05-22",
+   "kind": "not_found",
+   "note": "Halder 5/22：Kleist 自 12:00 起以第 41 軍在右、第 19 軍在左，於「St. Pol 與海之間」向北攻擊（p. 27）；第 19 軍是靠海的左翼，原文沒有點名城鎮。同日上午另記裝甲部隊被停在「St. Pol – Etaples」一線（掃描頁 p. 25），但這一句的 OCR 文字毀損、通不過逐字核對，且未寫明是哪個軍，未列位置。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-xix-ak:1940-05-13",
+   "kind": "not_found",
+   "note": "Halder 5/13 Evening situation 寫「XVI Corps has passed to west bank north and south of Sedan」（p. 9，掃描頁確認）；色當是第 19 軍地段，疑為原文筆誤，不據此列第 19 軍或第 16 軍的位置。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-xxxxi-ak:1940-05-11/1940-05-12",
+   "kind": "not_found",
+   "note": "Halder 日記與 Rothbrust 論文皆無第 41 軍位置（Rothbrust 只說它是 Kleist 集群的後續梯隊）。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-xxxxi-ak:1940-05-14/1940-05-15",
+   "kind": "not_found",
+   "note": "無軍級位置。Rothbrust p. 149：5/15 第 2 裝甲師希望與「advancing from Charleville-Mezieres」的第 41 軍會合——方向，不列位置。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-xxxxi-ak:1940-05-17/1940-05-21",
+   "kind": "not_found",
+   "note": "Halder 日記這幾天未提第 41 軍的位置。仍缺。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-xvi-ak:1940-05-11/1940-05-22",
+   "kind": "not_found",
+   "note": "Halder 日記（Vol. IV）：5/12「Reichenau has clashed with French tanks … near Hannut」只歸於第 6 軍團；5/13 是命令（第 16 軍在第 4 軍以南）；5/14「Spearhead of XVI Corps reached Sambrelle river at 1540」（p. 10，OCR 誤作 1340）——「Sambrelle」查不到對應地名，未列；5/16–17 是把該軍調往第 4 軍團（經 Mons／Beaumont、Charleroi 以西）的命令；5/22 晨「VIII and perhaps also XVI Corps around Maubeuge」語帶保留（perhaps），未列。仍缺。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-xxxix-ak:1940-05-11/1940-05-22",
+   "kind": "not_found",
+   "note": "Halder 日記（Vol. IV）：5/11 16:00「Corps Schmidt placed under Eighteenth Army」（未寫明是否即第 39 軍）；5/17 14:40 命令把第 39 軍連同第 9 裝甲師等調往第 4 軍團地段（經 Huy）。都沒有位置。仍缺。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-hgr-a:1940-05-24/1940-05-25",
+   "kind": "not_found",
+   "note": "Supplement：5/24 Hitler 至該集團軍群司令部，Appendix II p.398 的 Jodl 日記德文原文作「z. H.Gr.A nach Charleville」（司令部駐地，依本檔慣例不列位置；英文正文只說「Visiting Rundstedt on the 24th」）。5/25 Jodl 記 Brauchitsch 請求讓裝甲與摩托化師「from the high ground Vimy–St Omer–Gravelines」出擊（p.350，請求／意圖，且未指明單位）。p.352「to secure the high ground between Arras and the La Bassée Canal till the 25th」無城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-18-armee:1940-05-10/1940-05-25",
+   "kind": "not_found",
+   "note": "Supplement（p.333–353）與 Appendix III（p.401–403，5/24 編組，無地點）：唯一提及為 5/26 Jodl 日記「18th and 6th Armies are making only slow progress」（p.350），超出期間且無地點；Supplement 未敘述荷蘭戰事。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-4-armee:1940-05-24",
+   "kind": "not_found",
+   "note": "Supplement p.349：「Rundstedt's Fourth Army, which contained all the armour and was attacking the British and French forces from the south and west」，無城鎮；p.348「will, in the main, halt tomorrow」為命令。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-hoth-gr:1940-05-10/1940-05-24",
+   "kind": "not_found",
+   "note": "Supplement（p.333–353）與 Appendix III（p.401–403，5/24 編組，無地點）：無位置記載（Appendix II p.398：5/23 18.10 Uhr 軍團司令告知 Hoth 集群參謀長次日原地停止，命令）。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-xxxxi-ak:1940-05-10/1940-05-25",
+   "kind": "not_found",
+   "note": "Supplement（p.333–353）與 Appendix III（p.401–403，5/24 編組，無地點）：只有 5/24 編成（6th、8th 裝甲師與 S.S. Verfügungs 師，p.403）；軍級無位置。5/23 所屬 6th／8th 裝甲師 opposite Aire（見各師）。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-xxxix-ak:1940-05-10/1940-05-25",
+   "kind": "not_found",
+   "note": "Supplement（p.333–353）與 Appendix III（p.401–403，5/24 編組，無地點）：只有 5/24 編成（5th、7th 裝甲師與 20th 摩托化師，p.403）；軍級無位置。5/23 所屬 5th／7th 裝甲師 near Arras（見各師）。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-xvi-ak:1940-05-10/1940-05-25",
+   "kind": "not_found",
+   "note": "Supplement（p.333–353）與 Appendix III（p.401–403，5/24 編組，無地點）：只有 5/24 編成（3rd、4th 裝甲師與 S.S. Totenkopf 師，p.403）；軍級無位置。5/23 所屬 3rd／4th 裝甲師 near Arras（見各師）。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-10-pzdiv:1940-05-10/1940-05-22",
+   "kind": "not_found",
+   "note": "Supplement（p.333–353）與 Appendix III（p.401–403，5/24 編組，無地點）：各裝甲師只在 5/23 夜的分布句（p.348）與 5/24 編成出現；5/10–22 無位置記載。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:de-3-pzdiv:1940-05-10/1940-05-22",
+   "kind": "not_found",
+   "note": "Supplement（p.333–353）與 Appendix III（p.401–403，5/24 編組，無地點）：各裝甲師只在 5/23 夜的分布句（p.348）與 5/24 編成出現；5/10–22 無位置記載。",
+   "tried": null,
+   "checkedOn": "2026-12-01",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-01-text-leadin-02"
+  },
+  {
+   "target": "r3:leadin:fr-32-di",
+   "kind": "not_found",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:leadin:de-luftflotte-2",
+   "kind": "not_found",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:fr-32-di",
+   "kind": "not_found",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:de-luftflotte-2",
+   "kind": "not_found",
+   "note": "關鍵字在所有已快取原文中都沒有命中（Python 自動判定，未送 agent）",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:leadin:fr-68-di",
+   "kind": "not_found",
+   "note": "命中的 1 段片段裡，部隊名前後 150 字元內都沒有地名（Python 自動判定，未送模型）",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:fr-68-di",
+   "kind": "not_found",
+   "note": "命中的 1 段片段裡，部隊名前後 150 字元內都沒有地名（Python 自動判定，未送模型）",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:leadin:de-9-pzdiv",
+   "kind": "not_found",
+   "note": "片段只談 1941 年的巴爾幹與蘇聯戰役，沒有 1940 年 5 月的位置。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:de-9-pzdiv",
+   "kind": "not_found",
+   "note": "片段只談 1941 年的行動，沒有 1940-05-26 至 06-04 的位置。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:leadin:uk-23-div",
+   "kind": "not_found",
+   "note": "Ellis 第 64 頁寫「On the 18th」，23rd Division 在 Arras 一帶、受命移往 Canal du Nord，但片段沒有明寫月份，不能確定日期。第 187 頁只說 23rd Division 在後方，沒有地點和日期。Rothbrust 的片段講的是 Busch 的經歷。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:uk-23-div",
+   "kind": "not_found",
+   "note": "片段沒有主期內有明確日期和具體城鎮的 23rd Division 位置。第 187 頁只寫「behind them」，沒有日期。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:leadin:de-31-id",
+   "kind": "not_found",
+   "note": "片段是 RAF 論文的概述，沒有提到德軍第 31 師的位置。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:de-31-id",
+   "kind": "not_found",
+   "note": "Cassel 相關片段沒有點名德軍第 31 師，只提到 6 Panzer Division 的 Kampfgruppe von Esebeck 和一般的德軍坦克、步兵。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:uk-bef:dates",
+   "kind": "not_found",
+   "note": "片段沒有 05-29、06-01 至 06-04 英國遠征軍司令部或主力所在城鎮的明確日期。Cassel 會議的片段看不到日期。論文的日期都在報紙引註中。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r7:uk-bef:johnvereker6thviscountgort",
+   "kind": "not_found",
+   "note": "片段只說 BEF 1939-09-09 被派往法國，由 Gort 指揮，那是「某日時在任」，不是明寫的就任日。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r7:uk-i-corps:haroldalexander1stearlalexanderoftunis",
+   "kind": "not_found",
+   "note": "Ellis 寫 Gort 決定由 Alexander 指揮 I Corps，並寫「command will pass at 1800 hrs. 31 May」，但那是 BEF 指揮權移交給 I Corps 的時間，沒有明寫 Alexander 就任 I Corps 軍長的日期。論文則說 31 May 晚 Alexander 接掌 BEF 殘部。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r7:uk-ii-corps:bernardmontgomery1stviscountmontgomeryofalamein",
+   "kind": "not_found",
+   "note": "Ellis 第 230 頁寫 II Corps 交由 Montgomery 指揮，但片段沒有明寫日期，只有「that afternoon」。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:uk-iii-corps:dates",
+   "kind": "not_found",
+   "note": "唯一的片段是 Halder 1939 年 9 月的日記，與 1940 年 III Corps 位置無關。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:uk-dover-command",
+   "kind": "not_found",
+   "note": "片段寫的是步兵營在 Dover 登陸，沒有 Dover Command 本身的位置。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:uk-fighter-command",
+   "kind": "not_found",
+   "note": "片段只有 11 Group 的出動統計表和報紙引註，沒有 Fighter Command 的具體城鎮位置。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:fr-1-gpe-armees:dates",
+   "kind": "not_found",
+   "note": "片段只說第 1 集團軍群由 Billotte 指揮，包括第二、第九、第一軍團，沒有日期和地點。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:fr-1-armee:dates",
+   "kind": "not_found",
+   "note": "片段只談 AASF 在 5 月中旬的轉場，沒有法軍第 1 軍團的位置。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r7:uk-iii-corps:Lt-Gen Wason",
+   "kind": "not_found",
+   "note": "Ellis 寫 Wason 被任命指揮 III Corps，但片段沒有明寫就任日期。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r7:uk-fighter-command:hughdowding",
+   "kind": "not_found",
+   "note": "片段只顯示 Dowding 是 Fighter Command 總司令，沒有就任日期。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:fr-cavalry-corps:dates",
+   "kind": "not_found",
+   "note": "命中的 3 段片段裡，部隊名前後 150 字元內都沒有地名（Python 自動判定，未送模型）",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:fr-iii-ca:dates",
+   "kind": "not_found",
+   "note": "片段只有 Halder 1939 年 9 月的日記，其中 III Corps 是德軍單位，沒有法軍第 3 軍在缺口日期的位置。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:fr-iv-ca:dates",
+   "kind": "not_found",
+   "note": "片段是比利時官方記述的章節開頭，以及 Ellis 寫 5 月 15 日的德軍 IV Corps。都沒有法軍第 4 軍在缺口日期的城鎮位置。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:fr-xvi-ca:dates",
+   "kind": "not_found",
+   "note": "片段只提到 27 日在 Cassel 開會，Fagalde 指揮第 16 軍。27 日不在缺口日期內，也沒有寫明該軍當日所在地。缺口的 5/28、5/29、5/30、6/2 都沒有位置。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:be-armee:dates",
+   "kind": "not_found",
+   "note": "片段是戰前的德軍計畫、比利時防線部署與 Belgian Army 沿 Albert Canal 的配置，沒有 5/26、5/28 的城鎮位置。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r7:fr-iii-ca:de la Laurencie",
+   "kind": "not_found",
+   "note": "片段只說 de la Laurencie 在 5 月底指揮法軍第 3 軍，沒有就任日期。Halder 片段是 12 月的內容，與就任無關。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r7:be-armee:Leopold III, King of the Belgians",
+   "kind": "not_found",
+   "note": "Ellis 只寫 5 月 12 日會議時國王「已經接掌」比利時陸軍（had assumed command），沒有寫接掌的日期。這只是某日時在任，不算就任日。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:de-hgr-a:dates",
+   "kind": "not_found",
+   "note": "片段只有 A 集團軍群的編組、先鋒部隊與開戰前總部在 Koblenz，沒有 5/27 起各缺口日期的城鎮位置。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:de-hgr-b:dates",
+   "kind": "not_found",
+   "note": "片段只有 B 集團軍群的一般性推進描述與 Sixth Army 戰爭日誌的目標 Kemmel／Poperinghe（寫的是 27 日，不在缺口日期內）。沒有集團軍群本身在缺口日期的位置。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:de-4-armee:dates",
+   "kind": "not_found",
+   "note": "Halder 6 月 4 日只寫第 4 軍團報告「前線」有英軍，沒有具體地名。比利時記述的片段是比軍部署，與德軍第 4 軍團位置無關。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:de-6-armee:dates",
+   "kind": "not_found",
+   "note": "片段只有戰前的德軍計畫（Maastricht 一帶）與比軍部署，沒有第 6 軍團在缺口日期的城鎮位置。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r7:de-hgr-a:gerdvonrundstedt",
+   "kind": "not_found",
+   "note": "片段只寫 Rundstedt 在 5 月 23、24 日擔任 A 集團軍群司令，或總部在 Koblenz，沒有就任日期。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r7:de-4-armee:gunthervonkluge",
+   "kind": "not_found",
+   "note": "片段只寫 Kluge 在 1940 年 5 月 23 日時為第 4 軍團司令，沒有就任日期。其餘是 1941 年的 Halder 日記。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r7:de-6-armee:de-reichenau-walther",
+   "kind": "not_found",
+   "note": "片段只提到 Reichenau 在 1939、1940 年指揮第 6 軍團，或在 5 月 28 日簽署議定書，沒有就任日期。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:de-18-armee:dates",
+   "kind": "not_found",
+   "note": "片段只有 Halder 1939 年 11 月的編組筆記（SS Adolf Hitler 撥歸第 18 集團軍），沒有 6/1、6/2、6/3 的位置。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:de-kleist-gr:dates",
+   "kind": "not_found",
+   "note": "片段只有 5/23、5/24 的編組與損失，以及 5/30 的 Bray Dunes（該處屬 20. I.D. (mot.)，且 5/30 不在缺漏日期內），沒有克萊斯特集群在缺漏日期的具體城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:de-hoth-gr:dates",
+   "kind": "not_found",
+   "note": "Ellis 寫霍特集群從 Béthune–La Bassée 一帶向 Armentières–Lille 攻擊，但片段沒有明寫日期，也沒有缺漏日期的位置。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:de-xix-ak:dates",
+   "kind": "not_found",
+   "note": "片段只說古德里安 5/20 到達海峽海岸（LEMO），5/20 不在缺漏日期內，且沒有具體城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:de-xxxxi-ak",
+   "kind": "not_found",
+   "note": "片段只寫 5/24 該軍到達 St. Omer 與 Aire 之間的 Aa 運河，5/24 不在主期（5/26 起）內，沒有主期內的位置。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r7:de-18-armee:georgvonkuchler",
+   "kind": "not_found",
+   "note": "NDB 片段只有生卒年與職稱等頁面導覽資料，沒有就任第 18 集團軍指揮的日期。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r7:de-kleist-gr:paulludwigewaldvonkleist",
+   "kind": "not_found",
+   "note": "片段只提到克萊斯特集群的作戰與 Halder 的編組討論，沒有就任日期。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r7:de-hoth-gr:hermannhoth",
+   "kind": "not_found",
+   "note": "Halder 5/28 只提議把霍特調到第 4 集團軍，沒有就任日期，且不是就任該部隊的記載。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:de-xxxix-ak:dates",
+   "kind": "not_found",
+   "note": "片段只有 5/24 損失與 5/27 在 La Bassée 運河受阻（運河不是城鎮，5/27 也不在缺漏日期內），沒有缺漏日期的具體城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:de-xvi-ak",
+   "kind": "not_found",
+   "note": "片段只有 Ellis 目錄與第 16 章開頭，沒有第 16 軍的位置。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:de-ix-ak:dates",
+   "kind": "not_found",
+   "note": "Ellis 只說第 9 軍奉令攻向 Ypres，片段未寫日期，也不是部隊所在地。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:de-x-ak:dates",
+   "kind": "not_found",
+   "note": "Halder 片段是 1939 年 11 月的記載，沒有主期內位置。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:de-xiv-ak:dates",
+   "kind": "not_found",
+   "note": "片段是比利時官方戰史的背景描述與 Ellis 的 5/23、5/24 損失，沒有第 14 軍的位置。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:de-xxvi-ak:dates",
+   "kind": "not_found",
+   "note": "Halder 片段是 5/9 的記載（Wilhelmina Canal），不在主期內。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:de-1-pzdiv",
+   "kind": "not_found",
+   "note": "片段是 5/9 在 Wallendorf 的記載，沒有 5/28 的位置。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:de-2-pzdiv",
+   "kind": "not_found",
+   "note": "片段是英軍部署與運河線的描述，沒有德軍第 2 裝甲師 5/28 的位置。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:de-10-pzdiv",
+   "kind": "not_found",
+   "note": "片段只寫第 10 裝甲師在 23–26 May 進攻 Calais，沒有 1940-05-28 的位置。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r3:main:de-5-pzdiv",
+   "kind": "not_found",
+   "note": "片段沒有第 5 裝甲師在主期內的任何位置。stenger 片段談的是第 9 裝甲師，rothbrust 片段談的是 10–11 May 的第 1 裝甲師。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r4:main:1940-05-30",
+   "kind": "not_found",
+   "note": "Halder 片段只說被圍的敵軍在瓦解，沒有點名城鎮。Queen's Royal Surreys 日記的 Poperinghe、Oxem、Dunkirk 是部隊行軍或登船地點，不是戰線經過的城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r4:main:1940-05-31",
+   "kind": "not_found",
+   "note": "Ellis 片段只談 II Corps 撤出周界和 I Corps 接防，沒有點名戰線城鎮。其他片段是報紙引註或登船記錄。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r4:main:1940-06-01",
+   "kind": "not_found",
+   "note": "片段只講撤退與空襲，另有 Halder 1940 年 6 月下旬及 1941 年的無關內容，沒有戰線經過的具名城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r4:main:1940-06-02",
+   "kind": "not_found",
+   "note": "Ellis 片段只說 1 日午夜守住現有英軍戰線、再撤到海灘，沒有點名城鎮。Halder 片段只談重新部署。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r4:main:1940-06-03",
+   "kind": "not_found",
+   "note": "片段只有報紙引述和 Halder 的 'Move to Forges'，沒有戰線經過的具名城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r4:main:1940-06-04",
+   "kind": "not_found",
+   "note": "Halder 片段只說 Fourth Army 前面有英軍，沒有點名城鎮。其他片段是撤退摘要，沒有戰線城鎮。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r7:uk-3-div:Brig K. A. N. Anderson",
+   "kind": "not_found",
+   "note": "Ellis 寫 Montgomery 的第 3 師由 Brigadier K. A. N. Anderson 接手，但片段沒有明寫接任日期，只有 'that afternoon' 和 'next night' 這類相對說法。其他片段只顯示他在較早日期擔任旅長。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  },
+  {
+   "target": "r7:uk-11-group:keithpark",
+   "kind": "not_found",
+   "note": "片段只寫 Park 在 1940-05-29 改變巡邏戰術，這是某日在任的證據，不是就任 11 Group 的日期。",
+   "tried": null,
+   "checkedOn": "2026-12-02",
+   "tool": "tools/battles/merge.py",
+   "runId": "2026-12-02-text-01"
+  }
+ ]
+}

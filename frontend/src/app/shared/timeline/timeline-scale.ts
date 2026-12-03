@@ -2,8 +2,6 @@ import { toDayNumber, fromDayNumber } from '../../core/dates';
 
 /** 時間軸預設範圍（PRD §8.3）：1937-07-01～1945-09-30；起點可依資料最早日期往前延伸（§12 Q15 已拍板；WW1 試驗 1908 起靠事件最早日延伸）。 */
 export const DEFAULT_RANGE = { start: '1937-07-01', end: '1945-09-30' } as const;
-/** 早於此日的期間以淡色底標示「資料不保證完整」（憲法 §1、DESIGN.md Timeline） */
-export const COMPLETE_FROM = '1937-07-01';
 
 export interface Range {
   start: string;

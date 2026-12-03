@@ -1,0 +1,765 @@
+{
+ "batch": "b3-full-v3-batch192",
+ "researchedOn": "2026-11-23",
+ "policyVersion": "bio-2026-11-v0",
+ "alignedTo": "b0b0e0f",
+ "alignNote": "直接寫 b0b0e0f 對齊格式；名單5442已有的元首／首腦任期不重建；regimeId 因不連庫一律 null＋organization。",
+ "schemaNote": "結構依 ARCHITECTURE §16.2（paragraphs）、§16.3（positions）、§16.4.1（citation 欄位）、§16.4.2（gaps）；sources 以 sourceKey 對應 source_id；來源規則依 docs/source-rules.md。",
+ "rawDir": "/Users/jack755051/wl-source-cache/b3full-v3/batch192/raw",
+ "rawMap": "rawmap.json",
+ "sources": {
+  "lobid-correia-7f32": {
+   "title": "GND 權威檔（lobid）",
+   "authors": [],
+   "publisher": "GND 權威檔（lobid）",
+   "published_text": "GND 權威檔（lobid）",
+   "url": "https://lobid.org/gnd/1184310351.json",
+   "archive_url": null,
+   "catalog_id": null,
+   "license_code": null,
+   "grade": "A",
+   "gradeBasis": "德國國家圖書館 GND 人名權威檔（lobid 提供）"
+  }
+ },
+ "people": [
+  {
+   "key": "alberto-rey-de-castro-y-romana",
+   "bioId": "01a1c34f-3ee2-7e60-8786-730bfe9615f2",
+   "name": "Alberto Rey de Castro y Romaña",
+   "nameZh": "阿爾韋托·雷伊·德·卡斯特羅",
+   "recordIds": [
+    "2f102bdb-2b0e-4243-8a24-be881f9d31ef"
+   ],
+   "thickness": "薄",
+   "paragraphs": [],
+   "positions": [],
+   "roleCandidates": [],
+   "gaps": [
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：0段／0字；預查無任何含人名來源；補查 WebSearch 2 次只得 Wikipedia 鏡像（不可用），未找到 A／B 來源。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    },
+    {
+     "target": "identity",
+     "gapKind": "not_found",
+     "note": "不重建：Presidente del Consejo de Ministros 1934-05-18～1934-12-24 已在 5442（recordId 2f102bdb-2b0e-4243-8a24-be881f9d31ef）；且無 A／B 引文。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    }
+   ],
+   "searchLog": [
+    {
+     "step": 1,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Alberto Rey de Castro y Romaña",
+     "url": null,
+     "result": "no_result",
+     "note": "取得 0 個白名單網址；索引只用來找網址，不當出處"
+    },
+    {
+     "step": 2,
+     "sourceType": "authority",
+     "query": "Alberto Rey de Castro y Romaña（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Alberto%20Rey%20de%20Castro%20y%20Roma%C3%B1a&count=5",
+     "result": "no_result",
+     "note": "沒有命中"
+    },
+    {
+     "step": 3,
+     "sourceType": "authority",
+     "query": "Alberto Rey de Castro y Romaña（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Alberto%20Rey%20de%20Castro%20y%20Roma%C3%B1a&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中"
+    },
+    {
+     "step": 4,
+     "sourceType": "web_search",
+     "query": "Alberto Rey de Castro y Romaña presidente del Consejo de Ministros 1934 Perú",
+     "url": null,
+     "result": "not_relevant",
+     "note": "僅 Wikipedia 鏡像與無關 PDF，無 A／B 來源"
+    },
+    {
+     "step": 5,
+     "sourceType": "web_search",
+     "query": "Alberto Rey de Castro Romaña biografía diplomático Perú Benavides premier",
+     "url": null,
+     "result": "no_result",
+     "note": "僅 Wikipedia 鏡像，無 A／B 來源"
+    },
+    {
+     "step": 6,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Alberto Rey de Castro y Romaña",
+     "url": null,
+     "result": "no_result",
+     "note": "取得 0 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 7,
+     "sourceType": "authority",
+     "query": "Alberto Rey de Castro y Romaña（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Alberto%20Rey%20de%20Castro%20y%20Roma%C3%B1a&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 8,
+     "sourceType": "authority",
+     "query": "Alberto Rey de Castro y Romaña（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Alberto%20Rey%20de%20Castro%20y%20Roma%C3%B1a&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 9,
+     "query": "Alberto Rey de Castro y Romaña presidente del Consejo de Ministros 1934",
+     "result": "只得 Wikipedia 與鏡像，無 A／B 來源",
+     "round": "stage2"
+    },
+    {
+     "step": 10,
+     "query": "Alberto Rey de Castro Romaña canciller Perú biografía",
+     "result": "只得 Wikipedia 與鏡像，無 A／B 來源",
+     "round": "stage2"
+    },
+    {
+     "step": 11,
+     "query": "\"Rey de Castro\" Alberto 1869 Arequipa presidente Consejo de Ministros Benavides biografía",
+     "result": "只得 Wikipedia 與鏡像及無關議會館藏 PDF，無 A／B 來源",
+     "round": "stage2"
+    }
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-25",
+    "sources": {
+     "c-wp-en-853199": {
+      "url": "https://en.wikipedia.org/wiki/Alberto_Rey_de_Castro_y_Roma%C3%B1a",
+      "title": "Alberto Rey de Castro y Romaña – Wikipedia（en）",
+      "publisher": "Wikipedia",
+      "lang": "en",
+      "grade": "C",
+      "accessedOn": "2026-11-25"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-853199",
+      "url": "https://en.wikipedia.org/wiki/Alberto_Rey_de_Castro_y_Roma%C3%B1a",
+      "quote": "(1 July 1869–18 May 1961) was a Peruvian politician and diplomat",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2151）",
+      "text": {
+       "zh-Hant": "阿爾韋托·雷伊·德·卡斯特羅生於1869年7月1日，卒於1961年5月18日，是秘魯政治人物與外交官。",
+       "en": "Alberto Rey de Castro y Romaña (1 July 1869–18 May 1961) was a Peruvian politician and diplomat."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-853199",
+      "url": "https://en.wikipedia.org/wiki/Alberto_Rey_de_Castro_y_Roma%C3%B1a",
+      "quote": "Rey de Castro was born in Arequipa, Peru.",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2312）",
+      "text": {
+       "zh-Hant": "他出生於 Arequipa。",
+       "en": "He was born in Arequipa, Peru."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-853199",
+      "url": "https://en.wikipedia.org/wiki/Alberto_Rey_de_Castro_y_Roma%C3%B1a",
+      "quote": "early education in Lima at Colegio de la Inmaculada and Liceo Carolino",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2450）",
+      "text": {
+       "zh-Hant": "他早年在利馬的 Colegio de la Inmaculada 與 Liceo Carolino 受教育。",
+       "en": "He received his early education in Lima at Colegio de la Inmaculada and Liceo Carolino."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-853199",
+      "url": "https://en.wikipedia.org/wiki/Alberto_Rey_de_Castro_y_Roma%C3%B1a",
+      "quote": "He served as Plenipotentiary Minister in Ecuador and other nations.",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2590）",
+      "text": {
+       "zh-Hant": "他曾任駐 Ecuador 等國的全權公使。",
+       "en": "He served as Plenipotentiary Minister in Ecuador and other nations."
+      }
+     }
+    ],
+    "dates": []
+   }
+  },
+  {
+   "key": "augusto-cesar-de-almeida-vasconcelos-cor",
+   "bioId": "01a1c34f-3e9b-7497-b46e-c72f2d8639bc",
+   "name": "Augusto César de Almeida Vasconcelos Correia",
+   "nameZh": "奧古斯托·德·瓦斯孔塞洛斯",
+   "recordIds": [
+    "01a1aa4a-45bf-78dd-b260-67925561f2a3"
+   ],
+   "thickness": "薄",
+   "paragraphs": [
+    {
+     "ord": 1,
+     "period": {
+      "start": "1867-09-25",
+      "end": "1951-09-27"
+     },
+     "periodStartPrecision": "day",
+     "periodEndPrecision": "day",
+     "heading": {
+      "zh-Hant": "生卒",
+      "en": "Birth and death"
+     },
+     "body": {
+      "zh-Hant": "奧古斯托·德·瓦斯孔塞洛斯生於1867年9月25日。他於1951年9月27日在里斯本去世。",
+      "en": "Augusto de Vasconcelos was born on 25 September 1867. He died in Lisbon on 27 September 1951."
+     },
+     "citations": [
+      {
+       "sourceKey": "lobid-correia-7f32",
+       "locator": "正文（正規化後字元位置 587）",
+       "quote": "\"dateOfBirth\": [ \"1867-09-25\" ]",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": [
+        1,
+        1
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "lobid-correia-7f32",
+       "locator": "正文（正規化後字元位置 554）",
+       "quote": "\"dateOfDeath\": [ \"1951-09-27\" ]",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": "day",
+       "claimSpan": [
+        2,
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      },
+      {
+       "sourceKey": "lobid-correia-7f32",
+       "locator": "正文（正規化後字元位置 431）",
+       "quote": "\"label\": \"Lissabon\"",
+       "quoteLang": "de",
+       "evidenceNote": null,
+       "accessedOn": "2026-11-23",
+       "grade": "A",
+       "datePrecision": null,
+       "claimSpan": [
+        2,
+        2
+       ],
+       "policyVersion": "bio-2026-11-v0"
+      }
+     ],
+     "relatedRecordIds": []
+    }
+   ],
+   "positions": [],
+   "roleCandidates": [],
+   "gaps": [
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：僅1段／約50字；查過 GND 權威檔，補查 WebSearch 2 次，1914-1918-online 為挑戰頁，Infopedia 403，其餘 A／B 來源未取得。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    },
+    {
+     "target": "position:head_of_government",
+     "gapKind": "not_found",
+     "note": "不重建：portuguese-republic 首腦 1911-11-12～1912-06-16 已在名單 5442。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    }
+   ],
+   "searchLog": [
+    {
+     "step": 1,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Augusto César de Almeida Vasconcelos Correia",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 2 個白名單網址；索引只用來找網址，不當出處"
+    },
+    {
+     "step": 2,
+     "sourceType": "authority",
+     "query": "Augusto César de Almeida Vasconcelos Correia（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Augusto%20C%C3%A9sar%20de%20Almeida%20Vasconcelos%20Correia&count=5",
+     "result": "no_result",
+     "note": "沒有命中"
+    },
+    {
+     "step": 3,
+     "sourceType": "authority",
+     "query": "Augusto César de Almeida Vasconcelos Correia（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Augusto%20C%C3%A9sar%20de%20Almeida%20Vasconcelos%20Correia&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選"
+    },
+    {
+     "step": 4,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/4587155648128118330008",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 5,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/1184310351",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 6,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1184310351.json",
+     "result": "found_A",
+     "note": "fetched；5663 字；有人名命中段落"
+    },
+    {
+     "step": 7,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1184310351.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 8,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（www.infopedia.pt）",
+     "url": "https://www.infopedia.pt/artigos/$vasconcelos-correia",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 9,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（revistas.rcaap.pt）",
+     "url": "https://revistas.rcaap.pt/analisesocial/article/download/44693/30378/210923",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 10,
+     "sourceType": "web",
+     "query": "Augusto de Vasconcelos 1867 1951 Presidente do Ministério 1911 biografia",
+     "url": null,
+     "result": "unrated",
+     "note": "僅 Wikipedia 類與 Infopedia（403）"
+    },
+    {
+     "step": 11,
+     "sourceType": "web",
+     "query": "Augusto de Vasconcelos Portuguese prime minister 1911 1912 physician diplomat biography",
+     "url": null,
+     "result": "unrated",
+     "note": "無可用 A／B 來源"
+    },
+    {
+     "step": 12,
+     "sourceType": "encyclopedia",
+     "query": "1914-1918-online Vasconcelos",
+     "url": "https://encyclopedia.1914-1918-online.net/histperson/1184310351/",
+     "result": "challenge_page",
+     "note": "放棄"
+    },
+    {
+     "step": 13,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Augusto César de Almeida Vasconcelos Correia",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 2 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 14,
+     "sourceType": "authority",
+     "query": "Augusto César de Almeida Vasconcelos Correia（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Augusto%20C%C3%A9sar%20de%20Almeida%20Vasconcelos%20Correia&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 15,
+     "sourceType": "authority",
+     "query": "Augusto César de Almeida Vasconcelos Correia（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Augusto%20C%C3%A9sar%20de%20Almeida%20Vasconcelos%20Correia&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 16,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/4587155648128118330008",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 17,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/1184310351",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 18,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1184310351.html",
+     "result": "no_result",
+     "note": "http_404；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 19,
+     "query": "Augusto de Vasconcelos Correia 1867 1951 presidente do ministério 1911 biografia",
+     "result": "只有維基鏡像與 Infopedia（403），無 A／B 可用頁",
+     "round": "stage2"
+    },
+    {
+     "step": 20,
+     "query": "Augusto de Vasconcelos Correia Portuguese prime minister 1911 1912 biography",
+     "result": "同上；無可用 A／B 來源",
+     "round": "stage2"
+    },
+    {
+     "step": 21,
+     "query": "\"Augusto de Vasconcelos\" médico diplomata 1867 parlamento.pt biografia",
+     "result": "仍只有維基鏡像與 Infopedia，無 parlamento.pt 頁",
+     "round": "stage2"
+    }
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-11-25",
+    "sources": {
+     "c-wp-en-7f69ab": {
+      "url": "https://en.wikipedia.org/wiki/Augusto_de_Vasconcelos",
+      "title": "Augusto de Vasconcelos – Wikipedia（en）",
+      "publisher": "Wikipedia",
+      "lang": "en",
+      "grade": "C",
+      "accessedOn": "2026-11-25"
+     },
+     "c-wp-de-cc4543": {
+      "url": "https://de.wikipedia.org/wiki/Augusto_de_Vasconcelos",
+      "title": "Augusto de Vasconcelos – Wikipedia（de）",
+      "publisher": "Wikipedia",
+      "lang": "de",
+      "grade": "C",
+      "accessedOn": "2026-11-25"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-7f69ab",
+      "url": "https://en.wikipedia.org/wiki/Augusto_de_Vasconcelos",
+      "quote": "Portuguese surgeon , politician and diplomat",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 3103）",
+      "text": {
+       "zh-Hant": "他是葡萄牙的外科醫生、政治人物與外交官，曾出任葡萄牙總理。",
+       "en": "He was a Portuguese surgeon, politician and diplomat who served as Prime Minister of Portugal."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-7f69ab",
+      "url": "https://en.wikipedia.org/wiki/Augusto_de_Vasconcelos",
+      "quote": "He graduated at the Lisbon Medico-Surgical School in 1891, where he also taught",
+      "quoteLang": "en",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 3209）",
+      "text": {
+       "zh-Hant": "他於1891年畢業於里斯本醫學外科學校，並曾在該校任教。",
+       "en": "He graduated at the Lisbon Medico-Surgical School in 1891, where he also taught."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-de-cc4543",
+      "url": "https://de.wikipedia.org/wiki/Augusto_de_Vasconcelos",
+      "quote": "Danach war er portugiesischer Delegierter bei der Pariser Friedenskonferenz 1919",
+      "quoteLang": "de",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2567）",
+      "text": {
+       "zh-Hant": "他後來擔任葡萄牙出席1919年巴黎和會的代表，並在國際聯盟代表自己的國家。",
+       "en": "He later served as Portugal's delegate to the 1919 Paris Peace Conference and represented his country at the League of Nations."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-de-cc4543",
+      "url": "https://de.wikipedia.org/wiki/Augusto_de_Vasconcelos",
+      "quote": "Von 1935 bis 1937 war er Präsident der Völkerbundsversammlung",
+      "quoteLang": "de",
+      "accessedOn": "2026-11-25",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2777）",
+      "text": {
+       "zh-Hant": "1935年至1937年間，他出任國際聯盟大會主席。",
+       "en": "From 1935 to 1937 he was President of the League of Nations Assembly."
+      }
+     }
+    ],
+    "dates": []
+   }
+  },
+  {
+   "key": "enrique-adolfo-jimenez-brin",
+   "bioId": "01a1c34f-3ec3-7a0e-89fb-ab453feead12",
+   "name": "Enrique Adolfo Jiménez Brin",
+   "nameZh": "恩里克·阿道弗·希門內斯",
+   "recordIds": [
+    "01a1aa4a-72a3-77c4-891b-8337ac93f04e",
+    "01a1aa4a-72a3-799b-8abd-f25b7a3e7f70"
+   ],
+   "thickness": "薄",
+   "paragraphs": [],
+   "positions": [],
+   "roleCandidates": [],
+   "gaps": [
+    {
+     "target": "paragraph:length",
+     "gapKind": "not_found",
+     "note": "篇幅不足：3段、字數低於300；查過 biografiasyvidas、encyclopedia.com、La Estrella、Georgetown PDBA 與 2 次網搜，皆無 A／B 具名來源，現有引文來源皆為 C。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    },
+    {
+     "target": "identity",
+     "gapKind": "conflict",
+     "note": "不重建：元首／首腦任期 5442 已有。La Estrella 稱卒於1973年，與他源1970年不一致。",
+     "candidateCitations": [],
+     "checkedOn": "2026-11-23"
+    }
+   ],
+   "searchLog": [
+    {
+     "step": 1,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Enrique Adolfo Jiménez Brin",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 3 個白名單網址；索引只用來找網址，不當出處"
+    },
+    {
+     "step": 2,
+     "sourceType": "authority",
+     "query": "Enrique Adolfo Jiménez Brin（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=Enrique%20Adolfo%20Jim%C3%A9nez%20Brin&count=5",
+     "result": "no_result",
+     "note": "沒有命中"
+    },
+    {
+     "step": 3,
+     "sourceType": "authority",
+     "query": "Enrique Adolfo Jiménez Brin（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=Enrique%20Adolfo%20Jim%C3%A9nez%20Brin&filter=type:Person&format=json&size=3",
+     "result": "no_result",
+     "note": "沒有命中"
+    },
+    {
+     "step": 4,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/6243416",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 5,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n80138140",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 6,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000032429208",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 7,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（www.encyclopedia.com）",
+     "url": "https://www.encyclopedia.com:443/humanities/encyclopedias-almanacs-transcripts-and-maps/jimenez-enrique-1888-1970",
+     "result": "unrated",
+     "note": "fetched；6216 字；有人名命中段落"
+    },
+    {
+     "step": 8,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（pdba.georgetown.edu）",
+     "url": "https://pdba.georgetown.edu/Executive/Panama/pres.html",
+     "result": "unrated",
+     "note": "copied；2871 字；有人名命中段落"
+    },
+    {
+     "step": 9,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（www.biografiasyvidas.com）",
+     "url": "https://www.biografiasyvidas.com/biografia/j/jimenez_enrique.htm",
+     "result": "unrated",
+     "note": "fetched；2652 字；有人名命中段落"
+    },
+    {
+     "step": 10,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（www.laestrella.com.pa）",
+     "url": "https://www.laestrella.com.pa/panama/publicando-historia/quien-fue-enrique-a-jimenez-el-presidente-que-cambio-la-historia-constitucional-de-panama-GK19750071",
+     "result": "unrated",
+     "note": "fetched；7664 字；有人名命中段落"
+    },
+    {
+     "step": 11,
+     "sourceType": "other",
+     "query": "直接開啟候選頁（core.ac.uk）",
+     "url": "https://core.ac.uk/download/482745754.pdf",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落"
+    },
+    {
+     "step": 12,
+     "sourceType": "web",
+     "query": "Enrique Adolfo Jiménez Brin presidente Panamá 1945 biografía Asamblea Nacional",
+     "url": null,
+     "result": "not_relevant",
+     "note": "僅見 C 級或維基類結果，未取用"
+    },
+    {
+     "step": 13,
+     "sourceType": "web",
+     "query": "Enrique A. Jiménez 1888-1970 Panama president Historical Dictionary of Panama",
+     "url": null,
+     "result": "not_relevant",
+     "note": "無 A／B 新來源"
+    }
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-12-03",
+    "sources": {
+     "c-wp-en-0d8bf8": {
+      "url": "https://en.wikipedia.org/wiki/Enrique_Adolfo_Jim%C3%A9nez",
+      "title": "Enrique Adolfo Jiménez – Wikipedia（en）",
+      "publisher": "Wikipedia",
+      "lang": "en",
+      "grade": "C",
+      "accessedOn": "2026-12-03"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-0d8bf8",
+      "url": "https://en.wikipedia.org/wiki/Enrique_Adolfo_Jim%C3%A9nez",
+      "quote": "private secretary of President Belisario Porras Barahona at the age of 25",
+      "quoteLang": "en",
+      "accessedOn": "2026-12-03",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2504）",
+      "text": {
+       "zh-Hant": "他年僅25歲時，即出任總統Belisario Porras Barahona的私人秘書。",
+       "en": "At the age of 25 he became private secretary to President Belisario Porras Barahona."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-0d8bf8",
+      "url": "https://en.wikipedia.org/wiki/Enrique_Adolfo_Jim%C3%A9nez",
+      "quote": "ambassador of Panama to the United States at Washington, D.C.",
+      "quoteLang": "en",
+      "accessedOn": "2026-12-03",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2651）",
+      "text": {
+       "zh-Hant": "他曾任駐美國大使，代表巴拿馬駐於Washington, D.C.。",
+       "en": "He served as ambassador of Panama to the United States at Washington, D.C."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-en-0d8bf8",
+      "url": "https://en.wikipedia.org/wiki/Enrique_Adolfo_Jim%C3%A9nez",
+      "quote": "representing the National Liberal Party of Panama",
+      "quoteLang": "en",
+      "accessedOn": "2026-12-03",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 2425）",
+      "text": {
+       "zh-Hant": "他代表National Liberal Party of Panama參與政治。",
+       "en": "He represented the National Liberal Party of Panama."
+      }
+     }
+    ],
+    "dates": []
+   }
+  }
+ ]
+}

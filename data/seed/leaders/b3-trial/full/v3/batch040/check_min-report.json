@@ -1,0 +1,85 @@
+{
+ "rule": "zh paragraphs>=3, zh chars>=300, every position/role start+end",
+ "people": [
+  {
+   "key": "ni-moncada",
+   "name": "José María Moncada",
+   "paragraphs": 3,
+   "zhChars": 366,
+   "terms": 3,
+   "termsFull": 1,
+   "termsFlagged": 2,
+   "termsMissing": 0,
+   "termCoverage": 0.333,
+   "meetsMinimum": false,
+   "documentedShortfall": false,
+   "startGapsInGaps": 1,
+   "openTerms": [
+    {
+     "kind": "position",
+     "key": "moncada-senator-1924",
+     "missing": "end",
+     "flagged": true
+    },
+    {
+     "kind": "position",
+     "key": "moncada-war-minister-sacasa",
+     "missing": "end",
+     "flagged": true
+    }
+   ],
+   "cClauses": 2,
+   "cZhChars": 35,
+   "cDates": 0,
+   "cSupplement": true,
+   "verdict": "A/B不足，已用C補"
+  },
+  {
+   "key": "co-concha",
+   "name": "José Vicente Concha",
+   "paragraphs": 3,
+   "zhChars": 348,
+   "terms": 1,
+   "termsFull": 0,
+   "termsFlagged": 1,
+   "termsMissing": 0,
+   "termCoverage": 0.0,
+   "meetsMinimum": false,
+   "documentedShortfall": false,
+   "startGapsInGaps": 3,
+   "openTerms": [
+    {
+     "kind": "position",
+     "key": "concha-mission-washington-1902",
+     "missing": "end",
+     "flagged": true
+    }
+   ],
+   "cClauses": 1,
+   "cZhChars": 14,
+   "cDates": 1,
+   "cSupplement": true,
+   "verdict": "A/B不足，已用C補"
+  },
+  {
+   "key": "ec-plaza",
+   "name": "Leonidas Plaza Gutiérrez",
+   "paragraphs": 4,
+   "zhChars": 446,
+   "terms": 2,
+   "termsFull": 2,
+   "termsFlagged": 0,
+   "termsMissing": 0,
+   "termCoverage": 1.0,
+   "meetsMinimum": true,
+   "documentedShortfall": false,
+   "startGapsInGaps": 3,
+   "openTerms": [],
+   "verdict": "OK"
+  }
+ ],
+ "failingKeys": [
+  "ni-moncada",
+  "co-concha"
+ ]
+}

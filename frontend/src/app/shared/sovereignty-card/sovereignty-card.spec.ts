@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import type { SovereigntyFeatureProperties } from '../../core/api/api-types';
-import type { LeaderBio, LeaderBioSummary } from '../../core/api/world-line-api';
+import type { LeaderBioSummary } from '../../core/api/world-line-api';
 import { SovereigntyCard } from './sovereignty-card';
 
 const ev = (verification: 'verified' | 'pending', citations: unknown[] = []) => ({
@@ -38,45 +38,52 @@ describe('SovereigntyCard（國界資訊卡）', () => {
     expect(el.textContent).toContain('Deutsches Reich');
     expect(el.textContent).toContain('1938-10-10');
     expect(q(el, 'sovereignty-card-start')?.textContent).toContain('已查證');
-    expect(q(el, 'sovereignty-card-citation')?.textContent).toContain('Doc. 710, p. 734');
+    // 出處不攤在欄位裡：欄位旁只有上標編號，出處統一列在底部「資料來源」（與人物彈窗同一種做法）
+    expect(q(el, 'sovereignty-card-start')?.querySelector('[data-testid="sovereignty-card-sup"]')).not.toBeNull();
+    expect(q(el, 'sovereignty-card-sources-panel')?.textContent).toContain('Doc. 710, p. 734');
     expect(q(el, 'sovereignty-card-end')?.querySelector('[data-testid="sovereignty-card-pending"]')?.textContent).toBe('待查證');
   });
 
-  it('起訖變動同一結構：事件名稱 → 日期 → 徽章＋出處；徽章在名稱下方、與出處同一區塊', async () => {
+  it('起訖變動同一結構：標籤 → 日期 → 事件名稱 → 上標編號；沒有出處時不放編號', async () => {
     const { el } = await render(props());
     for (const key of ['start', 'end']) {
       const row = q(el, 'sovereignty-card-' + key)!;
-      const kids = [...row.querySelector('wl-event-ref')!.children].map((c) => c.getAttribute('data-testid'));
-      expect(kids).toEqual(['sovereignty-card-event-name', 'sovereignty-card-event-date', 'sovereignty-card-evidence']);
+      const kids = [...row.children].map((c) => c.getAttribute('data-testid')).filter((x) => x && x !== 'sovereignty-card-sup' && x !== 'sovereignty-card-no-citation');
+      expect(kids).toEqual(['sovereignty-card-evidence', 'sovereignty-card-event-date', 'sovereignty-card-event-name']);
       expect(row.querySelector('[data-testid="sovereignty-card-event-date"]')?.textContent?.trim()).toBe('1938-09-29');
-      const evidence = row.querySelector('[data-testid="sovereignty-card-evidence"]')!;
-      expect(evidence.firstElementChild?.getAttribute('data-testid')).toMatch(/^sovereignty-card-(verified|pending)$/);
+      expect(row.querySelector('[data-testid="sovereignty-card-evidence"] [data-testid]')?.getAttribute('data-testid')).toMatch(/^sovereignty-card-(verified|pending)$/);
     }
-    // 結束變動沒有出處：只標待查證與「尚無正式出處」，不補造
+    // 結束變動沒有出處：標待查證，原因在提示裡，沒有上標編號，不補造
     const end = q(el, 'sovereignty-card-end')!;
-    expect(end.querySelector('[data-testid="sovereignty-card-citation"]')).toBeNull();
+    expect(end.querySelector('[data-testid="sovereignty-card-sup"]')).toBeNull();
+    expect(end.querySelector('[data-testid="sovereignty-card-pending"]')?.getAttribute('title')).toContain('尚無正式出處');
     expect(end.querySelector('[data-testid="sovereignty-card-no-citation"]')?.textContent).toContain('尚無正式出處');
   });
 
-  it('出處預設只顯示簡短引用，點一下展開完整書目、再點收合', async () => {
+  it('資料來源區：預設收合；點上標編號會展開，列出完整書目、等級與用於哪一欄', async () => {
     const title = 'Documents on German Foreign Policy 1918–1945, Series D (1937–1945), Volume VIII: The War Years, September 4, 1939–March 18, 1940（美國國務院版）';
     const { fixture, el } = await render(props({
-      startEvent: ev('verified', [{ sourceId: 's', sourceTitle: title, publisher: 'U.S. Department of State', licenseCode: 'us_federal_pd', locator: 'Doc. 157, pp. 164–165', role: 'primary', evidenceNote: '' }]),
+      startEvent: ev('verified', [{ sourceId: 's', sourceTitle: title, publisher: 'U.S. Department of State', licenseCode: 'us_federal_pd', locator: 'Doc. 157, pp. 164–165', role: 'primary', evidenceNote: '', grade: 'A' }]),
     }));
     const start = q(el, 'sovereignty-card-start')!;
-    const toggle = start.querySelector('[data-testid="sovereignty-card-citation-toggle"]') as HTMLButtonElement;
-    expect(toggle.textContent?.trim()).toBe('DGFP D/VIII, Doc. 157, pp. 164–165');
-    expect(toggle.getAttribute('aria-expanded')).toBe('false');
-    expect(start.querySelector('[data-testid="sovereignty-card-citation-full"]')).toBeNull();
-    expect(start.textContent).not.toContain('The War Years');
-    toggle.click();
+    expect(start.textContent).not.toContain('The War Years'); // 欄位裡不放書目
+    const panel = q(el, 'sovereignty-card-sources-panel') as HTMLElement;
+    expect(panel.hidden).toBe(true);
+    const sup = start.querySelector('[data-testid="sovereignty-card-sup"]') as HTMLButtonElement;
+    const n = sup.getAttribute('data-n');
+    sup.click();
     await fixture.whenStable();
-    expect(toggle.getAttribute('aria-expanded')).toBe('true');
-    expect(start.querySelector('[data-testid="sovereignty-card-citation-full"]')?.textContent).toContain(title);
-    expect(start.querySelector('[data-testid="sovereignty-card-citation-full"]')?.textContent).toContain('U.S. Department of State');
-    toggle.click();
-    await fixture.whenStable();
-    expect(start.querySelector('[data-testid="sovereignty-card-citation-full"]')).toBeNull();
+    expect(panel.hidden).toBe(false);
+    const note = panel.querySelector(`[data-testid="sovereignty-card-source-note"][data-n="${n}"]`)!;
+    expect(note.textContent).toContain(title);
+    expect(note.textContent).toContain('U.S. Department of State');
+    expect(note.textContent).toContain('Doc. 157, pp. 164–165');
+    expect(note.querySelector('[data-testid="source-grade"]')?.textContent).toContain('A');
+    expect(note.querySelector('[data-testid="sovereignty-card-source-used-for"]')?.textContent).toContain('起始變動');
+    // 國界形狀的來源也編號列在同一區
+    const g = q(el, 'sovereignty-card-geometry')!.querySelector('[data-testid="sovereignty-card-sup"]')!.getAttribute('data-n');
+    expect(g).not.toBe(n);
+    expect(q(el, 'sovereignty-card-sources-label')?.textContent).toMatch(/\(\d+\)/);
   });
 
   it('卡片內容可捲動（太高時不超出外框）', async () => {
@@ -87,9 +94,11 @@ describe('SovereigntyCard（國界資訊卡）', () => {
 
   it('幾何出處：OHM 關係／版本、授權與署名；含 OSM 線段時標 ODbL', async () => {
     const { el } = await render(props());
-    const g = q(el, 'sovereignty-card-geometry')!.textContent!;
+    // 欄位只留名稱與上標；引用位置、授權、署名在底部「資料來源」
+    expect(q(el, 'sovereignty-card-geometry')!.textContent).not.toContain('relation/2704712 v208');
+    const g = q(el, 'sovereignty-card-sources-panel')!.textContent!;
     expect(g).toContain('relation/2704712 v208');
-    expect(g).toContain('cc_by');
+    expect(g).toMatch(/CC BY/); // 授權以名稱顯示（共用來源區塊的做法）
     expect(g).toContain('© GURS');
     expect(q(el, 'sovereignty-card-osm')?.textContent).toContain('ODbL');
     const clean = await render(props({ geometry: { ...props().geometry, flags: { osmDerivedWayCount: 0 } } }));
@@ -283,7 +292,8 @@ describe('SovereigntyCard（國界資訊卡）', () => {
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
     expect(q(el, 'sovereignty-card-capital-name')?.textContent?.trim()).toBe('柏林');
-    expect(q(el, 'sovereignty-card-capital-source')?.textContent?.trim()).toBe('Wikipedia: Berlin');
+    expect(q(el, 'sovereignty-card-capital')?.querySelector('[data-testid="sovereignty-card-sup"]')).not.toBeNull(); // 首都旁只有上標編號
+    expect(q(el, 'sovereignty-card-sources-panel')?.textContent).toContain('Wikipedia: Berlin');
     expect(q(el, 'sovereignty-card-capital-none')).toBeNull();
     // 英文介面
     fixture.componentRef.setInput('lang', 'en');
@@ -298,7 +308,7 @@ describe('SovereigntyCard（國界資訊卡）', () => {
     expect(q(el, 'sovereignty-card-capital-name')).toBeNull();
   });
 
-  it('面板內有「領導人」分頁（data-testid 與文案）', async () => {
+  it('面板內有「人物」分頁（Tai 2026-11-07 由「領導人」改名；data-testid 不變）', async () => {
     const fixture = TestBed.createComponent(SovereigntyCard);
     fixture.componentRef.setInput('props', props());
     fixture.componentRef.setInput('embedded', true);
@@ -306,77 +316,45 @@ describe('SovereigntyCard（國界資訊卡）', () => {
     const el = fixture.nativeElement as HTMLElement;
     const tab = q(el, 'sovereignty-card-tab-leaders') as HTMLElement;
     expect(tab).not.toBeNull();
-    expect(tab.textContent?.trim()).toBe('領導人');
+    expect(tab.textContent?.trim()).toBe('人物');
     expect(tab.getAttribute('role')).toBe('tab');
   });
 
-  it('領導人分頁：依角色排序（國家元首在前）、顯示姓名與職銜、出處；未驗證顯示「待查證」', async () => {
+  it('人物分頁：卡片依角色排序（國家元首在前）、姓名、職位、任期（迄日顯示最後在任日）、來源預設收合', async () => {
     const fixture = TestBed.createComponent(SovereigntyCard);
     fixture.componentRef.setInput('props', props());
     fixture.componentRef.setInput('embedded', true);
     fixture.componentRef.setInput('leaders', [
-      { recordId: 'l2', regimeId: 'g1', regimeSlug: 'deutsches-reich', name: 'Adolf Hitler', nameZh: '阿道夫·希特勒', role: 'head_of_government', title: '德意志國總理', validPeriod: { start: '1933-01-30', end: null }, source: 'Wikipedia: Adolf Hitler', sourceUrl: null, verified: true },
-      { recordId: 'l1', regimeId: 'g1', regimeSlug: 'deutsches-reich', name: 'Adolf Hitler', nameZh: '阿道夫·希特勒', role: 'head_of_state', title: '元首兼帝國總理', validPeriod: { start: '1934-08-02', end: null }, source: 'BGBL 1934', sourceUrl: null, verified: false },
+      { recordId: 'l2', regimeId: 'g1', regimeSlug: 'deutsches-reich', name: 'Adolf Hitler', nameZh: '阿道夫·希特勒', role: 'head_of_government', title: 'Reichskanzler', validPeriod: { start: '1933-01-30', end: '1945-04-30' }, source: 'Berliner Tageblatt', sourceUrl: null, verified: true, personId: null, bio: null },
+      { recordId: 'l1', regimeId: 'g1', regimeSlug: 'deutsches-reich', name: 'Adolf Hitler', nameZh: '阿道夫·希特勒', role: 'head_of_state', title: 'Führer und Reichskanzler', validPeriod: { start: '1934-08-02', end: null }, source: '', sourceUrl: null, verified: true, personId: null, bio: null },
     ]);
-    await fixture.whenStable();
-    const el = fixture.nativeElement as HTMLElement;
-    const leaderTab = q(el, 'sovereignty-card-tab-leaders') as HTMLElement;
-    leaderTab.click();
-    await fixture.whenStable();
-    const panel = q(el, 'sovereignty-card-panel-leaders')!;
-    expect(panel).not.toBeNull();
-    const items = [...panel.querySelectorAll('[data-testid="sovereignty-card-leader"]')];
-    expect(items.length).toBe(2);
-    // 排序：head_of_state 在前
-    expect(items[0].querySelector('[data-role]')?.getAttribute('data-role')).toBe('head_of_state');
-    expect(items[1].querySelector('[data-role]')?.getAttribute('data-role')).toBe('head_of_government');
-    // 姓名（zh 優先）
-    expect(items[0].querySelector('[data-testid="sovereignty-card-leader-name"]')?.textContent?.trim()).toBe('阿道夫·希特勒');
-    // 職銜
-    expect(items[0].querySelector('[data-testid="sovereignty-card-leader-title"]')?.textContent?.trim()).toBe('元首兼帝國總理');
-    // 未驗證顯示「待查證」
-    expect(items[0].querySelector('[data-testid="sovereignty-card-leader-unverified"]')?.textContent?.trim()).toBe('待查證');
-    expect(items[1].querySelector('[data-testid="sovereignty-card-leader-unverified"]')).toBeNull();
-    // 出處
-    expect(items[0].querySelector('[data-testid="sovereignty-card-leader-source"]')?.textContent?.trim()).toBe('BGBL 1934');
-  });
-
-  it('同一人多段任期獨立展開：點第一筆只展開第一筆，第二筆 aria-expanded 仍為 false', async () => {
-    const fixture = TestBed.createComponent(SovereigntyCard);
-    fixture.componentRef.setInput('props', props());
-    fixture.componentRef.setInput('embedded', true);
-    // 同一個 personId（'p-hitler'），但兩筆不同 recordId（任期）
-    const activeBio: import('../../core/api/world-line-api').LeaderBioSummary = {
-      id: 'p-hitler', name: 'Adolf Hitler', nameZh: null,
-      birthDate: null, birthDatePrecision: null, deathDate: null, summary: null, retractedAt: null,
-    };
-    fixture.componentRef.setInput('leaders', [
-      { recordId: 'l-hog', regimeId: 'g1', regimeSlug: 'deutsches-reich', name: 'Adolf Hitler', nameZh: '阿道夫·希特勒',
-        role: 'head_of_government', title: '德意志國總理', validPeriod: { start: '1933-01-30', end: '1934-08-02' },
-        source: '', sourceUrl: null, verified: true, personId: 'p-hitler', bio: activeBio },
-      { recordId: 'l-hos', regimeId: 'g1', regimeSlug: 'deutsches-reich', name: 'Adolf Hitler', nameZh: '阿道夫·希特勒',
-        role: 'head_of_state', title: '元首兼帝國總理', validPeriod: { start: '1934-08-02', end: null },
-        source: '', sourceUrl: null, verified: true, personId: 'p-hitler', bio: activeBio },
-    ] satisfies import('../../core/api/world-line-api').LeaderRecord[]);
-    // loadBio：永遠等待（只驗展開狀態，不需要資料回傳）
-    fixture.componentRef.setInput('loadBio', () => new Promise(() => undefined));
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
     (q(el, 'sovereignty-card-tab-leaders') as HTMLElement).click();
     await fixture.whenStable();
-    const items = [...el.querySelectorAll('[data-testid="sovereignty-card-leader"]')];
-    expect(items.length).toBe(2);
-    const btn0 = items[0].querySelector('[data-testid="sovereignty-card-leader-name"]') as HTMLButtonElement;
-    const btn1 = items[1].querySelector('[data-testid="sovereignty-card-leader-name"]') as HTMLButtonElement;
-    expect(btn0.getAttribute('aria-expanded')).toBe('false');
-    expect(btn1.getAttribute('aria-expanded')).toBe('false');
-    btn0.click();
+    const cards = [...el.querySelectorAll('[data-testid="person-card"]')];
+    expect(cards.length).toBe(2);
+    expect(cards[0].querySelector('[data-testid="person-card-role"]')?.getAttribute('data-role')).toBe('head_of_state');
+    expect(cards[1].querySelector('[data-testid="person-card-name"]')?.textContent?.trim()).toBe('阿道夫·希特勒');
+    expect(cards[1].querySelector('[data-testid="person-card-title"]')?.textContent?.trim()).toBe('Reichskanzler');
+    expect(cards[1].querySelector('[data-testid="person-card-term"]')?.textContent).toContain('1933-01-30 – 1945-04-29');
+    expect(cards[0].querySelector('[data-testid="person-card-term"]')?.textContent).toContain('迄今不明');
+    // 來源：有出處 → 任期旁有上標編號，卡片底部「資料來源」預設收合，點編號才展開；沒有 → 靜態「待補來源」
+    const toggle = cards[1].querySelector('[data-testid="person-card-sources-toggle"]') as HTMLButtonElement;
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect((cards[1].querySelector('[data-testid="person-card-sources-panel"]') as HTMLElement).hidden).toBe(true);
+    (cards[1].querySelector('[data-testid="person-card-sup"]') as HTMLButtonElement).click();
     await fixture.whenStable();
-    expect(btn0.getAttribute('aria-expanded')).toBe('true');
-    expect(btn1.getAttribute('aria-expanded')).toBe('false');
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(cards[0].querySelector('[data-testid="person-card-sup"]')).toBeNull();
+    expect(cards[0].querySelector('[data-testid="person-card-sources"]')).toBeNull();
+    expect(cards[0].querySelector('[data-testid="source-pending"]')?.textContent?.trim()).toBe('待補來源');
+    // 沒有生平 → 沒有「查看詳情」；沒有照片 → 中性佔位
+    expect(cards[0].querySelector('[data-testid="person-card-details"]')).toBeNull();
+    expect(cards[0].querySelector('[data-testid="person-card-placeholder"]')).not.toBeNull();
   });
 
-  it('領導人分頁空態：顯示「無資料」文案', async () => {
+  it('人物分頁空態：顯示「無資料」文案', async () => {
     const fixture = TestBed.createComponent(SovereigntyCard);
     fixture.componentRef.setInput('props', props());
     fixture.componentRef.setInput('embedded', true);
@@ -386,7 +364,7 @@ describe('SovereigntyCard（國界資訊卡）', () => {
     (q(el, 'sovereignty-card-tab-leaders') as HTMLElement).click();
     await fixture.whenStable();
     const panel = q(el, 'sovereignty-card-panel-leaders')!;
-    expect(panel.querySelector('[data-testid="sovereignty-card-leader"]')).toBeNull();
+    expect(panel.querySelector('[data-testid="person-card"]')).toBeNull();
     expect(panel.textContent).toContain('無資料');
   });
 
@@ -422,7 +400,9 @@ describe('SovereigntyCard（國界資訊卡）', () => {
     // 陣營
     expect(q(el, 'feature-card-camp')?.getAttribute('data-camp')).not.toBe('unassigned');
     // 依據
-    expect(q(el, 'feature-card-camp-basis')?.textContent).toContain('FRUS 1939');
+    // 陣營依據：欄位旁只有上標編號，出處在底部「資料來源」
+    expect(q(el, 'feature-card-camp-basis')?.querySelector('[data-testid="sovereignty-card-sup"]')).not.toBeNull();
+    expect(q(el, 'sovereignty-card-sources-panel')?.textContent).toContain('FRUS 1939');
     // 補充：sup2 的日期 1946 > currentDate 1941，不顯示；sup1 顯示
     const supplements = q(el, 'feature-card-supplements');
     expect(supplements).not.toBeNull();
@@ -437,286 +417,97 @@ describe('SovereigntyCard（國界資訊卡）', () => {
     expect(details?.hasAttribute('open')).toBe(false);
   });
 
-  // ── 生平展開測試 ─────────────────────────────────────────────────────────────
+  // ── 人物卡：查看詳情、照片 ─────────────────────────────────────────────────────
 
-  const mockBio = (over: Partial<LeaderBio> = {}): LeaderBio => ({
-    id: 'p1', name: 'Adolf Hitler', nameZh: '阿道夫·希特勒',
-    birthDate: '1889-04-20', birthDatePrecision: 'day',
-    deathDate: '1945-04-30',
-    birthPlace: { 'zh-Hant': '布勞瑙', en: 'Braunau am Inn' },
-    party: { 'zh-Hant': '納粹黨', en: 'Nazi Party' },
-    summary: { 'zh-Hant': '德國獨裁者。', en: 'German dictator.' },
-    fieldSources: { birthDate: { source: 'Wikipedia', url: 'https://example.com' } },
-    isTest: false, ...over,
+  const bioSummary = (over: Partial<LeaderBioSummary> = {}): LeaderBioSummary => ({
+    id: 'p1', name: 'Adolf Hitler', nameZh: null, birthDate: null, birthDatePrecision: null, deathDate: null, summary: null, retractedAt: null, ...over,
   });
-
-  const mockBioSummary = (over: Partial<LeaderBioSummary> = {}): LeaderBioSummary => ({
-    id: 'p1', name: 'Adolf Hitler', nameZh: null,
-    birthDate: null, birthDatePrecision: null, deathDate: null, summary: null,
-    retractedAt: null, ...over,
+  const leaderWithPerson = (personId: string | null = 'p1', bio: LeaderBioSummary | null = personId ? bioSummary() : null) => ({
+    recordId: 'l1', regimeId: 'g1', regimeSlug: 'deutsches-reich', name: 'Adolf Hitler', nameZh: '阿道夫·希特勒',
+    role: 'head_of_state' as const, title: 'Führer', validPeriod: { start: '1934-08-02', end: null as string | null },
+    source: 'RGBl. 1934', sourceUrl: null, verified: true, personId, bio,
   });
-
-  const leaderWithPerson = (personId: string | null = 'p1', bio: LeaderBioSummary | null = personId ? mockBioSummary() : null) => ({
-    recordId: 'l1', regimeId: 'g1', regimeSlug: 'deutsches-reich',
-    name: 'Adolf Hitler', nameZh: '阿道夫·希特勒',
-    role: 'head_of_state' as const, title: '元首兼帝國總理',
-    validPeriod: { start: '1934-08-02', end: null },
-    source: 'BGBL 1934', sourceUrl: null, verified: true, personId, bio,
-  });
-
-  it('有 personId 且 loadBio 設定時，名字為可點按鈕（aria-expanded=false）', async () => {
+  const renderLeaders = async (leaders: ReturnType<typeof leaderWithPerson>[], lang: 'zh-Hant' | 'en' = 'zh-Hant') => {
     const fixture = TestBed.createComponent(SovereigntyCard);
     fixture.componentRef.setInput('props', props());
     fixture.componentRef.setInput('embedded', true);
-    fixture.componentRef.setInput('leaders', [leaderWithPerson('p1')]);
-    fixture.componentRef.setInput('loadBio', () => Promise.resolve(mockBio()));
+    fixture.componentRef.setInput('lang', lang);
+    fixture.componentRef.setInput('leaders', leaders);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
     (q(el, 'sovereignty-card-tab-leaders') as HTMLElement).click();
     await fixture.whenStable();
-    const nameEl = q(el, 'sovereignty-card-leader-name')!;
-    expect(nameEl.tagName).toBe('BUTTON');
-    expect(nameEl.getAttribute('aria-expanded')).toBe('false');
-    expect(nameEl.textContent?.trim()).toBe('阿道夫·希特勒');
-  });
+    return { fixture, el };
+  };
 
-  it('沒有 personId 或沒有 loadBio 時，名字為純文字 div', async () => {
-    const fixture = TestBed.createComponent(SovereigntyCard);
-    fixture.componentRef.setInput('props', props());
-    fixture.componentRef.setInput('embedded', true);
-    fixture.componentRef.setInput('leaders', [leaderWithPerson(null)]);
-    fixture.componentRef.setInput('loadBio', () => Promise.resolve(mockBio()));
-    await fixture.whenStable();
-    const el = fixture.nativeElement as HTMLElement;
-    (q(el, 'sovereignty-card-tab-leaders') as HTMLElement).click();
-    await fixture.whenStable();
-    const nameEl = q(el, 'sovereignty-card-leader-name')!;
-    expect(nameEl.tagName).toBe('DIV');
-    expect(nameEl.getAttribute('aria-expanded')).toBeNull();
-
-    // loadBio 為 null 時即使有 personId 也是純文字
-    const f2 = TestBed.createComponent(SovereigntyCard);
-    f2.componentRef.setInput('props', props());
-    f2.componentRef.setInput('embedded', true);
-    f2.componentRef.setInput('leaders', [leaderWithPerson('p1')]);
-    // loadBio 不設定，預設 null
-    await f2.whenStable();
-    const el2 = f2.nativeElement as HTMLElement;
-    (q(el2, 'sovereignty-card-tab-leaders') as HTMLElement).click();
-    await f2.whenStable();
-    expect(q(el2, 'sovereignty-card-leader-name')?.tagName).toBe('DIV');
-  });
-
-  it('點擊有 personId 的按鈕 → 展開 bio 區塊（aria-expanded=true）；再點 → 收合', async () => {
-    let resolveBio!: (b: LeaderBio) => void;
-    const bioPromise = new Promise<LeaderBio>((r) => (resolveBio = r));
-    const fixture = TestBed.createComponent(SovereigntyCard);
-    fixture.componentRef.setInput('props', props());
-    fixture.componentRef.setInput('embedded', true);
-    fixture.componentRef.setInput('leaders', [leaderWithPerson('p1')]);
-    fixture.componentRef.setInput('loadBio', () => bioPromise);
-    await fixture.whenStable();
-    const el = fixture.nativeElement as HTMLElement;
-    (q(el, 'sovereignty-card-tab-leaders') as HTMLElement).click();
-    await fixture.whenStable();
-
-    const btn = q(el, 'sovereignty-card-leader-name') as HTMLButtonElement;
-    // 點擊展開（loading 狀態）
+  it('有效生平 → 「查看詳情」按鈕，點了送出 personOpen（含觸發元素）', async () => {
+    const { fixture, el } = await renderLeaders([leaderWithPerson('p1')]);
+    const opened: { personId: string; trigger: HTMLElement }[] = [];
+    fixture.componentInstance.personOpen.subscribe((e) => opened.push(e));
+    const btn = q(el, 'person-card-details') as HTMLButtonElement;
+    expect(btn.getAttribute('data-person-trigger')).toBe('p1');
     btn.click();
-    await fixture.whenStable();
-    expect(btn.getAttribute('aria-expanded')).toBe('true');
-    expect(q(el, 'sovereignty-card-leader-bio')).not.toBeNull();
-
-    // 解析 bio 資料
-    resolveBio(mockBio());
-    await fixture.whenStable();
-    expect(q(el, 'sovereignty-card-leader-bio')).not.toBeNull();
-
-    // 再點收合
-    btn.click();
-    await fixture.whenStable();
-    expect(btn.getAttribute('aria-expanded')).toBe('false');
-    expect(q(el, 'sovereignty-card-leader-bio')).toBeNull();
+    expect(opened.length).toBe(1);
+    expect(opened[0].personId).toBe('p1');
+    expect(opened[0].trigger).toBe(btn);
   });
 
-  it('生平資料載入後顯示完整內容：生卒日期、出生地、黨派、簡介；isTest 顯示測試資料徽章', async () => {
+  it('同一人多個角色合併成一張卡：每個角色一列（職位、任期、各自來源），只有一個「查看詳情」；分頁數量算不重複人數', async () => {
+    const a = leaderWithPerson('p1');
+    const b = { ...leaderWithPerson('p1'), recordId: 'l2', role: 'head_of_government' as 'head_of_state', title: 'Reichskanzler', validPeriod: { start: '1933-01-30', end: '1945-04-30' }, source: '' };
+    const c = { ...leaderWithPerson('p2'), recordId: 'l3', role: 'head_of_government' as 'head_of_state', name: 'Other', nameZh: '另一人' };
+    const { el } = await renderLeaders([b, a, c]);
+    const cards = [...el.querySelectorAll('[data-testid="person-card"]')];
+    expect(cards.length).toBe(2);
+    const rows = [...cards[0].querySelectorAll('[data-testid="person-card-role-row"]')];
+    expect(rows.map((r) => r.getAttribute('data-role'))).toEqual(['head_of_state', 'head_of_government']);
+    expect(rows[1].querySelector('[data-testid="person-card-term"]')?.textContent).toContain('1933-01-30 – 1945-04-29');
+    // 來源各自保留：國家元首有出處、政府首腦沒有 → 待補來源
+    expect(rows[0].querySelector('[data-testid="person-card-sup"]')).not.toBeNull();
+    expect(rows[1].querySelector('[data-testid="source-pending"]')).not.toBeNull();
+    expect(cards[0].querySelectorAll('[data-testid="person-card-details"]').length).toBe(1);
+    expect(q(el, 'sovereignty-card-tab-leaders-count')?.textContent?.trim()).toBe('2');
+  });
+
+  it('併入地沿用主要政權人物：另起一組並標示「沿用主要政權：<資料顯示名>」，數量算實際列出的人', async () => {
     const fixture = TestBed.createComponent(SovereigntyCard);
     fixture.componentRef.setInput('props', props());
     fixture.componentRef.setInput('embedded', true);
-    fixture.componentRef.setInput('leaders', [leaderWithPerson('p1')]);
-    fixture.componentRef.setInput('loadBio', () => Promise.resolve(mockBio({ isTest: true })));
+    fixture.componentRef.setInput('leaders', []);
+    fixture.componentRef.setInput('inheritedLeaders', [leaderWithPerson('p1'), { ...leaderWithPerson('p1'), recordId: 'l2', role: 'head_of_government' as 'head_of_state' }]);
+    fixture.componentRef.setInput('inheritedFrom', '測試政權');
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
+    expect(q(el, 'sovereignty-card-tab-leaders-count')?.textContent?.trim()).toBe('1');
     (q(el, 'sovereignty-card-tab-leaders') as HTMLElement).click();
     await fixture.whenStable();
-    (q(el, 'sovereignty-card-leader-name') as HTMLButtonElement).click();
-    await fixture.whenStable();
-    const bio = q(el, 'sovereignty-card-leader-bio')!;
-    expect(bio).not.toBeNull();
-    expect(bio.textContent).toContain('1889-04-20');
-    expect(bio.textContent).toContain('1945-04-30');
-    expect(bio.textContent).toContain('布勞瑙');
-    expect(bio.textContent).toContain('納粹黨');
-    expect(bio.textContent).toContain('德國獨裁者');
-    // isTest 徽章
-    expect(q(el, 'sovereignty-card-leader-bio-test')?.textContent?.trim()).toBe('測試資料');
-    // 出處連結
-    const srcLink = bio.querySelector('a[target="_blank"]') as HTMLAnchorElement;
-    expect(srcLink).not.toBeNull();
-    expect(srcLink.getAttribute('rel')).toBe('noopener');
-    expect(srcLink.getAttribute('href')).toBe('https://example.com');
+    expect(q(el, 'sovereignty-card-leaders-inherited-note')?.textContent).toContain('沿用主要政權：測試政權');
+    expect(el.querySelectorAll('[data-testid="person-card"]').length).toBe(1);
+    expect(q(el, 'sovereignty-card-panel-leaders')?.textContent).not.toContain('無資料');
   });
 
-  it('hasBio：personId 有但 bio 為 null → 名字為純文字（不可點）', async () => {
-    const fixture = TestBed.createComponent(SovereigntyCard);
-    fixture.componentRef.setInput('props', props());
-    fixture.componentRef.setInput('embedded', true);
-    fixture.componentRef.setInput('leaders', [leaderWithPerson('p1', null)]);
-    fixture.componentRef.setInput('loadBio', () => Promise.resolve(mockBio()));
-    await fixture.whenStable();
-    const el = fixture.nativeElement as HTMLElement;
-    (q(el, 'sovereignty-card-tab-leaders') as HTMLElement).click();
-    await fixture.whenStable();
-    const nameEl = q(el, 'sovereignty-card-leader-name')!;
-    expect(nameEl.tagName).toBe('DIV');
-    expect(nameEl.getAttribute('aria-expanded')).toBeNull();
+  it('沒有生平、生平為 null、生平已撤回 → 不顯示「查看詳情」', async () => {
+    for (const l of [leaderWithPerson(null), leaderWithPerson('p1', null), leaderWithPerson('p1', bioSummary({ retractedAt: '2026-11-01T00:00:00Z' }))]) {
+      const { el } = await renderLeaders([l]);
+      expect(q(el, 'person-card-details')).toBeNull();
+    }
   });
 
-  it('hasBio：bio 帶 retractedAt → 名字為純文字（不可點）', async () => {
-    const fixture = TestBed.createComponent(SovereigntyCard);
-    fixture.componentRef.setInput('props', props());
-    fixture.componentRef.setInput('embedded', true);
-    fixture.componentRef.setInput('leaders', [leaderWithPerson('p1', mockBioSummary({ retractedAt: '2026-01-01T00:00:00Z' }))]);
-    fixture.componentRef.setInput('loadBio', () => Promise.resolve(mockBio()));
-    await fixture.whenStable();
-    const el = fixture.nativeElement as HTMLElement;
-    (q(el, 'sovereignty-card-tab-leaders') as HTMLElement).click();
-    await fixture.whenStable();
-    const nameEl = q(el, 'sovereignty-card-leader-name')!;
-    expect(nameEl.tagName).toBe('DIV');
-    expect(nameEl.getAttribute('aria-expanded')).toBeNull();
+  it('照片：授權在允許清單才顯示；不在清單（或沒有）→ 中性佔位', async () => {
+    const portrait = { url: 'https://upload.wikimedia.org/a.jpg', sourceUrl: 'https://commons.wikimedia.org/wiki/File:a.jpg', author: null, licenseCode: 'pd_expired', licenseUrl: null, attribution: 'Unknown author', retrievedOn: '2026-11-07' };
+    let r = await renderLeaders([leaderWithPerson('p1', bioSummary({ portrait }))]);
+    expect((q(r.el, 'person-card-photo') as HTMLImageElement).getAttribute('src')).toBe(portrait.url);
+    r = await renderLeaders([leaderWithPerson('p1', bioSummary({ portrait: { ...portrait, licenseCode: 'cc_by_nc' } }))]);
+    expect(q(r.el, 'person-card-photo')).toBeNull();
+    expect(q(r.el, 'person-card-placeholder')).not.toBeNull();
   });
 
-  it('hasBio：bio 非 null 且 retractedAt 為 null → 名字為可點按鈕', async () => {
-    const fixture = TestBed.createComponent(SovereigntyCard);
-    fixture.componentRef.setInput('props', props());
-    fixture.componentRef.setInput('embedded', true);
-    fixture.componentRef.setInput('leaders', [leaderWithPerson('p1', mockBioSummary())]);
-    fixture.componentRef.setInput('loadBio', () => Promise.resolve(mockBio()));
-    await fixture.whenStable();
-    const el = fixture.nativeElement as HTMLElement;
-    (q(el, 'sovereignty-card-tab-leaders') as HTMLElement).click();
-    await fixture.whenStable();
-    const nameEl = q(el, 'sovereignty-card-leader-name')!;
-    expect(nameEl.tagName).toBe('BUTTON');
-    expect(nameEl.getAttribute('aria-expanded')).toBe('false');
-  });
-
-  it('hasBio：bio 摘要沒有 retractedAt 欄位（後端已過濾，欄位缺失）→ 視為活躍，名字為可點按鈕', async () => {
-    const bioNoRetracted = {
-      id: 'p1', name: 'Adolf Hitler', nameZh: null,
-      birthDate: null, birthDatePrecision: null, deathDate: null, summary: null,
-      // retractedAt 欄位刻意省略，模擬 GET /leaders 實際回應
-    } as LeaderBioSummary;
-    const fixture = TestBed.createComponent(SovereigntyCard);
-    fixture.componentRef.setInput('props', props());
-    fixture.componentRef.setInput('embedded', true);
-    fixture.componentRef.setInput('leaders', [leaderWithPerson('p1', bioNoRetracted)]);
-    fixture.componentRef.setInput('loadBio', () => Promise.resolve(mockBio()));
-    await fixture.whenStable();
-    const el = fixture.nativeElement as HTMLElement;
-    (q(el, 'sovereignty-card-tab-leaders') as HTMLElement).click();
-    await fixture.whenStable();
-    const nameEl = q(el, 'sovereignty-card-leader-name')!;
-    expect(nameEl.tagName).toBe('BUTTON');
-    expect(nameEl.getAttribute('aria-expanded')).toBe('false');
-  });
-
-  it('生平欄位缺失：birthDate null 不出現「出生」列；party 空物件不出現「政黨」列', async () => {
-    const fixture = TestBed.createComponent(SovereigntyCard);
-    fixture.componentRef.setInput('props', props());
-    fixture.componentRef.setInput('embedded', true);
-    fixture.componentRef.setInput('leaders', [leaderWithPerson('p1')]);
-    fixture.componentRef.setInput('loadBio', () => Promise.resolve(mockBio({
-      birthDate: null,
-      party: {},
-    })));
-    await fixture.whenStable();
-    const el = fixture.nativeElement as HTMLElement;
-    (q(el, 'sovereignty-card-tab-leaders') as HTMLElement).click();
-    await fixture.whenStable();
-    (q(el, 'sovereignty-card-leader-name') as HTMLButtonElement).click();
-    await fixture.whenStable();
-    const bio = q(el, 'sovereignty-card-leader-bio')!;
-    expect(bio).not.toBeNull();
-    // birthDate null → 不顯示出生日期（1889-04-20）
-    expect(bio.textContent).not.toContain('1889-04-20');
-    // party 空物件 → localizedBioField 回傳 '' → 不顯示「政黨」標籤
-    expect(bio.textContent).not.toContain('政黨');
-    // 其他有值的欄位仍顯示（去世日期）
-    expect(bio.textContent).toContain('1945-04-30');
-  });
-
-  it('生平全部欄位為空時顯示占位文字「尚無生平資料」', async () => {
-    const fixture = TestBed.createComponent(SovereigntyCard);
-    fixture.componentRef.setInput('props', props());
-    fixture.componentRef.setInput('embedded', true);
-    fixture.componentRef.setInput('leaders', [leaderWithPerson('p1')]);
-    fixture.componentRef.setInput('loadBio', () => Promise.resolve(mockBio({
-      birthDate: null, deathDate: null,
-      birthPlace: null, party: null, summary: null,
-      fieldSources: null,
-    })));
-    await fixture.whenStable();
-    const el = fixture.nativeElement as HTMLElement;
-    (q(el, 'sovereignty-card-tab-leaders') as HTMLElement).click();
-    await fixture.whenStable();
-    (q(el, 'sovereignty-card-leader-name') as HTMLButtonElement).click();
-    await fixture.whenStable();
-    const bio = q(el, 'sovereignty-card-leader-bio')!;
-    expect(bio).not.toBeNull();
-    expect(q(el, 'sovereignty-card-leader-bio-empty')?.textContent?.trim()).toBe('尚無生平資料');
-    // 不應有空的 dl
-    expect(bio.querySelector('dl')).toBeNull();
-  });
-
-  it('英文介面 bio：出生地、黨派、簡介用英文；isTest 顯示 Test data', async () => {
-    const fixture = TestBed.createComponent(SovereigntyCard);
-    fixture.componentRef.setInput('props', props());
-    fixture.componentRef.setInput('embedded', true);
-    fixture.componentRef.setInput('lang', 'en');
-    fixture.componentRef.setInput('leaders', [leaderWithPerson('p1')]);
-    fixture.componentRef.setInput('loadBio', () => Promise.resolve(mockBio({ isTest: true })));
-    await fixture.whenStable();
-    const el = fixture.nativeElement as HTMLElement;
-    (q(el, 'sovereignty-card-tab-leaders') as HTMLElement).click();
-    await fixture.whenStable();
-    (q(el, 'sovereignty-card-leader-name') as HTMLButtonElement).click();
-    await fixture.whenStable();
-    const bio = q(el, 'sovereignty-card-leader-bio')!;
-    expect(bio.textContent).toContain('Braunau am Inn');
-    expect(bio.textContent).toContain('Nazi Party');
-    expect(bio.textContent).toContain('German dictator');
-    expect(q(el, 'sovereignty-card-leader-bio-test')?.textContent?.trim()).toBe('Test data');
-  });
-
-  it('領導人分頁英文介面：角色標籤英文、名稱用 name 欄位、unverified 顯示 Unverified', async () => {
-    const fixture = TestBed.createComponent(SovereigntyCard);
-    fixture.componentRef.setInput('props', props());
-    fixture.componentRef.setInput('embedded', true);
-    fixture.componentRef.setInput('lang', 'en');
-    fixture.componentRef.setInput('leaders', [
-      { recordId: 'l1', regimeId: 'g1', regimeSlug: 'deutsches-reich', name: 'Adolf Hitler', nameZh: '阿道夫·希特勒', role: 'head_of_state', title: 'Führer und Reichskanzler', validPeriod: { start: '1934-08-02', end: null }, source: 'BGBL 1934', sourceUrl: null, verified: false },
-    ]);
-    await fixture.whenStable();
-    const el = fixture.nativeElement as HTMLElement;
-    (q(el, 'sovereignty-card-tab-leaders') as HTMLElement).click();
-    await fixture.whenStable();
-    const panel = q(el, 'sovereignty-card-panel-leaders')!;
-    const item = panel.querySelector('[data-testid="sovereignty-card-leader"]')!;
-    expect(item.querySelector('[data-role]')?.textContent?.trim()).toBe('Head of State');
-    expect(item.querySelector('[data-testid="sovereignty-card-leader-name"]')?.textContent?.trim()).toBe('Adolf Hitler');
-    expect(item.querySelector('[data-testid="sovereignty-card-leader-unverified"]')?.textContent?.trim()).toBe('Unverified');
+  it('英文介面：分頁 People、角色英文、姓名用 name', async () => {
+    const { el } = await renderLeaders([leaderWithPerson('p1')], 'en');
+    expect(q(el, 'sovereignty-card-tab-leaders')?.textContent?.replace(/\s+/g, ' ').trim()).toBe('People 1');
+    expect(q(el, 'person-card-name')?.textContent?.trim()).toBe('Adolf Hitler');
+    expect(q(el, 'person-card-role')?.textContent?.trim()).toBe('Head of State');
+    expect(q(el, 'person-card-details')?.textContent?.trim()).toBe('View details');
   });
 
   it('事件卡片（§10 v2）：同月份一組、月份標頭；不收合（無展開按鈕）；選取才顯示出處與「在地圖上看」且不重複標題日期；再點一次收起；節點與戰役圖示；目前日期標線', async () => {
@@ -759,5 +550,31 @@ describe('SovereigntyCard（國界資訊卡）', () => {
     await fixture.whenStable();
     expect(items()[1].getAttribute('data-selected')).toBeNull();
     expect(items()[1].querySelector('[data-testid="sovereignty-card-timeline-detail"]')).toBeNull();
+  });
+});
+
+describe('SovereigntyCard 陣營視角「2b」補充（Tai 2026-11-25）', () => {
+  it('列出「已參戰（未簽宣言）」、交戰對象、依據事件（日期、摘要、引用上標），標「補充」；沒有時不顯示', async () => {
+    const { fixture, el } = await render(props());
+    expect(q(el, 'sovereignty-card-faction-supp')).toBeNull();
+    fixture.componentRef.setInput('factionSupplement', {
+      label: '已參戰（未簽宣言）', side: 'allies', color: '#628fd2', against: ['德意志國'],
+      events: [{
+        eventId: 'w1', eventKind: 'war', occurred: { start: '1939-09-01', end: null }, summary: { 'zh-Hant': '德國進攻波蘭', en: 'Invasion of Poland' }, participants: [],
+        citations: [{ sourceId: 's9', sourceTitle: 'FRUS 1939, vol. I', publisher: 'GPO', licenseCode: 'us_federal_pd', locator: 'Doc. 400', role: 'event', evidenceNote: '' }],
+      }],
+    });
+    await fixture.whenStable();
+    const row = q(el, 'sovereignty-card-faction-supp')!;
+    expect(row.getAttribute('data-side')).toBe('allies');
+    expect(row.textContent).toContain('已參戰（未簽宣言）');
+    expect(q(el, 'sovereignty-card-faction-supp-badge')?.textContent).toContain('補充');
+    expect(q(el, 'sovereignty-card-faction-supp-against')?.textContent).toContain('德意志國');
+    const e = q(el, 'sovereignty-card-faction-supp-event')!;
+    expect(e.textContent).toContain('1939-09-01');
+    expect(e.textContent).toContain('德國進攻波蘭');
+    expect(e.querySelector('[data-testid="sovereignty-card-sup"]')).not.toBeNull();
+    expect(q(el, 'sovereignty-card-sources-panel')?.textContent).toContain('Doc. 400');
+    expect(row.textContent).toContain('不是陣營歸類');
   });
 });

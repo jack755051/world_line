@@ -1,0 +1,48 @@
+{
+ "battle": "poland_1939",
+ "checkedOn": "2026-12-01",
+ "tool": "tools/battles/check_format.py",
+ "rule": "DATA-WORKFLOW.md 第 6 節（G2）",
+ "missing": [],
+ "extra": [],
+ "fields": [],
+ "empty": [
+  {
+   "field": "r5-engagements.json attackers 留空",
+   "count": 4,
+   "examples": [
+    "tomaszow",
+    "wilno",
+    "grodno"
+   ],
+   "note": "留空不算錯誤；要在 gaps.json 有說明"
+  },
+  {
+   "field": "r5-engagements.json defenders 留空",
+   "count": 4,
+   "examples": [
+    "tomaszow",
+    "wilno",
+    "grodno"
+   ],
+   "note": "留空不算錯誤；要在 gaps.json 有說明"
+  },
+  {
+   "field": "r5-engagements.json citations 留空",
+   "count": 1,
+   "examples": [
+    "tomaszow"
+   ],
+   "note": "留空不算錯誤；要在 gaps.json 有說明"
+  },
+  {
+   "field": "r6-site-control.json date 留空",
+   "count": 1,
+   "examples": [
+    "Grodno"
+   ],
+   "note": "留空不算錯誤；要在 gaps.json 有說明"
+  }
+ ],
+ "errors": 0
+}

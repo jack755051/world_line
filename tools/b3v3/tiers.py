@@ -25,6 +25,7 @@ import hashlib
 import importlib.util
 import json
 import re
+import subprocess
 import unicodedata
 import sys
 from datetime import date
@@ -698,6 +699,30 @@ def wiki_titles(entity):
     return out
 
 
+_KNOWN_QIDS = None
+
+
+def known_qid(bio):
+    """已核對過的 Wikidata 編號：庫內 leader_bios.wikidata_qid，其次是照片流程（.dev/b3v3/portraits-raw.json）核對過的。只當索引。"""
+    global _KNOWN_QIDS
+    if _KNOWN_QIDS is None:
+        _KNOWN_QIDS = {}
+        raw = REPO / ".dev/b3v3/portraits-raw.json"
+        if raw.exists():
+            for k, v in json.loads(raw.read_text(encoding="utf-8")).items():
+                if k != "_commons" and isinstance(v, dict) and v.get("q"):
+                    _KNOWN_QIDS[k] = v["q"]
+        try:
+            r = subprocess.run(["docker", "exec", "-i", "worldline-borders-dev-db", "psql", "-U", "worldline", "-d", "worldline_borders_dev", "-At", "-c",
+                                "select coalesce(json_object_agg(id, wikidata_qid),'{}') from leader_bios where wikidata_qid is not null"],
+                               capture_output=True, text=True, timeout=60)
+            if r.returncode == 0 and r.stdout.strip():
+                _KNOWN_QIDS.update(json.loads(r.stdout.strip()))
+        except Exception:
+            pass
+    return _KNOWN_QIDS.get(bio)
+
+
 def c_prefilter(agent, row, http=None, fetcher=None, max_pages=3, today=None):
     """第三階段 Python 預查：用索引找這個人的 Wikipedia 條目（原文語言、英文、日文／中文），抓進 RAWDIR，挑段落。"""
     today = today or date.today().isoformat()
@@ -707,8 +732,13 @@ def c_prefilter(agent, row, http=None, fetcher=None, max_pages=3, today=None):
     # 只有 C 補充區放行 Wikipedia（supplementCOnlyHosts）；12-01 改用共用抓取器後漏了這個開關，第三階段全被當禁用網域（2026-12-03 修）
     fetcher = fetcher or functools.partial(fetch_source.cmd_fetch, supplement_c=True)
     pre.LAST_ENTITY.clear()
-    qid, aliases, _urls = pre.index_lookup(http, info)
-    entity = pre.LAST_ENTITY.get("entity") or {}
+    qid = known_qid(agent["bioId"])
+    if qid:   # 已核對過的編號（庫內 wikidata_qid，或照片流程以年份／條目核對過的）優先，不再靠姓名搜尋（2026-12-03 加）
+        entity = (pre.wd_entities(http, [qid]) or {}).get(qid) or {}
+        aliases = pre.entity_names(entity) if entity else []
+    else:
+        qid, aliases, _urls = pre.index_lookup(http, info)
+        entity = pre.LAST_ENTITY.get("entity") or {}
     titles = {}
     if qid:
         data = http.get_json(f"{pre.WD_API}?action=wbgetentities&format=json&props=sitelinks&ids={qid}") or {}

@@ -2453,7 +2453,9 @@
        "accessedOn": "2026-11-15",
        "grade": "B",
        "datePrecision": "year",
-       "claimSpan": null,
+       "claimSpan": [
+        1
+       ],
        "policyVersion": "bio-2026-11-v0"
       },
       {
@@ -2501,7 +2503,9 @@
        "accessedOn": "2026-11-15",
        "grade": "B",
        "datePrecision": null,
-       "claimSpan": null,
+       "claimSpan": [
+        4
+       ],
        "policyVersion": "bio-2026-11-v0"
       }
      ]
@@ -2719,7 +2723,9 @@
        "accessedOn": "2026-11-17",
        "grade": "A",
        "datePrecision": "day",
-       "claimSpan": null,
+       "claimSpan": [
+        1
+       ],
        "policyVersion": "bio-2026-11-v0"
       },
       {
@@ -2775,7 +2781,9 @@
        "accessedOn": "2026-11-17",
        "grade": "B",
        "datePrecision": null,
-       "claimSpan": null,
+       "claimSpan": [
+        1
+       ],
        "policyVersion": "bio-2026-11-v0"
       },
       {
@@ -2787,7 +2795,9 @@
        "accessedOn": "2026-11-17",
        "grade": "B",
        "datePrecision": null,
-       "claimSpan": null,
+       "claimSpan": [
+        2
+       ],
        "policyVersion": "bio-2026-11-v0"
       },
       {
@@ -2799,7 +2809,9 @@
        "accessedOn": "2026-11-17",
        "grade": "B",
        "datePrecision": "year",
-       "claimSpan": null,
+       "claimSpan": [
+        3
+       ],
        "policyVersion": "bio-2026-11-v0"
       }
      ]
@@ -3021,13 +3033,6 @@
      "target": "role:kung-premier",
      "gapKind": "conflict",
      "note": "已補：行政院官網歷任院長表載孔祥熙 27.01.01-28.12.11（1938-01-01～1939-12-11），與名單 5442 的 recordId 01a19eb7-b2f8-73c3-9c94-326505a29ab5 一致；Oberlin 傳記寫 1939 年 11 月為說法差異，以官網為準。",
-     "candidateCitations": [],
-     "checkedOn": "2026-11-17"
-    },
-    {
-     "target": "paragraph:length",
-     "gapKind": "not_found",
-     "note": "篇幅不足：目前 5 段、約 529 字（中文）；本輪已查官方（行政院、國史館）、學術（胡佛、國史館館刊）、學者文章（楊天石）、近史所資料庫類型；Britannica、SNAC、Columbia 目錄被擋或挑戰頁，放棄。",
      "candidateCitations": [],
      "checkedOn": "2026-11-17"
     }
@@ -3256,8 +3261,201 @@
      "result": "found_A",
      "note": "同頁確認繼任者蔣中正 28.12.11",
      "queryLang": "zh-Hant"
+    },
+    {
+     "step": 25,
+     "sourceType": "authority",
+     "query": "索引查詢（名稱 → 權威檔／辭典識別碼）：Kǒng Xiángxī",
+     "url": null,
+     "result": "unrated",
+     "note": "取得 8 個白名單網址；索引只用來找網址，不當出處",
+     "round": "stage2"
+    },
+    {
+     "step": 26,
+     "sourceType": "authority",
+     "query": "Kǒng Xiángxī（LoC suggest2）",
+     "url": "https://id.loc.gov/authorities/names/suggest2?q=K%C7%92ng%20Xi%C3%A1ngx%C4%AB&count=5",
+     "result": "no_result",
+     "note": "沒有命中",
+     "round": "stage2"
+    },
+    {
+     "step": 27,
+     "sourceType": "authority",
+     "query": "Kǒng Xiángxī（GND／lobid）",
+     "url": "https://lobid.org/gnd/search?q=K%C7%92ng%20Xi%C3%A1ngx%C4%AB&filter=type:Person&format=json&size=3",
+     "result": "found_A",
+     "note": "1 筆候選",
+     "round": "stage2"
+    },
+    {
+     "step": 28,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "http://viaf.org/viaf/85170784",
+     "result": "not_relevant",
+     "note": "fetched；287 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 29,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（ISNI）",
+     "url": "https://isni.org/isni/0000000117729808",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 30,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（LoC Name Authority）",
+     "url": "https://id.loc.gov/authorities/n81139072",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 31,
+     "sourceType": "named_encyclopedia",
+     "query": "直接開啟候選頁（Britannica（須具名作者））",
+     "url": "https://www.britannica.com/biography/H-H-Kung",
+     "result": "blocked_403",
+     "note": "blocked_403；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 32,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（BnF 權威檔）",
+     "url": "https://catalogue.bnf.fr/ark:/12148/cb102017689",
+     "result": "found_A",
+     "note": "cached；3416 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 33,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（DNB））",
+     "url": "https://d-nb.info/gnd/1212891023",
+     "result": "found_A",
+     "note": "fetched；2187 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 34,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（VIAF）",
+     "url": "https://viaf.org/processed/CYT|AC000206971",
+     "result": "not_relevant",
+     "note": "fetched；319 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 35,
+     "sourceType": "official",
+     "query": "直接開啟候選頁（中央研究院）",
+     "url": "https://mhdb.mh.sinica.edu.tw/mhpeople/result.php?peopleId=gdhzzikhfzkeyff",
+     "result": "found_A",
+     "note": "cached；1997 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 36,
+     "sourceType": "authority",
+     "query": "直接開啟候選頁（GND 權威檔（lobid））",
+     "url": "https://lobid.org/gnd/1212891023.json",
+     "result": "found_A",
+     "note": "cached；6609 字；有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 37,
+     "sourceType": "national_dictionary",
+     "query": "直接開啟候選頁（Deutsche Biographie（NDB／ADB））",
+     "url": "https://www.deutsche-biographie.de/pnd1212891023.html",
+     "result": "no_result",
+     "note": "error；0 字；沒有人名命中段落",
+     "round": "stage2"
+    },
+    {
+     "step": 38,
+     "query": "孔祥熙 中央執行委員 國民黨 第五屆 第六屆 中央委員 孔祥熙 當選",
+     "url": "https://oac.cdlib.org/findaid/ark:/13030/kt967nf542/entire_text/",
+     "result": "skipped:已用 oac-kung，無迄日",
+     "round": "stage2"
+    },
+    {
+     "step": 39,
+     "query": "H. H. Kung Kuomintang Central Executive Committee member until 1945 6th National Congress",
+     "url": "https://history.state.gov/historicaldocuments/frus1945v07/d266",
+     "result": "skipped:電報未列孔祥熙中執委名單",
+     "round": "stage2"
+    },
+    {
+     "step": 40,
+     "query": "孔祥熙 中國國民黨中央執行委員 1929 1945 第六次全國代表大會 中央執行委員",
+     "url": "https://oac.cdlib.org/data/13030/0n/kt2z09r50n/files/KMT_Zheng%206.pdf",
+     "result": "skipped:僅為目錄，無孔祥熙中執委迄日",
+     "round": "stage2"
+    },
+    {
+     "step": 41,
+     "query": "孔祥熙 中國國民黨中央執行委員 1929 1945 第六次全國代表大會 中央執行委員",
+     "url": "https://n2t.net/ark:/54723/h31p10",
+     "result": "skipped:國防最高委員會圖說，無中執委迄日",
+     "round": "stage2"
     }
-   ]
+   ],
+   "supplementC": {
+    "grade": "C",
+    "status": "A/B不足，已用C補",
+    "displayFlag": "未查證・維基百科補充",
+    "note": "主內容 A／B 不足時的 C 級補充；主段落不引用，達標判定不計入，日期一律待查證。之後 A／B 找到就取代。",
+    "addedOn": "2026-12-03",
+    "sources": {
+     "c-wp-zh-fd268c": {
+      "url": "https://zh.wikipedia.org/wiki/%E5%AD%94%E7%A5%A5%E7%86%99",
+      "title": "孔祥熙 – Wikipedia（zh）",
+      "publisher": "Wikipedia",
+      "lang": "zh",
+      "grade": "C",
+      "accessedOn": "2026-12-03"
+     }
+    },
+    "clauses": [
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-fd268c",
+      "url": "https://zh.wikipedia.org/wiki/%E5%AD%94%E7%A5%A5%E7%86%99",
+      "quote": "字 庸之 ，號 子淵",
+      "quoteLang": "zh",
+      "accessedOn": "2026-12-03",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1548）",
+      "text": {
+       "zh-Hant": "孔祥熙字庸之，號子淵。",
+       "en": "Kung's courtesy name was 庸之 and his art name 子淵."
+      }
+     },
+     {
+      "target": "paragraph:length",
+      "cKey": "c-wp-zh-fd268c",
+      "url": "https://zh.wikipedia.org/wiki/%E5%AD%94%E7%A5%A5%E7%86%99",
+      "quote": "孔子 第75代孫",
+      "quoteLang": "zh",
+      "accessedOn": "2026-12-03",
+      "grade": "C",
+      "locator": "條目正文（正規化後字元位置 1616）",
+      "text": {
+       "zh-Hant": "孔祥熙為孔子第75代孫。",
+       "en": "He was a 75th-generation descendant of Confucius."
+      }
+     }
+    ],
+    "dates": []
+   }
   },
   {
    "key": "mosquera-narvaez",

@@ -1302,6 +1302,28 @@ export interface components {
             note: null | string;
             citations: components["schemas"]["BioDetailCitationDto"][];
         };
+        BioSupplementCDto: {
+            displayFlag: string;
+            grade: string;
+            items: components["schemas"]["BioSupplementCItemDto"][];
+        };
+        BioSupplementCItemDto: {
+            /** Format: uuid */
+            id: string;
+            kind: string;
+            target: string;
+            text: null | {
+                [key: string]: string;
+            };
+            value: null | string;
+            valuePrecision: null | string;
+            url: string;
+            wikiLang: string;
+            quote: string;
+            quoteLang: null | string;
+            locator: string;
+            accessedOn: string;
+        };
         CampSystemDto: {
             system: string;
             /** Format: date */
@@ -1894,6 +1916,7 @@ export interface components {
             positions?: null | components["schemas"]["BioPositionDto"][];
             roles?: null | components["schemas"]["BioRoleDto"][];
             gaps?: null | components["schemas"]["BioGapDto"][];
+            supplementC?: null | components["schemas"]["BioSupplementCDto"];
         };
         LeaderBioFieldCitationDto: {
             /** Format: uuid */

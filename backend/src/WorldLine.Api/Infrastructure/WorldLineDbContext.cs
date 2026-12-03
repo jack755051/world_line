@@ -38,6 +38,7 @@ public sealed class WorldLineDbContext(DbContextOptions<WorldLineDbContext> opti
     public DbSet<LeaderBioFieldCitation> LeaderBioFieldCitations => Set<LeaderBioFieldCitation>();
     public DbSet<LeaderRecordCitation> LeaderRecordCitations => Set<LeaderRecordCitation>();
     public DbSet<LeaderBioGap> LeaderBioGaps => Set<LeaderBioGap>();
+    public DbSet<LeaderBioSupplementC> LeaderBioSupplementCs => Set<LeaderBioSupplementC>();
     public DbSet<LeaderBioParagraph> LeaderBioParagraphs => Set<LeaderBioParagraph>();
     public DbSet<LeaderBioParagraphCitation> LeaderBioParagraphCitations => Set<LeaderBioParagraphCitation>();
     public DbSet<PersonPosition> PersonPositions => Set<PersonPosition>();
@@ -612,6 +613,34 @@ public sealed class WorldLineDbContext(DbContextOptions<WorldLineDbContext> opti
             // 同人同目標同種類，未解決且未撤回者只能一筆（回填可重跑、不重複）。
             e.HasIndex(x => new { x.BioId, x.Target, x.GapKind }).IsUnique()
                 .HasFilter("resolved_at IS NULL AND retracted_at IS NULL");
+            Timestamps(e, updated: false);
+        });
+        // 生平 C 級補充區（§2「C 級補充區」）：只收 Wikipedia 網址、引文 ≤80 字、日期附精度。I5 trigger 在 migration 以 SQL 建立。
+        b.Entity<LeaderBioSupplementC>(e =>
+        {
+            e.ToTable("leader_bio_supplement_c", t =>
+            {
+                t.HasCheckConstraint("ck_leader_bio_supplement_c_kind", "kind IN ('clause', 'date')");
+                t.HasCheckConstraint("ck_leader_bio_supplement_c_shape",
+                    "(kind = 'clause' AND text IS NOT NULL AND value IS NULL) OR (kind = 'date' AND value IS NOT NULL AND value_precision IN ('day', 'month', 'year'))");
+                t.HasCheckConstraint("ck_leader_bio_supplement_c_target",
+                    "target = 'paragraph:length' OR target ~ '^(position|role):[^:]+\\.(start|end)$'");
+                t.HasCheckConstraint("ck_leader_bio_supplement_c_url", "url ~ '^https://[a-z-]+\\.wikipedia\\.org/'");
+                t.HasCheckConstraint("ck_leader_bio_supplement_c_quote", "btrim(quote) <> '' AND char_length(quote) <= 80");
+                t.HasCheckConstraint("ck_leader_bio_supplement_c_text_object", "text IS NULL OR jsonb_typeof(text) = 'object'");
+                t.HasCheckConstraint("ck_leader_bio_supplement_c_retraction_reason", "retracted_at IS NULL OR retraction_reason IS NOT NULL");
+            });
+            e.Property(x => x.Id).HasDefaultValueSql("gen_random_uuid()");
+            e.Property(x => x.Kind).HasMaxLength(8);
+            e.Property(x => x.Target).HasMaxLength(128);
+            e.Property(x => x.Text).HasColumnType("jsonb");
+            e.Property(x => x.ValuePrecision).HasMaxLength(8);
+            e.Property(x => x.Url).HasMaxLength(1000);
+            e.Property(x => x.WikiLang).HasMaxLength(16);
+            e.Property(x => x.QuoteLang).HasMaxLength(16);
+            e.Property(x => x.SeedKey).HasMaxLength(64);
+            e.HasOne<LeaderBio>().WithMany().HasForeignKey(x => x.BioId).OnDelete(DeleteBehavior.Restrict);
+            e.HasIndex(x => new { x.BioId, x.SeedKey }).IsUnique().HasFilter("retracted_at IS NULL");
             Timestamps(e, updated: false);
         });
         // 領導人紀錄（leader_records；2026-11-03 試驗，AI 提案・待拍板）。I5 trigger 在 migration 以 SQL 建立。

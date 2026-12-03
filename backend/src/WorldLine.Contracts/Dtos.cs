@@ -549,7 +549,8 @@ public sealed record LeaderBioDto(
     IReadOnlyList<BioParagraphDto>? Paragraphs = null,
     IReadOnlyList<BioPositionDto>? Positions = null,
     IReadOnlyList<BioRoleDto>? Roles = null,
-    IReadOnlyList<BioGapDto>? Gaps = null);
+    IReadOnlyList<BioGapDto>? Gaps = null,
+    BioSupplementCDto? SupplementC = null);
 
 /// <summary>B3 段落／經歷／角色引文（§16.4.1）：Source 含 title／url／publisher。claimSpan 本批全空。</summary>
 public sealed record BioDetailCitationDto(
@@ -577,6 +578,17 @@ public sealed record BioRoleDto(
 
 /// <summary>未解決缺口（來源矛盾／待補）。</summary>
 public sealed record BioGapDto(Guid Id, string Target, string GapKind, string? Note, string CheckedOn);
+
+/// <summary>
+/// 生平 C 級補充區（§2「C 級補充區」）：A／B 用盡時以 Wikipedia 補到最低篇幅與起迄日。不是主內容；
+/// 顯示時必須標 <see cref="DisplayFlag"/>，日期一律待查證。沒有補充時整個欄位為 null。
+/// </summary>
+public sealed record BioSupplementCDto(string DisplayFlag, string Grade, IReadOnlyList<BioSupplementCItemDto> Items);
+
+/// <summary>kind＝clause 有 text；kind＝date 有 value／valuePrecision（target 指向 position:&lt;seedKey&gt;.start|end 等）。</summary>
+public sealed record BioSupplementCItemDto(
+    Guid Id, string Kind, string Target, IReadOnlyDictionary<string, string>? Text, string? Value, string? ValuePrecision,
+    string Url, string WikiLang, string Quote, string? QuoteLang, string Locator, string AccessedOn);
 
 /// <summary>把現有 LeaderRecord 連結到 LeaderBio（PATCH /leader-records/{id}/person）。</summary>
 public sealed record LinkLeaderPersonRequest(Guid? PersonId);

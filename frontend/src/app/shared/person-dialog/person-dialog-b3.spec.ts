@@ -94,6 +94,31 @@ describe('PersonDialog：B3 分段生平／經歷／角色', () => {
     expect(txt(panel)).toContain('來源乙');
   });
 
+  it('C 級補充區：預設收合、標「未查證・維基百科補充」；子句附維基百科連結；日期標待查證並顯示經歷職稱', async () => {
+    const supplementC = { displayFlag: '未查證・維基百科補充', grade: 'C', items: [
+      { id: 's1', kind: 'clause', target: 'paragraph:length', text: { 'zh-Hant': '他曾任某職。' }, value: null, valuePrecision: null,
+        url: 'https://fr.wikipedia.org/wiki/X', wikiLang: 'fr', quote: 'il fut', quoteLang: 'fr', locator: '條目正文', accessedOn: '2026-12-03' },
+      { id: 's2', kind: 'date', target: 'position:q1.end', text: null, value: '1921-03-01', valuePrecision: 'month',
+        url: 'https://fr.wikipedia.org/wiki/X', wikiLang: 'fr', quote: 'mars 1921', quoteLang: 'fr', locator: '條目正文', accessedOn: '2026-12-03' },
+    ] };
+    const { el } = await render(base({ positions: [pos('q1', '1910-01-01', '前任')], supplementC }));
+    const box = q(el, 'person-dialog-supplement-c') as HTMLDetailsElement;
+    expect(box).not.toBeNull();
+    expect(box.open).toBe(false);
+    expect(txt(q(el, 'person-supplement-flag'))).toBe('未查證・維基百科補充');
+    expect(txt(q(el, 'person-supplement-clause'))).toContain('他曾任某職。');
+    expect(q(el, 'person-supplement-clause')?.querySelector('a')?.getAttribute('href')).toBe('https://fr.wikipedia.org/wiki/X');
+    expect(txt(q(el, 'person-supplement-date'))).toContain('前任');
+    expect(box.textContent).toContain('待查證');
+    // 補充不混進主段落
+    expect(qa(el, 'person-paragraph').map(txt)).toEqual(['一句話摘要。']);
+  });
+
+  it('沒有 C 級補充：不放補充區', async () => {
+    const { el } = await render(base({ supplementC: null }));
+    expect(q(el, 'person-dialog-supplement-c')).toBeNull();
+  });
+
   it('C 級來源：資料來源區照常顯示「等級：C」', async () => {
     const cC = { ...cite('c9', '引文丙', 'p.3', '來源丙'), grade: 'C' };
     const { fixture, el } = await render(base({ paragraphs: [{ ...paras[1], citations: [cC] }] }));

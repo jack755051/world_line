@@ -135,6 +135,30 @@ export interface LeaderBio {
   roles?: BioRole[] | null;
   /** 未解決缺口。 */
   gaps?: BioGap[] | null;
+  /** C 級補充區（source-rules §2）：A／B 不足時的維基百科補充；顯示時必須標 displayFlag，日期一律待查證。沒有時缺欄或 null。 */
+  supplementC?: BioSupplementC | null;
+}
+
+export interface BioSupplementC {
+  displayFlag: string;
+  grade: string;
+  items: BioSupplementCItem[];
+}
+
+export interface BioSupplementCItem {
+  id: string;
+  kind: 'clause' | 'date' | string;
+  /** paragraph:length、position:<seedKey>.start|end、role:<seedKey>.start|end */
+  target: string;
+  text: Record<string, string> | null;
+  value: string | null;
+  valuePrecision: string | null;
+  url: string;
+  wikiLang: string;
+  quote: string;
+  quoteLang: string | null;
+  locator: string;
+  accessedOn: string;
 }
 
 /** B3 段落／經歷／角色引文。 */

@@ -5459,6 +5459,99 @@
           }
         }
       },
+      "BioSupplementCDto": {
+        "required": [
+          "displayFlag",
+          "grade",
+          "items"
+        ],
+        "type": "object",
+        "properties": {
+          "displayFlag": {
+            "type": "string"
+          },
+          "grade": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BioSupplementCItemDto"
+            }
+          }
+        }
+      },
+      "BioSupplementCItemDto": {
+        "required": [
+          "id",
+          "kind",
+          "target",
+          "text",
+          "value",
+          "valuePrecision",
+          "url",
+          "wikiLang",
+          "quote",
+          "quoteLang",
+          "locator",
+          "accessedOn"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "text": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "value": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "valuePrecision": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "url": {
+            "type": "string"
+          },
+          "wikiLang": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "quoteLang": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "locator": {
+            "type": "string"
+          },
+          "accessedOn": {
+            "type": "string"
+          }
+        }
+      },
       "CampSystemDto": {
         "required": [
           "system",
@@ -8122,6 +8215,16 @@
             "items": {
               "$ref": "#/components/schemas/BioGapDto"
             }
+          },
+          "supplementC": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/BioSupplementCDto"
+              }
+            ]
           }
         }
       },

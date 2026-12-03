@@ -2107,6 +2107,120 @@ namespace WorldLine.Api.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("WorldLine.Api.Domain.LeaderBioSupplementC", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("gen_random_uuid()");
+
+                    b.Property<DateOnly>("AccessedOn")
+                        .HasColumnType("date")
+                        .HasColumnName("accessed_on");
+
+                    b.Property<Guid>("BioId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("bio_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(8)
+                        .HasColumnType("character varying(8)")
+                        .HasColumnName("kind");
+
+                    b.Property<string>("Locator")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("locator");
+
+                    b.Property<string>("Quote")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("quote");
+
+                    b.Property<string>("QuoteLang")
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)")
+                        .HasColumnName("quote_lang");
+
+                    b.Property<DateTimeOffset?>("RetractedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("retracted_at");
+
+                    b.Property<string>("RetractionReason")
+                        .HasColumnType("text")
+                        .HasColumnName("retraction_reason");
+
+                    b.Property<string>("SeedKey")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("seed_key");
+
+                    b.Property<string>("Target")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)")
+                        .HasColumnName("target");
+
+                    b.Property<string>("Text")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("text");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("url");
+
+                    b.Property<DateOnly?>("Value")
+                        .HasColumnType("date")
+                        .HasColumnName("value");
+
+                    b.Property<string>("ValuePrecision")
+                        .HasMaxLength(8)
+                        .HasColumnType("character varying(8)")
+                        .HasColumnName("value_precision");
+
+                    b.Property<string>("WikiLang")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)")
+                        .HasColumnName("wiki_lang");
+
+                    b.HasKey("Id")
+                        .HasName("pk_leader_bio_supplement_c");
+
+                    b.HasIndex("BioId", "SeedKey")
+                        .IsUnique()
+                        .HasDatabaseName("ix_leader_bio_supplement_c_bio_id_seed_key")
+                        .HasFilter("retracted_at IS NULL");
+
+                    b.ToTable("leader_bio_supplement_c", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_leader_bio_supplement_c_kind", "kind IN ('clause', 'date')");
+
+                            t.HasCheckConstraint("ck_leader_bio_supplement_c_quote", "btrim(quote) <> '' AND char_length(quote) <= 80");
+
+                            t.HasCheckConstraint("ck_leader_bio_supplement_c_retraction_reason", "retracted_at IS NULL OR retraction_reason IS NOT NULL");
+
+                            t.HasCheckConstraint("ck_leader_bio_supplement_c_shape", "(kind = 'clause' AND text IS NOT NULL AND value IS NULL) OR (kind = 'date' AND value IS NOT NULL AND value_precision IN ('day', 'month', 'year'))");
+
+                            t.HasCheckConstraint("ck_leader_bio_supplement_c_target", "target = 'paragraph:length' OR target ~ '^(position|role):[^:]+\\.(start|end)$'");
+
+                            t.HasCheckConstraint("ck_leader_bio_supplement_c_text_object", "text IS NULL OR jsonb_typeof(text) = 'object'");
+
+                            t.HasCheckConstraint("ck_leader_bio_supplement_c_url", "url ~ '^https://[a-z-]+\\.wikipedia\\.org/'");
+                        });
+                });
+
             modelBuilder.Entity("WorldLine.Api.Domain.LeaderRecord", b =>
                 {
                     b.Property<Guid>("Id")
@@ -4179,6 +4293,16 @@ namespace WorldLine.Api.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_leader_bio_paragraph_citations_sources_source_id");
+                });
+
+            modelBuilder.Entity("WorldLine.Api.Domain.LeaderBioSupplementC", b =>
+                {
+                    b.HasOne("WorldLine.Api.Domain.LeaderBio", null)
+                        .WithMany()
+                        .HasForeignKey("BioId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_leader_bio_supplement_c_leader_bios_bio_id");
                 });
 
             modelBuilder.Entity("WorldLine.Api.Domain.LeaderRecord", b =>

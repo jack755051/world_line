@@ -106,3 +106,34 @@ public sealed class PersonRoleCitation : BioDetailCitationBase
 {
     public Guid RoleId { get; set; }
 }
+
+/// <summary>
+/// 生平 C 級補充區（leader_bio_supplement_c；docs/source-rules.md §2「C 級補充區」，Tai 2026-11-18；入庫與顯示 Tai 2026-12-03）。
+/// A／B 用盡時才用 Wikipedia（只限 supplementCOnlyHosts）補到最低篇幅與起迄日；不進 sources 表、不當主內容出處；
+/// 日期一律待查證；前端顯示時標「未查證・維基百科補充」。I5 trigger 在 migration 建立（不可 DELETE、撤回不可撤銷）。
+/// </summary>
+public sealed class LeaderBioSupplementC
+{
+    public const string DisplayFlag = "未查證・維基百科補充";
+    public Guid Id { get; set; }
+    public Guid BioId { get; set; }
+    /// <summary>clause（補篇幅的子句）｜date（起迄日，一律待查證）。</summary>
+    public string Kind { get; set; } = "";
+    /// <summary>paragraph:length、position:&lt;seedKey&gt;.start|end、role:&lt;seedKey&gt;.start|end。</summary>
+    public string Target { get; set; } = "";
+    /// <summary>子句文字 jsonb {"zh-Hant","en"}；date 為 NULL。</summary>
+    public string? Text { get; set; }
+    public DateOnly? Value { get; set; }
+    public string? ValuePrecision { get; set; }
+    public string Url { get; set; } = "";
+    public string WikiLang { get; set; } = "";
+    public string Quote { get; set; } = "";
+    public string? QuoteLang { get; set; }
+    public string Locator { get; set; } = "";
+    public DateOnly AccessedOn { get; set; }
+    /// <summary>seed 的 cKey＋順序，重跑時用來判斷同一條。</summary>
+    public string SeedKey { get; set; } = "";
+    public DateTimeOffset? RetractedAt { get; set; }
+    public string? RetractionReason { get; set; }
+    public DateTimeOffset CreatedAt { get; set; }
+}

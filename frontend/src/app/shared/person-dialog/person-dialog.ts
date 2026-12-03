@@ -23,6 +23,7 @@ const TXT = {
   'zh-Hant': {
     close: '關閉', loading: '載入中…', error: '人物資料載入失敗', basics: '基本資料', birth: '出生', death: '逝世',
     birthPlace: '出生地', party: '黨派', summary: '生平', terms: '職位與任期', positions: '經歷', roles: '角色', acting: '代理', organization: '機構', note: '備註', ongoing: '迄今不明', positionsHint: '經歷全集，不等同於地圖上的任期；地圖任期見「職位與任期」。', rolesHint: '角色資料；不影響地圖出卡與版頭角色標籤。', noValue: '尚無資料', notApplicable: '不適用',
+    suppHint: '主要來源（A／B 級）不足時，以維基百科補充到最低篇幅；內容未經查證，日期一律待查證。', suppPending: '待查證', suppStart: '起', suppEnd: '迄', suppSource: '維基百科', suppQuote: '原文',
     photo: '照片', noPhoto: '無授權照片', test: '測試資料', name: '姓名', dossier: '人物詳情', sections: '詳情區塊',
     termNote: '任期迄日不含當天，畫面顯示最後在任日。', dialog: '人物詳情', portraitOf: '的肖像',
     sources: '資料來源', pending: '待補來源', usedFor: '用於', missing: '以下欄位待補來源', sourceRef: '來源',
@@ -34,6 +35,7 @@ const TXT = {
   en: {
     close: 'Close', loading: 'Loading…', error: 'Could not load this person', basics: 'Basic facts', birth: 'Born', death: 'Died',
     birthPlace: 'Birthplace', party: 'Party', summary: 'Biography', terms: 'Offices and terms', positions: 'Career', roles: 'Roles', acting: 'Acting', organization: 'Organization', note: 'Note', ongoing: 'end unknown', positionsHint: 'Full career list; not the map terms (see “Offices and terms”).', rolesHint: 'Role data; does not affect map cards or the header role chips.', noValue: 'No data', notApplicable: 'Not applicable',
+    suppHint: 'Added from Wikipedia only where primary (A/B) sources fall short; not verified, and every date is unconfirmed.', suppPending: 'unconfirmed', suppStart: 'start', suppEnd: 'end', suppSource: 'Wikipedia', suppQuote: 'Original text',
     photo: 'Photo', noPhoto: 'No licensed photo', test: 'Test data', name: 'Name', dossier: 'Person details', sections: 'Sections',
     termNote: 'Term end dates are exclusive; the last day in office is shown.', dialog: 'Person details', portraitOf: ' — portrait',
     sources: 'Sources', pending: 'Source needed', usedFor: 'Used for', missing: 'Fields without a source', sourceRef: 'Source',
@@ -191,6 +193,33 @@ const roleRank = (r: string): number => ({ head_of_state: 0, head_of_government:
                     <p data-testid="person-paragraph-empty" class="wl-text2 text-wl-on-surface-variant">{{ t().noValue }}</p>
                   }
                 </div>
+                }
+                @if (supplement(); as sc) {
+                  <!-- C 級補充區：預設收合，必標「未查證・維基百科補充」（source-rules §2） -->
+                  <details data-testid="person-dialog-supplement-c" class="mt-6 max-w-[68ch] rounded-md border border-dashed border-wl-outline-variant bg-wl-surface-container px-4 py-3">
+                    <summary class="flex min-h-11 cursor-pointer items-center gap-2 text-[14px] text-wl-on-surface focus-visible:outline-2 focus-visible:outline-wl-secondary">
+                      <span data-testid="person-supplement-flag" class="rounded-sm border border-wl-outline px-1.5 py-0.5 text-[12px] text-wl-on-surface-variant">{{ sc.flag }}</span>
+                      <span class="text-[12px] text-wl-on-surface-variant">C</span>
+                    </summary>
+                    <p class="mt-2 text-[13px] leading-relaxed text-wl-on-surface-variant">{{ t().suppHint }}</p>
+                    @if (sc.clauses.length) {
+                      <ul class="mt-3 space-y-3">
+                        @for (c of sc.clauses; track c.id) {
+                          <li data-testid="person-supplement-clause" class="text-[14px] leading-[1.8] text-wl-on-surface">{{ c.text }}
+                            <a class="ml-1 whitespace-nowrap text-[12px] text-wl-primary underline-offset-2 hover:underline" [href]="c.url" target="_blank" rel="noopener" [attr.title]="t().suppQuote + '：' + c.quote">{{ c.label }}</a></li>
+                        }
+                      </ul>
+                    }
+                    @if (sc.dates.length) {
+                      <dl class="mt-3 grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1 text-[13px]">
+                        @for (d of sc.dates; track d.id) {
+                          <dt data-testid="person-supplement-date" class="min-w-0 break-words text-wl-on-surface-variant">{{ d.what }}</dt>
+                          <dd class="tabular-nums text-wl-on-surface">{{ d.value }} <span class="text-[11px] text-wl-on-surface-variant">（{{ t().suppPending }}）</span>
+                            <a class="ml-1 text-[12px] text-wl-primary underline-offset-2 hover:underline" [href]="d.url" target="_blank" rel="noopener" [attr.title]="t().suppQuote + '：' + d.quote">{{ d.label }}</a></dd>
+                        }
+                      </dl>
+                    }
+                  </details>
                 }
               </section>
 
@@ -431,6 +460,25 @@ export class PersonDialog {
         paras: pickLocalized(g.body, lang).split(/\n{2,}/).map((x) => x.trim()).filter(Boolean),
       }))
       .filter((g) => g.paras.length > 0);
+  });
+  /** C 級補充區（source-rules §2）：子句與待查證日期；日期的 target 指向經歷／角色 seedKey，找得到就顯示其職稱。 */
+  protected readonly supplement = computed(() => {
+    const s = this.bio()?.supplementC;
+    if (!s?.items?.length) return null;
+    const lang = this.lang();
+    const titles = new Map<string, string>();
+    for (const x of [...(this.bio()?.positions ?? []), ...(this.bio()?.roles ?? [])]) titles.set(x.seedKey, pickLocalized(x.title, lang));
+    const prec = (x: string | null) => (x === 'year' || x === 'month' || x === 'day' ? x : null);
+    const src = (x: { url: string; wikiLang: string; quote: string }) => ({ url: x.url, label: `${this.t().suppSource}（${x.wikiLang}）`, quote: x.quote });
+    return {
+      flag: s.displayFlag,
+      clauses: s.items.filter((x) => x.kind === 'clause').map((x) => ({ id: x.id, text: pickLocalized(x.text, lang), ...src(x) })).filter((x) => x.text),
+      dates: s.items.filter((x) => x.kind === 'date').map((x) => {
+        const m = /^(position|role):(.+)\.(start|end)$/.exec(x.target);
+        return { id: x.id, what: m ? `${titles.get(m[2]) || m[2]}（${m[3] === 'start' ? this.t().suppStart : this.t().suppEnd}）` : x.target,
+                 value: formatPartialDate(x.value, prec(x.valuePrecision)) || x.value || '', ...src(x) };
+      }),
+    };
   });
   /** 區間顯示：依精度寫年／月／日；迄日僅日精度才不含當天；沒有迄日＝迄今不明；沒有起日寫「…」。 */
   private periodText(p: { start: string | null; end: string | null }, sp: string | null | undefined, ep: string | null | undefined): string {

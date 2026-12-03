@@ -406,7 +406,21 @@ public static class LeadersEndpoints
                     t.l.Role, t.l.Title, Mapping.ToDto(t.l.ValidPeriod)!, t.l.Source, t.l.SourceUrl,
                     termCitations.GetValueOrDefault(t.l.Id) ?? []))
                 .ToList(),
-            detail.Paragraphs, detail.Positions, detail.Roles, detail.Gaps);
+            detail.Paragraphs, detail.Positions, detail.Roles, detail.Gaps,
+            await LoadSupplementCAsync(id, db, ct));
+    }
+
+    /// <summary>C 級補充區（§2）：未撤回的子句與日期；沒有時回 null。</summary>
+    private static async Task<BioSupplementCDto?> LoadSupplementCAsync(Guid id, WorldLineDbContext db, CancellationToken ct)
+    {
+        var rows = await db.LeaderBioSupplementCs.AsNoTracking()
+            .Where(x => x.BioId == id && x.RetractedAt == null)
+            .OrderBy(x => x.Kind).ThenBy(x => x.SeedKey).ToListAsync(ct);
+        if (rows.Count == 0) return null;
+        return new BioSupplementCDto(LeaderBioSupplementC.DisplayFlag, "C",
+            rows.Select(r => new BioSupplementCItemDto(r.Id, r.Kind, r.Target,
+                r.Text is null ? null : Mapping.ReadLocalizedOrNull(r.Text), r.Value?.ToString("yyyy-MM-dd"), r.ValuePrecision,
+                r.Url, r.WikiLang, r.Quote, r.QuoteLang, r.Locator, r.AccessedOn.ToString("yyyy-MM-dd"))).ToList());
     }
 
     /// <summary>B3：有效（未撤回）的段落、經歷、角色與各自引文，另附未解決缺口。無資料時各清單為空，前端回落到 summary。</summary>

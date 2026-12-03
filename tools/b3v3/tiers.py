@@ -43,7 +43,14 @@ REEVAL = REPO / ".dev" / "b3v3" / "source-reeval-chunk4.json"
 WORK_ROOT = REPO / ".dev" / "b3v3" / "run" / "tiers"
 C_STATUS = "A/B不足，已用C補"
 C_DISPLAY_FLAG = "未查證・維基百科補充"
-C_WIKI_LANGS = ("en", "ja", "zh", "de", "fr", "it", "ru", "pl", "pt", "es", "ka", "fi", "sv", "da", "is")
+C_WIKI_LANGS = ("en", "ja", "zh", "de", "fr", "it", "ru", "pl", "pt", "es", "ka", "fi", "sv", "da", "is",
+                "ro", "hu", "el", "tr", "cs", "bg", "sr", "nl", "lv", "et", "lt", "uk", "no", "sk", "hr", "sl", "sq")
+# 索引（Wikidata）P103 母語／P1412 使用語言的 QID → Wikipedia 語言代碼；C 補充先抓本人語言的條目（2026-12-03 加）
+LANG_QIDS = {"Q1321": "es", "Q150": "fr", "Q188": "de", "Q5146": "pt", "Q652": "it", "Q7913": "ro", "Q7737": "ru", "Q809": "pl",
+             "Q9067": "hu", "Q9129": "el", "Q36510": "el", "Q256": "tr", "Q5287": "ja", "Q7850": "zh", "Q1860": "en", "Q9056": "cs",
+             "Q1412": "fi", "Q9027": "sv", "Q9043": "no", "Q9035": "da", "Q7411": "nl", "Q7918": "bg", "Q9299": "sr", "Q9078": "lv",
+             "Q9072": "et", "Q9083": "lt", "Q8798": "uk", "Q294": "is", "Q8748": "sq", "Q6654": "hr", "Q9058": "sk", "Q9063": "sl",
+             "Q8108": "ka"}
 MIN_CHARS = 300
 
 
@@ -707,8 +714,14 @@ def c_prefilter(agent, row, http=None, fetcher=None, max_pages=3, today=None):
         data = http.get_json(f"{pre.WD_API}?action=wbgetentities&format=json&props=sitelinks&ids={qid}") or {}
         titles = wiki_titles((data.get("entities") or {}).get(qid))
     natives = pre.native_names(entity)
+    own = []   # 本人語言：P1559 原文姓名的語言、P103 母語、P1412 使用語言（索引只拿來排順序）
+    for v in pre._claim_values(entity, "P1559"):
+        if isinstance(v, dict) and v.get("language"):
+            own.append(v["language"].split("-")[0])
+    for pid in ("P103", "P1412"):
+        own += [LANG_QIDS[v["id"]] for v in pre._claim_values(entity, pid) if isinstance(v, dict) and v.get("id") in LANG_QIDS]
     order = []
-    for lang in list(natives) + ["en", "ja", "zh"]:
+    for lang in own + ["en"] + list(natives) + ["ja", "zh"]:
         lang = "zh" if lang == "zh-hant" else lang
         if lang in titles and lang not in order:
             order.append(lang)

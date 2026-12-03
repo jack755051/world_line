@@ -8,6 +8,7 @@
 
 ### 資料（開發庫 5442，下次發佈整包帶上正式庫）
 - 資料庫結構 +1 個 migration：`20261203075734_PortraitLicensePdOther`（人物照片授權允許 `pd_other`；地圖 primary citation 的清單不變），由人物生平 session 套用；發佈 dry-run 時核對正式庫 schema 有帶上
+- 資料庫結構 +1 個 migration：`20261203081235_BioSupplementC`（新表 `leader_bio_supplement_c`＋I5 trigger：人物生平的 C 級維基百科補充區，153 人 421 條，`8102f193`），由人物生平 session 套用；發佈 dry-run 時核對正式庫 schema 有帶上。正式 API 要一起換成含此 migration 的版本，`GET /leader-bios` 才會回 `supplementC`（舊版 API 不讀這張表，不會壞）
 
 ### 變更
 - 首頁預設改為「100 年前的今天」（例：2026-12-03 打開是 1926-12-03），夾在 1908-01-01～時間軸終點內；初始鏡頭依瀏覽器時區推估地區（東亞、東南亞、南亞、中東、歐洲、非洲、北美、中南美、大洋洲，推不出用世界視角），不跳定位權限、資料不離開瀏覽器；網址 `?date=` 仍優先。取代 2026-11-05 的 1941-06-01 波蘭（`897164a0`，Tai 2026-12-03）

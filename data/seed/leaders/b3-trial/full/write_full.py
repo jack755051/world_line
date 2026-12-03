@@ -50,7 +50,8 @@ def main():
     base = HERE / opt("--dir") if opt("--dir") else HERE          # 例：--dir v3（批次在 full/v3/batchNNN）
     replace = set((opt("--replace") or "").split(",")) - {""}       # 例：--replace <bioId>：先撤回該人既有段落／經歷／角色／缺口，再寫新版（I5 不刪）
     exclude = set((opt("--exclude") or "").split(",")) - {""}       # 例：--exclude <personKey>：審查退回或待補缺口的人不寫
-    names = [n for n in names if n not in (opt("--dir"), opt("--replace"), opt("--exclude"), opt("--why"))]
+    par_only = opt("--replace-mode") == "paragraphs"                 # 只取代段落：保留庫內職位／角色，只有庫內沒有職位／角色的人才寫新版（2026-12-03 加，避免撤回新研究沒重做的舊職位）
+    names = [n for n in names if n not in (opt("--dir"), opt("--replace"), opt("--exclude"), opt("--why"), opt("--replace-mode"))]
     if not names:
         raise SystemExit("請指定批次（例：batch001 batch002）")
     batches = [(n, json.loads((base / n / "research.json").read_text(encoding="utf-8"))) for n in names]
@@ -64,15 +65,23 @@ def main():
                          + json.dumps(conflicts, ensure_ascii=False, indent=1))
     overrides = json.load(open(w3.OVERRIDES)) if os.path.exists(w3.OVERRIDES) else {}
     st = w3.db_state(None)
-    for k in ("paragraphs", "positions", "roles"):  # 要取代的人：視為庫內沒有，讓 plan 產出全部新列
+    had = {k: {x[0] for x in st["existing"][k]} for k in ("positions", "roles")}
+    for k in (("paragraphs",) if par_only else ("paragraphs", "positions", "roles")):  # 要取代的人：視為庫內沒有，讓 plan 產出全部新列
         st["existing"][k] = {x for x in st["existing"][k] if x[0] not in replace}
     P = w3.plan(batches, st, overrides)
+    if par_only:   # 庫內已有職位／角色的人不加新版（避免同一職位不同 key 重複）
+        P["pos"] = [r for r in P["pos"] if r["bio"] not in had["positions"]]
+        P["role_ok"] = [r for r in P["role_ok"] if r["bio"] not in had["roles"]]
+        # 沒寫進去的新職位／角色，它們的缺口也不寫（target 對不到庫內的列）
+        P["gaps"] = [g for g in P["gaps"] if not ((g["target"].startswith("position:") and g["bio"] in replace and g["bio"] in had["positions"])
+                                                or (g["target"].startswith("role:") and g["bio"] in replace and g["bio"] in had["roles"]))]
     if P["unclassified"] or P["bad"] or P["bio_missing"]:
         raise SystemExit("有未歸類網域、驗證不過或庫內無 bio：%s" % json.dumps({"unclassified": list(P["unclassified"]), "bad": P["bad"], "bio_missing": P["bio_missing"]}, ensure_ascii=False))
     P["par"] = [r for r in P["par"] if r["cit"]]; P["pos"] = [r for r in P["pos"] if r["cit"]]; P["role_ok"] = [r for r in P["role_ok"] if r.get("cit")]
     # 庫內已有同一人同 target 的缺口（未結案或已結案）就不再寫：避免重複，也避免把已結案的缺口重新打開（2026-12-02 修）。
     # 要取代的人（--replace）照舊，因為他們的缺口會先被撤回。
-    keep_bios = sorted({g["bio"] for g in P["gaps"] if g["bio"] not in replace})
+    gap_replaced = lambda g: g["bio"] in replace and (not par_only or g["target"].startswith("paragraph:"))
+    keep_bios = sorted({g["bio"] for g in P["gaps"] if not gap_replaced(g)})
     if keep_bios:
         q = ("select coalesce(json_agg(json_build_object('b',bio_id,'t',target)),'[]') from leader_bio_gaps where retracted_at is null and bio_id in (%s);"
              % ",".join(w3.sql_lit(b) for b in keep_bios))
@@ -80,7 +89,7 @@ def main():
                            input=q, capture_output=True, text=True, check=True)
         have = {(x["b"], x["t"]) for x in json.loads(r.stdout.strip() or "[]")}
         before = len(P["gaps"])
-        P["gaps"] = [g for g in P["gaps"] if g["bio"] in replace or (g["bio"], g["target"]) not in have]
+        P["gaps"] = [g for g in P["gaps"] if gap_replaced(g) or (g["bio"], g["target"]) not in have]
         if before != len(P["gaps"]):
             print(f"缺口：庫內已有同 target 的 {before - len(P['gaps'])} 筆略過")
     sql = w3.build_sql(P)
@@ -90,13 +99,16 @@ def main():
         L = w3.sql_lit
         pre = []
         for bio in sorted(replace):
-            for t, ct, fk in (("leader_bio_paragraphs", "leader_bio_paragraph_citations", "paragraph_id"),
-                              ("person_positions", "person_position_citations", "position_id"), ("person_roles", "person_role_citations", "role_id")):
+            tabs = (("leader_bio_paragraphs", "leader_bio_paragraph_citations", "paragraph_id"),
+                    ("person_positions", "person_position_citations", "position_id"), ("person_roles", "person_role_citations", "role_id"))
+            for t, ct, fk in (tabs[:1] if par_only else tabs):
                 pre.append("UPDATE %s SET retracted_at=now(), retraction_reason=%s WHERE retracted_at IS NULL AND %s IN (SELECT id FROM %s WHERE bio_id=%s AND retracted_at IS NULL);" % (ct, L(why), fk, t, L(bio)))
                 pre.append("UPDATE %s SET retracted_at=now(), retraction_reason=%s WHERE bio_id=%s AND retracted_at IS NULL;" % (t, L(why), L(bio)))
             # field: 缺口多半來自更早的流程（v3 研究檔不帶），新版沒有同 target 時保留，不跟著撤回（2026-11-29 修）
             ftargets = sorted({g["target"] for g in P["gaps"] if g["bio"] == bio and g["target"].startswith("field:")})
             keep = "target NOT LIKE 'field:%'" + ("" if not ftargets else " OR target IN (%s)" % ",".join(L(t) for t in ftargets))
+            if par_only:   # 只撤回段落類缺口；職位、角色缺口跟著保留的職位留著
+                keep = "target LIKE 'paragraph:%'"
             pre.append("UPDATE leader_bio_gaps SET retracted_at=now(), retraction_reason=%s WHERE bio_id=%s AND retracted_at IS NULL AND resolved_at IS NULL AND (%s);" % (L(why), L(bio), keep))
         lines = [lines[0]] + pre + lines[1:]
         sql = "\n".join(lines)

@@ -177,6 +177,7 @@ POLICY += [
     ('history.org.ua', 'encyclopedia', 'B', '烏克蘭國家科學院歷史研究所《烏克蘭史百科全書》具名作者條目', '75 人重跑第二階段深查後寫庫前未歸類網域，§16 T1 同一原則（Tai 2026-12-03「照建議（B＋A）」）'),
     ('icj-cij.org', 'official_website', 'A', '國際法院（ICJ）官方網站：法院本身對其法官的官方頁', '75 人重跑第二階段深查後寫庫前未歸類網域，§16 T1 同一原則（Tai 2026-12-03「照建議（B＋A）」）'),
     ('www2.oberlin.edu', 'encyclopedia', 'B', '歐柏林學院 Shansi「Oberlin and Asia」數位館藏之具名作者傳記（大學機構出版）', '退回／待決者寫入前未歸類網域（Tai 2026-12-03「寫」）'),
+    ('soyqirim.az', 'official_website', 'C', '亞塞拜然國家紀念館（Soyqırım）官網：對爭議事件的介紹記 C（Tai 2026-11-28「照建議」判 Yusifbeyli 來源）；第二階段深查又引回同站，改為整個網域記 C', '退回者重查（Tai 2026-12-03「都執行」）'),
     ('http://www.mindbridge.ee/zope2/ra/galahad/file_storage/2317/3975', 'peer_reviewed', 'B', 'Peeter Järvelaid 教授具名學術傳記論文（附注釋）；網站經營者不明，逐 URL 歸類，不歸整個網域（Tai 2026-12-03「寫」解除 Teemant 暫緩）', '退回／待決者寫入前未歸類網域（Tai 2026-12-03「寫」）'),
     ('https://doi.org/10.4467/20844069PH.18.004.7566', 'peer_reviewed', 'B', 'Paweł Gofron 論文，雅蓋隆大學 Prace Historyczne 145/1（2018）', "格拉布斯基 1923–25 財政部長任期補建；DOI 解析器逐 URL 歸類，不歸整個 doi.org（Tai 2026-11-29「補」）"),
     ('wnus.usz.edu.pl', 'peer_reviewed', 'B', '什切青大學學術期刊（Studia Maritima）具名論文', "B3 v3 只查卸任日（部長職位）寫庫前未歸類網域，§16 T1 同一原則（Tai 2026-11-26「寫」）"),

@@ -95,7 +95,7 @@
 - web 換 v0.0.4。
 - 09:41 圖磚：overlay.json → `overlay-v39369ca20e0f.json`、boundaries → `boundaries-ve4549a0e7610.pmtiles`（overlay.pmtiles 沒變），sha256 相符，martin 重啟，經 nginx 檢查 200。舊檔保留（回滾：symlink 指回 `overlay-v54e27ac7d35f.json`、`boundaries-ved918bdf991d.pmtiles`）。
 - `version.json` 第一次寫入：0.0.4／v0.0.4／70d9b807／db 09:39／overlay、boundaries 09:41。
-- 上線檢查（ssh 通道到 VPS 的 web）：頁首 v0.0.4；`/version` 顯示版本紀錄與資料發佈時間；陣營檢視正常（二戰歐洲）；國民政府事件列表有清黨、長征、西安事變；人物生平 API 正常；`/battle/` 回主頁（沒有戰役頁）。手機寬度沒有實測（瀏覽器視窗沒有縮成功）。
+- 上線檢查（ssh 通道到 VPS 的 web）：頁首 v0.0.4；`/version` 顯示版本紀錄與資料發佈時間；陣營檢視正常（二戰歐洲）；國民政府事件列表有清黨、長征、西安事變；人物生平 API 正常；`/battle/` 回主頁（沒有戰役頁）。手機寬度補驗（同日，Playwright 模擬 iPhone 13，Chromium，不是真機 Safari）：地圖與疆界正常；點政權後底部面板收合時顯示完整中文名、原文名與「往上滑或點一下看詳細資料」；「⋯」選單一列一項，版本列顯示 v0.0.4；`/version` 沒有橫向捲動。觀察：首次載入時右下角圖資來源框是展開的，蓋住地圖下緣一塊，且旁邊出現兩排 ⓘ 圖示，待查是不是預期行為。
 - 開發庫凍結解除。
 
 ## 五、待決

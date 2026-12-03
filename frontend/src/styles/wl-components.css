@@ -130,7 +130,8 @@
   [data-testid='timeline-play'], [data-testid='timeline-menu-button'], [data-testid='legend-expand'], [data-testid='topbar-menu-button'],
   [data-testid='sovereignty-card-close'], [data-testid='conflict-card-close'], [data-testid='feature-card-close'] { min-width: 44px; min-height: 44px; }
   [role='tab'] { min-height: 44px; }
-  .maplibregl-ctrl-attrib-button { width: 44px; height: 44px; }
+  /* 圖示是 24px 的背景圖；放大到 44px 時不置中、不禁止重複，會鋪成 2×2 四個 ⓘ（2026-12-03 v0.0.4 手機補驗發現） */
+  .maplibregl-ctrl-attrib-button { width: 44px; height: 44px; background-repeat: no-repeat; background-position: center; }
 }
 
 /* 陣營視角首都人物卡（憲法 §7 Decision 6，Tai 2026-11-24）：陣營色左邊條、政權名＋元首／首腦。 */

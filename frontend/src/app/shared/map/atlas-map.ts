@@ -649,6 +649,8 @@ export class AtlasMap {
   /** §13 比例尺（S1／S2）：只用公里、zoom < 3 隱藏；位置由頁面決定（圖例按鈕右邊、戰役模式說明卡右邊、手機面板上方）。 */
   readonly scalePos = input<{ left: number; bottom: number; hidden: boolean }>({ left: 60, bottom: 12, hidden: false });
   protected readonly zoomLevel = signal(0);
+  /** 出處框（.maplibregl-ctrl-attrib 本身，不是整排容器）頂端到地圖底的距離與左緣；手機上攤開時會變高，比例尺要讓開（交接 2026-12-03 二-3）。 */
+  private readonly attribBox = signal<{ top: number; left: number }>({ top: 0, left: 0 });
   readonly campaign = input<Campaign | null>(null);
   readonly campaignPhase = input(1);
   readonly campaignInset = input<{ top: number; right: number; bottom: number; left: number }>({ top: 24, right: 24, bottom: 80, left: 392 });
@@ -748,8 +750,11 @@ export class AtlasMap {
       if (!this.ready()) return;
       const el = this.map?.getContainer().querySelector<HTMLElement>('.maplibregl-ctrl-scale');
       if (!el) return;
+      // 出處框和比例尺左右重疊、且比例尺被蓋住時，比例尺移到出處框上方 8px
+      const ab = this.attribBox();
+      const overlap = ab.top > 0 && ab.left < pos.left + el.offsetWidth + 4 && pos.bottom < ab.top + 8;
       el.style.left = `${pos.left}px`;
-      el.style.bottom = `${pos.bottom}px`;
+      el.style.bottom = `${overlap ? ab.top + 8 : pos.bottom}px`;
       el.style.display = pos.hidden || z < SCALE_MIN_ZOOM ? 'none' : '';
     });
     effect(() => {
@@ -1461,6 +1466,22 @@ export class AtlasMap {
     map.getContainer().appendChild(el);
     el.classList.add('wl-scale');
     this.zoomLevel.set(map.getZoom());
+    const box = map.getContainer().querySelector<HTMLElement>('.maplibregl-ctrl-attrib');
+    if (box && typeof ResizeObserver !== 'undefined') {
+      const measure = () => {
+        const c = map.getContainer().getBoundingClientRect();
+        const r = box.getBoundingClientRect();
+        const top = r.height > 0 ? Math.round(c.bottom - r.top) : 0;
+        const left = Math.round(r.left - c.left);
+        const prev = this.attribBox();
+        if (prev.top !== top || prev.left !== left) this.attribBox.set({ top, left });
+      };
+      const ro = new ResizeObserver(measure);
+      ro.observe(box);
+      ro.observe(map.getContainer());
+      measure();
+      this.destroyRef.onDestroy(() => ro.disconnect());
+    }
   }
 
   private applyCampaign(c: Campaign | null, inset: { top: number; right: number; bottom: number; left: number }): void {

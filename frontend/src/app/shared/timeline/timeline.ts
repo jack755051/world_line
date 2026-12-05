@@ -17,6 +17,7 @@ import { LucideCalendar, LucideEllipsis, LucideInfo, LucidePause, LucidePlay } f
 import type { TimelineSnapshotDto } from '../../core/api/api-types';
 import type { LoadStatus } from '../../core/atlas-data';
 import { addDays, addMonths, clampDate, isIsoDate, toDayNumber } from '../../core/dates';
+import { DATA_RANGE, clampToRange } from '../../core/date-range';
 import { t, type I18nKey, type Lang } from '../../core/i18n';
 import { COMPLETE_FROM, dateAt, fraction, labelStep, monthTicks, nextSnapshotDate, prevSnapshotDate, rangeFor, yearTicks, type Range } from './timeline-scale';
 import { timelineShortcut } from './timeline-keys';
@@ -246,6 +247,10 @@ export class Timeline {
   readonly playingChange = output<boolean>();
   readonly retry = output<void>();
   readonly invalidInput = output<string>();
+  /** 輸入的日期超出資料支援範圍（DATA_RANGE），已夾到範圍內（dateChange 送的是 date）；頁面顯示提示。 */
+  readonly rangeAdjusted = output<{ requested: string; date: string }>();
+  /** 陣營視角中輸入了這場戰爭時間軸以外的日期（原值；未送 dateChange）；頁面決定關閉陣營圖層並提示。 */
+  readonly focusExit = output<string>();
   /** §12：手機（或高度 <500px）兩行精簡版。 */
   readonly compact = input(false);
   /**
@@ -460,8 +465,22 @@ export class Timeline {
     const el = e.target as HTMLInputElement;
     const v = el.value.trim();
     if (v === this.date() || (this.compact() && v === this.date().slice(0, 7))) return;
-    if (isIsoDate(v)) this.emit(v);
-    else {
+    if (isIsoDate(v)) {
+      // 陣營視角：輸入日期在這場戰爭的時間軸外 → 交給頁面（關閉陣營圖層並提示，不默默夾日期）
+      const f = this.focus();
+      if (f && (v < f.domain.start || v > f.domain.end)) {
+        el.value = this.inputValue();
+        this.focusExit.emit(v);
+        return;
+      }
+      // 完整時間軸：夾到資料支援範圍（DATA_RANGE），有調整時通知頁面顯示提示
+      const { date, adjusted } = clampToRange(v, f?.domain ?? DATA_RANGE);
+      if (adjusted) {
+        el.value = date;
+        this.rangeAdjusted.emit({ requested: v, date });
+      }
+      this.dateChange.emit(date);
+    } else {
       el.value = this.date();
       this.invalidInput.emit(v);
     }

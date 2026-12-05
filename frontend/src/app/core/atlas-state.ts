@@ -1,4 +1,5 @@
 import { effect, Injectable, signal } from '@angular/core';
+import { clampToRange } from './date-range';
 import { isIsoDate } from './dates';
 import type { Lang } from './i18n';
 
@@ -36,18 +37,21 @@ export interface ParsedQuery {
   lang: Lang;
   axis: Axis;
   invalidDate: boolean;
+  /** 網址日期格式正確但超出資料範圍（1908-01-01～1945-09-30）時的原始值；`date` 已夾到範圍內。 */
+  adjustedFrom: string | null;
   /** §19.2.2 Q4＝b：選取政權（regime id）與面板分頁；重新整理、分享連結時還原。 */
   regime: string | null;
   tab: 'events' | 'leaders' | null;
 }
 
-/** 解析 `?date=&axis=&lang=`；日期格式錯時回預設日期並標記 invalidDate（PRD §8.11）。 */
+/** 解析 `?date=&axis=&lang=`；日期格式錯時回預設日期並標記 invalidDate（PRD §8.11）；超出資料範圍時夾到範圍內並記下 adjustedFrom。 */
 export function parseAtlasQuery(q: Record<string, string | undefined>): ParsedQuery {
   const rawDate = q['date'];
-  const dateOk = isIsoDate(rawDate);
+  const clamped = isIsoDate(rawDate) ? clampToRange(rawDate) : null;
   return {
-    date: dateOk ? rawDate : AtlasState.defaultDate,
-    invalidDate: rawDate !== undefined && !dateOk,
+    date: clamped ? clamped.date : AtlasState.defaultDate,
+    invalidDate: rawDate !== undefined && !clamped,
+    adjustedFrom: clamped?.adjusted ? (rawDate ?? null) : null,
     lang: q['lang'] === 'en' ? 'en' : 'zh-Hant',
     // 主權檢視（國界試驗 1938–1940）：只認得 sovereignty，其他一律實際控制
     axis: q['axis'] === 'sovereignty' ? 'sovereignty' : 'control',

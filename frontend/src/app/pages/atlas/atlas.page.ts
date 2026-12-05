@@ -36,6 +36,8 @@ import { Timeline, type TimelineFocus } from '../../shared/timeline/timeline';
 import { WlSelect } from '../../shared/select/select';
 import { COMPLETE_FROM, nearestDate } from '../../shared/timeline/timeline-scale';
 import { ScanRevealComponent, type ScanPhase, type ScanSnapshot } from '../../shared/map/scan-reveal';
+import { DATE_NOTICE_CLASS, campRangeNotice, clampToRange, outOfRangeNotice } from '../../core/date-range';
+import { isMapEmpty } from './atlas-empty';
 
 interface SheetInfo {
   kind: 'sov' | 'conflict' | 'control';
@@ -116,7 +118,7 @@ battlePageMode(); // 開頁當下就記住（之後網址會被改寫）
               [bp]="vp.bp()" [compact]="vp.compact()" [showCamps]="showCamps()" (campsToggle)="toggleCamps()" (datePick)="openDatePicker()" />
             }
             <div #mapArea data-testid="map-area" [attr.data-ready-for]="mapReady() ? state.date() : null" class="relative flex-1 overflow-hidden bg-[#cfdbe0]">
-              <wl-atlas-map [collection]="collection()" [labels]="allLabels()" [gaps]="gaps()" [disputeZones]="disputeZonesFc()" [selectedVersionId]="selected()?.versionId ?? null" [engineErrorText]="tr('map.engineError')"
+              <wl-atlas-map [collection]="collection()" [labels]="allLabels()" [gaps]="gaps()" [disputeZones]="disputeZonesFc()" [selectedVersionId]="selected()?.versionId ?? null" [engineErrorCopy]="engineErrorCopy()"
  [axis]="state.axis()" [reducedMotion]="motion.reduced()"
                 [fadeArmed]="fadeArmed()" (fadeConsumed)="fadeArmed.set(false)" (renderBusy)="mapRenderBusy.set($event)" (userMove)="onMapUserMove()"
                 [conflicts]="conflictIcons()" [popupEl]="mobile() ? null : conflictPopEl()?.nativeElement ?? null" [popupLngLat]="conflictLngLat()" (conflictClick)="onConflictClick($event)"
@@ -175,10 +177,15 @@ battlePageMode(); // 開頁當下就記住（之後網址會被改寫）
 
               @if (isEmpty()) {
                 <div data-testid="map-empty" class="absolute inset-0 flex items-center justify-center">
-                  <div class="wl-paper flex flex-col items-center gap-3 p-6">
+                  <div class="wl-paper flex max-w-[calc(100%-24px)] flex-col items-center gap-3 p-6 text-center">
                     <p class="wl-title2">{{ tr('map.empty') }}</p>
                     @if (nearest(); as n) {
                       <button type="button" data-testid="map-empty-jump" class="wl-btn-primary h-9 px-4" (click)="setDate(n)">{{ tr('map.emptyJump') }}（{{ n }}）</button>
+                    }
+                    <!-- 實際控制軸在早期日期沒有資料：提示可改看主權軸（日期不動） -->
+                    @if (state.axis() === 'control') {
+                      <p data-testid="map-empty-sovereignty-hint" class="wl-text2 text-wl-on-surface-variant">{{ tr('map.emptySovereigntyHint') }}</p>
+                      <button type="button" data-testid="map-empty-sovereignty" class="wl-btn-secondary h-9 px-4" (click)="setAxis('sovereignty')">{{ tr('map.emptySovereignty') }}</button>
                     }
                   </div>
                 </div>
@@ -287,7 +294,8 @@ battlePageMode(); // 開頁當下就記住（之後網址會被改寫）
             <div class="h-[var(--wl-timeline-height)] flex-none" [class.hidden]="campaignFull()" [class.pointer-events-none]="campaignMode()" [class.opacity-60]="campaignMode()" [attr.aria-disabled]="campaignMode() || null" data-testid="timeline-wrap">
               <wl-timeline [compact]="vp.compact()" [focus]="timelineFocus()" [date]="state.date()" [snapshots]="data.snapshots()" [earliestData]="data.earliestEvent()" [snapshotsStatus]="data.snapshotsStatus()" [lang]="lang()"
                 [ready]="mapReady()" (playingChange)="playing.set($event)"
-                (dateChange)="setDate($event)" (retry)="data.loadSnapshots()" (invalidInput)="onInvalidInput()" />
+                (dateChange)="setDate($event)" (retry)="data.loadSnapshots()" (invalidInput)="onInvalidInput()"
+                (rangeAdjusted)="notifyDate(outOfRange($event.requested, $event.date))" (focusExit)="onCampFocusExit($event)" />
             </div>
             <!-- 署名列（Tai 2026-11-05）：時間軸正下方獨立一列，矮、低調；不疊在地圖、圖例、出處或面板上 -->
             <footer data-testid="app-footer" class="flex h-[var(--wl-footer-height)] flex-none items-start justify-center gap-2 border-t border-wl-outline-variant/70 bg-wl-surface px-3 pb-[var(--wl-safe-bottom)] text-[10px] leading-[17px] tracking-[0.04em] whitespace-nowrap text-wl-on-surface-variant/75 select-none md:justify-between md:px-4 md:text-[10.5px] md:leading-[19px] md:tracking-[0.06em]" [class.hidden]="campaignFull()" [class.border-t-0]="vp.compact()">
@@ -885,17 +893,25 @@ export class AtlasPage {
   });
   protected readonly featureCount = computed(() => this.data.control()?.featureCollection.features.length ?? 0);
   protected readonly firstLoad = computed(() => !this.everLoaded() && this.data.controlStatus() !== 'error');
-  protected readonly isEmpty = computed(() => {
-    if (this.data.controlStatus() !== 'ok' || this.featureCount() !== 0 || this.data.showingStale()) return false;
-    if (this.data.boundarySource === 'tiles') {
-      // 圖磚模式不取 /sovereignty；以 overlay 涵蓋範圍判斷。範圍內控制區為空仍可能有國界圖磚，不算無資料。
-      const cov = this.data.tilesCoverage();
-      if (!cov) return false; // 範圍尚未載入，避免閃空態
-      const d = this.state.date();
-      return d < cov[0] || d > cov[1];
-    }
-    return this.data.sovereigntyStatus() !== 'loading' && this.sovereigntyCount() === 0;
-  });
+  protected readonly isEmpty = computed(() =>
+    isMapEmpty({
+      controlStatus: this.data.controlStatus(),
+      featureCount: this.featureCount(),
+      showingStale: this.data.showingStale(),
+      boundarySource: this.data.boundarySource,
+      tilesCoverage: this.data.tilesCoverage(),
+      date: this.state.date(),
+      axis: this.state.axis(),
+      sovereigntyLoading: this.data.sovereigntyStatus() === 'loading',
+      sovereigntyCount: this.sovereigntyCount(),
+    }),
+  );
+  /** WebGL 無法使用時地圖上的說明卡文字（中英雙語）。 */
+  protected readonly engineErrorCopy = computed(() => ({
+    title: this.tr('map.engineErrorTitle'),
+    body: this.tr('map.engineErrorBody'),
+    hints: [this.tr('map.engineErrorHintBrowser'), this.tr('map.engineErrorHintAccel')],
+  }));
   protected readonly nearest = computed(() => nearestDate(this.data.snapshots().map((s) => s.asOf), this.state.date()));
 
   protected readonly legendRegimes = computed<LegendRegime[]>(() => {
@@ -969,11 +985,16 @@ export class AtlasPage {
     void this.campaigns.loadIndex();
     void this.data.loadCampSystems();
     // 規則 4：陣營視角中日期被其他途徑（網址、跳到事件…）改到這場戰爭的時間軸範圍外 → 夾回範圍內（不換體系）
+    // 夾回時一定顯示提示，說明陣營圖層的範圍（不默默改日期）
     effect(() => {
       const f = this.timelineFocus();
       const d = this.state.date();
       if (!f || (d >= f.domain.start && d <= f.domain.end)) return;
-      untracked(() => this.state.setDate(d < f.domain.start ? f.domain.start : f.domain.end));
+      untracked(() => {
+        const to = d < f.domain.start ? f.domain.start : f.domain.end;
+        this.state.setDate(to);
+        this.notifyDate(campRangeNotice({ system: this.campSystemName(), range: f.domain, date: to, closed: false }, this.lang()));
+      });
     });
     // 「2b」補充的交戰對象名稱（可能不在畫面上，先載入政權名）
     effect(() => {
@@ -1056,6 +1077,11 @@ export class AtlasPage {
       });
     });
     if (q.invalidDate) queueMicrotask(() => this.toast?.info(t('toast.invalidDate', q.lang)));
+    // 網址日期超出資料範圍（1908-01-01～1945-09-30）：已夾到範圍內，提示說明
+    if (q.adjustedFrom) {
+      const from = q.adjustedFrom;
+      queueMicrotask(() => this.notifyDate(outOfRangeNotice(from, q.date, q.lang)));
+    }
 
     effect(() => {
       if (this.data.controlStatus() === 'ok') untracked(() => this.everLoaded.set(true));
@@ -1466,6 +1492,35 @@ export class AtlasPage {
 
   protected onInvalidInput(): void {
     this.toast?.warning(this.lang() === 'en' ? 'Use YYYY-MM-DD' : '日期格式請用 YYYY-MM-DD');
+  }
+
+  /**
+   * 日期被調整時的提示（網址、日期輸入超出資料範圍；陣營圖層範圍）：共用同一個全域 toast，
+   * 加上 `.wl-date-notice` 方便辨識。description 用於補充第二句（例：關閉陣營圖層後又夾到資料範圍）。
+   */
+  protected notifyDate(title: string, description?: string): void {
+    this.toast?.info(title, { description, class: DATE_NOTICE_CLASS });
+  }
+  protected outOfRange(requested: string, date: string): string {
+    return outOfRangeNotice(requested, date, this.lang());
+  }
+  private campSystemName(): string {
+    const sys = CAMP_SYSTEMS.find((s) => s.id === this.campSystem());
+    return sys ? (this.lang() === 'en' ? sys.en : sys.zh) : this.campSystem();
+  }
+  /**
+   * 陣營視角中輸入了這場戰爭時間軸以外的日期：保留使用者的日期（只夾到資料範圍），關閉陣營圖層並提示，
+   * 不默默夾回陣營範圍（例：二戰陣營開著輸入 1914-08-01 → 關閉陣營圖層、顯示 1914-08-01）。
+   */
+  protected onCampFocusExit(requested: string): void {
+    const f = this.timelineFocus();
+    const { date, adjusted } = clampToRange(requested);
+    const title = f
+      ? campRangeNotice({ system: this.campSystemName(), range: f.domain, date, closed: true }, this.lang())
+      : this.outOfRange(requested, date);
+    this.showCamps.set(false);
+    this.setDate(date);
+    this.notifyDate(title, f && adjusted ? this.outOfRange(requested, date) : undefined);
   }
 
   protected tr(key: I18nKey, vars?: Record<string, string | number>): string {

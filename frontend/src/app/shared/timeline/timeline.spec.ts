@@ -47,7 +47,7 @@ describe('Timeline 陣營視角縮放（Tai 2026-11-25）', () => {
     expect(all('timeline-year-label').map((e) => e.textContent?.trim())).toEqual(['1940', '1941', '1942', '1943', '1944', '1945']);
   });
 
-  it('有 focus：鍵盤、Home／End、輸入日期都夾在 domain 內', async () => {
+  it('有 focus：鍵盤、Home／End 夾在 domain 內；輸入 domain 外的日期不夾，改送 focusExit（頁面關閉陣營圖層並提示）', async () => {
     const { q, key, emitted, fixture } = await setup('1945-11-30', WW2);
     await key('ArrowRight');
     expect(emitted.at(-1)).toBe('1945-12-02');
@@ -55,11 +55,43 @@ describe('Timeline 陣營視角縮放（Tai 2026-11-25）', () => {
     expect(emitted.at(-1)).toBe('1939-06-01');
     await key('ArrowLeft', true);
     expect(emitted.at(-1)).toBe('1939-06-01');
+    const exits: string[] = [];
+    fixture.componentInstance.focusExit.subscribe((d) => exits.push(d));
+    const count = emitted.length;
     const input = q('timeline-date-input') as HTMLInputElement;
-    input.value = '1950-01-01';
+    input.value = '1914-08-01';
     input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
     await fixture.whenStable();
-    expect(emitted.at(-1)).toBe('1945-12-02');
+    expect(exits).toEqual(['1914-08-01']);
+    expect(emitted.length).toBe(count); // 沒有默默夾到 1939-06-01
+    // domain 內的日期照常
+    input.value = '1945-11-01';
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    await fixture.whenStable();
+    expect(emitted.at(-1)).toBe('1945-11-01');
+  });
+
+  it('沒有 focus：輸入超出資料範圍（1908-01-01～1945-09-30）→ 夾到範圍內並送 rangeAdjusted', async () => {
+    const { q, emitted, fixture } = await setup('1941-06-01', null);
+    const adj: { requested: string; date: string }[] = [];
+    fixture.componentInstance.rangeAdjusted.subscribe((a) => adj.push(a));
+    const input = q('timeline-date-input') as HTMLInputElement;
+    input.value = '1900-01-01';
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    await fixture.whenStable();
+    expect(emitted.at(-1)).toBe('1908-01-01');
+    expect(input.value).toBe('1908-01-01');
+    input.value = '2030-01-01';
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    await fixture.whenStable();
+    expect(emitted.at(-1)).toBe('1945-09-30');
+    expect(adj).toEqual([{ requested: '1900-01-01', date: '1908-01-01' }, { requested: '2030-01-01', date: '1945-09-30' }]);
+    // 範圍內：不提示
+    input.value = '1914-08-01';
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    await fixture.whenStable();
+    expect(emitted.at(-1)).toBe('1914-08-01');
+    expect(adj.length).toBe(2);
   });
 
   it('focus 拿掉：回到完整時間軸', async () => {

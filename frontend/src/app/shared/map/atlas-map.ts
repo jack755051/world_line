@@ -23,6 +23,7 @@ import { DISPUTE_COLOR, DISPUTE_IMAGE_ID, GAP_IMAGE_ID, GAP_STYLE, MAP_COLORS, t
 import { CAMP_VIEW_BOUNDS, factionMaskColor, factionMaskFilter, pickCardModes, type CampView, type FactionCard } from './faction-view';
 import { AtlasState, type Axis } from '../../core/atlas-state';
 import { AXIS_TRANSITION_MS } from '../../core/motion';
+import { t } from '../../core/i18n';
 import { focusMaskPath, focusPadding, geometryBounds, measuredPadding, polygonRings, type FocusInset, type LngLatBounds, type Padding } from './focus';
 import type { LngLat, PaddingOptions } from 'maplibre-gl';
 import {
@@ -509,6 +510,27 @@ import type { Campaign } from '../../core/campaign';
 /** §13 S1：zoom 小於 3 時比例尺偏差太大，隱藏。 */
 export const SCALE_MIN_ZOOM = 3;
 
+/** WebGL 無法使用時的說明卡文字。 */
+export interface EngineErrorCopy {
+  title: string;
+  body: string;
+  hints: readonly string[];
+}
+const DEFAULT_ENGINE_ERROR_COPY: EngineErrorCopy = {
+  title: t('map.engineErrorTitle', 'zh-Hant'),
+  body: t('map.engineErrorBody', 'zh-Hant'),
+  hints: [t('map.engineErrorHintBrowser', 'zh-Hant'), t('map.engineErrorHintAccel', 'zh-Hant')],
+};
+
+/**
+ * 出處（attribution）容器左緣：讓開左下的比例尺（比例尺 left＋最大寬 100px＋左右內距 12＋邊框 4，再留 8px）。
+ * 比例尺隱藏時只讓開圖例按鈕（64px）。寫進地圖容器的 CSS 變數 --wl-attrib-left（styles.css）。
+ */
+export const SCALE_BOX_MAX_WIDTH = 100 + 12 + 4;
+export function attributionLeft(pos: { left: number; hidden: boolean }, scaleShown: boolean): number {
+  return pos.hidden || !scaleShown ? 64 : Math.max(64, pos.left + SCALE_BOX_MAX_WIDTH + 8);
+}
+
 @Component({
   selector: 'wl-atlas-map',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -580,7 +602,18 @@ export const SCALE_MIN_ZOOM = 3;
       }
     </div>
     @if (engineError()) {
-      <div data-testid="map-engine-error" class="sr-only">{{ engineErrorText() }}</div>
+      <!-- WebGL 無法使用：置中說明卡（標題＋原因＋建議），蓋在空白地圖上；375／768／1280 都完整可見 -->
+      <div data-testid="map-engine-error-overlay" class="absolute inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-wl-background/80 p-3">
+        <div data-testid="map-engine-error" role="alert" class="wl-paper flex w-full max-w-[420px] flex-col gap-2 px-6 py-6 text-left">
+          <h2 data-testid="map-engine-error-title" class="wl-title2 text-wl-error">{{ engineErrorCopy().title }}</h2>
+          <p data-testid="map-engine-error-body" class="wl-text1 text-wl-on-surface">{{ engineErrorCopy().body }}</p>
+          @if (engineErrorCopy().hints.length) {
+            <ul data-testid="map-engine-error-hints" class="list-disc pl-5 wl-text2 text-wl-on-surface-variant">
+              @for (h of engineErrorCopy().hints; track h) { <li>{{ h }}</li> }
+            </ul>
+          }
+        </div>
+      </div>
     }
   `,
 })
@@ -683,7 +716,8 @@ export class AtlasMap {
   private maskFrame = 0;
   private fadeTimer: ReturnType<typeof setTimeout> | undefined;
   readonly selectedVersionId = input<string | null>(null);
-  readonly engineErrorText = input('');
+  /** WebGL 無法使用時的說明卡文字（頁面依語言提供；中英雙語）。 */
+  readonly engineErrorCopy = input<EngineErrorCopy>(DEFAULT_ENGINE_ERROR_COPY);
   readonly labels = input<ControlLabel[]>([]);
   /** 要畫的衝突圖示（頁面只傳與點選政權相關的衝突；預設空陣列＝不顯示）。 */
   readonly conflicts = input<MapConflictIcon[]>([]);
@@ -750,6 +784,9 @@ export class AtlasMap {
       el.style.left = `${pos.left}px`;
       el.style.bottom = `${pos.bottom}px`;
       el.style.display = pos.hidden || z < SCALE_MIN_ZOOM ? 'none' : '';
+      // 出處文字換行時不壓到比例尺（Tai 回報：768px 時 attribution 與「100 km」重疊）：比例尺在底部那一列時，出處容器左緣讓開比例尺
+      const sameRow = pos.bottom <= 24;
+      this.map?.getContainer().style.setProperty('--wl-attrib-left', `${attributionLeft(pos, sameRow && z >= SCALE_MIN_ZOOM)}px`);
     });
     effect(() => {
       const el = this.popupEl();

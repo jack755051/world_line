@@ -143,3 +143,26 @@ describe('Timeline 陣營視角：起點標籤與資料不完整標示（Tai 202
     expect(plain.q('timeline-incomplete-info')).not.toBeNull();
   });
 });
+
+describe('Timeline 焦點樣式與手機觸控目標', () => {
+  it('日期輸入框兩版都用 wl-date-input（:focus-visible 外框），不再 outline-none', async () => {
+    for (const compact of [false, true]) {
+      const t = await setup('1936-03-07', null);
+      t.fixture.componentRef.setInput('compact', compact);
+      await t.fixture.whenStable();
+      const input = t.q('timeline-date-input')!;
+      expect(input.classList.contains('wl-date-input')).toBe(true);
+      expect(input.classList.contains('outline-none')).toBe(false);
+    }
+  });
+
+  it('手機（compact）：播放、日期、把手、ⓘ 掛 wl-hit44（可點範圍 ≥44×44）；桌機不掛', async () => {
+    const ids = ['timeline-play', 'timeline-date-button', 'timeline-handle', 'timeline-incomplete-info'];
+    const mobile = await setup('1936-03-07', null);
+    mobile.fixture.componentRef.setInput('compact', true);
+    await mobile.fixture.whenStable();
+    for (const id of ids) expect(mobile.q(id)!.classList.contains('wl-hit44'), id).toBe(true);
+    const desk = await setup('1936-03-07', null);
+    for (const id of ids) expect(desk.q(id)!.classList.contains('wl-hit44'), id).toBe(false);
+  });
+});

@@ -28,6 +28,8 @@
   --color-wl-outline-variant: var(--wl-color-outline-variant);
   --font-wl-serif: var(--wl-font-serif);
   --font-wl-sans: var(--wl-font-sans);
+  /* Tailwind 預設 font-mono（ui-monospace…）不在設計 token 內：改對到 --wl-font-mono（top-bar 版本號、註腳上標、person-dialog、version 頁等） */
+  --font-mono: var(--wl-font-mono);
   --radius-wl-sm: var(--wl-radius-sm);
   --radius-wl-md: var(--wl-radius-md);
   --radius-wl-lg: var(--wl-radius-lg);
@@ -88,6 +90,30 @@ body {
   /* DESIGN.md：日期與數字一律等寬數字 */
   font-variant-numeric: tabular-nums;
 }
+
+/* MapLibre 控制項（縮放、出處、比例尺、popup）預設字型是 'Helvetica Neue'：改用設計 token。
+   第二個選擇器較具體，不受 maplibre-gl.css 載入順序影響；.wl-scale 自己的 serif 設定（下方，較具體）不受影響 */
+.maplibregl-map,
+.maplibregl-map .maplibregl-ctrl,
+.maplibregl-map .maplibregl-ctrl-attrib,
+.maplibregl-map .maplibregl-ctrl-scale:not(.wl-scale),
+.maplibregl-map .maplibregl-popup-content { font-family: var(--wl-font-sans); }
+
+/* §12 手機觸控目標（WCAG 2.5.8）：視覺尺寸不變，用 ::before 把可點範圍擴到至少 44×44（置中）。
+   元素本身須已定位（relative／absolute）；input 不能有偽元素，改掛在包著它的 label 上。 */
+.wl-hit44::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+
+/* 時間軸日期輸入框的鍵盤焦點（桌機與手機兩版共用）：與其他控制項相同的 2px --wl-color-primary 外框 */
+.wl-date-input { outline: none; }
+.wl-date-input:focus-visible { outline: 2px solid var(--wl-color-primary); outline-offset: 2px; border-radius: 2px; }
 
 /* MapLibre 版權標示改用紙色 */
 .maplibregl-ctrl-attrib { background: rgba(250, 247, 240, 0.85) !important; font-size: 10px; }

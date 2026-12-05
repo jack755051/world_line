@@ -38,6 +38,7 @@ import { COMPLETE_FROM, nearestDate } from '../../shared/timeline/timeline-scale
 import { ScanRevealComponent, type ScanPhase, type ScanSnapshot } from '../../shared/map/scan-reveal';
 import { DATE_NOTICE_CLASS, campRangeNotice, clampToRange, outOfRangeNotice } from '../../core/date-range';
 import { isMapEmpty } from './atlas-empty';
+import { syncDocumentLang } from '../../core/doc-lang';
 
 interface SheetInfo {
   kind: 'sov' | 'conflict' | 'control';
@@ -982,6 +983,8 @@ export class AtlasPage {
   private debounce: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
+    // <html lang> 與分頁標題跟著介面語言（英文時 lang="en"、標題英文）
+    syncDocumentLang(this.state.lang, { title: true });
     void this.campaigns.loadIndex();
     void this.data.loadCampSystems();
     // 規則 4：陣營視角中日期被其他途徑（網址、跳到事件…）改到這場戰爭的時間軸範圍外 → 夾回範圍內（不換體系）

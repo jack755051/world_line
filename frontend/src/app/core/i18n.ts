@@ -152,6 +152,11 @@ const DICT = {
   'map.engineErrorBody': { 'zh-Hant': '這個瀏覽器沒有啟用 WebGL，地圖引擎無法啟動。', en: 'WebGL is not available in this browser, so the map engine cannot start.' },
   'map.engineErrorHintBrowser': { 'zh-Hant': '改用支援 WebGL 的瀏覽器（最新版 Chrome、Edge、Firefox 或 Safari）', en: 'Use a browser with WebGL support (a current Chrome, Edge, Firefox or Safari)' },
   'map.engineErrorHintAccel': { 'zh-Hant': '在瀏覽器設定中開啟「硬體加速」後重新整理頁面', en: 'Turn on hardware acceleration in the browser settings, then reload the page' },
+  // 分頁標題（主地圖頁；<html lang> 與 document.title 跟著介面語言，core/doc-lang.ts）
+  'app.docTitle': { 'zh-Hant': 'Sanring World Line', en: 'Sanring World Line — 1908–1945' },
+  // 戰役頁標題：載入中與載入失敗不可同時出現
+  'campaign.loading': { 'zh-Hant': '載入中…', en: 'Loading…' },
+  'campaign.errorTitle': { 'zh-Hant': '戰役資料載入失敗', en: 'Campaign failed to load' },
   'untranslated': { 'zh-Hant': '未翻譯', en: 'Untranslated' },
   'theater.west-europe': { 'zh-Hant': '西歐', en: 'Western Europe' },
 } as const satisfies Record<string, Record<Lang, string>>;

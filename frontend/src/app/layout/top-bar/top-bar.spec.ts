@@ -116,3 +116,35 @@ describe('TopBar：§12 手機精簡版', () => {
     expect(camps).toBe(2);
   });
 });
+
+describe('TopBar：平板（md）頂列不溢位、手機觸控目標', () => {
+  it('md：品牌文字只留給螢幕閱讀器、間距縮小；xl 維持原樣', async () => {
+    const { fixture } = setup(true);
+    fixture.componentRef.setInput('bp', 'md');
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const header = el.querySelector('[data-testid="topbar"]')!;
+    expect(el.querySelector('[data-testid="topbar-brand"]')!.classList.contains('sr-only')).toBe(true);
+    expect(header.classList.contains('gap-2')).toBe(true);
+    expect(header.classList.contains('px-3')).toBe(true);
+    expect(header.classList.contains('gap-4')).toBe(false);
+    expect(el.querySelector('[data-testid="topbar-actions"]')!.classList.contains('gap-2')).toBe(true);
+    expect(el.querySelector('[data-testid="legend-toggle"]')).not.toBeNull();
+    fixture.componentRef.setInput('bp', 'xl');
+    await fixture.whenStable();
+    expect(el.querySelector('[data-testid="topbar-brand"]')!.classList.contains('sr-only')).toBe(false);
+    expect(header.classList.contains('gap-4')).toBe(true);
+    expect(header.classList.contains('px-4')).toBe(true);
+  });
+
+  it('手機（compact）：地圖／陣營切換掛 wl-hit44；桌機不掛', async () => {
+    const { fixture } = setup(true);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('[data-testid="view-mode-map"]')!.classList.contains('wl-hit44')).toBe(false);
+    fixture.componentRef.setInput('compact', true);
+    await fixture.whenStable();
+    expect(el.querySelector('[data-testid="view-mode-map"]')!.classList.contains('wl-hit44')).toBe(true);
+    expect(el.querySelector('[data-testid="camp-layer-toggle"]')!.classList.contains('wl-hit44')).toBe(true);
+  });
+});

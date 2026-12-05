@@ -9,6 +9,7 @@ import { WorldLineApi } from '../../core/api/world-line-api';
 import { MotionService } from '../../core/motion';
 import { interpolate, planMorph, sourcedBorders, type BorderFC, type MorphPlan } from '../../core/border-morph';
 import { CampaignCard } from '../../shared/campaign-card/campaign-card';
+import { campaignPageTitle } from '../../core/campaign-title';
 import { MAPLIBRE_WORKER_URL, buildBaseStyle } from '../../shared/map/atlas-map';
 import {
   ARROWHEAD_IMAGE, CAMPAIGN_LAYER_IDS, CAMPAIGN_SOURCES, FRONT_COLOR, arrowheadImage, campaignFilters, campaignLayers, campaignSourceData,
@@ -55,7 +56,7 @@ const EMPTY_FC: BorderFC = { type: 'FeatureCollection', features: [] };
       <button type="button" data-testid="campaign-back" class="flex h-11 min-w-11 flex-none items-center gap-1 rounded px-2 wl-text2 font-semibold hover:bg-wl-surface-container"
         [attr.data-has-return]="!!snapshot()" (click)="back()">← {{ mobile() ? (snapshot() ? '返回' : '地圖') : backLabel() }}</button>
       <div class="min-w-0 flex-1">
-        <h1 data-testid="campaign-page-title" class="truncate wl-title2 leading-tight">{{ campaign()?.name_zh ?? (status() === 'error' ? '戰役' : '載入中…') }}</h1>
+        <h1 data-testid="campaign-page-title" class="truncate wl-title2 leading-tight" [attr.data-title-state]="status() === 'error' ? 'error' : campaign() ? 'ready' : 'loading'">{{ pageTitle() }}</h1>
         @if (!mobile() && campaign(); as c) { <div class="wl-text2 text-wl-on-surface-variant">{{ c.start }} – {{ c.end_inclusive }}</div> }
       </div>
       @if (mobile()) {
@@ -121,6 +122,7 @@ export class CampaignPage {
   protected readonly campaign = signal<Campaign | null>(null);
   protected readonly source = signal<CampaignSourceKind | null>(null);
   protected readonly status = signal<CampaignStatus>('loading');
+  protected readonly pageTitle = computed(() => campaignPageTitle(this.campaign()?.name_zh, this.status()));
   protected readonly phase = signal(1);
   protected readonly mapReady = signal(false);
   protected readonly bordersFor = signal<string | null>(null);

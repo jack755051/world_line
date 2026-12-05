@@ -66,6 +66,9 @@
   /* 字型：標題襯線、內文無襯線（Noto Serif TC／Noto Sans TC，Latin 用 Noto Serif／Noto Sans） */
   --wl-font-serif: 'Noto Serif TC', 'Noto Serif', serif;
   --wl-font-sans: 'Noto Sans TC', 'Noto Sans', sans-serif;
+  /* 版本號、註腳上標、日期期間等「數字字串」：沿用 Noto Sans TC（等寬數字由元素自己加 tabular-nums），缺字時才退 monospace。
+     styles.css 的 @theme 把 Tailwind --font-mono 對到這裡，所以所有 font-mono 都吃這個 token。 */
+  --wl-font-mono: 'Noto Sans TC', 'Noto Sans', monospace;
 
   /* 字級（只有這幾種） */
   --wl-type-display-family: var(--wl-font-serif);

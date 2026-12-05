@@ -6,6 +6,7 @@ import { ReleaseInfoService, shortTime } from '../../core/release-info';
 import { AtlasState } from '../../core/atlas-state';
 import { localized, t, type Lang } from '../../core/i18n';
 import type { LocalizedText } from '../../core/api/api-types';
+import { syncDocumentLang } from '../../core/doc-lang';
 import { parseReleases, RELEASES_URL, type ReleaseNote } from '../../core/releases';
 
 /**
@@ -106,6 +107,11 @@ export class VersionPage implements OnInit {
   protected readonly untranslated = computed(() => t('untranslated', this.lang()));
 
   protected readonly releases = signal<ReleaseNote[] | null>(null);
+
+  constructor() {
+    // <html lang> 跟著版本頁語言（?lang=en）；分頁標題由路由 title 負責，這裡不覆寫
+    syncDocumentLang(this.lang);
+  }
   protected readonly releasesError = signal(false);
 
   protected tx(text: LocalizedText): { text: string; untranslated: boolean } {

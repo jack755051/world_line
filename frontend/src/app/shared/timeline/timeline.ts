@@ -59,23 +59,24 @@ const SPEEDS: readonly TimelineSpeed[] = ['day', 'week', 'month'];
       <section data-testid="timeline" data-compact="true" class="relative flex h-full flex-col border-t border-wl-outline-variant bg-wl-surface"
         [attr.aria-label]="lang() === 'en' ? 'Timeline' : '時間軸'">
         <div class="flex h-[24px] flex-none items-center gap-2 px-3 pt-1">
-          <button type="button" class="wl-icon-btn wl-outlined flex-none" [class.!size-8]="compact()" data-testid="timeline-play" [attr.aria-pressed]="playing()" [attr.data-playing]="playing() ? 'true' : null"
+          <button type="button" class="wl-icon-btn wl-outlined flex-none" [class.!size-8]="compact()" [class.relative]="compact()" [class.wl-hit44]="compact()" data-testid="timeline-play" [attr.aria-pressed]="playing()" [attr.data-playing]="playing() ? 'true' : null"
             [attr.aria-label]="playing() ? tr('timeline.pause') : tr('timeline.play')" [attr.title]="(playing() ? tr('timeline.pause') : tr('timeline.play')) + '（' + tr('timeline.key.space') + '）'"
             (click)="togglePlay()">
             @if (playing()) { <svg lucidePause class="size-3.5"></svg> } @else { <svg lucidePlay class="size-3.5"></svg> }
           </button>
 
           <!-- 日期按鈕：外觀是按鈕，點了可直接輸入 YYYY-MM-DD（沿用既有日期欄，Enter／離開時送出） -->
-          <label data-testid="timeline-date-button" class="flex h-7 flex-none cursor-text items-center gap-1.5 rounded-wl-md border border-wl-outline bg-wl-surface-bright px-2 hover:bg-wl-surface-container focus-within:outline-2 focus-within:outline-wl-primary">
+          <label data-testid="timeline-date-button" class="flex h-7 flex-none cursor-text items-center gap-1.5 rounded-wl-md border border-wl-outline bg-wl-surface-bright px-2 hover:bg-wl-surface-container"
+            [class.relative]="compact()" [class.wl-hit44]="compact()">
             <svg lucideCalendar class="size-3.5 flex-none text-wl-on-surface-variant" aria-hidden="true"></svg>
             <span class="sr-only">{{ tr('timeline.dateInput') }}</span>
             <input data-testid="timeline-date-input" type="text" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10"
-              [class.w-[84px]]="!compact() || editing()" [class.w-[60px]]="compact() && !editing()" class="bg-transparent wl-text2 font-semibold text-wl-on-surface tabular-nums outline-none"
+              [class.w-[84px]]="!compact() || editing()" [class.w-[60px]]="compact() && !editing()" class="wl-date-input bg-transparent wl-text2 font-semibold text-wl-on-surface tabular-nums"
               [value]="inputValue()" (focus)="editing.set(true)" (keydown.enter)="commitInput($event)" (blur)="editing.set(false); commitInput($event)" (keydown.escape)="cancelInput($event)" />
           </label>
           @if (incomplete()) {
             <span data-testid="timeline-incomplete-info" tabindex="0" role="img" class="flex size-6 flex-none items-center justify-center rounded-full text-wl-on-surface-variant hover:bg-wl-surface-container focus-visible:outline-2 focus-visible:outline-wl-primary"
-              [attr.aria-label]="tr('map.incomplete')" [attr.title]="tr('map.incomplete')"><svg lucideInfo class="size-4" aria-hidden="true"></svg></span>
+              [class.relative]="compact()" [class.wl-hit44]="compact()" [attr.aria-label]="tr('map.incomplete')" [attr.title]="tr('map.incomplete')"><svg lucideInfo class="size-4" aria-hidden="true"></svg></span>
           }
 
           <span class="flex-1"></span>
@@ -132,7 +133,7 @@ const SPEEDS: readonly TimelineSpeed[] = ['day', 'week', 'month'];
               <span data-testid="timeline-start-label" [class.mt-[6px]]="!compact()" [class.mt-[1px]]="compact()" class="pointer-events-none absolute left-0 top-1/2 font-wl-serif text-[12px] leading-[14px] text-wl-on-surface-variant tabular-nums">{{ sl }}</span>
             }
             <div data-testid="timeline-handle" role="slider" tabindex="0"
-              [class.-mt-[12px]]="!compact()" [class.-ml-[6px]]="!compact()" [class.size-3]="!compact()" [class.-mt-[20px]]="compact()" [class.-ml-[12px]]="compact()" [class.size-6]="compact()"
+              [class.-mt-[12px]]="!compact()" [class.-ml-[6px]]="!compact()" [class.size-3]="!compact()" [class.-mt-[20px]]="compact()" [class.-ml-[12px]]="compact()" [class.size-6]="compact()" [class.wl-hit44]="compact()"
               class="absolute top-1/2 rounded-full border-2 border-wl-surface bg-wl-primary shadow outline-offset-2 focus-visible:outline-2 focus-visible:outline-wl-primary"
               [style.left.%]="handleF() * 100" [attr.aria-label]="tr('timeline.handle')" [attr.aria-valuemin]="dayMin()" [attr.aria-valuemax]="dayMax()"
               [attr.aria-valuenow]="dayNow()" [attr.aria-valuetext]="date()" (keydown)="onKey($event)" (pointerdown)="onPointerDown($event)"></div>
@@ -148,18 +149,19 @@ const SPEEDS: readonly TimelineSpeed[] = ['day', 'week', 'month'];
     } @else {
     <section data-testid="timeline" class="relative flex h-full items-center gap-2 border-t border-wl-outline-variant bg-wl-surface px-3"
       [attr.aria-label]="lang() === 'en' ? 'Timeline' : '時間軸'">
-      <button type="button" class="wl-icon-btn wl-outlined flex-none" [class.!size-8]="compact()" data-testid="timeline-play" [attr.aria-pressed]="playing()" [attr.data-playing]="playing() ? 'true' : null"
+      <button type="button" class="wl-icon-btn wl-outlined flex-none" [class.!size-8]="compact()" [class.relative]="compact()" [class.wl-hit44]="compact()" data-testid="timeline-play" [attr.aria-pressed]="playing()" [attr.data-playing]="playing() ? 'true' : null"
         [attr.aria-label]="playing() ? tr('timeline.pause') : tr('timeline.play')" [attr.title]="(playing() ? tr('timeline.pause') : tr('timeline.play')) + '（' + tr('timeline.key.space') + '）'"
         (click)="togglePlay()">
         @if (playing()) { <svg lucidePause class="size-3.5"></svg> } @else { <svg lucidePlay class="size-3.5"></svg> }
       </button>
 
       <!-- 日期按鈕：外觀是按鈕，點了可直接輸入 YYYY-MM-DD（沿用既有日期欄，Enter／離開時送出） -->
-      <label data-testid="timeline-date-button" class="flex h-7 flex-none cursor-text items-center gap-1.5 rounded-wl-md border border-wl-outline bg-wl-surface-bright px-2 hover:bg-wl-surface-container focus-within:outline-2 focus-within:outline-wl-primary">
+      <label data-testid="timeline-date-button" class="flex h-7 flex-none cursor-text items-center gap-1.5 rounded-wl-md border border-wl-outline bg-wl-surface-bright px-2 hover:bg-wl-surface-container"
+            [class.relative]="compact()" [class.wl-hit44]="compact()">
         <svg lucideCalendar class="size-3.5 flex-none text-wl-on-surface-variant" aria-hidden="true"></svg>
         <span class="sr-only">{{ tr('timeline.dateInput') }}</span>
         <input data-testid="timeline-date-input" type="text" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10"
-          [class.w-[84px]]="!compact() || editing()" [class.w-[60px]]="compact() && !editing()" class="bg-transparent wl-text2 font-semibold text-wl-on-surface tabular-nums outline-none"
+          [class.w-[84px]]="!compact() || editing()" [class.w-[60px]]="compact() && !editing()" class="wl-date-input bg-transparent wl-text2 font-semibold text-wl-on-surface tabular-nums"
           [value]="inputValue()" (focus)="editing.set(true)" (keydown.enter)="commitInput($event)" (blur)="editing.set(false); commitInput($event)" (keydown.escape)="cancelInput($event)" />
       </label>
       @if (incomplete()) {
@@ -192,7 +194,7 @@ const SPEEDS: readonly TimelineSpeed[] = ['day', 'week', 'month'];
           <span data-testid="timeline-start-label" [class.mt-[6px]]="!compact()" [class.mt-[1px]]="compact()" class="pointer-events-none absolute left-0 top-1/2 font-wl-serif text-[12px] leading-[14px] text-wl-on-surface-variant tabular-nums">{{ sl }}</span>
         }
         <div data-testid="timeline-handle" role="slider" tabindex="0"
-          [class.-mt-[12px]]="!compact()" [class.-ml-[6px]]="!compact()" [class.size-3]="!compact()" [class.-mt-[20px]]="compact()" [class.-ml-[12px]]="compact()" [class.size-6]="compact()"
+          [class.-mt-[12px]]="!compact()" [class.-ml-[6px]]="!compact()" [class.size-3]="!compact()" [class.-mt-[20px]]="compact()" [class.-ml-[12px]]="compact()" [class.size-6]="compact()" [class.wl-hit44]="compact()"
           class="absolute top-1/2 rounded-full border-2 border-wl-surface bg-wl-primary shadow outline-offset-2 focus-visible:outline-2 focus-visible:outline-wl-primary"
           [style.left.%]="handleF() * 100" [attr.aria-label]="tr('timeline.handle')" [attr.aria-valuemin]="dayMin()" [attr.aria-valuemax]="dayMax()"
           [attr.aria-valuenow]="dayNow()" [attr.aria-valuetext]="date()" (keydown)="onKey($event)" (pointerdown)="onPointerDown($event)"></div>

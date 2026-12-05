@@ -56,7 +56,7 @@ const AXIS_PROP = { right: 'xPercent', bottom: 'yPercent' } as const;
             }
           </sanring-sheet-header>
           @if (bodyHidden()) {
-            <button type="button" data-testid="regime-sheet-expand" class="flex-none px-4 pb-2 text-left text-[12px] text-wl-on-surface-variant" (click)="snapChange.emit('half')">{{ lang() === 'en' ? 'Swipe up or tap for details' : '往上滑或點一下看詳細資料' }}</button>
+            <button type="button" data-testid="regime-sheet-expand" class="wl-hit44 relative flex-none px-4 pb-2 text-left text-[12px] text-wl-on-surface-variant" (click)="snapChange.emit('half')">{{ lang() === 'en' ? 'Swipe up or tap for details' : '往上滑或點一下看詳細資料' }}</button>
           }
           <div data-testid="regime-sheet-body" class="flex min-h-0 flex-1 flex-col" [class.px-4]="side() === 'bottom'" [class.pb-2]="side() === 'bottom'"
             [class.hidden]="bodyHidden()"><ng-content /></div>

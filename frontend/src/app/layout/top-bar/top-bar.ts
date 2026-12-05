@@ -60,10 +60,13 @@ import { ReleaseInfoService } from '../../core/release-info';
         </div>
       </header>
     } @else {
-    <header data-testid="topbar" class="flex h-[var(--wl-topbar-height)] items-center gap-4 border-b border-wl-outline-variant bg-wl-surface px-4">
+    <!-- 平板（md，768–1023px）頂列放不下（768px 時右側群組超出約 14px）：間距縮小（gap-2、px-3、右側 gap-2）、
+         品牌文字只留 logo（文字改 sr-only 給螢幕閱讀器）、紀錄 chip 可縮（min-w-0）；≥1024 與手機版不變 -->
+    <header data-testid="topbar" class="flex h-[var(--wl-topbar-height)] min-w-0 items-center border-b border-wl-outline-variant bg-wl-surface"
+      [class.gap-4]="bp() !== 'md'" [class.px-4]="bp() !== 'md'" [class.gap-2]="bp() === 'md'" [class.px-3]="bp() === 'md'">
       <span class="flex flex-none items-center gap-2">
         <img src="logo.svg" alt="" width="28" height="28" class="size-7 flex-none rounded-[6px]" aria-hidden="true" />
-        <span class="whitespace-nowrap font-wl-serif text-[17px] font-semibold tracking-wide text-wl-on-surface">Sanring World Line</span>
+        <span data-testid="topbar-brand" class="whitespace-nowrap font-wl-serif text-[17px] font-semibold tracking-wide text-wl-on-surface" [class.sr-only]="bp() === 'md'">Sanring World Line</span>
         <!-- 版本號（Tai 2026-11-15：一眼看得出目前版本）：只寫版本號，與 logo 同高置中；點了到「版本資訊」頁。平板寬度（md，768–1023px）頂列放不下，不顯示 -->
         @if (bp() !== 'md') {
         <a [attr.href]="versionHref()" data-testid="topbar-version" class="inline-flex h-7 items-center whitespace-nowrap font-mono text-[11px] leading-none text-wl-on-surface-variant hover:text-wl-on-surface hover:underline"
@@ -76,8 +79,8 @@ import { ReleaseInfoService } from '../../core/release-info';
       } @else {
         <h1 data-testid="topbar-date" class="whitespace-nowrap tabular-nums" [class.wl-display]="bp() !== 'md'" [class.wl-title1]="bp() === 'md'" [attr.datetime]="date()">{{ display() }}</h1>
       }
-      <wl-interp-chip [status]="controlStatus()" [theaters]="theaters()" [featureCount]="featureCount()" [lang]="lang()" (jump)="jump.emit($event)" />
-      <div class="ml-auto flex items-center gap-3">
+      <wl-interp-chip class="min-w-0 shrink"[status]="controlStatus()" [theaters]="theaters()" [featureCount]="featureCount()" [lang]="lang()" (jump)="jump.emit($event)" />
+      <div data-testid="topbar-actions" class="ml-auto flex flex-none items-center" [class.gap-3]="bp() !== 'md'" [class.gap-2]="bp() === 'md'">
         <ng-container [ngTemplateOutlet]="axisSeg" />
         <ng-container [ngTemplateOutlet]="langSeg" />
         <!-- 地圖｜陣營（Tai 2026-11-24：陣營視角是主角）；體系與取景是第二層，放在地圖上的陣營面板 -->
@@ -97,8 +100,9 @@ import { ReleaseInfoService } from '../../core/release-info';
     </ng-template>
     <ng-template #viewSeg>
       <div class="wl-seg flex-none" role="group" data-testid="view-mode-toggle" [attr.data-mode]="showCamps() ? 'camps' : 'map'" [attr.aria-label]="tr('view.mode')">
-        <button type="button" class="whitespace-nowrap" data-testid="view-mode-map" [attr.aria-pressed]="!showCamps()" (click)="setCamps(false)">{{ tr('view.map') }}</button>
-        <button type="button" class="whitespace-nowrap" data-testid="camp-layer-toggle" [attr.aria-pressed]="showCamps()" (click)="setCamps(true)"><span data-testid="view-mode-camps">{{ tr('view.camps') }}</span></button>
+        <!-- 手機：視覺高度不變，可點範圍用 ::before 擴到 44×44（.wl-hit44，§12／WCAG 2.5.8） -->
+        <button type="button" class="whitespace-nowrap" data-testid="view-mode-map" [class.relative]="compact()" [class.wl-hit44]="compact()" [attr.aria-pressed]="!showCamps()" (click)="setCamps(false)">{{ tr('view.map') }}</button>
+        <button type="button" class="whitespace-nowrap" data-testid="camp-layer-toggle" [class.relative]="compact()" [class.wl-hit44]="compact()" [attr.aria-pressed]="showCamps()" (click)="setCamps(true)"><span data-testid="view-mode-camps">{{ tr('view.camps') }}</span></button>
       </div>
     </ng-template>
     <ng-template #langSeg>

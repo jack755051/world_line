@@ -120,6 +120,10 @@ body {
 /* 出處文字讓開左下 ⓘ 圖例按鈕（§10-3：距左 12px、寬 40px，再留 12px）；比例尺顯示在底列時再讓開比例尺
    （--wl-attrib-left 由 AtlasMap 依比例尺位置寫入地圖容器，避免 768–1023px 出處換行後壓到「100 km」） */
 .maplibregl-ctrl-bottom-right { left: var(--wl-attrib-left, 64px); }
+/* 讓開比例尺後出處會換成兩行、蓋住地圖底部約 40px：出處底塊不攔點擊（點擊穿透到地圖，才點得到下方政權），只有連結與收合鈕可點 */
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib { pointer-events: none; }
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib a,
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib summary { pointer-events: auto; }
 
 /* §13 K1：衝突小卡用 MapLibre Popup 錨定；卡片自己有紙色底與陰影 */
 .wl-conflict-popup .maplibregl-popup-content { padding: 0; background: transparent; box-shadow: none; }

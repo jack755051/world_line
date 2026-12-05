@@ -166,3 +166,22 @@ describe('Timeline 焦點樣式與手機觸控目標', () => {
     for (const id of ids) expect(desk.q(id)!.classList.contains('wl-hit44'), id).toBe(false);
   });
 });
+
+describe('Timeline 日期輸入框：focus 時全選', () => {
+  it('精簡版：focus 後值換成完整日期且整段被選取（直接輸入就覆蓋舊值）；commitInput 行為不變', async () => {
+    const tl = await setup('1941-06-22', null);
+    tl.fixture.componentRef.setInput('compact', true);
+    await tl.fixture.whenStable();
+    const input = tl.q('timeline-date-input') as HTMLInputElement;
+    expect(input.value).toBe('1941-06');
+    input.focus();
+    input.dispatchEvent(new FocusEvent('focus'));
+    await tl.fixture.whenStable();
+    expect(input.value).toBe('1941-06-22');
+    expect([input.selectionStart, input.selectionEnd]).toEqual([0, 10]);
+    input.value = '1942-01-01';
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    await tl.fixture.whenStable();
+    expect(tl.emitted.at(-1)).toBe('1942-01-01');
+  });
+});

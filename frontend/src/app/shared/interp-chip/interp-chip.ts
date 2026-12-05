@@ -27,11 +27,15 @@ export function chipMode(status: LoadStatus, theaters: readonly TheaterStateDto[
     @switch (mode()) {
       @case ('loading') { <span data-testid="interp-chip" class="wl-text2 text-wl-on-surface-variant"><sanring-spinner size="sm" [ariaLabel]="'loading'" /></span> }
       @case ('attested') { <span data-testid="interp-chip" data-state="attested" class="wl-stamp">{{ tr('chip.attested') }}</span> }
-      @case ('unknown') { <span data-testid="interp-chip" data-state="unknown" class="wl-chip-warn" role="status">{{ tr('chip.unknown') }}</span> }
+      @case ('unknown') {
+        <span data-testid="interp-chip" data-state="unknown" class="wl-chip-warn whitespace-nowrap" role="status"
+          [attr.aria-label]="short() ? tr('chip.unknown') : null" [attr.title]="short() ? tr('chip.unknown') : null">{{ short() ? tr('chip.unknown.short') : tr('chip.unknown') }}</span>
+      }
       @case ('interpolated') {
         <sanring-popover [(isOpen)]="open">
-          <button sanringPopoverTrigger type="button" data-testid="interp-chip" data-state="interpolated" class="wl-chip-interp cursor-pointer">
-            {{ label() }}
+          <button sanringPopoverTrigger type="button" data-testid="interp-chip" data-state="interpolated" class="wl-chip-interp cursor-pointer whitespace-nowrap"
+            [attr.aria-label]="short() ? label() : null" [attr.title]="short() ? label() : null">
+            {{ short() ? shortLabel() : label() }}
           </button>
           <sanring-popover-content class="w-[360px] rounded-[var(--wl-radius-lg)] bg-wl-surface border-wl-outline-variant p-4 shadow-[var(--wl-shadow-panel)]">
             <div data-testid="interp-popover" class="flex flex-col gap-3 wl-text2">
@@ -65,6 +69,9 @@ export class InterpChip {
   readonly mode = computed(() => chipMode(this.status(), this.theaters(), this.featureCount()));
   protected readonly rows = computed(() => (this.theaters() ?? []).filter((x) => x.state !== 'attested'));
   protected readonly label = computed(() => t('chip.interpolated', this.lang(), { n: this.rows().length }));
+  /** 短文案（平板頂列用）：畫面顯示短字，aria-label／title 保留全文。 */
+  readonly short = input(false);
+  protected readonly shortLabel = computed(() => t('chip.interpolated.short', this.lang(), { n: this.rows().length }));
 
   protected tr(key: I18nKey): string {
     return t(key, this.lang());

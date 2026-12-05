@@ -128,13 +128,44 @@ describe('TopBar：平板（md）頂列不溢位、手機觸控目標', () => {
     expect(header.classList.contains('gap-2')).toBe(true);
     expect(header.classList.contains('px-3')).toBe(true);
     expect(header.classList.contains('gap-4')).toBe(false);
-    expect(el.querySelector('[data-testid="topbar-actions"]')!.classList.contains('gap-2')).toBe(true);
+    expect(el.querySelector('[data-testid="topbar-actions"]')!.classList.contains('gap-1.5')).toBe(true);
     expect(el.querySelector('[data-testid="legend-toggle"]')).not.toBeNull();
     fixture.componentRef.setInput('bp', 'xl');
     await fixture.whenStable();
     expect(el.querySelector('[data-testid="topbar-brand"]')!.classList.contains('sr-only')).toBe(false);
     expect(header.classList.contains('gap-4')).toBe(true);
     expect(header.classList.contains('px-4')).toBe(true);
+  });
+
+  it('md 英文：軸切換不固定 120px（舊版 Sovereignty 溢出蓋住「中」），按鈕依文字寬度、縮內距；chip 用短文案；xl 不變', async () => {
+    const { fixture } = setup(true);
+    fixture.componentRef.setInput('bp', 'md');
+    fixture.componentRef.setInput('lang', 'en');
+    fixture.componentRef.setInput('controlStatus', 'ready');
+    fixture.componentRef.setInput('featureCount', 3);
+    fixture.componentRef.setInput('theaters', [{ theaterCode: 'west', state: 'interpolated', prevSnapshot: null, nextSnapshot: null }] as never);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const axis = el.querySelector('[data-testid="axis-toggle"]')!;
+    const sov = el.querySelector('[data-testid="axis-toggle-sovereignty"]')!;
+    expect(axis.classList.contains('w-[120px]')).toBe(false);
+    expect(axis.classList.contains('flex-none')).toBe(true);
+    expect(sov.textContent!.trim()).toBe('Sovereignty'); // 文案維持完整字
+    for (const id of ['axis-toggle-control', 'axis-toggle-sovereignty', 'view-mode-map', 'camp-layer-toggle', 'lang-toggle-zh', 'lang-toggle-en']) {
+      expect(el.querySelector(`[data-testid="${id}"]`)!.classList.contains('px-1.5')).toBe(true);
+    }
+    expect(sov.classList.contains('flex-1')).toBe(false);
+    const chip = el.querySelector('[data-testid="interp-chip"]')!;
+    expect(chip.textContent!.trim()).toBe('Interp. · 1');
+    expect(chip.getAttribute('aria-label')).toBe('Interpolated · 1 theaters');
+    expect(el.querySelector('wl-interp-chip')!.classList.contains('overflow-hidden')).toBe(true);
+
+    fixture.componentRef.setInput('bp', 'xl');
+    await fixture.whenStable();
+    expect(sov.classList.contains('flex-1')).toBe(true);
+    expect(sov.classList.contains('px-1.5')).toBe(false);
+    expect(chip.textContent!.trim()).toBe('Interpolated · 1 theaters');
+    expect(chip.getAttribute('aria-label')).toBeNull();
   });
 
   it('手機（compact）：地圖／陣營切換掛 wl-hit44；桌機不掛', async () => {

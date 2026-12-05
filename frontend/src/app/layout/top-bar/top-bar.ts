@@ -79,8 +79,9 @@ import { ReleaseInfoService } from '../../core/release-info';
       } @else {
         <h1 data-testid="topbar-date" class="whitespace-nowrap tabular-nums" [class.wl-display]="bp() !== 'md'" [class.wl-title1]="bp() === 'md'" [attr.datetime]="date()">{{ display() }}</h1>
       }
-      <wl-interp-chip class="min-w-0 shrink"[status]="controlStatus()" [theaters]="theaters()" [featureCount]="featureCount()" [lang]="lang()" (jump)="jump.emit($event)" />
-      <div data-testid="topbar-actions" class="ml-auto flex flex-none items-center" [class.gap-3]="bp() !== 'md'" [class.gap-2]="bp() === 'md'">
+      <!-- md：chip 顯示短文案（全文在 aria-label／title），真的放不下時裁切而不是壓到右側按鈕 -->
+      <wl-interp-chip class="min-w-0 shrink" [class.overflow-hidden]="bp() === 'md'" [short]="bp() === 'md'" [status]="controlStatus()" [theaters]="theaters()" [featureCount]="featureCount()" [lang]="lang()" (jump)="jump.emit($event)" />
+      <div data-testid="topbar-actions" class="ml-auto flex flex-none items-center" [class.gap-3]="bp() !== 'md'" [class.gap-1.5]="bp() === 'md'">
         <ng-container [ngTemplateOutlet]="axisSeg" />
         <ng-container [ngTemplateOutlet]="langSeg" />
         <!-- 地圖｜陣營（Tai 2026-11-24：陣營視角是主角）；體系與取景是第二層，放在地圖上的陣營面板 -->
@@ -90,25 +91,28 @@ import { ReleaseInfoService } from '../../core/release-info';
       </div>
     </header>
     }
+    <!-- 平板（md）：軸切換不再固定 120px（英文「Control｜Sovereignty」約 155px，舊版會溢出蓋住語言切換的「中」），
+         改成依文字自然寬度（flex-none、w-auto），並把三組分段切換的按鈕左右內距從 10px 縮到 6px（px-1.5）、右側群組間距縮到 6px 補回空間。
+         按鈕不用 flex-1：容器寬度自動時 flex-basis 0 會讓兩顆等寬（＝較長那顆的兩倍），反而更寬。≥1024 與手機不變。 -->
     <ng-template #axisSeg>
       <div class="wl-seg wl-seg-anim" role="group" data-testid="axis-toggle" [attr.data-axis]="axis()" [attr.aria-label]="lang() === 'en' ? 'View' : '檢視'"
-        [class.w-[120px]]="bp() === 'md'" [class.w-full]="compact()">
+        [class.flex-none]="bp() === 'md'" [class.w-full]="compact()">
         <span #thumb class="wl-seg-thumb" data-testid="axis-toggle-thumb" aria-hidden="true"></span>
-        <button #btnControl type="button" class="flex-1 whitespace-nowrap" data-testid="axis-toggle-control" [class.!h-11]="compact()" [attr.aria-pressed]="axis() === 'control'" (click)="pick('control')">{{ tr('axis.control') }}</button>
-        <button #btnSov type="button" class="flex-1 whitespace-nowrap" data-testid="axis-toggle-sovereignty" [class.!h-11]="compact()" [attr.aria-pressed]="axis() === 'sovereignty'" (click)="pick('sovereignty')">{{ tr('axis.sovereignty') }}</button>
+        <button #btnControl type="button" class="whitespace-nowrap" data-testid="axis-toggle-control" [class.flex-1]="bp() !== 'md'" [class.flex-none]="bp() === 'md'" [class.px-1.5]="bp() === 'md'" [class.!h-11]="compact()" [attr.aria-pressed]="axis() === 'control'" (click)="pick('control')">{{ tr('axis.control') }}</button>
+        <button #btnSov type="button" class="whitespace-nowrap" data-testid="axis-toggle-sovereignty" [class.flex-1]="bp() !== 'md'" [class.flex-none]="bp() === 'md'" [class.px-1.5]="bp() === 'md'" [class.!h-11]="compact()" [attr.aria-pressed]="axis() === 'sovereignty'" (click)="pick('sovereignty')">{{ tr('axis.sovereignty') }}</button>
       </div>
     </ng-template>
     <ng-template #viewSeg>
       <div class="wl-seg flex-none" role="group" data-testid="view-mode-toggle" [attr.data-mode]="showCamps() ? 'camps' : 'map'" [attr.aria-label]="tr('view.mode')">
         <!-- 手機：視覺高度不變，可點範圍用 ::before 擴到 44×44（.wl-hit44，§12／WCAG 2.5.8） -->
-        <button type="button" class="whitespace-nowrap" data-testid="view-mode-map" [class.relative]="compact()" [class.wl-hit44]="compact()" [attr.aria-pressed]="!showCamps()" (click)="setCamps(false)">{{ tr('view.map') }}</button>
-        <button type="button" class="whitespace-nowrap" data-testid="camp-layer-toggle" [class.relative]="compact()" [class.wl-hit44]="compact()" [attr.aria-pressed]="showCamps()" (click)="setCamps(true)"><span data-testid="view-mode-camps">{{ tr('view.camps') }}</span></button>
+        <button type="button" class="whitespace-nowrap" data-testid="view-mode-map" [class.px-1.5]="bp() === 'md'" [class.relative]="compact()" [class.wl-hit44]="compact()" [attr.aria-pressed]="!showCamps()" (click)="setCamps(false)">{{ tr('view.map') }}</button>
+        <button type="button" class="whitespace-nowrap" data-testid="camp-layer-toggle" [class.px-1.5]="bp() === 'md'" [class.relative]="compact()" [class.wl-hit44]="compact()" [attr.aria-pressed]="showCamps()" (click)="setCamps(true)"><span data-testid="view-mode-camps">{{ tr('view.camps') }}</span></button>
       </div>
     </ng-template>
     <ng-template #langSeg>
-      <div class="wl-seg" role="group" aria-label="語言 Language" [class.w-[72px]]="bp() === 'md'" [class.w-full]="compact()">
-        <button type="button" class="flex-1" data-testid="lang-toggle-zh" [class.!h-11]="compact()" [attr.aria-pressed]="lang() === 'zh-Hant'" (click)="langChange.emit('zh-Hant')" lang="zh-Hant">中</button>
-        <button type="button" class="flex-1" data-testid="lang-toggle-en" [class.!h-11]="compact()" [attr.aria-pressed]="lang() === 'en'" (click)="langChange.emit('en')" lang="en">EN</button>
+      <div class="wl-seg" role="group" aria-label="語言 Language" [class.w-[72px]]="bp() === 'md'" [class.flex-none]="bp() === 'md'" [class.w-full]="compact()">
+        <button type="button" class="flex-1" data-testid="lang-toggle-zh" [class.px-1.5]="bp() === 'md'" [class.!h-11]="compact()" [attr.aria-pressed]="lang() === 'zh-Hant'" (click)="langChange.emit('zh-Hant')" lang="zh-Hant">中</button>
+        <button type="button" class="flex-1" data-testid="lang-toggle-en" [class.px-1.5]="bp() === 'md'" [class.!h-11]="compact()" [attr.aria-pressed]="lang() === 'en'" (click)="langChange.emit('en')" lang="en">EN</button>
       </div>
     </ng-template>
   `,
@@ -168,6 +172,7 @@ export class TopBar {
     afterRenderEffect(() => {
       const axis = this.axis();
       this.lang();
+      this.bp(); // 斷點切換時按鈕寬度會變（md 縮內距），底塊要跟著重算
       const thumb = this.thumb()?.nativeElement;
       const btn = (axis === 'control' ? this.btnControl() : this.btnSov())?.nativeElement;
       if (!thumb || !btn) return;

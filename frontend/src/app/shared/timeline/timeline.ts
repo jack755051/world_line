@@ -1,5 +1,7 @@
 import {
+  afterNextRender,
   afterRenderEffect,
+  Injector,
   untracked,
   ChangeDetectionStrategy,
   Component,
@@ -72,7 +74,7 @@ const SPEEDS: readonly TimelineSpeed[] = ['day', 'week', 'month'];
             <span class="sr-only">{{ tr('timeline.dateInput') }}</span>
             <input data-testid="timeline-date-input" type="text" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10"
               [class.w-[84px]]="!compact() || editing()" [class.w-[60px]]="compact() && !editing()" class="wl-date-input bg-transparent wl-text2 font-semibold text-wl-on-surface tabular-nums"
-              [value]="inputValue()" (focus)="editing.set(true)" (keydown.enter)="commitInput($event)" (blur)="editing.set(false); commitInput($event)" (keydown.escape)="cancelInput($event)" />
+              [value]="inputValue()" (focus)="onInputFocus($event)" (keydown.enter)="commitInput($event)" (blur)="editing.set(false); commitInput($event)" (keydown.escape)="cancelInput($event)" />
           </label>
           @if (incomplete()) {
             <span data-testid="timeline-incomplete-info" tabindex="0" role="img" class="flex size-6 flex-none items-center justify-center rounded-full text-wl-on-surface-variant hover:bg-wl-surface-container focus-visible:outline-2 focus-visible:outline-wl-primary"
@@ -162,7 +164,7 @@ const SPEEDS: readonly TimelineSpeed[] = ['day', 'week', 'month'];
         <span class="sr-only">{{ tr('timeline.dateInput') }}</span>
         <input data-testid="timeline-date-input" type="text" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10"
           [class.w-[84px]]="!compact() || editing()" [class.w-[60px]]="compact() && !editing()" class="wl-date-input bg-transparent wl-text2 font-semibold text-wl-on-surface tabular-nums"
-          [value]="inputValue()" (focus)="editing.set(true)" (keydown.enter)="commitInput($event)" (blur)="editing.set(false); commitInput($event)" (keydown.escape)="cancelInput($event)" />
+          [value]="inputValue()" (focus)="onInputFocus($event)" (keydown.enter)="commitInput($event)" (blur)="editing.set(false); commitInput($event)" (keydown.escape)="cancelInput($event)" />
       </label>
       @if (incomplete()) {
         <span data-testid="timeline-incomplete-info" tabindex="0" role="img" class="flex size-6 flex-none items-center justify-center rounded-full text-wl-on-surface-variant hover:bg-wl-surface-container focus-visible:outline-2 focus-visible:outline-wl-primary"
@@ -261,6 +263,7 @@ export class Timeline {
    */
   readonly focus = input<TimelineFocus | null>(null);
   protected readonly editing = signal(false);
+  private readonly injector = inject(Injector);
   protected readonly dragging = signal(false);
   /** 滑桿實際寬度（年份標籤避讓用）。 */
   private readonly barWidth = signal(0);
@@ -461,6 +464,17 @@ export class Timeline {
     this.timer = undefined;
     if (this.playing()) this.playingChange.emit(false);
     this.playing.set(false);
+  }
+
+  /**
+   * 日期輸入框取得焦點：進入編輯並全選文字，手機點進去直接輸入就覆蓋舊值。
+   * 精簡版 editing 變 true 後值會從 YYYY-MM 換成完整日期（重設 value 會清掉選取），所以先選一次、畫面更新後（afterNextRender）再選一次。
+   */
+  protected onInputFocus(e: Event): void {
+    const el = e.target as HTMLInputElement;
+    this.editing.set(true);
+    el.select();
+    afterNextRender({ read: () => el.ownerDocument.activeElement === el && el.select() }, { injector: this.injector });
   }
 
   protected commitInput(e: Event): void {

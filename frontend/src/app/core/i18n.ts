@@ -73,6 +73,9 @@ const DICT = {
   'chip.attested': { 'zh-Hant': '史料快照', en: 'Attested' },
   'chip.interpolated': { 'zh-Hant': '推估過渡・{n} 個戰區', en: 'Interpolated · {n} theaters' },
   'chip.unknown': { 'zh-Hant': '無法判斷史料或推估', en: 'Cannot tell attested or interpolated' },
+  // 平板（md，768–1023px）頂列空間不夠時的短文案；全文放在 aria-label／title
+  'chip.interpolated.short': { 'zh-Hant': '推估・{n}', en: 'Interp. · {n}' },
+  'chip.unknown.short': { 'zh-Hant': '無法判斷', en: 'Unknown' },
   'chip.popover.title': { 'zh-Hant': '推估過渡，非史料', en: 'Interpolated, not attested' },
   'chip.popover.between': { 'zh-Hant': '介於 {prev} 與 {next} 史料快照之間', en: 'Between snapshots {prev} and {next}' },
   'chip.popover.outside': { 'zh-Hant': '在史料快照範圍外（{ref}）', en: 'Outside snapshot range ({ref})' },
